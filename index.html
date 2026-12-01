@@ -1694,13 +1694,15 @@ body.ut .phone{border-radius:0}
       K=KK[key]={map,ov:[],lines:[]}; }
     K.ov.forEach(o=>o.setMap(null)); K.lines.forEach(o=>o.setMap(null)); K.ov=[]; K.lines=[]; K.map.relayout(); return K; }
   const KSZ={mk_me:[36,36],mk_arrived:[179,97],mk_start:[120,82],mk_plate:[163,97],mk_eta6:[148,101],mk_eta7:[148,97],mk_soon:[98,101],mk_soon_up:[98,97],mk_dest_shop:[132,84],mk_dest_home:[83,84],mk_dest_hosp:[165,84],mk_board:[32,32]};
-  const kImg=(K,src,pos,ax,ay,z)=>{ const im=new Image(); im.src=ANIM+src+'.png'; im.className='kimg'; im.style.width=KSZ[src][0]+'px'; im.style.height=KSZ[src][1]+'px';
+  const kImg=(K,src,pos,ax,ay,z)=>{ if(src==='mk_start'||src==='mk_me'){ const d=document.createElement('div'); d.style.cssText='width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ffffffcc'; const b=new KM.CustomOverlay({position:pos,content:d,xAnchor:.5,yAnchor:.5,zIndex:z}); b.setMap(K.map); K.ov.push(b); }
+    const im=new Image(); im.src=ANIM+src+'.png'; im.className='kimg'; im.style.width=KSZ[src][0]+'px'; im.style.height=KSZ[src][1]+'px';
     const o=new KM.CustomOverlay({position:pos,content:im,xAnchor:ax,yAnchor:ay,zIndex:z}); o.setMap(K.map); K.ov.push(o); return o; };
   const kLine=(K,color,w,z)=>{ const l=new KM.Polyline({path:[],strokeWeight:w,strokeColor:color,strokeOpacity:1,strokeStyle:'solid',zIndex:z}); l.setMap(K.map); K.lines.push(l); return l; };
   const kCarO=(K,z)=>{ const d=document.createElement('div'); d.className='kcar'; d.innerHTML='<img src="assets/taxi_top.png" alt="">'; const o=new KM.CustomOverlay({position:kLL(KR.pick_M[0]),content:d,xAnchor:.5,yAnchor:.5,zIndex:z}); o.setMap(K.map); K.ov.push(o); o.el=d; return o; };
   const kFit=(K,pts,t,r,b,l)=>{ const bd=new KM.LatLngBounds(); pts.forEach(p=>bd.extend(p)); K.map.setBounds(bd,t,r,b,l); };
   // 가까워진 장면(곧 도착 · 도착): 내 위치 · 목적지를 보이는 지도 가운데에 — 남은 길을 그 점 기준으로 뒤집어 함께 넣고 맞춤 (2026-12-02 사용자 '가까워지면 지도 가운데로')
-  const kCenterFit=(K,pts,end,t,b,side)=>{ const e=[end.getLat(),end.getLng()]; const all=pts.concat(pts.map(p=>new KM.LatLng(2*e[0]-p.getLat(),2*e[1]-p.getLng()))); kFit(K,all,t,side,b,side); };
+  const kCenterFit=(K,pts,end,t,b,side)=>{ const e=[end.getLat(),end.getLng()]; const all=pts.concat(pts.map(p=>new KM.LatLng(2*e[0]-p.getLat(),2*e[1]-p.getLng()))); kFit(K,all,t,side,b,side);
+    const lv=K.map.getLevel(); if(lv>2){ K.map.setLevel(lv-1,{anchor:end}); if(!K.map.getBounds().contain(pts[0])) K.map.setLevel(lv,{anchor:end}); } }; // 택시 출발점이 화면 밖으로 나가면 되돌림 // 한 단계 더 가깝게 (2026-12-02 사용자 '좀 더 줌인')
   // 경로를 따라 택시 · 말풍선을 움직이고 남은 길(파랑) · 지나온 길(회색)을 그림
   function kRun(o){ cancelAnimationFrame(comeRaf); const R=o.R;
     const draw=f=>{ const a=kAt(R,f), ll=kLL(a.p); o.car.setPosition(ll); o.car.el.firstChild.style.transform=`rotate(${a.rot}deg)`; if(o.bub) o.bub.setPosition(ll);
@@ -1744,15 +1746,15 @@ body.ut .phone{border-radius:0}
   function kAddr(c){ if(!KM.services) return; (KK.gc||(KK.gc=new KM.services.Geocoder())).coord2Address(c.getLng(),c.getLat(),(r,st)=>{ if(st!=='OK'||!r[0]||!moved) return; const a=r[0].road_address||r[0].address, gu=(a.region_2depth_name||'').split(' ').pop();
     const t=a.road_name?`${gu} ${a.road_name} ${a.main_building_no}${a.sub_building_no?'-'+a.sub_building_no:''}`:`${gu} ${a.region_3depth_name} ${a.main_address_no}${a.sub_address_no?'-'+a.sub_address_no:''}`; $('#locV').textContent=t; $('#sFrom').textContent=t; }); }
   // 타실 곳 확인: 지도를 끌면 가운데 핀이 탑승지가 되고 실제 주소를 찾아 보여 줌, [내 위치로]는 처음 자리로
-  function kCall(){ const K=kMap('call'), home=kLL(KP.home); K.map.setDraggable(true); K.map.setLevel(3); K.map.setCenter(home); kImg(K,'mk_start',home,.5,.803,2); kCallMoved(false);
+  function kCall(){ const K=kMap('call'), home=kLL(KP.home); K.map.setDraggable(true); K.map.setLevel(2); K.map.setCenter(home); kImg(K,'mk_start',home,.5,.803,2); kCallMoved(false);
     if(!K.drag){ K.drag=true; KM.event.addListener(K.map,'dragend',()=>{ const c=K.map.getCenter(), d=Math.hypot((c.getLat()-KP.home[0])*111320,(c.getLng()-KP.home[1])*88200), m=d>12; kCallMoved(m); if(m) kAddr(c); }); } }
   // 호출 확인(빠른호출): 타실 곳만
-  function kConf(){ const K=kMap('conf'), p=kLL(KP.home); K.map.setLevel(3); K.map.setCenter(p); kImg(K,'mk_start',p,.5,.803,2); }
+  function kConf(){ const K=kMap('conf'), p=kLL(KP.home); K.map.setLevel(2); K.map.setCenter(p); kImg(K,'mk_start',p,.5,.803,2); }
   // 찾는 중: 내 위치를 가운데에 두고 3분 → 4분 → 5분 거리로 원이 넓어지며 지도가 조금씩 멀어짐
-  function kSearch(){ const K=kMap('srch'), p=kPick(); K.map.setLevel(4); K.map.setCenter(p); kImg(K,'mk_start',p,.5,.803,3);
-    const c=new KM.Circle({center:p,radius:250,strokeWeight:2,strokeColor:'#305CDE',strokeOpacity:.6,strokeStyle:'dash',fillColor:'#305CDE',fillOpacity:.12}); c.setMap(K.map); K.lines.push(c);
-    const t0=performance.now(), grow=n=>{ const t=Math.min(1,(n-t0)/5000); c.setRadius(250+220*(1-Math.pow(1-t,2))); if(t<1&&SCR[cur]==='search') comeRaf=requestAnimationFrame(grow); }; comeRaf=requestAnimationFrame(grow);
-    later(()=>K.map.setLevel(5,{animate:{duration:900}}),3300); }
+  function kSearch(){ const K=kMap('srch'), p=kPick(); K.map.setLevel(3); K.map.setCenter(p); kImg(K,'mk_start',p,.5,.803,3);
+    const c=new KM.Circle({center:p,radius:120,strokeWeight:2,strokeColor:'#305CDE',strokeOpacity:.6,strokeStyle:'dash',fillColor:'#305CDE',fillOpacity:.12}); c.setMap(K.map); K.lines.push(c);
+    const t0=performance.now(), grow=n=>{ const t=Math.min(1,(n-t0)/5000); c.setRadius(120+110*(1-Math.pow(1-t,2))); if(t<1&&SCR[cur]==='search') comeRaf=requestAnimationFrame(grow); }; comeRaf=requestAnimationFrame(grow);
+    later(()=>K.map.setLevel(4,{animate:{duration:900}}),3300); }
   // 목적지가 있는 호출 확인: 타실 곳에서 목적지까지 실제 경로
   function kRouteConf(key,set){ const [rk,dm,dx]=kTrip(set), R=kPrep(KR[rk]), K=kMap(key), st=kLL(R[0]), end=kLL(R[R.length-1]);
     const l=kLine(K,'#305CDE',6,1); l.setPath(R.map(kLL)); kImg(K,'mk_me',st,.5,.5,2);
