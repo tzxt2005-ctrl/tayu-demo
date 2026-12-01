@@ -214,6 +214,9 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 body.kmap .kmapbox{display:block}
 body.kmap #comeBg,body.kmap #routeSvg,body.kmap #comeStart,body.kmap #comePlate,body.kmap #taxi,body.kmap #rideBg,body.kmap #soonSvg,body.kmap #rBoard,body.kmap #rBubImg,body.kmap #rDestImg,body.kmap #rTaxi,body.kmap #rBub,body.kmap #destBg,body.kmap #destTaxi{display:none!important}
 body.kmap #rideMap{top:0!important}
+body.kmap #s-call .drag,body.kmap #s-call svg.ov,body.kmap #taxiStop,body.kmap #stopChip,body.kmap #s-confirm .map>:not(.kmapbox),body.kmap #s-search .map>:not(.kmapbox):not(.wave):not(.dist),body.kmap #s-vconfirm .map>:not(.kmapbox),body.kmap #s-tconfirm .map>:not(.kmapbox){display:none!important}
+body.kmap #s-search .wave{z-index:2}body.kmap #s-search .dist{z-index:3}
+#callK{cursor:grab}
 .kmapbox{background:#FAFAF8}
 .kmapbox img{opacity:.4;filter:saturate(.2)}
 .kmapbox .kimg,.kmapbox .kcar img{opacity:1;filter:none}
@@ -601,6 +604,7 @@ body.ut .phone{border-radius:0}
         <img class="taxistop" id="taxiStop" src="assets/taxi_stop.png" alt="" style="left:156px;top:278px;z-index:2">
         <div class="chip" id="stopChip" style="left:156px;top:322px;z-index:2">택시가 여기쯤 서요</div>
         <img class="pickup" src="assets/pin_pickup.png" alt="">
+        <div class="kmapbox" id="callK" style="height:580px"></div>
       </div>
       <button class="iconbtn floatbtn" data-go="home" aria-label="뒤로" style="left:16px;top:38px;z-index:6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
       <div class="hint"><img src="assets/ic_move.png" alt="">지도를 움직여 타실 곳을 맞춰 주세요</div>
@@ -617,6 +621,7 @@ body.ut .phone{border-radius:0}
       <div class="map" style="height:500px"><img class="bg" src="assets/map_confirm.png" alt="" style="left:-54px;top:-257px;width:468px;height:936px">
         <div class="mk" style="left:180px;top:212px"><div class="pulse"></div><div class="halo"></div></div>
         <img class="mk" src="assets/pin_start.png" alt="" style="left:128px;top:152px;width:103.5px;height:76px">
+        <div class="kmapbox" id="confK" style="height:424px"></div>
       </div>
       <button class="iconbtn floatbtn" data-go="call" aria-label="뒤로" style="left:16px;top:38px;z-index:6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
       <div class="helppill">도움말</div>
@@ -639,6 +644,7 @@ body.ut .phone{border-radius:0}
         <div class="mk" style="left:180px;top:200px"><div class="pulse"></div><div class="halo"></div></div>
         <img class="mk" src="assets/pin_start.png" alt="" style="left:128px;top:140px;width:103.5px;height:76px">
         <div class="dist" id="dist">3분 거리 안에서 찾는 중</div>
+        <div class="kmapbox" id="srchK" style="height:400px"></div>
       </div>
       <div class="sheet" style="height:388px;padding-top:24px">
         <h2 class="h1 center">택시를 찾고 있어요.</h2><p class="b1 center" id="sSub" style="margin-top:4px">단골 기사님께 먼저 연결해 드려요.</p>
@@ -757,6 +763,7 @@ body.ut .phone{border-radius:0}
         <div class="startchip" style="left:219px;top:102px">출발</div>
         <div class="mk" style="left:259px;top:142px;width:3px;height:4px;background:var(--primary)"></div>
         <div class="mk" style="left:260px;top:162px"><div class="pulse"></div><div class="halo"></div><div class="pt"></div></div>
+        <div class="kmapbox" id="vconfK" style="height:625px"></div>
       </div>
       <div class="route"><button class="iconbtn" data-go="vcands" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span class="from">수정구 수정로 137</span><span class="ar">→</span><span class="to">모란시장</span></div>
       <div class="helpbtn">도움말</div>
@@ -771,7 +778,7 @@ body.ut .phone{border-radius:0}
 
     <!-- 바로가기(집 · 병원 · 쇼핑) 호출 확인: 지도는 원본 Frame 257(경로 · 표시 포함) -->
     <div class="scr" id="s-tconfirm" data-pos="right">
-      <div class="map" style="height:625px"><img class="bg" id="tMap" src="assets/trip/home_confirm.png" alt="" style="height:780px"></div>
+      <div class="map" style="height:625px"><img class="bg" id="tMap" src="assets/trip/home_confirm.png" alt="" style="height:780px"><div class="kmapbox" id="tconfK" style="height:625px"></div></div>
       <div class="route"><button class="iconbtn" id="tBack" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span class="from" id="tFrom">중원구 둔촌대로 68</span><span class="ar">→</span><span class="to" id="tTo">집</span></div>
       <div class="helpbtn">도움말</div>
       <div class="sheet csheet" style="top:357px;height:423px;bottom:auto">
@@ -1231,6 +1238,7 @@ body.ut .phone{border-radius:0}
   function enter(id){
     applyTrip();
     if(id==='call'){ resetMap(false); }
+    if(KM) kEnter(id);
     if(id==='search'||id==='vsearch'||id==='ssearch'||id==='fsearch'){ const bg=$('#searchBg'); bg.style.animation='none'; void bg.offsetWidth; bg.style.animation='';
       const d=$('#dist'); d.textContent='3분 거리 안에서 찾는 중'; later(()=>d.textContent='4분 거리 안에서 찾는 중',1800); later(()=>d.textContent='5분 거리 안에서 찾는 중',3600); }
     if(SCR[id]==='come'){ startCome(); return; }
@@ -1555,7 +1563,7 @@ body.ut .phone{border-radius:0}
   drag.addEventListener('pointermove',e=>{ if(!start) return; off={x:start.ox+(e.clientX-start.x)/start.s,y:start.oy+(e.clientY-start.y)/start.s}; moved=false; scr.classList.remove('moved'); place(); });
   const end=()=>{ if(!start) return; const d=Math.hypot(off.x-start.ox,off.y-start.oy); start=null; if(d<4) return; toMoved(); };
   drag.addEventListener('pointerup',end); drag.addEventListener('pointercancel',end);
-  $('#gps').onclick=()=>resetMap(true);
+  $('#gps').onclick=()=>{ if(KM&&KK.call){ KK.call.map.panTo(kLL(KP.home)); kCallMoved(false); return; } resetMap(true); };
 
   // 택시 움직임 (2026-12-01 노트북, Figma 프로토타입과 같게 — 사용자 '데모도 맞추기')
   // 지도 바탕 · 경로 · 표시는 Figma 화면의 지도 원본에서 내보낸 것(assets/anim). 경로선은 Figma 벡터 좌표 그대로, 택시는 경로 다듬기(trim) 끝점을 따라 일정한 속도로 움직임
@@ -1671,7 +1679,7 @@ body.ut .phone{border-radius:0}
   // 카카오 지도에서는 실제 거리가 길어 택시가 너무 빨라 보임(사용자 '빨라') → 달리는 구간을 줄이고 시간을 늘림 [시작, 끝, ms]
   const KT={d:[.4,.75,12000],s:[.75,1,6000],r1:[0,.3,12000],r1q:[.1,.35,12000],r1p:[0,.25,15000],r2:[.82,1,6000]};
   (function kakaoInit(){ if(SHOT) return; if(!/github\.io$/.test(location.hostname)&&!/[?&]kakao=1\b/.test(location.search)) return;
-    const sc=document.createElement('script'); sc.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+KKEY+'&autoload=false';
+    const sc=document.createElement('script'); sc.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+KKEY+'&libraries=services&autoload=false';
     sc.onload=()=>{ try{ kakao.maps.load(()=>{ KM=kakao.maps; document.body.classList.add('kmap'); }); }catch(e){} };
     document.head.appendChild(sc); })();
   const kLL=p=>new KM.LatLng(p[0],p[1]);
@@ -1691,6 +1699,8 @@ body.ut .phone{border-radius:0}
   const kLine=(K,color,w,z)=>{ const l=new KM.Polyline({path:[],strokeWeight:w,strokeColor:color,strokeOpacity:1,strokeStyle:'solid',zIndex:z}); l.setMap(K.map); K.lines.push(l); return l; };
   const kCarO=(K,z)=>{ const d=document.createElement('div'); d.className='kcar'; d.innerHTML='<img src="assets/taxi_top.png" alt="">'; const o=new KM.CustomOverlay({position:kLL(KR.pick_M[0]),content:d,xAnchor:.5,yAnchor:.5,zIndex:z}); o.setMap(K.map); K.ov.push(o); o.el=d; return o; };
   const kFit=(K,pts,t,r,b,l)=>{ const bd=new KM.LatLngBounds(); pts.forEach(p=>bd.extend(p)); K.map.setBounds(bd,t,r,b,l); };
+  // 가까워진 장면(곧 도착 · 도착): 내 위치 · 목적지를 보이는 지도 가운데에 — 남은 길을 그 점 기준으로 뒤집어 함께 넣고 맞춤 (2026-12-02 사용자 '가까워지면 지도 가운데로')
+  const kCenterFit=(K,pts,end,t,b,side)=>{ const e=[end.getLat(),end.getLng()]; const all=pts.concat(pts.map(p=>new KM.LatLng(2*e[0]-p.getLat(),2*e[1]-p.getLng()))); kFit(K,all,t,side,b,side); };
   // 경로를 따라 택시 · 말풍선을 움직이고 남은 길(파랑) · 지나온 길(회색)을 그림
   function kRun(o){ cancelAnimationFrame(comeRaf); const R=o.R;
     const draw=f=>{ const a=kAt(R,f), ll=kLL(a.p); o.car.setPosition(ll); o.car.el.firstChild.style.transform=`rotate(${a.rot}deg)`; if(o.bub) o.bub.setPosition(ll);
@@ -1700,10 +1710,10 @@ body.ut .phone{border-radius:0}
     comeRaf=requestAnimationFrame(step); }
   // 배차 쪽: 배차 완료(택시 0 → 50%) → 곧 도착(남은 길만 크게, 50 → 100%) → 도착
   function kCome(ph,delay){ const R=kPrep(comeSet==='H'?KR.pick_H:KR.pick_M), K=kMap('come'), end=kLL(R[R.length-1]);
-    if(ph==='arrived'){ kImg(K,'mk_me',end,.5,.5,2); kImg(K,'mk_arrived',end,.497,.794,5); kFit(K,kCut(R,KT.s[0],1),260,90,50,90); comeState='arrived'; comeView('arrived'); return; }
+    if(ph==='arrived'){ kImg(K,'mk_me',end,.5,.5,2); kImg(K,'mk_arrived',end,.497,.794,5); kCenterFit(K,kCut(R,KT.s[0],1),end,200,40,70); comeState='arrived'; comeView('arrived'); return; }
     const blue=kLine(K,'#305CDE',ph==='dispatch'?5:8,1); kImg(K,'mk_start',end,.5,.803,2);
     const bub=kImg(K,'mk_plate',end,.497,.798,4), car=kCarO(K,5);
-    const T=ph==='dispatch'?KT.d:KT.s; kFit(K,kCut(R,T[0],1),260,90,50,90);
+    const T=ph==='dispatch'?KT.d:KT.s; if(ph==='dispatch') kFit(K,kCut(R,T[0],1),260,90,50,90); else kCenterFit(K,kCut(R,T[0],1),end,200,40,70);
     comeState=ph; comeView(ph); $('#eta').textContent=ph==='dispatch'?'약 2분':'약 1분';
     kRun({R,blue,car,bub,from:T[0],to:T[1],dur:T[2],delay,
       onEnd:()=>{ if(paused) return; if(ph==='dispatch') comeScene('soon'); else later(()=>{ if(comePhase==='soon') comeScene('arrived'); },300); }}); }
@@ -1717,7 +1727,7 @@ body.ut .phone{border-radius:0}
     const r1=k==='r1', T=r1?(q?KT.r1q:set==='p'?KT.r1p:KT.r1):KT.r2, from=T[0], to=T[1];
     const bub=r1?kImg(K,q?'mk_eta6':'mk_eta7',end,q?.497:.5,q?.198:.794,3):kImg(K,q?'mk_soon':'mk_soon_up',end,q?.5:.498,q?.196:.799,3);
     const car=kCarO(K,4); kImg(K,dm,end,dx,.982,6);
-    kFit(K,kCut(R,from,1),q?200:150,90,40,90);
+    if(r1) kFit(K,kCut(R,from,1),q?200:150,90,40,90); else kCenterFit(K,kCut(R,from,1),end,q?170:130,40,70);
     kRun({R,blue,past,car,bub,from,to,dur:T[2]}); }
   // 빠른호출 목적지 없이 출발: 택시는 탄 곳 조금 앞, 지나온 길만, 말풍선은 이동 시간
   function kRide0(){ const R=kPrep(KR.ride_moran), K=kMap('ride'); $('#rideK').style.height=(parseInt($('#ridePanel').style.top)+4)+'px'; K.map.relayout();
@@ -1726,6 +1736,32 @@ body.ut .phone{border-radius:0}
     const w=document.createElement('div'); w.className='kb0'; kB0=document.createElement('div'); kB0.className='tbub down'; kB0.style.left='0'; kB0.style.top='0'; kB0.textContent='이동 중 0:00'; w.appendChild(kB0);
     const o=new KM.CustomOverlay({position:kLL(a.p),content:w,xAnchor:0,yAnchor:0,zIndex:5}); o.setMap(K.map); K.ov.push(o);
     kFit(K,kCut(R,0,.3),200,60,60,60); }
+
+  // 타실 곳 확인 · 호출 확인 · 찾는 중도 카카오 지도 (2026-12-02 사용자 '지도 변경 — 내 위치부터 찾는 중까지')
+  const KP={home:[37.4421894,127.1353541],moran:[37.429338,127.1266585],hosp:[37.4527829,127.1620911]};
+  const kPick=()=>kLL((isTrip()&&trip==='home')?KP.moran:KP.home);
+  function kCallMoved(m){ scr.classList.toggle('moved',m); moved=m; setLoc(m); }
+  function kAddr(c){ if(!KM.services) return; (KK.gc||(KK.gc=new KM.services.Geocoder())).coord2Address(c.getLng(),c.getLat(),(r,st)=>{ if(st!=='OK'||!r[0]||!moved) return; const a=r[0].road_address||r[0].address, gu=(a.region_2depth_name||'').split(' ').pop();
+    const t=a.road_name?`${gu} ${a.road_name} ${a.main_building_no}${a.sub_building_no?'-'+a.sub_building_no:''}`:`${gu} ${a.region_3depth_name} ${a.main_address_no}${a.sub_address_no?'-'+a.sub_address_no:''}`; $('#locV').textContent=t; $('#sFrom').textContent=t; }); }
+  // 타실 곳 확인: 지도를 끌면 가운데 핀이 탑승지가 되고 실제 주소를 찾아 보여 줌, [내 위치로]는 처음 자리로
+  function kCall(){ const K=kMap('call'), home=kLL(KP.home); K.map.setDraggable(true); K.map.setLevel(3); K.map.setCenter(home); kImg(K,'mk_start',home,.5,.803,2); kCallMoved(false);
+    if(!K.drag){ K.drag=true; KM.event.addListener(K.map,'dragend',()=>{ const c=K.map.getCenter(), d=Math.hypot((c.getLat()-KP.home[0])*111320,(c.getLng()-KP.home[1])*88200), m=d>12; kCallMoved(m); if(m) kAddr(c); }); } }
+  // 호출 확인(빠른호출): 타실 곳만
+  function kConf(){ const K=kMap('conf'), p=kLL(KP.home); K.map.setLevel(3); K.map.setCenter(p); kImg(K,'mk_start',p,.5,.803,2); }
+  // 찾는 중: 내 위치를 가운데에 두고 3분 → 4분 → 5분 거리로 원이 넓어지며 지도가 조금씩 멀어짐
+  function kSearch(){ const K=kMap('srch'), p=kPick(); K.map.setLevel(4); K.map.setCenter(p); kImg(K,'mk_start',p,.5,.803,3);
+    const c=new KM.Circle({center:p,radius:250,strokeWeight:2,strokeColor:'#305CDE',strokeOpacity:.6,strokeStyle:'dash',fillColor:'#305CDE',fillOpacity:.12}); c.setMap(K.map); K.lines.push(c);
+    const t0=performance.now(), grow=n=>{ const t=Math.min(1,(n-t0)/5000); c.setRadius(250+220*(1-Math.pow(1-t,2))); if(t<1&&SCR[cur]==='search') comeRaf=requestAnimationFrame(grow); }; comeRaf=requestAnimationFrame(grow);
+    later(()=>K.map.setLevel(5,{animate:{duration:900}}),3300); }
+  // 목적지가 있는 호출 확인: 타실 곳에서 목적지까지 실제 경로
+  function kRouteConf(key,set){ const [rk,dm,dx]=kTrip(set), R=kPrep(KR[rk]), K=kMap(key), st=kLL(R[0]), end=kLL(R[R.length-1]);
+    const l=kLine(K,'#305CDE',6,1); l.setPath(R.map(kLL)); kImg(K,'mk_me',st,.5,.5,2);
+    const w=document.createElement('div'); w.style.cssText='position:relative;width:0;height:0'; w.innerHTML='<div class="startchip" style="left:-38px;top:-62px;white-space:nowrap">출발</div>';
+    const o=new KM.CustomOverlay({position:st,content:w,xAnchor:0,yAnchor:0,zIndex:3}); o.setMap(K.map); K.ov.push(o);
+    kImg(K,dm,end,dx,.982,4); kFit(K,R.map(kLL),150,70,300,70); }
+  function kEnter(id){ const b=base(id);
+    if(id==='call') kCall(); if(id==='confirm') kConf(); if(SCR[id]==='search') kSearch();
+    if(id==='vconfirm') kRouteConf('vconf','m'); if(b==='sconfirm') kRouteConf('tconf',{home:'h',hosp:'p',shop:'m'}[trip]||'m'); }
   // 목적지 도착: 택시가 목적지 표시 아래에 서 있음
   function kDest(){ const set=kRideSet(), [rk,dm,dx]=kTrip(set), R=kPrep(KR[rk]), K=kMap('dest'), end=kLL(R[R.length-1]);
     $('#destK').style.height=(parseInt($('#destPanel').style.top)+4)+'px'; K.map.relayout();
