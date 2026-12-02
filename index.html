@@ -1698,9 +1698,11 @@ body.ut .phone{border-radius:0}
       centerAt(ll,t,r,b,l){ const pr=this.m.getProjection(), c=pr.fromCoordToOffset(this.m.getCenter()), p=pr.fromCoordToOffset(ll); this.m.setCenter(pr.fromOffsetToCoord(new n.Point(c.x+(p.x-(c.x+(l-r)/2)),c.y+(p.y-(c.y+(t-b)/2))))); }
       // 맞출 화면을 먼저 계산해 두고 지금 화면에서 부드럽게 옮겨 감 (사용자 '지도가 확 커지지 말고 부드럽게 넓어지며 경로가 잡히게')
       // 네이버 morph는 여러 단계 줌을 한 번에 빠르게 바꿔서, 한 단계씩 0.6초 간격으로 줌하며 가운데도 조금씩 옮김
-      smooth(fn){ const m=this.m, z0=m.getZoom(), c0=m.getCenter(); fn(); const z1=m.getZoom(), c1=m.getCenter(); m.setZoom(z0,false); m.setCenter(c0); clearTimeout(this.st);
+      // 네이버는 줌 애니메이션 동안 경로 · 표시 층을 숨겼다(display:none) 다시 보여 깜빡임 → 줌하는 동안은 미리 흐리게 감추고, 다 넓어진 뒤 서서히 보여 줌
+      ov(on,ms){ const P=this.m.getPanes(); ['overlayLayer','overlayImage'].forEach(k=>{ const p=P[k]; if(!p) return; p.style.transition='opacity '+(ms||0)+'ms ease'; p.style.opacity=on?'':'0'; }); }
+      smooth(fn){ const m=this.m, z0=m.getZoom(), c0=m.getCenter(); fn(); const z1=m.getZoom(), c1=m.getCenter(); m.setZoom(z0,false); m.setCenter(c0); clearTimeout(this.st); this.ov(true);
         const k=Math.abs(z1-z0), sg=Math.sign(z1-z0), L=(t)=>new n.LatLng(c0.lat()+(c1.lat()-c0.lat())*t,c0.lng()+(c1.lng()-c0.lng())*t);
-        if(!k){ m.panTo(c1,{duration:700,easing:'easeOutCubic'}); return; } let i=0; const step=()=>{ i++; m.morph(L(i/k),z0+sg*i,{duration:560,easing:'easeInOutCubic'}); if(i<k) this.st=setTimeout(step,600); }; step(); }
+        if(!k){ m.panTo(c1,{duration:700,easing:'easeOutCubic'}); return; } this.ov(false,180); let i=0; const step=()=>{ i++; m.morph(L(i/k),z0+sg*i,{duration:560,easing:'easeInOutCubic'}); this.st=i<k?setTimeout(step,600):setTimeout(()=>this.ov(true,400),420); }; this.st=setTimeout(step,180); }
       setCenter(c){ this.m.setCenter(c); } getCenter(){ return this.m.getCenter(); } panTo(c){ this.m.panTo(c); } panBy(dx,dy){ this.m.panBy(new n.Point(dx,dy)); }
       // 여백(위 · 오른쪽 · 아래 · 왼쪽)을 지키며 맞춤: 네이버 fitBounds 뒤 들어가지 않으면 한 단계 멀리, 남는 공간 가운데로 옮김
       setBounds(bd,t,r,b,l){ if(!bd.b) return; const m=this.m, pr=m.getProjection(), W=this.el.offsetWidth, H=this.el.offsetHeight; m.fitBounds(bd.b,{top:t,right:r,bottom:b,left:l});
@@ -1736,7 +1738,7 @@ body.ut .phone{border-radius:0}
     if(!K){ const map=new KM.Map(el,{center:kLL(KR.pick_M[0]),level:4,draggable:false,scrollwheel:false,disableDoubleClickZoom:true});
       map.setZoomable(false); KM.event.addListener(map,'click',()=>{ if(key==='come') toSoon(); else if(key==='ride') toRideSoon(); });
       K=KK[key]={map,ov:[],lines:[]}; }
-    K.ov.forEach(o=>o.setMap(null)); K.lines.forEach(o=>o.setMap(null)); K.ov=[]; K.lines=[]; K.map.relayout(); return K; }
+    K.ov.forEach(o=>o.setMap(null)); K.lines.forEach(o=>o.setMap(null)); K.ov=[]; K.lines=[]; K.map.relayout(); if(K.map.ov){ clearTimeout(K.map.st); K.map.ov(true); } return K; }
   const KSZ={mk_me:[36,36],mk_arrived:[179,97],mk_start:[120,82],mk_plate:[163,97],mk_eta6:[148,101],mk_eta7:[148,97],mk_soon:[98,101],mk_soon_up:[98,97],mk_dest_shop:[132,84],mk_dest_home:[83,84],mk_dest_hosp:[165,84],mk_board:[32,32]};
   const kImg=(K,src,pos,ax,ay,z)=>{ const im=new Image(); im.src=ANIM+src+'.png'; im.className='kimg'; im.style.width=KSZ[src][0]+'px'; im.style.height=KSZ[src][1]+'px';
     const o=new KM.CustomOverlay({position:pos,content:im,xAnchor:ax,yAnchor:ay,zIndex:z}); o.setMap(K.map); K.ov.push(o); return o; };
