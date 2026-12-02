@@ -1731,7 +1731,7 @@ body.ut .phone{border-radius:0}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261202223118';
+  const BUILD='20261202223705';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -1842,7 +1842,7 @@ body.ut .phone{border-radius:0}
     const run=(L0,sl)=>{ b=null; const dl=dc(L0);
     for(const {ow,cl,P,F} of WS){ if(cl<L0||F.d>dl+sl) continue;
       const C=[0]; for(let i=1;i<P.length;i++) C.push(C[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])); const LN=C[C.length-1], sF=C[F.i]+F.t*(C[F.i+1]-C[F.i]);
-      const fu=[P[F.i+1][0]-P[F.i][0],P[F.i+1][1]-P[F.i][1]], fx=P[F.i][0]+fu[0]*F.t, fy=P[F.i][1]+fu[1]*F.t, side=(fu[0]*(-fy)-fu[1]*(-fx))>=0?1:-1, off=[1,3,5][cl];
+      const fu=[P[F.i+1][0]-P[F.i][0],P[F.i+1][1]-P[F.i][1]], fx=P[F.i][0]+fu[0]*F.t, fy=P[F.i][1]+fu[1]*F.t, side=(fu[0]*(-fy)-fu[1]*(-fx))>=0?1:-1, off=Math.max(1.5,Math.min(ow?[1.5,3.5,9.5][cl]:[1.5,5.5,10][cl],F.d-1.5)); // 도로 선에서 길가까지(사용자 '도로 한가운데에 멈춤' — 수정로 등 큰길은 지도에서 폭 30m 넘음). 탑승지보다 바깥(인도·건물)으로는 안 나가게
       const at=s=>{ s=Math.max(0,Math.min(LN,s)); let i=0; while(i<C.length-2&&C[i+1]<s) i++; const L=(C[i+1]-C[i])||1, t=(s-C[i])/L, ux=(P[i+1][0]-P[i][0])/L, uy=(P[i+1][1]-P[i][1])/L, cx=P[i][0]+ux*L*t, cy=P[i][1]+uy*L*t;
         return {cx,cy,x:cx-side*uy*off,y:cy+side*ux*off,ux,uy}; };
       // 택시 방향은 그 자리 앞뒤 8m를 이은 방향(꺾이는 점에서 엇나가지 않게)
@@ -1860,7 +1860,7 @@ body.ut .phone{border-radius:0}
     w.innerHTML='<div class="kstop" style="transform:rotate('+a.rot+'deg)"><svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true"><defs><linearGradient id="kchev" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#305CDE" stop-opacity=".3"/><stop offset="1" stop-color="#305CDE"/></linearGradient></defs><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="url(#kchev)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="assets/taxi_top.png" alt=""></div><div class="kchip">택시가 여기쯤 서요</div>';
     const o=new KM.CustomOverlay({position:kLL(a.p),content:w,xAnchor:0,yAnchor:0,zIndex:1}); o.setMap(K.map); K.ov.push(o);
     const l=new KM.Polyline({path:[],strokeWeight:3,strokeColor:'#4A4A4A',strokeOpacity:1,strokeStyle:'shortdot',zIndex:1}); l.setMap(K.map); K.lines.push(l);
-    const bk0=[a.p[0]-Math.cos(a.rot*Math.PI/180)*14/111320,a.p[1]-Math.sin(a.rot*Math.PI/180)*14/88200], home0={p:a.p,rot:a.rot,back:bk0}; let raf=0, tm=0; const sv=w.querySelector('.kstop');
+    const bk0=[a.p[0]-Math.cos(a.rot*Math.PI/180)*14/111320,a.p[1]-Math.sin(a.rot*Math.PI/180)*14/88200], home0=kSnap(kLL(KP.home),K.map.getLevel())||{p:a.p,rot:a.rot,back:bk0}; /* 처음 자리도 같은 규칙으로 길가에(예전 고정 자리는 수정로 가운데였음) */ let raf=0, tm=0; const sv=w.querySelector('.kstop');
     const ch=w.querySelector('.kchip'), fitChip=()=>{ const g=parseFloat(ch.style.marginLeft)||0, r=ch.getBoundingClientRect(), m=K.map.el.getBoundingClientRect(), L=r.left-g, R=r.right-g; ch.style.marginLeft=Math.round(Math.max(0,m.left+8-L)-Math.max(0,R-(m.right-8)))+'px'; }; // 칩이 화면 가장자리에서 잘리면 안쪽으로 밀어 넣음
     const put=(q,c)=>{ const t=kLL(q.p); o.setPosition(t); sv.style.transform='rotate('+q.rot+'deg)'; if(c) l.setPath(q.path?q.path.map(kLL):[c,t]); };
     // 옮길 때: 지금 자리에서 0.15초 흐려지고 → 새 자리 길 뒤쪽 14m에서 길을 따라 들어와 서며(0.5초 ease-out) 나타남 → 그다음 점선. 건물 위를 가로질러 미끄러지지 않게
