@@ -216,7 +216,7 @@ body.kmap #comeBg,body.kmap #routeSvg,body.kmap #comeStart,body.kmap #comePlate,
 body.kmap #rideMap{top:0!important}
 body.kmap #s-call .drag,body.kmap #s-call svg.ov,body.kmap #taxiStop,body.kmap #stopChip,body.kmap #s-confirm .map>:not(.kmapbox),body.kmap #s-search .map>:not(.kmapbox):not(.wave):not(.dist),body.kmap #s-vconfirm .map>:not(.kmapbox),body.kmap #s-tconfirm .map>:not(.kmapbox){display:none!important}
 body.kmap #s-search .map > .wave{display:none}
-.kwave .wave{left:-20px;top:-20px}.klab{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:700 14px/1 'Noto Sans KR',sans-serif;letter-spacing:-.01em;color:#4A4A4A;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;pointer-events:none}.klab.st::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;border:2.5px solid #4A4A4A;margin-right:4px;vertical-align:-1px;box-sizing:border-box}.klab.pk{color:#1B7C50}body.kmap #s-search .dist{z-index:3}
+.kwave .wave{left:-20px;top:-20px}.klab{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:700 14px/1 'Noto Sans KR',sans-serif;letter-spacing:-.01em;color:#4A4A4A;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;pointer-events:none}.klab.st::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;border:2.5px solid #4A4A4A;margin-right:4px;vertical-align:-1px;box-sizing:border-box}.klab.pk{color:#1B7C50}.klab.sm{font-weight:500;color:#6B6B6B}.klab.sm.pk{color:#1B7C50}body.kmap #s-search .dist{z-index:3}
 #callK{cursor:grab}
 .kmapbox{background:#FAFAF8}
 .kmapbox .kimg,.kmapbox .kcar img{opacity:1;filter:none}
@@ -1739,8 +1739,17 @@ body.ut .phone{border-radius:0}
   const kCut=(R,f0,f1)=>{ const A=kAt(R,f0), B=kAt(R,f1), out=[A.p]; for(let i=A.i;i<B.i;i++) out.push(R[i]); out.push(B.p); return out.map(kLL); };
   // 큰 장소 이름 몇 개만(사용자 '글자가 너무 없으니 굵직한 장소 정도') — 배경 지도는 글자 없는 그대로 두고 지하철역 · 시청 · 구청 · 큰 공원만 직접 올림. 좌표는 OpenStreetMap
   const KLAB=[[37.433739,127.129155,'모란역','st'],[37.437443,127.140686,'수진역','st'],[37.441003,127.147664,'신흥역','st'],[37.445085,127.156778,'단대오거리역','st'],[37.451553,127.159813,'남한산성입구역','st'],[37.456868,127.149933,'산성역','st'],[37.439709,127.127745,'태평역','st'],[37.448699,127.126725,'가천대역','st'],
-    [37.420094,127.12661,'성남시청',''],[37.4504101,127.145608,'수정구청',''],[37.4310908,127.1364057,'중원구청',''],[37.447376,127.151,'희망대공원','pk']];
-  function kLabels(K){ KLAB.forEach(([a,b,t,c])=>{ const w=document.createElement('div'); w.style.cssText='position:relative;width:0;height:0'; w.innerHTML='<div class="klab '+c+'">'+t+'</div>'; const o=KM.Label?new KM.Label({position:new KM.LatLng(a,b),content:w}):new KM.CustomOverlay({position:new KM.LatLng(a,b),content:w,xAnchor:0,yAnchor:0,zIndex:0}); o.setMap(K.map); K.ov.push(o); }); }
+    [37.420094,127.12661,'성남시청',''],[37.4504101,127.145608,'수정구청',''],[37.4310908,127.1364057,'중원구청',''],[37.447376,127.151,'희망대공원','pk'],[37.444792,127.139054,'성남시의료원',''],
+    // 가까이 보는 화면용(사용자 '가까운 장소 몇 곳 더하기') — 내 위치 · 병원 주변 450m 안, 한 단계 옅게
+    [37.442462,127.136261,'중앙파출소','sm'],[37.441371,127.13421,'농협','sm'],[37.441347,127.132919,'태평3동 우체국','sm'],[37.44171,127.131966,'현대시장','sm'],[37.444668,127.131372,'태평초등학교','sm'],
+    [37.454009,127.162705,'상원초등학교','sm'],[37.45128,127.164822,'중부초등학교','sm'],[37.452895,127.165632,'노루목공원','sm pk']];
+  // 겹치면 숨김: 지도 표시(말풍선 · 핀)와 앞 순서(큰 장소 먼저) 이름을 피하고, 작은 장소는 가까이 볼 때(줌 16 이상)만
+  function kDeclutter(K){ if(!K.labs||!K.map.el) return; const z=K.map.m&&K.map.m.getZoom?K.map.m.getZoom():17;
+    const B=K.map.el.getBoundingClientRect(), shown=[...K.map.el.querySelectorAll('img')].filter(im=>/mk_/.test(im.src)&&!/mk_(eta|soon|plate)/.test(im.src)).map(im=>im.getBoundingClientRect()).filter(r=>r.width>0); // 움직이는 택시 말풍선은 피하지 않음
+    K.labs.forEach(l=>{ l.style.visibility='visible'; if(l.classList.contains('sm')&&z<16){ l.style.visibility='hidden'; return; } const r=l.getBoundingClientRect(); if(r.left<B.left+4||r.right>B.right-4||r.top<B.top+4||r.bottom>B.bottom-4){ l.style.visibility='hidden'; return; }
+      if(shown.some(o=>!(r.right+6<o.left||o.right+6<r.left||r.bottom+3<o.top||o.bottom+3<r.top))) l.style.visibility='hidden'; else shown.push(r); }); }
+  function kLabels(K){ K.labs=[]; if(!K.dcl){ K.dcl=1; KM.event.addListener(K.map,'idle',()=>kDeclutter(K)); } clearTimeout(K.dclT); K.dclT=setTimeout(()=>kDeclutter(K),120); setTimeout(()=>kDeclutter(K),900);
+    KLAB.forEach(([a,b,t,c])=>{ const w=document.createElement('div'); w.style.cssText='position:relative;width:0;height:0'; w.innerHTML='<div class="klab '+c+'">'+t+'</div>'; K.labs.push(w.firstChild); const o=KM.Label?new KM.Label({position:new KM.LatLng(a,b),content:w}):new KM.CustomOverlay({position:new KM.LatLng(a,b),content:w,xAnchor:0,yAnchor:0,zIndex:0}); o.setMap(K.map); K.ov.push(o); }); }
   function kMap(key){ const el=$('#'+key+'K'); let K=KK[key];
     if(!K){ const map=new KM.Map(el,{center:kLL(KR.pick_M[0]),level:4,draggable:false,scrollwheel:false,disableDoubleClickZoom:true});
       map.setZoomable(false); KM.event.addListener(map,'click',()=>{ if(key==='come') toSoon(); else if(key==='ride') toRideSoon(); });
