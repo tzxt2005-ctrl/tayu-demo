@@ -127,7 +127,7 @@ h1{font-family:var(--font-display);font-weight:900;font-size:clamp(40px,5vw,56px
 .chip{position:absolute;height:36px;padding:0 14px;border-radius:999px;background:var(--inverse-bg);color:var(--inverse-label);font:500 16px/36px var(--font-body);white-space:nowrap;box-shadow:0 2px 6px #00000033;pointer-events:none;transition:left .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1)}
 svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:none;z-index:3}
 .pickup{position:absolute;left:130px;top:230px;width:99px;height:76px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:4}
-.moved .pickup{opacity:1}
+.moved .pickup,.kdrag .pickup{opacity:1} /* 처음 끌 때부터 가운데 탑승지 핀을 보여 줌(사용자 '내 위치에서 처음 이동할 때 탑승지 커서가 안 보여') */
 .gps{position:absolute;right:16px;top:422px;height:48px;min-width:48px;padding:0 9px;display:flex;align-items:center;gap:0;justify-content:center;border-radius:999px;background:#fff;border:1px solid var(--line-normal);box-shadow:0 2px 8px #00000024;cursor:pointer;z-index:6;transition:padding .45s cubic-bezier(.65,0,.35,1),border-color .45s ease-in-out,box-shadow .45s ease-in-out}
 .gps .tint{width:28px;height:28px;--m:url(assets/ic_gps.png)}
 .gps span{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0;margin-left:0;opacity:0;font:700 18px/1 var(--font-body);color:var(--primary);transition:max-width .45s cubic-bezier(.65,0,.35,1),margin-left .45s cubic-bezier(.65,0,.35,1),opacity .3s ease-in-out .1s}
@@ -1823,7 +1823,7 @@ body.ut .phone{border-radius:0}
     const l=new KM.Polyline({path:[],strokeWeight:3,strokeColor:'#4A4A4A',strokeOpacity:1,strokeStyle:'shortdot',zIndex:1}); l.setMap(K.map); K.lines.push(l);
     K.stopAt=c=>{ const t=new KM.LatLng(c.getLat()+off[0],c.getLng()+off[1]); o.setPosition(t); l.setPath([c,t]); }; K.stopAt(kLL(KP.home)); }
   function kCall(){ const K=kMap('call'), home=kLL(KP.home); K.map.setDraggable(true); K.map.setLevel(2); K.map.setCenter(home); kStop(K); kImg(K,'mk_start',home,.5,.803,2); kCallMoved(false);
-    if(!K.drag){ K.drag=true; KM.event.addListener(K.map,'dragend',()=>{ const c=K.map.getCenter(), d=Math.hypot((c.getLat()-KP.home[0])*111320,(c.getLng()-KP.home[1])*88200), m=d>12; kCallMoved(m); if(m) kAddr(c); if(K.stopAt) K.stopAt(m?c:kLL(KP.home)); }); } }
+    if(!K.drag){ K.drag=true; KM.event.addListener(K.map,'dragstart',()=>scr.classList.add('kdrag')); KM.event.addListener(K.map,'dragend',()=>{ scr.classList.remove('kdrag'); const c=K.map.getCenter(), d=Math.hypot((c.getLat()-KP.home[0])*111320,(c.getLng()-KP.home[1])*88200), m=d>12; kCallMoved(m); if(m) kAddr(c); if(K.stopAt) K.stopAt(m?c:kLL(KP.home)); }); } }
   // 호출 확인(빠른호출): 타실 곳만
   function kConf(){ const K=kMap('conf'), p=kLL(KP.home); K.map.setLevel(2); K.map.setCenter(p); kImg(K,'mk_start',p,.5,.803,2); }
   // 찾는 중: 내 위치를 가운데에 두고 3분 → 4분 → 5분 거리로 원이 넓어지며 지도가 조금씩 멀어짐
