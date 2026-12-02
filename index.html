@@ -128,12 +128,12 @@ h1{font-family:var(--font-display);font-weight:900;font-size:clamp(40px,5vw,56px
 svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:none;z-index:3}
 .pickup{position:absolute;left:130px;top:230px;width:99px;height:76px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:4}
 .moved .pickup{opacity:1}
-.gps{position:absolute;right:16px;top:422px;height:48px;min-width:48px;display:flex;align-items:center;gap:4px;justify-content:center;border-radius:999px;background:#fff;border:1px solid var(--line-normal);box-shadow:0 2px 8px #00000024;cursor:pointer;z-index:6}
+.gps{position:absolute;right:16px;top:422px;height:48px;min-width:48px;padding:0 9px;display:flex;align-items:center;gap:0;justify-content:center;border-radius:999px;background:#fff;border:1px solid var(--line-normal);box-shadow:0 2px 8px #00000024;cursor:pointer;z-index:6;transition:padding .45s cubic-bezier(.65,0,.35,1),border-color .45s ease-in-out,box-shadow .45s ease-in-out}
 .gps .tint{width:28px;height:28px;--m:url(assets/ic_gps.png)}
-.gps span{display:none;font:700 18px/1 var(--font-body);color:var(--primary)}
-.moved .gps{border:2px solid var(--primary);padding:0 14px 0 10px}
-.moved .gps span{display:inline}
-.moved .gps::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--primary);animation:ring 1.8s ease-out infinite}
+.gps span{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0;margin-left:0;opacity:0;font:700 18px/1 var(--font-body);color:var(--primary);transition:max-width .45s cubic-bezier(.65,0,.35,1),margin-left .45s cubic-bezier(.65,0,.35,1),opacity .3s ease-in-out .1s}
+.moved .gps{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary),0 2px 8px #00000024;padding:0 15px 0 11px}
+.moved .gps span{max-width:90px;margin-left:4px;opacity:1}
+.moved .gps::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--primary);opacity:0;animation:ring 1.8s ease-out .45s infinite} /* 펼쳐진 뒤 고리 시작 (사용자 '내 위치로가 확 열림 → 부드럽게') */
 @keyframes ring{0%,16%{transform:scale(1);opacity:.8}78%,100%{transform:scale(1.35,1.6);opacity:0}}
 .sheet{position:absolute;left:0;bottom:0;width:360px;background:var(--bg-normal);border-radius:var(--r-sheet) var(--r-sheet) 0 0;box-shadow:0 -4px 16px #0000001a;z-index:8}
 .loc{margin:16px 16px 0;border-radius:var(--r-control);background:var(--bg-alt);border:1px solid var(--line-neutral);padding:10px 16px;display:flex;gap:10px;align-items:center}
