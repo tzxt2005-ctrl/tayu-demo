@@ -216,7 +216,7 @@ body.kmap #comeBg,body.kmap #routeSvg,body.kmap #comeStart,body.kmap #comePlate,
 body.kmap #rideMap{top:0!important}
 body.kmap #s-call .drag,body.kmap #s-call svg.ov,body.kmap #taxiStop,body.kmap #stopChip,body.kmap #s-confirm .map>:not(.kmapbox),body.kmap #s-search .map>:not(.kmapbox):not(.wave):not(.dist),body.kmap #s-vconfirm .map>:not(.kmapbox),body.kmap #s-tconfirm .map>:not(.kmapbox){display:none!important}
 body.kmap #s-search .map > .wave{display:none}
-.kwave .wave{left:-20px;top:-20px}body.kmap #s-search .dist{z-index:3}
+.kwave .wave{left:-20px;top:-20px}.klab{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:700 14px/1 'Noto Sans KR',sans-serif;letter-spacing:-.01em;color:#4A4A4A;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;pointer-events:none}.klab.st::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;border:2.5px solid #4A4A4A;margin-right:4px;vertical-align:-1px;box-sizing:border-box}.klab.pk{color:#1B7C50}body.kmap #s-search .dist{z-index:3}
 #callK{cursor:grab}
 .kmapbox{background:#FAFAF8}
 .kmapbox .kimg,.kmapbox .kcar img{opacity:1;filter:none}
@@ -1240,7 +1240,7 @@ body.ut .phone{border-radius:0}
     if(id==='call'){ resetMap(false); }
     if(KM) kEnter(id);
     if(id==='search'||id==='vsearch'||id==='ssearch'||id==='fsearch'){ const bg=$('#searchBg'); bg.style.animation='none'; void bg.offsetWidth; bg.style.animation='';
-      const d=$('#dist'); d.textContent='3분 거리 안에서 찾는 중'; later(()=>d.textContent='4분 거리 안에서 찾는 중',1800); later(()=>d.textContent='5분 거리 안에서 찾는 중',3600); }
+      const d=$('#dist'); d.textContent='3분 거리 안에서 찾는 중'; later(()=>d.textContent='4분 거리 안에서 찾는 중',1980); later(()=>d.textContent='5분 거리 안에서 찾는 중',3960); }
     if(SCR[id]==='come'){ startCome(); return; }
     if(SCR[id]==='find') findState(id); else fLast=null;
     if(MY[id]) MY[id]();
@@ -1723,7 +1723,10 @@ body.ut .phone{border-radius:0}
         n.Service.reverseGeocode({coords:new n.LatLng(lat,lng),orders:'roadaddr,addr'},(st,res)=>{ try{ const rs=res.v2.results, ra=rs.find(r=>r.name==='roadaddr'), ad=rs.find(r=>r.name==='addr');
           const g=r=>r&&{region_2depth_name:r.region.area2.name,region_3depth_name:r.region.area3.name,road_name:r.name==='roadaddr'?r.land.name:'',main_building_no:r.land.number1,sub_building_no:r.land.number2,main_address_no:r.land.number1,sub_address_no:r.land.number2};
           cb([{road_address:g(ra),address:g(ad)}],st===200&&(ra||ad)?'OK':'ERR'); }catch(e){ cb([],'ERR'); } }); } }
-    return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
+    // 장소 이름: 경로선 · 원과 같은 층(overlayLayer) 맨 아래에 넣어 경로가 이름 위로 지나가게
+    class Label extends n.OverlayView{ constructor(pos,el){ super(); this.pos=pos; this.el=el; el.style.position='absolute'; }
+      onAdd(){ const pn=this.getPanes().overlayLayer; pn.insertBefore(this.el,pn.firstChild); } draw(){ const q=this.getProjection().fromCoordToOffset(this.pos); this.el.style.left=q.x+'px'; this.el.style.top=q.y+'px'; } onRemove(){ this.el.remove(); } }
+    return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   (function naverInit(){ if(SHOT) return; if(!/github\.io$/.test(location.hostname)&&!/[?&](nmap|kakao)=1\b/.test(location.search)) return;
     window.navermap_authFailure=()=>{ KM=null; document.body.classList.remove('kmap'); };
     window.__tayuNaverReady=()=>{ try{ KM=naverAdapter(); document.body.classList.add('kmap'); }catch(e){} };
@@ -1734,11 +1737,15 @@ body.ut .phone{border-radius:0}
   const kAt=(R,f)=>{ const d=Math.max(0,Math.min(1,f))*R.L, c=R.cum; let i=1; while(i<c.length-1&&c[i]<d) i++; const t=(d-c[i-1])/((c[i]-c[i-1])||1), a=R[i-1], b=R[i];
     return {p:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t], rot:Math.atan2((b[1]-a[1])*Math.cos(a[0]*Math.PI/180),b[0]-a[0])*180/Math.PI, i}; };
   const kCut=(R,f0,f1)=>{ const A=kAt(R,f0), B=kAt(R,f1), out=[A.p]; for(let i=A.i;i<B.i;i++) out.push(R[i]); out.push(B.p); return out.map(kLL); };
+  // 큰 장소 이름 몇 개만(사용자 '글자가 너무 없으니 굵직한 장소 정도') — 배경 지도는 글자 없는 그대로 두고 지하철역 · 시청 · 구청 · 큰 공원만 직접 올림. 좌표는 OpenStreetMap
+  const KLAB=[[37.433739,127.129155,'모란역','st'],[37.437443,127.140686,'수진역','st'],[37.441003,127.147664,'신흥역','st'],[37.445085,127.156778,'단대오거리역','st'],[37.451553,127.159813,'남한산성입구역','st'],[37.456868,127.149933,'산성역','st'],[37.439709,127.127745,'태평역','st'],[37.448699,127.126725,'가천대역','st'],
+    [37.420094,127.12661,'성남시청',''],[37.4504101,127.145608,'수정구청',''],[37.4310908,127.1364057,'중원구청',''],[37.447376,127.151,'희망대공원','pk']];
+  function kLabels(K){ KLAB.forEach(([a,b,t,c])=>{ const w=document.createElement('div'); w.style.cssText='position:relative;width:0;height:0'; w.innerHTML='<div class="klab '+c+'">'+t+'</div>'; const o=KM.Label?new KM.Label({position:new KM.LatLng(a,b),content:w}):new KM.CustomOverlay({position:new KM.LatLng(a,b),content:w,xAnchor:0,yAnchor:0,zIndex:0}); o.setMap(K.map); K.ov.push(o); }); }
   function kMap(key){ const el=$('#'+key+'K'); let K=KK[key];
     if(!K){ const map=new KM.Map(el,{center:kLL(KR.pick_M[0]),level:4,draggable:false,scrollwheel:false,disableDoubleClickZoom:true});
       map.setZoomable(false); KM.event.addListener(map,'click',()=>{ if(key==='come') toSoon(); else if(key==='ride') toRideSoon(); });
       K=KK[key]={map,ov:[],lines:[]}; }
-    K.ov.forEach(o=>o.setMap(null)); K.lines.forEach(o=>o.setMap(null)); K.ov=[]; K.lines=[]; K.map.relayout(); if(K.map.ov){ clearTimeout(K.map.st); K.map.ov(true); } return K; }
+    K.ov.forEach(o=>o.setMap(null)); K.lines.forEach(o=>o.setMap(null)); K.ov=[]; K.lines=[]; K.map.relayout(); if(K.map.ov){ clearTimeout(K.map.st); K.map.ov(true); } kLabels(K); return K; }
   const KSZ={mk_me:[36,36],mk_arrived:[179,97],mk_start:[120,82],mk_plate:[163,97],mk_eta6:[148,101],mk_eta7:[148,97],mk_soon:[98,101],mk_soon_up:[98,97],mk_dest_shop:[132,84],mk_dest_home:[83,84],mk_dest_hosp:[165,84],mk_board:[32,32]};
   const kImg=(K,src,pos,ax,ay,z)=>{ const im=new Image(); im.src=ANIM+src+'.png'; im.className='kimg'; im.style.width=KSZ[src][0]+'px'; im.style.height=KSZ[src][1]+'px';
     const o=new KM.CustomOverlay({position:pos,content:im,xAnchor:ax,yAnchor:ay,zIndex:z}); o.setMap(K.map); K.ov.push(o); return o; };
@@ -1802,7 +1809,7 @@ body.ut .phone{border-radius:0}
     const wv=document.createElement('div'); wv.className='kwave'; wv.style.cssText='position:relative;width:0;height:0'; wv.innerHTML='<div class="wave"></div><div class="wave w2"></div>'; const wo=new KM.CustomOverlay({position:p,content:wv,xAnchor:0,yAnchor:0,zIndex:2}); wo.setMap(K.map); K.ov.push(wo);
     kImg(K,'mk_start',p,.5,.803,3);
     const c=new KM.Circle({center:p,radius:120,strokeWeight:2,strokeColor:'#305CDE',strokeOpacity:.6,strokeStyle:'dash',fillColor:'#305CDE',fillOpacity:.12}); c.setMap(K.map); K.lines.push(c);
-    const t0=performance.now(), grow=n=>{ const t=Math.min(1,(n-t0)/5000); c.setRadius(120+110*(1-Math.pow(1-t,2))); if(t<1&&SCR[cur]==='search') comeRaf=requestAnimationFrame(grow); }; comeRaf=requestAnimationFrame(grow);
+    const t0=performance.now(), grow=n=>{ const t=Math.min(1,(n-t0)/5500); c.setRadius(120+110*(1-Math.pow(1-t,2))); if(t<1&&SCR[cur]==='search') comeRaf=requestAnimationFrame(grow); }; comeRaf=requestAnimationFrame(grow);
     later(()=>K.map.setLevel(4,{animate:{duration:900}}),3300); }
   // 목적지가 있는 호출 확인: 타실 곳에서 목적지까지 실제 경로
   function kRouteConf(key,set){ const [rk,dm,dx]=kTrip(set), R=kPrep(KR[rk]), K=kMap(key), st=kLL(R[0]), end=kLL(R[R.length-1]);
