@@ -1731,7 +1731,7 @@ body.ut .phone{border-radius:0}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261202231609';
+  const BUILD='20261202232559';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -1852,7 +1852,7 @@ body.ut .phone{border-radius:0}
     const bk=at(s-dir*14), q0=at(s);
     // ref: 지도 그림(도로 = 흰색)으로 길가를 다시 맞출 때 쓰는 값(화면 px, 탑승지 기준)
     return {p:G([T.x,T.y]),rot:Math.atan2(hx0*dir,hy0*dir)*180/Math.PI,path:path.map(G),back:G([bk.x,bk.y]),chip,
-      ref:{c0:[q0.cx/S,-q0.cy/S],u:[hx0,-hy0],n:[-side*hy0,-side*hx0],h:[hx0*dir,-hy0*dir],S,obs,pin:(ax,ay,aw,ah)=>box(ax,ay,aw,ah,-52,52,-68,-20)||box(ax,ay,aw,ah,-12,12,-20,12)||box(ax,ay,aw,ah,48,168,126,186)||box(ax,ay,aw,ah,-150,150,-200,-146),G:([x,y])=>G([x*S,-y*S])}}; }
+      ref:{ow,c0:[q0.cx/S,-q0.cy/S],u:[hx0,-hy0],n:[-side*hy0,-side*hx0],h:[hx0*dir,-hy0*dir],S,obs,pin:(ax,ay,aw,ah)=>box(ax,ay,aw,ah,-52,52,-68,-20)||box(ax,ay,aw,ah,-12,12,-20,12)||box(ax,ay,aw,ah,48,168,126,186)||box(ax,ay,aw,ah,-150,150,-200,-146),G:([x,y])=>G([x*S,-y*S])}}; }
   function kStop(K){ const R=kPrep(KR.pick_M), a=kAt(R,1-20/R.L), off=[a.p[0]-KP.home[0],a.p[1]-KP.home[1]];
     const w=document.createElement('div'); w.style.cssText='position:relative;width:0;height:0';
     w.innerHTML='<div class="kstop" style="transform:rotate('+a.rot+'deg)"><svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true"><defs><linearGradient id="kchev" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#305CDE" stop-opacity=".3"/><stop offset="1" stop-color="#305CDE"/></linearGradient></defs><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="url(#kchev)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="assets/taxi_top.png" alt=""></div><div class="kchip">택시가 여기쯤 서요</div>';
@@ -1861,15 +1861,39 @@ body.ut .phone{border-radius:0}
     const bk0=[a.p[0]-Math.cos(a.rot*Math.PI/180)*14/111320,a.p[1]-Math.sin(a.rot*Math.PI/180)*14/88200]; let raf=0, tm=0, seq=0; const sv=w.querySelector('.kstop');
     const ch=w.querySelector('.kchip'), fitChip=()=>{ const g=parseFloat(ch.style.marginLeft)||0, r=ch.getBoundingClientRect(), m=K.map.el.getBoundingClientRect(), L=r.left-g, R=r.right-g; ch.style.marginLeft=Math.round(Math.max(0,m.left+8-L)-Math.max(0,R-(m.right-8)))+'px'; }; // 칩이 화면 가장자리에서 잘리면 안쪽으로 밀어 넣음
     const put=(q,c)=>{ const t=kLL(q.p); o.setPosition(t); ch.style.top=(q.chip==null?26:q.chip)+'px'; ch.style.translate=(q.cx||0)+'px 0'; sv.style.transform='rotate('+q.rot+'deg)'; sv.firstChild.style.visibility=q.chev===false?'hidden':''; if(c) l.setPath(q.path?q.path.map(kLL):[c,t]); };
-    // 지도 그림으로 길가 맞추기(사용자 '도로와 인도 경계에 걸치지 않게만 붙여 줘', '택시는 무조건 도로에서만'): 지금 보이는 지도 조각을 읽어 흰색 = 도로로 보고
+    // 지도 그림으로 길가 맞추기(사용자 '도로와 인도 경계에 걸치지 않게만 붙여 줘', '택시는 무조건 도로에서만'): 지금 보이는 지도 조각을 읽어 순백 = 도로로 보고
     // 도로 선 근처에서 길 폭을 재 탑승지 쪽 길가에서 택시 반폭 + 4px 안쪽에 세움(좁은 길은 가운데). 택시 몸 전체가 흰 도로 위가 아니면(횡단보도 줄무늬·인도 경계) 길 따라 가장 가까운 곳으로 조금 비킴
     const tiles=new Map();
     const mask=async()=>{ const el=K.map.el, Rr=el.getBoundingClientRect(), Wd=Math.round(Rr.width), Hd=Math.round(Rr.height), cv=document.createElement('canvas'); cv.width=Wd; cv.height=Hd; const g=cv.getContext('2d',{willReadFrequently:true});
       for(const im of [...el.querySelectorAll('img')].filter(i=>/pstatic\.net\/styles/.test(i.src)&&i.complete&&i.naturalWidth)){ let bm=tiles.get(im.src);
         if(!bm){ try{ bm=await createImageBitmap(await (await fetch(im.src,{mode:'cors'})).blob()); tiles.set(im.src,bm); }catch(e){ continue; } } const r=im.getBoundingClientRect(); g.drawImage(bm,r.left-Rr.left,r.top-Rr.top,r.width,r.height); }
       const d=g.getImageData(0,0,Wd,Hd).data, ox=Wd/2, oy=Hd/2;
-      return (x,y)=>{ x=Math.round(x+ox); y=Math.round(y+oy); if(x<0||y<0||x>=Wd||y>=Hd) return false; const i=(y*Wd+x)*4; return d[i]>=246&&d[i+1]>=246&&d[i+2]>=246; }; };
-    const refine=(q,mk)=>{ const f=q.ref; if(!f) return q; const [x0,y0]=f.c0,[ux,uy]=f.u,[nx,ny]=f.n, P=(t,a)=>[x0+nx*t+ux*a,y0+ny*t+uy*a], road=(t,a)=>mk(...P(t,a));
+      return (x,y)=>{ x=Math.round(x+ox); y=Math.round(y+oy); if(x<0||y<0||x>=Wd||y>=Hd) return false; const i=(y*Wd+x)*4; return d[i]>=254&&d[i+1]>=254&&d[i+2]>=254; }; }; /* 도로 = 순백(255). 블록 252·건물 247은 도로 아님 */
+    // 지도에 그려진 길 방향대로 세우기(사용자 '지도의 도로 방향을 보면서'): OSM 선은 네이버 그림과 몇 m씩 어긋나서, 지도 그림의 흰 도로만 보고 정함.
+    // 탑승지 둘레의 도로 점마다 → 흰색이 가장 길게 이어지는 쪽 = 길 방향, 그 직각 = 길 폭 → 탑승지 쪽 길가(넓은 길은 경계에서 택시 반폭 + 4px 안쪽, 좁은 길은 가운데)에 택시를 놓아 봄.
+    // 택시 몸 전체가 도로 위, 탑승지 쪽 인도 경계가 택시 길이만큼 이어짐(교차로 모퉁이·횡단보도·골목 입구가 아님), 핀(말풍선·커서)과 안 겹침 — 이 중 탑승지에서 가장 가까운 자리.
+    // 큰길(폭 14m 넘음)이 22m 안이면 큰길(사용자 '대로변 근처면 골목으로 들어가지 않게'). 방향은 탑승지가 택시 오른쪽, 일방통행이면 그 방향
+    const AN=[]; for(let i=0;i<24;i++){ const t=i*Math.PI/24; AN.push([Math.cos(t),Math.sin(t)]); }
+    const chipAt=(f,x,y)=>{ const ok=(dx,tt)=>!f.obs(x+dx,y+tt+18,78,18)&&y+tt+36<185&&y+tt>-196&&Math.abs(x+dx)<=100; /* 칩: 택시 바로 아래 → 더 아래 → 위 → 옆으로 비킴 */
+      for(const dx of [0,-60,60,-100,100]) for(const tt of [26,38,50,62,76,90,-62,-76,-90]) if(ok(dx,tt)) return [tt,dx]; return [26,0]; };
+    const pix=(q,mk)=>{ const f=q.ref, S=f.S, R=Math.min(170,Math.round(40/S)), run=(x,y,dx,dy,m)=>{ let i=0; while(i<m&&mk(x+dx*(i+1),y+dy*(i+1))) i++; return i; };
+      const body=(cx,cy,ux,uy,vs)=>{ for(let k=-17;k<=17;k+=3) for(const v of vs) if(!mk(cx+ux*k-uy*v,cy+uy*k+ux*v)) return false; return true; },
+        pinHit=(cx,cy,ux,uy,k0,k1,vs,m)=>{ for(let k=k0;k<=k1;k+=3) for(const v of vs) if(f.pin(cx+ux*k-uy*v,cy+uy*k+ux*v,m,m)) return true; return false; };
+      const C=[]; for(let y=-R;y<=R;y+=3) for(let x=-R;x<=R;x+=3){ const d=Math.hypot(x,y); if(d<=R&&mk(x,y)) C.push([d,x,y]); } C.sort((a,b)=>a[0]-b[0]);
+      let best=null, wide=null; const WD=22/S;
+      for(const [d,x,y] of C){ if(best&&d>best.d+24&&(wide||d>WD+24)) break;
+        let ux=1, uy=0, L=-1; for(const [ax,ay] of AN){ const l=run(x,y,ax,ay,60)+run(x,y,-ax,-ay,60); if(l>L){ L=l; ux=ax; uy=ay; } } if(L<30) continue;
+        const vx=-uy, vy=ux, rp=run(x,y,vx,vy,110), rn=run(x,y,-vx,-vy,110), w=rp+rn+1; if(w<8||w*S>45) continue;
+        const sd=(vx*-x+vy*-y)>=0?1:-1, edge=sd>0?rp:-rn, big=w>=30, t=big?edge-sd*13:(rp-rn)/2, cx=x+vx*t, cy=y+vy*t;
+        if(!body(cx,cy,ux,uy,w>=20?[-8,0,8]:[0])) continue;
+        let curb=true; const g=big?17:Math.abs(edge-t)+4; for(let k=-15;k<=15&&curb;k+=5){ const bx=cx+ux*k, by=cy+uy*k; let j=1; while(j<=g&&mk(bx+vx*sd*j,by+vy*sd*j)) j++; if(j>g||mk(bx+vx*sd*(j+2),by+vy*sd*(j+2))) curb=false; } if(!curb) continue;
+        if(pinHit(cx,cy,ux,uy,-18,18,[-9,0,9],4)) continue;
+        const r={d:Math.hypot(cx,cy),cx,cy,ux,uy}; if(!best||r.d<best.d) best=r; if(w*S>=14&&(!wide||r.d<wide.d)) wide=r; }
+      const b=wide&&wide.d<=WD?wide:best; if(!b) return null; const {cx,cy}=b; let hx=b.ux, hy=b.uy;
+      if(f.ow&&Math.abs(hx*f.h[0]+hy*f.h[1])>.9){ if(hx*f.h[0]+hy*f.h[1]<0){ hx=-hx; hy=-hy; } } else if((-hy)*(-cx)+hx*(-cy)<0){ hx=-hx; hy=-hy; } /* 오른쪽(화면 y 아래) = (-hy,hx)가 탑승지 쪽 */
+      const [chip,ccx]=chipAt(f,cx,cy), chev=!pinHit(cx,cy,hx,hy,-54,-24,[-13,0,13],2);
+      return {...q,p:f.G([cx,cy]),rot:Math.atan2(hx,-hy)*180/Math.PI,path:[f.G([0,0]),f.G([cx,cy])],back:f.G([cx-hx*30,cy-hy*30]),chip,cx:ccx,chev}; };
+    const refine=(q,mk)=>{ const f=q.ref; if(!f) return q; { const r=pix(q,mk); if(r) return r; } /* 지도 그림으로 못 찾을 때만 아래(OSM 선 기준) */ const [x0,y0]=f.c0,[ux,uy]=f.u,[nx,ny]=f.n, P=(t,a)=>[x0+nx*t+ux*a,y0+ny*t+uy*a], road=(t,a)=>mk(...P(t,a));
       // 도로 선 근처에서 폭 10px 넘는 흰 띠만 도로로 봄(글자 테두리 같은 작은 흰 점은 건너뜀). 못 찾으면 도로 선 위치 그대로 두고 핀만 피함
       const band=t0=>{ let e1=t0; while(e1-t0<90&&road(e1+1,0)) e1++; let e0=t0; while(t0-e0<90&&road(e0-1,0)) e0--; return e1-e0>=10?[e0,e1]:null; };
       let B=null; for(let d=0;d<=24&&!B;d++){ if(road(d,0)) B=band(d); if(!B&&road(-d,0)) B=band(-d); }
