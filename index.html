@@ -216,7 +216,7 @@ body.kmap #comeBg,body.kmap #routeSvg,body.kmap #comeStart,body.kmap #comePlate,
 body.kmap #rideMap{top:0!important}
 body.kmap #s-call .drag,body.kmap #s-call svg.ov,body.kmap #taxiStop,body.kmap #stopChip,body.kmap #s-confirm .map>:not(.kmapbox),body.kmap #s-search .map>:not(.kmapbox):not(.wave):not(.dist),body.kmap #s-vconfirm .map>:not(.kmapbox),body.kmap #s-tconfirm .map>:not(.kmapbox){display:none!important}
 body.kmap #s-search .map > .wave{display:none}
-.kwave .wave{left:-20px;top:-20px}.klab{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:700 14px/1 'Noto Sans KR',sans-serif;letter-spacing:-.01em;color:#4A4A4A;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;pointer-events:none}.klab.st::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;border:2.5px solid #4A4A4A;margin-right:4px;vertical-align:-1px;box-sizing:border-box}.klab.pk{color:#1B7C50}.klab.sm{font-weight:500;color:#6B6B6B}.klab.sm.pk{color:#1B7C50}body.kmap #s-search .dist{z-index:3}
+.kwave .wave{left:-20px;top:-20px}.klab{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:700 14px/1 'Noto Sans KR',sans-serif;letter-spacing:-.01em;color:#4A4A4A;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;pointer-events:none}.klab.st::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;border:2.5px solid #4A4A4A;margin-right:4px;vertical-align:-1px;box-sizing:border-box}.klab.pk{color:#1B7C50}.kstop{position:absolute;left:-20px;top:-20px;width:40px;height:40px}.kstop img{width:40px;height:40px;display:block;opacity:.8;filter:drop-shadow(0 0 4px #305cde99)}.kstop svg{position:absolute;left:8px;top:-34px}.kchip{position:absolute;left:0;top:26px;transform:translateX(-50%);height:36px;padding:0 14px;border-radius:999px;background:#1F1F1F;color:#fff;font:500 16px/36px 'Noto Sans KR',sans-serif;white-space:nowrap;box-shadow:0 2px 6px #00000033;pointer-events:none}.klab.sm{font-weight:500;color:#6B6B6B}.klab.sm.pk{color:#1B7C50}body.kmap #s-search .dist{z-index:3}
 #callK{cursor:grab}
 .kmapbox{background:#FAFAF8}
 .kmapbox .kimg,.kmapbox .kcar img{opacity:1;filter:none}
@@ -1565,7 +1565,7 @@ body.ut .phone{border-radius:0}
   drag.addEventListener('pointermove',e=>{ if(!start) return; off={x:start.ox+(e.clientX-start.x)/start.s,y:start.oy+(e.clientY-start.y)/start.s}; moved=false; scr.classList.remove('moved'); place(); });
   const end=()=>{ if(!start) return; const d=Math.hypot(off.x-start.ox,off.y-start.oy); start=null; if(d<4) return; toMoved(); };
   drag.addEventListener('pointerup',end); drag.addEventListener('pointercancel',end);
-  $('#gps').onclick=()=>{ if(KM&&KK.call){ KK.call.map.panTo(kLL(KP.home)); kCallMoved(false); return; } resetMap(true); };
+  $('#gps').onclick=()=>{ if(KM&&KK.call){ KK.call.map.panTo(kLL(KP.home)); kCallMoved(false); if(KK.call.stopAt) KK.call.stopAt(kLL(KP.home)); return; } resetMap(true); };
 
   // 택시 움직임 (2026-12-01 노트북, Figma 프로토타입과 같게 — 사용자 '데모도 맞추기')
   // 지도 바탕 · 경로 · 표시는 Figma 화면의 지도 원본에서 내보낸 것(assets/anim). 경로선은 Figma 벡터 좌표 그대로, 택시는 경로 다듬기(trim) 끝점을 따라 일정한 속도로 움직임
@@ -1716,7 +1716,7 @@ body.ut .phone{border-radius:0}
       setMap(M){ this.mk.setMap(M?M.m:null); } setPosition(p){ this.mk.setPosition(p); } }
     class Polyline{ constructor(o){ this.o=o; this.p=null; this.M=null; }
       setMap(M){ this.M=M; if(this.p) this.p.setMap(M?M.m:null); }
-      setPath(a){ if(!a||a.length<2){ if(this.p) this.p.setVisible(false); return; } if(!this.p){ const o=this.o; this.p=new n.Polyline({map:this.M?this.M.m:null,path:a,strokeWeight:o.strokeWeight,strokeColor:o.strokeColor,strokeOpacity:o.strokeOpacity==null?1:o.strokeOpacity,strokeLineCap:'round',strokeLineJoin:'round',zIndex:o.zIndex||0,clickable:false}); } else { this.p.setPath(a); this.p.setVisible(true); } } }
+      setPath(a){ if(!a||a.length<2){ if(this.p) this.p.setVisible(false); return; } if(!this.p){ const o=this.o; this.p=new n.Polyline({map:this.M?this.M.m:null,path:a,strokeWeight:o.strokeWeight,strokeColor:o.strokeColor,strokeOpacity:o.strokeOpacity==null?1:o.strokeOpacity,strokeLineCap:'round',strokeLineJoin:'round',strokeStyle:o.strokeStyle&&o.strokeStyle!=='solid'?o.strokeStyle:'solid',zIndex:o.zIndex||0,clickable:false}); } else { this.p.setPath(a); this.p.setVisible(true); } } }
     class Circle{ constructor(o){ this.c=new n.Circle({center:o.center,radius:o.radius,strokeWeight:o.strokeWeight,strokeColor:o.strokeColor,strokeOpacity:o.strokeOpacity,strokeStyle:'shortdash',fillColor:o.fillColor,fillOpacity:o.fillOpacity,clickable:false}); }
       setMap(M){ this.c.setMap(M?M.m:null); } setRadius(r){ this.c.setRadius(r); } }
     class Geocoder{ coord2Address(lng,lat,cb){ if(!n.Service||!n.Service.reverseGeocode) return cb([],'ERR');
@@ -1745,7 +1745,7 @@ body.ut .phone{border-radius:0}
     [37.454009,127.162705,'상원초등학교','sm'],[37.45128,127.164822,'중부초등학교','sm'],[37.452895,127.165632,'노루목공원','sm pk']];
   // 겹치면 숨김: 지도 표시(말풍선 · 핀)와 앞 순서(큰 장소 먼저) 이름을 피하고, 작은 장소는 가까이 볼 때(줌 16 이상)만
   function kDeclutter(K){ if(!K.labs||!K.map.el) return; const z=K.map.m&&K.map.m.getZoom?K.map.m.getZoom():17;
-    const B=K.map.el.getBoundingClientRect(), shown=[...K.map.el.querySelectorAll('img')].filter(im=>/mk_/.test(im.src)&&!/mk_(eta|soon|plate)/.test(im.src)).map(im=>im.getBoundingClientRect()).filter(r=>r.width>0); // 움직이는 택시 말풍선은 피하지 않음
+    const B=K.map.el.getBoundingClientRect(), shown=[...K.map.el.querySelectorAll('img')].filter(im=>/mk_/.test(im.src)&&!/mk_(eta|soon|plate)/.test(im.src)).concat([...K.map.el.querySelectorAll('.kchip,.kstop')]).map(im=>im.getBoundingClientRect()).filter(r=>r.width>0); // 움직이는 택시 말풍선은 피하지 않음
     K.labs.forEach(l=>{ l.style.visibility='visible'; if(l.classList.contains('sm')&&z<16){ l.style.visibility='hidden'; return; } const r=l.getBoundingClientRect(); if(r.left<B.left+4||r.right>B.right-4||r.top<B.top+4||r.bottom>B.bottom-4){ l.style.visibility='hidden'; return; }
       if(shown.some(o=>!(r.right+6<o.left||o.right+6<r.left||r.bottom+3<o.top||o.bottom+3<r.top))) l.style.visibility='hidden'; else shown.push(r); }); }
   function kLabels(K){ K.labs=[]; if(!K.dcl){ K.dcl=1; KM.event.addListener(K.map,'idle',()=>kDeclutter(K)); } clearTimeout(K.dclT); K.dclT=setTimeout(()=>kDeclutter(K),120); setTimeout(()=>kDeclutter(K),900);
@@ -1809,8 +1809,16 @@ body.ut .phone{border-radius:0}
   function kAddr(c){ if(!KM.services) return; (KK.gc||(KK.gc=new KM.services.Geocoder())).coord2Address(c.getLng(),c.getLat(),(r,st)=>{ if(st!=='OK'||!r[0]||!moved) return; const a=r[0].road_address||r[0].address, gu=(a.region_2depth_name||'').split(' ').pop();
     const t=a.road_name?`${gu} ${a.road_name} ${a.main_building_no}${a.sub_building_no?'-'+a.sub_building_no:''}`:`${gu} ${a.region_3depth_name} ${a.main_address_no}${a.sub_address_no?'-'+a.sub_address_no:''}`; $('#locV').textContent=t; $('#sFrom').textContent=t; }); }
   // 타실 곳 확인: 지도를 끌면 가운데 핀이 탑승지가 되고 실제 주소를 찾아 보여 줌, [내 위치로]는 처음 자리로
-  function kCall(){ const K=kMap('call'), home=kLL(KP.home); K.map.setDraggable(true); K.map.setLevel(2); K.map.setCenter(home); kImg(K,'mk_start',home,.5,.803,2); kCallMoved(false);
-    if(!K.drag){ K.drag=true; KM.event.addListener(K.map,'dragend',()=>{ const c=K.map.getCenter(), d=Math.hypot((c.getLat()-KP.home[0])*111320,(c.getLng()-KP.home[1])*88200), m=d>12; kCallMoved(m); if(m) kAddr(c); }); } }
+  // 택시 서는 곳 미리 보기(Figma `Preview/택시 서는 곳`과 같게): 흐린 택시(80%) + 앞 겹쇠 화살표 + 검정 칩 '택시가 여기쯤 서요' + 내 위치에서 택시까지 회색 점선.
+  // 택시는 배차 경로 끝(수정로 위)에서 20m 앞, 다가오는 방향으로. 지도를 끌어 옮기면 가운데 탑승지 기준 같은 자리로 따라감
+  function kStop(K){ const R=kPrep(KR.pick_M), a=kAt(R,1-20/R.L), off=[a.p[0]-KP.home[0],a.p[1]-KP.home[1]];
+    const w=document.createElement('div'); w.style.cssText='position:relative;width:0;height:0';
+    w.innerHTML='<div class="kstop" style="transform:rotate('+a.rot+'deg)"><svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true"><defs><linearGradient id="kchev" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#305CDE" stop-opacity=".3"/><stop offset="1" stop-color="#305CDE"/></linearGradient></defs><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="url(#kchev)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="assets/taxi_top.png" alt=""></div><div class="kchip">택시가 여기쯤 서요</div>';
+    const o=new KM.CustomOverlay({position:kLL(a.p),content:w,xAnchor:0,yAnchor:0,zIndex:1}); o.setMap(K.map); K.ov.push(o);
+    const l=new KM.Polyline({path:[],strokeWeight:3,strokeColor:'#4A4A4A',strokeOpacity:1,strokeStyle:'shortdot',zIndex:1}); l.setMap(K.map); K.lines.push(l);
+    K.stopAt=c=>{ const t=new KM.LatLng(c.getLat()+off[0],c.getLng()+off[1]); o.setPosition(t); l.setPath([c,t]); }; K.stopAt(kLL(KP.home)); }
+  function kCall(){ const K=kMap('call'), home=kLL(KP.home); K.map.setDraggable(true); K.map.setLevel(2); K.map.setCenter(home); kStop(K); kImg(K,'mk_start',home,.5,.803,2); kCallMoved(false);
+    if(!K.drag){ K.drag=true; KM.event.addListener(K.map,'dragend',()=>{ const c=K.map.getCenter(), d=Math.hypot((c.getLat()-KP.home[0])*111320,(c.getLng()-KP.home[1])*88200), m=d>12; kCallMoved(m); if(m) kAddr(c); if(K.stopAt) K.stopAt(m?c:kLL(KP.home)); }); } }
   // 호출 확인(빠른호출): 타실 곳만
   function kConf(){ const K=kMap('conf'), p=kLL(KP.home); K.map.setLevel(2); K.map.setCenter(p); kImg(K,'mk_start',p,.5,.803,2); }
   // 찾는 중: 내 위치를 가운데에 두고 3분 → 4분 → 5분 거리로 원이 넓어지며 지도가 조금씩 멀어짐
