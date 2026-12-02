@@ -1825,23 +1825,32 @@ body.ut .phone{border-radius:0}
   // 방향 = 탑승지가 택시 오른쪽(우측통행, 오른문으로 타심), 일방통행이면 그 방향. 점선은 탑승지 → 가장 가까운 길가 → 길을 따라 택시까지(건물을 가로지르지 않게). 70m 안에 길이 없으면 null
   function kSnap(c,lv){ const la=c.getLat(), ln=c.getLng(), k=Math.cos(la*Math.PI/180), M=111320, S=156543.03*k/Math.pow(2,20-lv);
     const E=(a,o)=>[(KP.home[1]+o/1e5-ln)*M*k,(KP.home[0]+a/1e5-la)*M], JN=[]; for(let i=0;i<KJN.length;i+=2) JN.push(E(KJN[i],KJN[i+1]));
-    const H=E(0,0), hx=H[0]/S, hy=-H[1]/S, box=(ax,ay,aw,ah,l,r,t,bt)=>ax-aw<r&&ax+aw>l&&ay-ah<bt&&ay+ah>t, hit=(ax,ay,aw,ah)=>box(ax,ay,aw,ah,-50,50,-64,-28)||box(ax,ay,aw,ah,-12,12,-28,12)||box(ax,ay,aw,ah,hx-62,hx+62,hy-70,hy-32)||box(ax,ay,aw,ah,hx-18,hx+18,hy-32,hy+18)||box(ax,ay,aw,ah,48,168,126,186)||box(ax,ay,aw,ah,-150,150,-200,-146); let b=null; // 핀 · '내 위치' 표시 · [내 위치로] · 위 안내 문구와 겹치지 않게
-    let dmin=1e9; for(const w of KROAD) for(let i=2;i+3<w.length;i+=2){ const [ax,ay]=E(w[i],w[i+1]), [bx,by]=E(w[i+2],w[i+3]), vx=bx-ax, vy=by-ay, t=Math.max(0,Math.min(1,-(ax*vx+ay*vy)/((vx*vx+vy*vy)||1))); dmin=Math.min(dmin,Math.hypot(ax+vx*t,ay+vy*t)); }
-    for(const w of KROAD){ const ow=w[0], cl=w[1], P=[]; for(let i=2;i<w.length;i+=2) P.push(E(w[i],w[i+1])); if(P.length<2) continue;
+    const H=E(0,0), hx=H[0]/S, hy=-H[1]/S, box=(ax,ay,aw,ah,l,r,t,bt)=>ax-aw<r&&ax+aw>l&&ay-ah<bt&&ay+ah>t, hit=(ax,ay,aw,ah)=>box(ax,ay,aw,ah,-52,52,-68,-20)||box(ax,ay,aw,ah,-12,12,-20,12)||box(ax,ay,aw,ah,hx-64,hx+64,hy-72,hy-20)||box(ax,ay,aw,ah,hx-20,hx+20,hy-20,hy+20)||box(ax,ay,aw,ah,48,168,126,186)||box(ax,ay,aw,ah,-150,150,-200,-146); let b=null; // 핀 · '내 위치' 표시 · [내 위치로] · 위 안내 문구와 겹치지 않게
+    // 길마다 탑승지에서 가장 가까운 점(발밑)
+    const WS=[]; for(const w of KROAD){ const P=[]; for(let i=2;i<w.length;i+=2) P.push(E(w[i],w[i+1])); if(P.length<2) continue;
       let F=null; for(let i=0;i+1<P.length;i++){ const [ax,ay]=P[i], vx=P[i+1][0]-ax, vy=P[i+1][1]-ay, t=Math.max(0,Math.min(1,-(ax*vx+ay*vy)/((vx*vx+vy*vy)||1))), d=Math.hypot(ax+vx*t,ay+vy*t); if(!F||d<F.d) F={d,i,t}; }
-      if(F.d>70) continue;
+      if(F.d<=70) WS.push({ow:w[0],cl:w[1],P,F}); }
+    if(!WS.length) return null;
+    // 어느 길에 세울지(사용자 '대로변에서 잡는 건 대로변 안에서, 골목은 탑승지가 골목이면 허용'): 큰길이 35m 안이면 큰길만, 아니면 중간 길이 30m 안이면 중간 이상만,
+    // 둘 다 아니면 탑승지가 있는 골목(가장 가까운 길에서 10m 안)만
+    const dmin=Math.min(...WS.map(v=>v.F.d)), dc=c0=>Math.min(1e9,...WS.filter(v=>v.cl>=c0).map(v=>v.F.d)), lim=dc(2)<=Math.max(35,dmin+15)?2:dc(1)<=Math.max(30,dmin+15)?1:0;
+    // 그 안에서 겹치지 않는 자리가 없으면 한 단계씩 풀어 다시 찾음(큰길만 → 중간 이상 → 모든 길 → 가까운 길 70m 안 아무 데나)
+    const run=(L0,sl)=>{ b=null; const dl=dc(L0);
+    for(const {ow,cl,P,F} of WS){ if(cl<L0||F.d>dl+sl) continue;
       const C=[0]; for(let i=1;i<P.length;i++) C.push(C[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])); const LN=C[C.length-1], sF=C[F.i]+F.t*(C[F.i+1]-C[F.i]);
       const fu=[P[F.i+1][0]-P[F.i][0],P[F.i+1][1]-P[F.i][1]], fx=P[F.i][0]+fu[0]*F.t, fy=P[F.i][1]+fu[1]*F.t, side=(fu[0]*(-fy)-fu[1]*(-fx))>=0?1:-1, off=[1,3,5][cl];
       const at=s=>{ s=Math.max(0,Math.min(LN,s)); let i=0; while(i<C.length-2&&C[i+1]<s) i++; const L=(C[i+1]-C[i])||1, t=(s-C[i])/L, ux=(P[i+1][0]-P[i][0])/L, uy=(P[i+1][1]-P[i][1])/L, cx=P[i][0]+ux*L*t, cy=P[i][1]+uy*L*t;
         return {cx,cy,x:cx-side*uy*off,y:cy+side*ux*off,ux,uy}; };
-      const dv=ow===1?1:ow===-1?-1:(side>0?-1:1);
-      for(let s=Math.max(0,sF-40);s<=Math.min(LN,sF+40);s+=2){ const q=at(s); let jd=1e9; for(const j of JN) jd=Math.min(jd,Math.hypot(j[0]-q.cx,j[1]-q.cy));
-        const x=q.x/S, y=-q.y/S, sc=Math.abs(s-sF)*1.2+F.d*1.5+[6,3,0][cl]+(F.d>dmin+10?300:0)+(jd<[10,14,20][cl]?1e3:0)+(hit(x,y,22,22)?1e3:0)+(hit(x+q.ux*dv*39,y-q.uy*dv*39,16,16)?1e3:0)+(hit(x,y+44,78,20)?1e3:0)+(x-80<-172||x+80>172||y-30<-200||y+64>185?500:0); // 칩이 화면 밖으로 잘리지 않게
-        if(!b||sc<b.sc) b={sc,s,sF,at,C,ow,side}; } }
-    if(!b||b.sc>=1e3) return null; const T=b.at(b.s), dir=b.ow===1?1:b.ow===-1?-1:(b.side>0?-1:1), G=q=>[la+q[1]/M,ln+q[0]/(M*k)];
+      // 택시 방향은 그 자리 앞뒤 8m를 이은 방향(꺾이는 점에서 엇나가지 않게)
+      const hd=s=>{ const a=at(s-8), z=at(s+8), L=Math.hypot(z.cx-a.cx,z.cy-a.cy)||1; return [(z.cx-a.cx)/L,(z.cy-a.cy)/L]; };
+      const dv=ow===1?1:ow===-1?-1:(side>0?-1:1), far=ow&&((ow===1)===(side>0)); // 일방통행인데 탑승지가 택시 왼쪽 = 건너편 차로일 가능성 → 덜 고름
+      for(let s=Math.max(0,sF-40);s<=Math.min(LN,sF+40);s+=2){ const q=at(s), h=hd(s); let jd=1e9; for(const j of JN) jd=Math.min(jd,Math.hypot(j[0]-q.cx,j[1]-q.cy));
+        const x=q.x/S, y=-q.y/S, sc=Math.abs(s-sF)*1.2+F.d*1.5+(far?30:0)+(jd<[10,14,20][cl]?1e3:0)+(hit(x,y,22,22)?1e3:0)+(hit(x+h[0]*dv*39,y-h[1]*dv*39,16,16)?1e3:0)+(hit(x,y+44,78,20)?1e3:0)+(x-80<-172||x+80>172||y-30<-200||y+64>185?500:0); // 칩이 화면 밖으로 잘리지 않게
+        if(!b||sc<b.sc) b={sc,s,sF,at,hd,C,ow,side}; } } return b&&b.sc<1e3; };
+    if(!run(lim,lim?25:10)&&!(lim>1&&run(1,25))&&!(lim>0&&run(0,10))&&!run(0,70)) return null; const T=b.at(b.s), H2=b.hd(b.s), dir=b.ow===1?1:b.ow===-1?-1:(b.side>0?-1:1), G=q=>[la+q[1]/M,ln+q[0]/(M*k)];
     const path=[[0,0],[b.at(b.sF).x,b.at(b.sF).y]], up=b.s>b.sF; b.C.forEach(cs=>{ if(up?(cs>b.sF&&cs<b.s):(cs<b.sF&&cs>b.s)){ const q=b.at(cs); path.push([q.x,q.y]); } }); path.push([T.x,T.y]);
     const bk=b.at(b.s-dir*14);
-    return {p:G([T.x,T.y]),rot:Math.atan2(T.ux*dir,T.uy*dir)*180/Math.PI,path:path.map(G),back:G([bk.x,bk.y])}; }
+    return {p:G([T.x,T.y]),rot:Math.atan2(H2[0]*dir,H2[1]*dir)*180/Math.PI,path:path.map(G),back:G([bk.x,bk.y])}; }
   function kStop(K){ const R=kPrep(KR.pick_M), a=kAt(R,1-20/R.L), off=[a.p[0]-KP.home[0],a.p[1]-KP.home[1]];
     const w=document.createElement('div'); w.style.cssText='position:relative;width:0;height:0';
     w.innerHTML='<div class="kstop" style="transform:rotate('+a.rot+'deg)"><svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true"><defs><linearGradient id="kchev" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#305CDE" stop-opacity=".3"/><stop offset="1" stop-color="#305CDE"/></linearGradient></defs><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="url(#kchev)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="assets/taxi_top.png" alt=""></div><div class="kchip">택시가 여기쯤 서요</div>';
