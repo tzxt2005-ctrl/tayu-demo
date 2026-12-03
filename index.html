@@ -655,7 +655,7 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
 .cptip{position:absolute;left:var(--tx,40px);top:68px;padding:10px 14px;border-radius:8px;background:#1f1f1f;color:#fafaf8;font:500 16px/24px var(--font-body);white-space:nowrap;display:none;z-index:3}
 .cptip.on{display:block;animation:fade .2s}
 .cptip::before{content:"";position:absolute;left:var(--ax,17px);top:-7px;border:8px solid transparent;border-top:0;border-bottom-color:#1f1f1f}
-.cpsort{all:unset;position:absolute;right:16px;top:98px;height:48px;padding-left:12px;display:flex;align-items:center;gap:4px;cursor:pointer;font:700 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral);border-radius:8px}
+.cpsort{all:unset;position:absolute;right:16px;top:98px;height:48px;padding-left:12px;display:flex;align-items:center;gap:4px;cursor:pointer;font:500 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--label-alt);border-radius:8px}
 .cpsort:active{background:#1f1f1f14}
 .tk{position:absolute;left:16px;width:328px;height:104px;border-radius:12px;background:var(--bg-normal);overflow:hidden;box-shadow:0 2px 8px #1f1f1f0f,0 0 2px #1f1f1f0a}
 .tk::before{content:"";position:absolute;left:0;top:0;width:8px;height:100%;background:var(--primary)}
@@ -1144,7 +1144,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <p class="ab t16b hul" style="right:16px;top:52.5px;font:700 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--primary)">쿠폰 추가하기</p><button type="button" class="cadd-btn" id="cpAdd" aria-label="쿠폰 추가하기"></button>
       <div class="cprow"><span class="cptot">총 <b id="cpCnt">2장</b></span><button type="button" class="cpq" id="cpQ" aria-label="쿠폰 사용 안내"><img src="assets/ic_question.png" width="20" height="20" alt=""></button>
         <div class="cptip" id="cpTip" role="tooltip">할인율이 가장 높은 쿠폰 먼저<br>자동으로 사용해요.<br>결제하실 때 1장만 쓰실 수 있어요.</div></div>
-      <button type="button" class="cpsort" id="cpSort"><svg width="14" height="12" style="position:relative;top:1px" viewBox="3 4 14 12" overflow="visible" aria-hidden="true"><path d="M7 4v12M3 8l4-4 4 4M13 4v12M9 12l4 4 4-4" fill="none" stroke="#4a4a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="cpSortT">최근 발급순</span></button>
+      <button type="button" class="cpsort" id="cpSort"><svg width="14" height="12" style="position:relative;top:1px" viewBox="3 4 14 12" overflow="visible" aria-hidden="true"><path d="M7 4v12M3 8l4-4 4 4M13 4v12M9 12l4 4 4-4" fill="none" stroke="#6b6b6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="cpSortT">최근 발급순</span></button>
       <div id="cpList"></div>
     </div>
     <div class="scr pg" id="s-icadd" data-pos="right">
@@ -1998,7 +1998,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261204022423';
+  const BUILD='20261204022832';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
