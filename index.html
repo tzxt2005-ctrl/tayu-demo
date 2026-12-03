@@ -641,6 +641,27 @@ body.ut .phone{border-radius:0}
 /* 전화 · 문자 앱 화면: 받는 쪽 그림 대신 아이콘 */
 .callov .cv-ic{width:96px;height:96px;border-radius:50%;margin-bottom:8px;display:grid;place-items:center;background:#2b3242}
 body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{animation:none!important;transition:none!important}
+/* 내 정보 — 포인트 · 쿠폰함 · 이벤트 (원본 1948:9789 · 1948:9525 · 1948:9413 · 2131:23614) */
+.mybody{position:absolute;left:0;top:94px;width:360px;bottom:20px;overflow-y:auto;scrollbar-width:none}
+.mybody::-webkit-scrollbar{display:none}
+.mybody>.in{position:relative}
+.mybody .ab,.scr.pg .ab{margin:0}
+.ptrow b{position:absolute;right:12px;font:700 18px/22px var(--font-body);letter-spacing:-.01em}
+.cpn{position:absolute;left:16px;width:328px;height:104px;border-radius:12px;background:var(--bg-normal);overflow:hidden}
+.cpn::before{content:"";position:absolute;left:0;top:0;width:8px;height:100%;background:var(--primary)}
+button.evc{all:unset;box-sizing:border-box;position:absolute;left:16px;width:328px;height:145px;border-radius:12px;background:var(--bg-normal);cursor:default}
+button.evc.go{cursor:pointer;transition:transform .12s ease,filter .12s ease}
+button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
+.evc .th{position:absolute;left:16px;top:37px;width:72px;height:72px;border-radius:12px;background:#305cde1a;overflow:hidden}
+.evc .th img{position:absolute;left:4px;top:4px;width:64px;height:64px;mix-blend-mode:multiply}
+.evc .bdg{position:absolute;left:102px;top:16px;width:86px;height:28px;border-radius:6px;background:#1b7c501a;font:700 16px/28px var(--font-body);letter-spacing:-.01em;color:#1f1f1f;box-sizing:border-box;padding-left:28px}
+.evc .bdg svg{position:absolute;left:6px;top:6px}
+.evc .et{position:absolute;left:102px;top:50px;width:196px;font:700 18px/27px var(--font-body);letter-spacing:-.01em;color:#1f1f1f;word-break:keep-all}
+.evc .ed{position:absolute;left:102px;top:110px;font:400 16px/19px var(--font-body);letter-spacing:-.01em;color:#4a4a4a}
+.evc .ch{position:absolute;left:305px;top:60px;font:500 22px/26px var(--font-body);font-style:normal;color:#4a4a4a}
+.myhit{all:unset;position:absolute;top:27px;width:109px;height:47px;border-radius:10px;cursor:pointer;transition:background .12s}
+.myhit:active{background:#1f1f1f0d}
+.myhit:focus-visible{outline:3px solid #9db5ff}
 </style>
 
 <div class="wrap">
@@ -1061,6 +1082,43 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
       <div class="crd" style="top:110px;height:230px" id="iaList"></div>
       <p class="ab t16r g4" style="left:18px;top:352px;line-height:24px">배차·도착 알림을 끄시면 택시가 와도 알 수 없어요.</p>
     </div>
+    <div class="scr pg" id="s-ipoint" data-pos="right">
+      <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>포인트</span></div>
+      <div class="mybody"><div class="in" style="height:719px">
+        <div class="crd" style="top:16px;height:171px"><p class="ab t16r g4" style="left:20px;top:20px">사용할 수 있는 포인트</p><p class="ab" style="left:20px;top:47px;font:700 40px/48px var(--font-body);letter-spacing:-.03em">1,200P</p><p class="ab t16r g4" style="left:20px;top:103px;width:288px;line-height:24px;word-break:keep-all">1P는 1원이에요. 택시비를 내실 때 쓰실 수 있어요.</p></div>
+        <div class="crd" style="top:199px;height:72px;border-radius:10px"><p class="ab t18b" style="left:18px;top:15px">포인트 자동 사용</p><p class="ab t16r g4" style="left:18px;top:39px">카드로 결제하시면 알아서 써 드려요.</p><button type="button" class="swc" role="switch" aria-checked="true" aria-label="포인트 자동 사용" style="left:268px;top:12px"><i aria-hidden="true"></i></button></div>
+        <div class="crd" style="top:283px;height:51px;background:#305cde1a"><p class="ab t16m" style="left:16px;top:16px;color:#002f6c">11월 30일에 200P가 사라져요.</p></div>
+        <p class="ab t16m g4" style="left:18px;top:354px">포인트 내역</p>
+        <div class="crd ptrow" style="top:385px;height:307px"><p class="ab t18m" style="left:16px;top:17px">첫 호출 이벤트</p><p class="ab t16r g4" style="left:16px;top:41px">10월 9일</p><b style="top:27px;color:#1b7c50">+500P</b><p class="ab t18m" style="left:16px;top:94px">가족계정 연결 축하</p><p class="ab t16r g4" style="left:16px;top:118px">10월 5일</p><b style="top:104px;color:#1b7c50">+700P</b><p class="ab t18m" style="left:16px;top:171px">택시비 결제에 사용</p><p class="ab t16r g4" style="left:16px;top:195px">10월 3일</p><b style="top:181px;color:#1f1f1f">-200P</b><p class="ab t18m" style="left:16px;top:248px">회원 가입 축하</p><p class="ab t16r g4" style="left:16px;top:272px">9월 28일</p><b style="top:258px;color:#1b7c50">+200P</b><i class="ab" style="left:16px;top:76px;width:312px;height:1px;background:#eaeaea"></i><i class="ab" style="left:16px;top:153px;width:312px;height:1px;background:#eaeaea"></i><i class="ab" style="left:16px;top:230px;width:312px;height:1px;background:#eaeaea"></i></div>
+      </div></div>
+    </div>
+    <div class="scr pg" id="s-icoupon" data-pos="right">
+      <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>쿠폰함</span></div>
+      <p class="ab t16r g4" style="left:18px;top:110px">사용할 수 있는 쿠폰</p>
+      <p class="ab" style="left:18px;top:137px;font:700 28px/34px var(--font-body);letter-spacing:-.02em">2장</p>
+      <p class="ab t16b" style="left:242px;top:138px;font:700 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--primary)">쿠폰 추가하기 ›</p>
+      <p class="ab t18b" style="left:20px;top:190px">쿠폰 자동 사용</p>
+      <p class="ab t16r g4" style="left:20px;top:214px">할인이 가장 큰 쿠폰부터 써 드려요.</p>
+      <button type="button" class="swc" role="switch" aria-checked="true" aria-label="쿠폰 자동 사용" style="left:292px;top:187px"><i aria-hidden="true"></i></button>
+      <div class="cpn" style="top:251px"><p class="ab" style="left:24px;top:16px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">1,000원 할인</p><p class="ab t16r g4" style="left:24px;top:46px">모든 택시 호출에 쓸 수 있어요.</p><p class="ab t16m" style="left:24px;top:69px">11월 30일까지</p></div>
+      <div class="cpn" style="top:367px"><p class="ab" style="left:24px;top:16px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">2,000원 할인</p><p class="ab t16r g4" style="left:24px;top:46px">가족계정 첫 연결 축하 쿠폰</p><p class="ab t16m" style="left:24px;top:69px">10월 31일까지</p></div>
+    </div>
+    <div class="scr pg" id="s-ievent" data-pos="right">
+      <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>이벤트</span></div>
+      <button type="button" class="evc go" id="ev1Go" style="top:110px"><span class="th"><img src="assets/my/ev1.png" alt="" style="left:0;top:0;width:72px;height:72px"></span><span class="bdg"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1b7c50"/><path d="M4.6 8.2l2.2 2.2 4.6-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>진행 중</span><span class="et">첫 호출하시면 1,000P를 드려요</span><span class="ed">11월 30일까지</span><i class="ch">›</i></button>
+      <button type="button" class="evc" style="top:267px"><span class="th"><img src="assets/my/ev2.png" alt=""></span><span class="bdg"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1b7c50"/><path d="M4.6 8.2l2.2 2.2 4.6-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>진행 중</span><span class="et">가족계정 연결하시면 쿠폰 2장</span><span class="ed">10월 31일까지</span><i class="ch">›</i></button>
+      <button type="button" class="evc" style="top:424px"><span class="th"><img src="assets/my/ev3.png" alt=""></span><span class="bdg"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1b7c50"/><path d="M4.6 8.2l2.2 2.2 4.6-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>진행 중</span><span class="et">음성호출 써 보시고 500P 받으세요</span><span class="ed">10월 31일까지</span><i class="ch">›</i></button>
+    </div>
+    <div class="scr pg" id="s-ievdet" data-pos="right" style="background:var(--bg-normal)">
+      <div class="vhdr"><button class="iconbtn" data-go="ievent" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>이벤트</span></div>
+      <p class="ab" style="left:18px;top:110px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">첫 호출하시면 1,000P를 드려요</p>
+      <p class="ab t16r g4" style="left:18px;top:142px">11월 30일까지</p>
+      <i class="ab" style="left:16px;top:173px;width:328px;height:1px;background:#eaeaea"></i>
+      <p class="ab" style="left:18px;top:186px;width:324px;font:400 18px/27px var(--font-body);letter-spacing:-.01em;word-break:keep-all">앱으로 택시를 처음 호출하시면 1,000P를 드려요.</p>
+      <p class="ab" style="left:18px;top:254px;width:324px;font:400 18px/27px var(--font-body);letter-spacing:-.01em">포인트는 내리신 다음 날 들어가요.</p>
+      <p class="ab" style="left:18px;top:295px;width:324px;font:400 18px/27px var(--font-body);letter-spacing:-.01em">카드로 결제하실 때 자동으로 써 드려요.</p>
+      <button class="cta primary" type="button" id="evCall">호출하러 가기</button>
+    </div>
     <div class="scr pg" id="s-ihist" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>이용 기록</span></div>
       <p class="ab t16m g4" style="left:18px;top:118px">10월</p>
@@ -1159,7 +1217,7 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
     my:{name:'예약 · 내 장소 · 내 정보',home:'mhome',lead:'홈 아래 탭의 예약 · 내 장소 · 내 정보예요. 예약은 4단계로 하고, 내 장소에서 홈 바로가기와 즐겨찾기를 관리해요. 내 정보에서 기사님께 부탁 · 알림을 켜고 끌 수 있어요.',
       steps:[{id:'mhome',t:'홈 하단 탭'},{id:'rmain',t:'예약 탭'},{id:'r1',t:'예약 1 출발지'},{id:'r2',t:'예약 2 목적지'},{id:'r3',t:'예약 3 날짜 · 시간'},{id:'r4',t:'예약 4 기사님'},{id:'r5',t:'예약 요청 보냄'},{id:'r6',t:'수락 알림 → 예약 완료'},{id:'rdet',t:'예약 내용 · 취소'},
         {id:'pmain',t:'내 장소'},{id:'pchg',t:'바로가기 바꾸기'},{id:'pedit',t:'즐겨찾기 편집'},{id:'padd',t:'장소 추가'},
-        {id:'imain',t:'내 정보'},{id:'ireq',t:'기사님께 부탁'},{id:'ialarm',t:'알림 설정'},{id:'ihist',t:'이용 기록'},{id:'idet',t:'이용 기록 상세'},{id:'idrv',t:'단골 기사님'}]},
+        {id:'imain',t:'내 정보'},{id:'ireq',t:'기사님께 부탁'},{id:'ialarm',t:'알림 설정'},{id:'ihist',t:'이용 기록'},{id:'idet',t:'이용 기록 상세'},{id:'idrv',t:'단골 기사님'},{id:'ipoint',t:'포인트'},{id:'icoupon',t:'쿠폰함'},{id:'ievent',t:'이벤트'},{id:'ievdet',t:'이벤트 상세'}]},
     find:{name:'검색해서 호출',home:'fhome',lead:'홈 검색창에서 목적지를 찾아 호출해요. 다녀온 곳은 최근 목적지에서 바로 고르고, 처음 가는 곳은 이름을 쳐서 찾은 뒤 지도로 한 번 더 확인해요.',
       steps:[{id:'fhome',t:'홈에서 검색창'},{id:'frecent',t:'최근 목적지'},{id:'ftype',t:'목적지 입력'},{id:'flist',t:'결과 목록'},{id:'fresult',t:'검색 결과'},{id:'fmap',t:'목적지 확인'},{id:'fconfirm',t:'호출 확인'},{id:'fsearch',t:'택시 찾기'},{id:'fcome',t:'배차 · 곧 도착 · 도착'},{id:'fride7',t:'목적지로 출발'},{id:'fsoon',t:'목적지 곧 도착'},{id:'fdest',t:'도착 · 결제'},{id:'frate',t:'기사님 평가'}]}
   };
@@ -1185,7 +1243,7 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
   const SCR={home:'home',call:'call',confirm:'confirm',search:'search',come:'come',ride0:'ride',ride1:'ride',ride2:'ride',dest:'dest',rate:'rate',
     vhome:'home',vstart:'voice',vwait:'voice',vlisten:'voice',vcands:'vcands',vconfirm:'vconfirm',vsearch:'search',vcome:'come',vride7:'ride',vride3:'ride',vsoon:'ride',vdest:'dest',vrate:'rate',vheard:'vheard',
     shome:'home',sconfirm:'tconfirm',ssearch:'search',scome:'come',sride7:'ride',sride3:'ride',ssoon:'ride',sdest:'dest',srate:'rate',
-    mhome:'home',rmain:'rmain',r1:'r1',r2:'r2',r3:'r3',r4:'r4',r5:'r5',r6:'r6',rdet:'rdet',pmain:'pmain',pchg:'pchg',pedit:'pedit',padd:'padd',imain:'imain',ireq:'ireq',ialarm:'ialarm',ihist:'ihist',idet:'idet',idrv:'idrv',
+    mhome:'home',rmain:'rmain',r1:'r1',r2:'r2',r3:'r3',r4:'r4',r5:'r5',r6:'r6',rdet:'rdet',pmain:'pmain',pchg:'pchg',pedit:'pedit',padd:'padd',imain:'imain',ireq:'ireq',ialarm:'ialarm',ihist:'ihist',idet:'idet',idrv:'idrv',ipoint:'ipoint',icoupon:'icoupon',ievent:'ievent',ievdet:'ievdet',
     fhome:'home',frecent:'find',ftype:'find',flist:'find',fresult:'find',fmap:'fmap',fconfirm:'tconfirm',fsearch:'search',fcome:'come',fride7:'ride',fride3:'ride',fsoon:'ride',fdest:'dest',frate:'rate'};
   const RATE={t:'기사님 평가',d:'별점은 기사님께 알려지지 않아요. 별을 고르면 버튼이 켜져요.',acts:[]};
   const SIDE={
@@ -1237,11 +1295,15 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
     pchg:{t:'바로가기 바꾸기',d:'즐겨찾기에서 고르면 한 번 더 묻고, 원래 장소는 즐겨찾기로 옮겨요.',acts:[]},
     pedit:{t:'즐겨찾기 편집',d:'목록 화면에는 [호출] 하나만 두고, 이름 변경 · 삭제는 이 편집 화면에서 해요.',acts:[['pmain','완료','',1]]},
     padd:{t:'장소 추가',d:'최근 방문한 곳에서 바로 즐겨찾기에 추가해요.',acts:[]},
-    imain:{t:'내 정보',d:'포인트 · 쿠폰 · 소식 · 결제 · 설정을 한 화면에 모았어요. 아래로 스크롤하면 설정이 있어요.',acts:[['ireq','기사님께 부탁','',1],['ialarm','알림 설정',''],['ihist','이용 기록',''],['idrv','단골 기사님','']]},
+    imain:{t:'내 정보',d:'포인트 · 쿠폰 · 소식 · 결제 · 설정을 한 화면에 모았어요. 아래로 스크롤하면 설정이 있어요.',acts:[['ireq','기사님께 부탁','',1],['ialarm','알림 설정',''],['ihist','이용 기록',''],['idrv','단골 기사님',''],['ipoint','포인트',''],['icoupon','쿠폰함',''],['ievent','이벤트','']]},
     ireq:{t:'기사님께 부탁',d:'켜 둔 항목은 호출하실 때 기사님께 알려 드려요. 호출 확인의 [변경]과 같은 값이에요.',acts:[['imain','내 정보로','',1]]},
     ialarm:{t:'알림 설정',d:'배차 · 도착 알림을 끄면 택시가 와도 알 수 없다는 안내를 붙였어요.',acts:[['imain','내 정보로','',1]]},
     ihist:{t:'이용 기록',d:'달마다 묶어 보여 주고, 할인 · 포인트 사용도 함께 적어요. 분당서울대학교병원 줄을 누르면 상세로 가요.',acts:[['idet','분당서울대학교병원 상세','',1]]},
     idet:{t:'이용 기록 상세',d:'운행 정보와 결제 금액을 한 카드에 모았어요.',acts:[['ihist','이용 기록으로','',1]]},
+    ipoint:{t:'포인트',d:'남은 포인트와 곧 사라질 포인트, 받고 쓴 내역을 보여 드려요. 자동 사용을 켜 두면 카드로 결제할 때 알아서 써요.',acts:[['imain','내 정보로','',1]]},
+    icoupon:{t:'쿠폰함',d:'자동 사용을 켜 두면 할인이 가장 큰 쿠폰부터 써요.',acts:[['imain','내 정보로','',1]]},
+    ievent:{t:'이벤트',d:'진행 중인 이벤트를 모았어요. 첫 호출 이벤트를 누르면 상세로 가요.',acts:[['ievdet','첫 호출 이벤트 상세','',1]]},
+    ievdet:{t:'이벤트 상세',d:'[호출하러 가기]를 누르시면 홈으로 가요.',acts:[['ievent','이벤트로','',1]]},
     idrv:{t:'단골 기사님',d:'평가할 때 \'이 기사님 또 만나기\'를 고르신 기사님이에요. 예약하실 때 먼저 여쭤봐요.',acts:[['imain','내 정보로','',1]]},
     fhome:{t:'홈에서 검색창',d:'홈의 검색창을 누르면 목적지 검색으로 가요. 최근 목적지의 [호출]을 누르면 검색 없이 바로 호출 확인으로 가요.',acts:[['frecent','검색창 누르기','최근 목적지가 먼저 보여요',1],['@frecall','모란시장 [호출]','바로 호출 확인으로']]},
     frecent:{t:'최근 목적지',d:'키보드를 열기 전에 다녀온 곳부터 보여 드려요. 줄을 누르면 바로 호출 확인으로 가요.',acts:[['ftype','검색창 누르기','키보드가 열려요',1],['fconfirm','모란시장 고르기','바로 호출 확인으로']]},
@@ -1530,14 +1592,14 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
   function renderInfo(){ const W=pin($('#imBody'),0), O=-30; let h='';
     h+=`<h1 class="ab t24" style="left:16px;top:${54+O}px">내 정보</h1>`;
     h+=`<div class="crd" style="top:${94+O}px;height:100px"><img class="ab" src="assets/tabs/avatar.png" alt="" style="left:16px;top:18px;width:64px;height:64px;border-radius:32px"><p class="ab" style="left:94px;top:25.5px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">김영수 님</p><p class="ab t16r g4" style="left:94px;top:55.5px">010-1324-7327</p><i class="ab" style="left:305px;top:37px;font:500 22px/26px var(--font-body);font-style:normal;color:#4a4a4a">›</i></div>`;
-    h+=`<div class="crd" style="top:${206+O}px;height:100px">`+[['포인트','1,200P',54],['쿠폰','2장',164],['이벤트','3개',273.5]].map(([a,b,c])=>`<p class="ab t16r g4" style="left:${c-60}px;width:120px;text-align:center;top:26.5px">${a}</p><p class="ab t20b" style="left:${c-60}px;width:120px;text-align:center;top:49.5px">${b}</p>`).join('')+`<i class="ab" style="left:108.7px;top:30px;width:1px;height:40px;background:#eaeaea"></i><i class="ab" style="left:218.3px;top:30px;width:1px;height:40px;background:#eaeaea"></i></div>`;
-    W.innerHTML=h;
+    h+=`<div class="crd" style="top:${206+O}px;height:100px">`+[['포인트','1,200P',54],['쿠폰','2장',164],['이벤트','3개',273.5]].map(([a,b,c])=>`<p class="ab t16r g4" style="left:${c-60}px;width:120px;text-align:center;top:26.5px">${a}</p><p class="ab t20b" style="left:${c-60}px;width:120px;text-align:center;top:49.5px">${b}</p>`).join('')+`<i class="ab" style="left:108.7px;top:30px;width:1px;height:40px;background:#eaeaea"></i><i class="ab" style="left:218.3px;top:30px;width:1px;height:40px;background:#eaeaea"></i>`+[['ipoint','포인트 1,200P',0],['icoupon','쿠폰 2장',110],['ievent','이벤트 3개',219]].map(([to,l,x])=>`<button type="button" class="myhit" data-to="${to}" aria-label="${l}" style="left:${x}px"></button>`).join('')+`</div>`;
+    W.innerHTML=h; W.querySelectorAll('.myhit').forEach(b=>b.onclick=()=>go(b.dataset.to));
     const sec=(title,top,rows)=>{ W.insertAdjacentHTML('beforeend',`<p class="ab t16m g4" style="left:18px;top:${top+O}px">${title}</p>`); const c=document.createElement('div'); c.className='crd'; c.style.top=(top+31+O)+'px'; c.style.height=(61*rows.length)+'px'; W.appendChild(c);
       rows.forEach(([ic,t,v,to,dot,sub],i)=>{ if(i) c.insertAdjacentHTML('beforeend',`<i class="mdiv" style="top:${61*i-1}px"></i>`); const b=document.createElement('button'); b.type='button'; b.className='mrow'; b.style.top=(61*i)+'px'; if(sub) b.style.height='63px';
         b.innerHTML=`<img src="assets/tabs/${ic}.png" alt=""${sub?' style="top:19.5px"':''}><b${sub?' style="top:10px"':''}>${t}</b>`+(dot?'<i class="dot" style="left:122px"></i>':'')+(sub?`<small style="left:52px;right:auto;top:34px">${sub}</small>`:'')+(v?`<small>${v}</small>`:'')+`<i class="ch"${sub?' style="top:18.5px"':''}>›</i>`;
         if(to) b.onclick=()=>go(to,false,to==='pmain'?'f':undefined); else b.style.cursor='default'; c.appendChild(b); }); };
-    sec('소식',326,[['m_notice','공지사항','새 글 1개',null,1],['m_event','이벤트','3개 진행 중'],['m_hist','이용 기록','최근 10월 9일','ihist']]);
-    sec('결제',559,[['m_pay','결제수단 관리','농협카드 6324'],['m_family','가족계정 관리','큰 아들 연결됨'],['m_coupon','쿠폰함','2장']]);
+    sec('소식',326,[['m_notice','공지사항','새 글 1개',null,1],['m_event','이벤트','3개 진행 중','ievent'],['m_hist','이용 기록','최근 10월 9일','ihist']]);
+    sec('결제',559,[['m_pay','결제수단 관리','농협카드 6324'],['m_family','가족계정 관리','큰 아들 연결됨'],['m_coupon','쿠폰함','2장','icoupon']]);
     sec('도움',792,[['m_help','고객센터','',null,0,'자주 묻는 질문 · 서비스 문의']]);
     sec('설정',906,[['m_place','내 장소 설정','3곳','pmain'],['m_req','기사님께 부탁',reqText(),'ireq'],['m_driver','단골 기사님','2명','idrv'],['m_alarm','알림 설정',AL[0]?'켜짐':'꺼짐','ialarm'],['m_lang','언어 설정','한국어'],['m_terms','약관 및 정책',''],['m_ver','버전 정보','1.0.0 최신 버전']]);
     W.style.height=(906+31+61*7+24+O)+'px'; }
@@ -1552,6 +1614,8 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
     C.innerHTML='<p class="ab t20b" style="left:14px;top:14px">운행 정보</p>'+kv('출발','성남시 수정구 수정로 137',48.5)+kv('도착','분당서울대학교병원',78.5)+kv('운행시간','오전 9:40 - 10:02',108.5)+kv('날짜','26. 10. 07',136)+'<i class="ab" style="left:14px;top:166px;width:296px;height:2px;background:#d7d7d7"></i>'+kv('요금','12,400원',181.5)+kv('결제 금액','12,400원',210,1)+kv('결제 방법','농협카드 6324',241.5)+kv('번호판','서울 31 바 4821',269);
     $('#idMore').innerHTML=[['m_receipt','영수증 보기',0],['m_lost','물건을 두고 내렸어요',60]].map(([ic,t,y])=>`<div class="mrow" style="top:${y}px;height:60px;cursor:default"><img src="assets/tabs/${ic}.png" alt=""><b>${t}</b><i class="ch">›</i></div>`).join('');
     $('#idrList').innerHTML=[[180,'drv1','김O호 기사님','★ 4.9','흰색 쏘나타 · 경기 12가 1234','3번 타셨어요 · 마지막 10월 9일'],[290,'drv2','이O수 기사님','★ 4.8','회색 K5 · 서울 34나 5678','2번 타셨어요 · 마지막 9월 30일']].map(([y,im,n,s,a,b])=>`<div class="crd" style="top:${y}px;height:98px"><img class="ab" src="assets/tabs/${im}.png" alt="" style="left:14px;top:19px;width:60px;height:60px"><p class="ab t20b" style="left:84px;top:16px">${n}</p><p class="ab t16m g4" style="left:203px;top:18.5px">${s}</p><p class="ab t16r g4" style="left:84px;top:42px">${a}</p><p class="ab t16r g4" style="left:84px;top:63px">${b}</p></div>`).join(''); })();
+  $('#ev1Go').onclick=()=>go('ievdet'); $('#evCall').onclick=()=>go('mhome',false,'i');
+  document.querySelectorAll('#s-ipoint .swc, #s-icoupon .swc').forEach(b=>b.onclick=()=>b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true'));
   function showBan(){ if(RS.has!=='pending'||SCR[cur]!=='home') return; $('#acceptBan').classList.add('on'); }
   $('#acceptBan').onclick=()=>{ $('#acceptBan').classList.remove('on'); go('r6'); };
   $('#homeResv').onclick=()=>go('rdet');
@@ -1847,7 +1911,7 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261203233643';
+  const BUILD='20261204000019';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
