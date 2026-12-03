@@ -678,7 +678,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 .cevs .all:active{background:#1f1f1f0d}
 .ckb{position:absolute;left:0;top:488px;width:360px;height:292px;z-index:3;display:none}
 .ckb.on{display:block}
-.cadd-btn{all:unset;position:absolute;left:234px;top:132px;width:110px;height:48px;border-radius:8px;cursor:pointer}
+.cadd-btn{all:unset;position:absolute;left:232px;top:38px;width:124px;height:48px;border-radius:8px;cursor:pointer}
 .cadd-btn:active{background:#1f1f1f0d}
 </style>
 
@@ -1114,7 +1114,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>쿠폰함</span></div>
       <p class="ab t16r g4" style="left:18px;top:110px">사용할 수 있는 쿠폰</p>
       <p class="ab" id="cpCnt" style="left:18px;top:137px;font:700 36px/43px var(--font-body);letter-spacing:-.03em;color:var(--primary)">2장</p>
-      <p class="ab t16b" style="left:242px;top:147px;font:700 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--primary)">쿠폰 추가하기 ›</p><button type="button" class="cadd-btn" id="cpAdd" aria-label="쿠폰 추가하기"></button>
+      <p class="ab t16b" style="left:244px;top:52.5px;font:700 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--primary)">쿠폰 추가하기 ›</p><button type="button" class="cadd-btn" id="cpAdd" aria-label="쿠폰 추가하기"></button>
       <p class="ab t18b" style="left:20px;top:199px">쿠폰 자동 사용</p>
       <p class="ab t16r g4" style="left:20px;top:223px">할인이 가장 큰 쿠폰부터 써 드려요.</p>
       <button type="button" class="swc" role="switch" aria-checked="true" aria-label="쿠폰 자동 사용" style="left:292px;top:196px"><i aria-hidden="true"></i></button>
@@ -1960,7 +1960,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261204003720';
+  const BUILD='20261204005157';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
