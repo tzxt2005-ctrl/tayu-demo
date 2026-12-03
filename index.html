@@ -648,6 +648,7 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
 .mybody .ab,.scr.pg .ab{margin:0}
 .ptrow b{position:absolute;right:12px;font:700 18px/22px var(--font-body);letter-spacing:-.01em}
 .cpn{position:absolute;left:16px;width:328px;height:104px;border-radius:12px;background:var(--bg-normal);overflow:hidden}
+.cpn>p:first-child{color:var(--primary)}
 .cpn::before{content:"";position:absolute;left:0;top:0;width:8px;height:100%;background:var(--primary)}
 button.evc{all:unset;box-sizing:border-box;position:absolute;left:16px;width:328px;height:145px;border-radius:12px;background:var(--bg-normal);cursor:default}
 button.evc.go{cursor:pointer;transition:transform .12s ease,filter .12s ease}
@@ -677,7 +678,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 .cevs .all:active{background:#1f1f1f0d}
 .ckb{position:absolute;left:0;top:488px;width:360px;height:292px;z-index:3;display:none}
 .ckb.on{display:block}
-.cadd-btn{all:unset;position:absolute;left:234px;top:123px;width:110px;height:48px;border-radius:8px;cursor:pointer}
+.cadd-btn{all:unset;position:absolute;left:234px;top:132px;width:110px;height:48px;border-radius:8px;cursor:pointer}
 .cadd-btn:active{background:#1f1f1f0d}
 </style>
 
@@ -1101,25 +1102,25 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     </div>
     <div class="scr pg" id="s-ipoint" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>포인트</span></div>
-      <div class="mybody"><div class="in" style="height:719px">
-        <div class="crd" style="top:16px;height:171px"><p class="ab t16r g4" style="left:20px;top:20px">사용할 수 있는 포인트</p><p class="ab" style="left:20px;top:47px;font:700 40px/48px var(--font-body);letter-spacing:-.03em">1,200P</p><p class="ab t16r g4" style="left:20px;top:103px;width:288px;line-height:24px;word-break:keep-all">1P는 1원이에요. 택시비를 내실 때 쓰실 수 있어요.</p></div>
-        <div class="crd" style="top:199px;height:72px;border-radius:10px"><p class="ab t18b" style="left:18px;top:15px">포인트 자동 사용</p><p class="ab t16r g4" style="left:18px;top:39px">카드로 결제하시면 알아서 써 드려요.</p><button type="button" class="swc" role="switch" aria-checked="true" aria-label="포인트 자동 사용" style="left:268px;top:12px"><i aria-hidden="true"></i></button></div>
-        <div class="crd" style="top:283px;height:51px;background:#305cde1a"><p class="ab t16m" style="left:16px;top:16px;color:#002f6c">11월 30일에 200P가 사라져요.</p></div>
-        <p class="ab t16m g4" style="left:18px;top:354px">포인트 내역</p>
-        <div class="crd ptrow" style="top:385px;height:307px"><p class="ab t18m" style="left:16px;top:17px">첫 호출 이벤트</p><p class="ab t16r g4" style="left:16px;top:41px">10월 9일</p><b style="top:27px;color:#1b7c50">+500P</b><p class="ab t18m" style="left:16px;top:94px">가족계정 연결 축하</p><p class="ab t16r g4" style="left:16px;top:118px">10월 5일</p><b style="top:104px;color:#1b7c50">+700P</b><p class="ab t18m" style="left:16px;top:171px">택시비 결제에 사용</p><p class="ab t16r g4" style="left:16px;top:195px">10월 3일</p><b style="top:181px;color:#1f1f1f">-200P</b><p class="ab t18m" style="left:16px;top:248px">회원 가입 축하</p><p class="ab t16r g4" style="left:16px;top:272px">9월 28일</p><b style="top:258px;color:#1b7c50">+200P</b><i class="ab" style="left:16px;top:76px;width:312px;height:1px;background:#eaeaea"></i><i class="ab" style="left:16px;top:153px;width:312px;height:1px;background:#eaeaea"></i><i class="ab" style="left:16px;top:230px;width:312px;height:1px;background:#eaeaea"></i></div>
+      <div class="mybody"><div class="in" style="height:729px">
+        <div class="crd" style="top:16px;height:181px"><p class="ab t16r g4" style="left:20px;top:20px">사용할 수 있는 포인트</p><p class="ab" style="left:20px;top:47px;font:700 48px/58px var(--font-body);letter-spacing:-.03em;color:var(--primary)">1,200P</p><p class="ab t16r g4" style="left:20px;top:113px;width:288px;line-height:24px;word-break:keep-all">1P는 1원이에요. 택시비를 내실 때 쓰실 수 있어요.</p></div>
+        <div class="crd" style="top:209px;height:72px;border-radius:10px"><p class="ab t18b" style="left:18px;top:15px">포인트 자동 사용</p><p class="ab t16r g4" style="left:18px;top:39px">카드로 결제하시면 알아서 써 드려요.</p><button type="button" class="swc" role="switch" aria-checked="true" aria-label="포인트 자동 사용" style="left:268px;top:12px"><i aria-hidden="true"></i></button></div>
+        <div class="crd" style="top:293px;height:51px;background:#305cde1a"><p class="ab t16m" style="left:16px;top:16px;color:#002f6c">11월 30일에 200P가 사라져요.</p></div>
+        <p class="ab t16m g4" style="left:18px;top:364px">포인트 내역</p>
+        <div class="crd ptrow" style="top:395px;height:307px"><p class="ab t18m" style="left:16px;top:17px">첫 호출 이벤트</p><p class="ab t16r g4" style="left:16px;top:41px">10월 9일</p><b style="top:27px;color:#1b7c50">+500P</b><p class="ab t18m" style="left:16px;top:94px">가족계정 연결 축하</p><p class="ab t16r g4" style="left:16px;top:118px">10월 5일</p><b style="top:104px;color:#1b7c50">+700P</b><p class="ab t18m" style="left:16px;top:171px">택시비 결제에 사용</p><p class="ab t16r g4" style="left:16px;top:195px">10월 3일</p><b style="top:181px;color:#1f1f1f">-200P</b><p class="ab t18m" style="left:16px;top:248px">회원 가입 축하</p><p class="ab t16r g4" style="left:16px;top:272px">9월 28일</p><b style="top:258px;color:#1b7c50">+200P</b><i class="ab" style="left:16px;top:76px;width:312px;height:1px;background:#eaeaea"></i><i class="ab" style="left:16px;top:153px;width:312px;height:1px;background:#eaeaea"></i><i class="ab" style="left:16px;top:230px;width:312px;height:1px;background:#eaeaea"></i></div>
       </div></div>
     </div>
     <div class="scr pg" id="s-icoupon" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>쿠폰함</span></div>
       <p class="ab t16r g4" style="left:18px;top:110px">사용할 수 있는 쿠폰</p>
-      <p class="ab" id="cpCnt" style="left:18px;top:137px;font:700 28px/34px var(--font-body);letter-spacing:-.02em">2장</p>
-      <p class="ab t16b" style="left:242px;top:138px;font:700 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--primary)">쿠폰 추가하기 ›</p><button type="button" class="cadd-btn" id="cpAdd" aria-label="쿠폰 추가하기"></button>
-      <p class="ab t18b" style="left:20px;top:190px">쿠폰 자동 사용</p>
-      <p class="ab t16r g4" style="left:20px;top:214px">할인이 가장 큰 쿠폰부터 써 드려요.</p>
-      <button type="button" class="swc" role="switch" aria-checked="true" aria-label="쿠폰 자동 사용" style="left:292px;top:187px"><i aria-hidden="true"></i></button>
-      <div class="cpn" id="cpNew" style="top:251px;display:none"><p class="ab" style="left:24px;top:16px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">3,000원 할인</p><p class="ab t16r g4" style="left:24px;top:46px">쿠폰 번호로 받은 쿠폰</p><p class="ab t16m" style="left:24px;top:69px">12월 31일까지</p></div>
-      <div class="cpn cpOld" style="top:251px"><p class="ab" style="left:24px;top:16px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">1,000원 할인</p><p class="ab t16r g4" style="left:24px;top:46px">모든 택시 호출에 쓸 수 있어요.</p><p class="ab t16m" style="left:24px;top:69px">11월 30일까지</p></div>
-      <div class="cpn cpOld" style="top:367px"><p class="ab" style="left:24px;top:16px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">2,000원 할인</p><p class="ab t16r g4" style="left:24px;top:46px">가족계정 첫 연결 축하 쿠폰</p><p class="ab t16m" style="left:24px;top:69px">10월 31일까지</p></div>
+      <p class="ab" id="cpCnt" style="left:18px;top:137px;font:700 36px/43px var(--font-body);letter-spacing:-.03em;color:var(--primary)">2장</p>
+      <p class="ab t16b" style="left:242px;top:147px;font:700 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--primary)">쿠폰 추가하기 ›</p><button type="button" class="cadd-btn" id="cpAdd" aria-label="쿠폰 추가하기"></button>
+      <p class="ab t18b" style="left:20px;top:199px">쿠폰 자동 사용</p>
+      <p class="ab t16r g4" style="left:20px;top:223px">할인이 가장 큰 쿠폰부터 써 드려요.</p>
+      <button type="button" class="swc" role="switch" aria-checked="true" aria-label="쿠폰 자동 사용" style="left:292px;top:196px"><i aria-hidden="true"></i></button>
+      <div class="cpn" id="cpNew" style="top:260px;display:none"><p class="ab" style="left:24px;top:16px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">3,000원 할인</p><p class="ab t16r g4" style="left:24px;top:46px">쿠폰 번호로 받은 쿠폰</p><p class="ab t16m" style="left:24px;top:69px">12월 31일까지</p></div>
+      <div class="cpn cpOld" style="top:260px"><p class="ab" style="left:24px;top:16px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">1,000원 할인</p><p class="ab t16r g4" style="left:24px;top:46px">모든 택시 호출에 쓸 수 있어요.</p><p class="ab t16m" style="left:24px;top:69px">11월 30일까지</p></div>
+      <div class="cpn cpOld" style="top:376px"><p class="ab" style="left:24px;top:16px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">2,000원 할인</p><p class="ab t16r g4" style="left:24px;top:46px">가족계정 첫 연결 축하 쿠폰</p><p class="ab t16m" style="left:24px;top:69px">10월 31일까지</p></div>
     </div>
     <div class="scr pg" id="s-icadd" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="icoupon" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>쿠폰 추가</span></div>
@@ -1624,7 +1625,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function renderInfo(){ const W=pin($('#imBody'),0), O=-30; let h='';
     h+=`<h1 class="ab t24" style="left:16px;top:${54+O}px">내 정보</h1>`;
     h+=`<div class="crd" style="top:${94+O}px;height:100px"><img class="ab" src="assets/tabs/avatar.png" alt="" style="left:16px;top:18px;width:64px;height:64px;border-radius:32px"><p class="ab" style="left:94px;top:25.5px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">김영수 님</p><p class="ab t16r g4" style="left:94px;top:55.5px">010-1324-7327</p><i class="ab" style="left:305px;top:37px;font:500 22px/26px var(--font-body);font-style:normal;color:#4a4a4a">›</i></div>`;
-    h+=`<div class="crd" style="top:${206+O}px;height:100px">`+[['포인트','1,200P',54],['쿠폰',(cpAdded?3:2)+'장',164],['이벤트','3개',273.5]].map(([a,b,c])=>`<p class="ab t16r g4" style="left:${c-60}px;width:120px;text-align:center;top:26.5px">${a}</p><p class="ab t20b" style="left:${c-60}px;width:120px;text-align:center;top:49.5px">${b}</p>`).join('')+`<i class="ab" style="left:108.7px;top:30px;width:1px;height:40px;background:#eaeaea"></i><i class="ab" style="left:218.3px;top:30px;width:1px;height:40px;background:#eaeaea"></i>`+[['ipoint','포인트 1,200P',0],['icoupon','쿠폰 '+(cpAdded?3:2)+'장',110],['ievent','이벤트 3개',219]].map(([to,l,x])=>`<button type="button" class="myhit" data-to="${to}" aria-label="${l}" style="left:${x}px"></button>`).join('')+`</div>`;
+    h+=`<div class="crd" style="top:${206+O}px;height:100px">`+[['포인트','1,200P',54],['쿠폰',(cpAdded?3:2)+'장',164],['이벤트','3개',273.5]].map(([a,b,c])=>`<p class="ab t16r g4" style="left:${c-60}px;width:120px;text-align:center;top:26.5px">${a}</p><p class="ab t20b" style="left:${c-60}px;width:120px;text-align:center;top:49.5px;color:var(--primary)">${b}</p>`).join('')+`<i class="ab" style="left:108.7px;top:30px;width:1px;height:40px;background:#eaeaea"></i><i class="ab" style="left:218.3px;top:30px;width:1px;height:40px;background:#eaeaea"></i>`+[['ipoint','포인트 1,200P',0],['icoupon','쿠폰 '+(cpAdded?3:2)+'장',110],['ievent','이벤트 3개',219]].map(([to,l,x])=>`<button type="button" class="myhit" data-to="${to}" aria-label="${l}" style="left:${x}px"></button>`).join('')+`</div>`;
     W.innerHTML=h; W.querySelectorAll('.myhit').forEach(b=>b.onclick=()=>go(b.dataset.to));
     const sec=(title,top,rows)=>{ W.insertAdjacentHTML('beforeend',`<p class="ab t16m g4" style="left:18px;top:${top+O}px">${title}</p>`); const c=document.createElement('div'); c.className='crd'; c.style.top=(top+31+O)+'px'; c.style.height=(61*rows.length)+'px'; W.appendChild(c);
       rows.forEach(([ic,t,v,to,dot,sub],i)=>{ if(i) c.insertAdjacentHTML('beforeend',`<i class="mdiv" style="top:${61*i-1}px"></i>`); const b=document.createElement('button'); b.type='button'; b.className='mrow'; b.style.top=(61*i)+'px'; if(sub) b.style.height='63px';
@@ -1655,7 +1656,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const [code,msg]=CPE[st]; inp.textContent=code; reg.classList.add('on'); reg.removeAttribute('aria-disabled'); kb.classList.add('on');
     if(st==='type'){ inp.classList.add('on'); hint.hidden=true; ev.classList.add('up'); }
     else { inp.classList.add('err'); hint.classList.add('err'); hint.textContent=msg; } }
-  function cpRender(){ $('#cpCnt').textContent=(cpAdded?3:2)+'장'; $('#cpNew').style.display=cpAdded?'':'none'; document.querySelectorAll('.cpOld').forEach((c,i)=>c.style.top=(251+116*(i+(cpAdded?1:0)))+'px'); }
+  function cpRender(){ $('#cpCnt').textContent=(cpAdded?3:2)+'장'; $('#cpNew').style.display=cpAdded?'':'none'; document.querySelectorAll('.cpOld').forEach((c,i)=>c.style.top=(260+116*(i+(cpAdded?1:0)))+'px'); }
   $('#cpAdd').onclick=()=>go('icadd');
   $('#cIn').onclick=()=>{ if(!$('#cIn').classList.contains('on')&&!$('#cIn').classList.contains('err')) cpSet('type'); };
   $('#cAll').onclick=$('#cEv2').onclick=()=>go('ievent');
@@ -1959,7 +1960,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261204000833';
+  const BUILD='20261204003720';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
