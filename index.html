@@ -616,10 +616,12 @@ body.ut .phone{border-radius:0}
 .repscr .rtip::after{content:"";position:absolute;right:20px;bottom:-7px;border:8px solid transparent;border-bottom:0;border-top-color:#1f1f1f}
 .repscr .rdT{position:absolute;left:16px;top:288px;width:328px;margin:0;text-align:center;font:700 26px/36px var(--font-body);letter-spacing:-.02em}
 .repscr .rdS{position:absolute;left:16px;top:362px;width:328px;margin:0;text-align:center;font:400 20px/28px var(--font-body);color:var(--label-neutral)}
-.repscr .rdL{position:absolute;left:16px;top:556px;width:328px;margin:0;display:flex;gap:10px;align-items:center;font:400 16px/24px var(--font-body);color:var(--label-neutral)}
-.repscr .rdL b{font-weight:700;color:var(--label-strong)}
-.repscr .rdL i{width:1px;height:14px;background:var(--line-normal)}
-.repscr .rdI{position:absolute;left:16px;bottom:108px;width:328px;box-sizing:border-box;padding:12px 16px;border-radius:var(--r-control);background:var(--bg-info);display:flex;gap:8px;align-items:center;font:500 18px/27px var(--font-body);color:var(--label-strong)}
+.repscr .rdB{position:absolute;left:16px;right:16px;bottom:108px;display:flex;flex-direction:column;gap:16px;word-break:keep-all}
+.repscr .rdL{margin:0 2px;display:flex;gap:10px;align-items:flex-start;font:400 16px/24px var(--font-body);color:var(--label-neutral)}
+.repscr .rdL .nw{white-space:nowrap}
+.repscr .rdL b{flex:none;white-space:nowrap;font-weight:700;color:var(--label-strong)}
+.repscr .rdL i{flex:none;width:1px;height:14px;margin-top:5px;background:var(--line-normal)}
+.repscr .rdI{box-sizing:border-box;padding:12px 16px;border-radius:var(--r-control);background:var(--bg-info);display:flex;gap:8px;align-items:center;font:500 18px/27px var(--font-body);color:var(--label-strong)}
 .repscr .rdI img{width:24px;height:24px;flex:none}
 /* 직접 입력하기 (원본 Bottom sheet/입력: 빈칸 · 입력 중 = 키보드 위, 입력 끝 = 화면 아래 + [완료][취소]) */
 .rin .bs2{position:absolute;left:0;width:360px;height:292px;bottom:292px;background:var(--bg-normal);border-radius:24px 24px 0 0;animation:sheetUp .45s cubic-bezier(.2,.8,.2,1)}
@@ -774,7 +776,7 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
         <div class="tbub down" id="rBub" style="left:191.5px;top:145px">이동 중 0:00</div>
         <div class="kmapbox" id="rideK" style="height:434px"></div>
       </div>
-      <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님<span class="rt"><span class="sc">★</span> 4.9</span></div><div class="sub">목적지로 가고 있어요</div><img class="bt" src="assets/btn_help.png" alt="도움말" style="left:236px"><img class="bt" src="assets/btn_sos.png" alt="SOS" style="left:296px"></header>
+      <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님<span class="rt"><span class="sc">★</span> 4.9</span></div><div class="sub">목적지로 가고 있어요</div><img class="bt" src="assets/btn_help.png" alt="도움말" style="left:240px"><img class="bt" src="assets/btn_sos.png" alt="SOS" style="left:296px"></header>
       <div class="notice" id="netBand" style="display:none"><img src="assets/ic_mega.png" alt=""><span>인터넷이 잠시 끊겼어요.<br>운행은 그대로 이어져요.</span></div>
       <div class="notice" id="rNotice" style="top:122px;display:none"><img src="assets/ic_mega.png" alt=""><span>기사님이 모란시장을 입력했어요.<br>다르면 기사님께 말씀해 주세요.</span></div>
       <div class="panel" id="ridePanel" style="top:430px;padding-top:10px;height:350px">
@@ -788,7 +790,7 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
     <div class="scr" id="s-dest" data-pos="right">
       <div class="map" style="height:558px"><img class="bg" id="destBg" src="assets/map_end.png" alt="" style="height:558px">
         <div class="taxi" id="destTaxi" style="left:179.4px;top:305.5px"><img src="assets/taxi_top.png" alt="" style="transform:rotate(-76deg)"></div><div class="kmapbox" id="destK" style="height:506px"></div></div>
-      <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님<span class="rt"><span class="sc">★</span> 4.9</span></div><div class="sub">목적지에 도착했어요</div><img class="bt" src="assets/btn_help.png" alt="도움말" style="left:236px"><img class="bt" src="assets/btn_sos.png" alt="SOS" style="left:296px"></header>
+      <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님<span class="rt"><span class="sc">★</span> 4.9</span></div><div class="sub">목적지에 도착했어요</div><img class="bt" src="assets/btn_help.png" alt="도움말" style="left:240px"><img class="bt" src="assets/btn_sos.png" alt="SOS" style="left:296px"></header>
       <div class="notice" style="top:122px"><img src="assets/ic_mega.png" alt=""><span>잠시 후 운행을 종료합니다.</span></div>
       <div class="panel" id="destPanel" style="top:555px;padding-top:10px;height:225px">
         <div class="ridecard" id="dVoice" style="display:none"><div class="top"><span>결제 금액</span><span>이동 시간</span></div><div class="big"><b>4,000원</b><span class="fare">6분 50초</span></div><div class="ln" style="margin-top:12px"><span>요금</span><span>7,200원</span></div><div class="ln"><span id="dDisc">쿠폰·포인트 할인</span><span>−3,200원</span></div><div class="foot" id="dFoot" style="letter-spacing:-.03em">등록한 결제수단으로 요금이 결제되었습니다.</div></div>
@@ -1100,8 +1102,8 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
       <div id="repDone" hidden>
         <p class="rdT">신고를 받았어요.</p>
         <p class="rdS">이용에 불편을 드려 죄송합니다.</p>
-        <p class="rdL"><b>신고내용</b><i></i><span id="repWhat"></span></p>
-        <div class="rdI" id="repInfo"><img src="assets/ic_info.png" alt="">앞으로 이 기사님은 연결해 드리지 않을게요.</div>
+        <div class="rdB"><p class="rdL"><b>신고내용</b><i></i><span id="repWhat"></span></p>
+        <div class="rdI" id="repInfo"><img src="assets/ic_info.png" alt=""><span>앞으로 이 기사님은<br>연결해 드리지 않을게요.</span></div></div>
         <button class="cta primary" type="button" id="repOk">확인</button>
       </div>
       <div class="gs rin" id="repIn" role="dialog" aria-modal="true" aria-labelledby="repInT"><div class="dim" id="repInDim"></div><div class="bs2">
@@ -1845,7 +1847,7 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261203230626';
+  const BUILD='20261203233312';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2181,8 +2183,8 @@ body.shot .gs .bs,body.shot .gs .dim,body.shot .rin .bs2,body.shot .repscr{anima
   function closeRep(){ const from=$('#s-'+SCR[cur]); $('#repScr').classList.remove('on'); from.dataset.pos='here'; if(repPrevSb) $('#status').src=repPrevSb; holdOff(); } // 원본 '신고 돌아갈 곳': 마치거나 닫으면 그 운행 화면으로
   $('#repX').onclick=closeRep; $('#repOk').onclick=closeRep;
   $('#repGo').onclick=()=>{ if(!repOn.some(Boolean)) return; const sel=REPS.filter((n,i)=>repOn[i]).map(n=>n.replace('<br>',' '));
-    $('#busy span').textContent='신고를 보내고 있어요'; $('#busy').classList.add('on');
-    setTimeout(()=>{ $('#busy').classList.remove('on'); $('#busy span').textContent='호출하고 있어요'; $('#aToast').classList.remove('on'); $('#repWhat').textContent=sel.join(' · '); $('#repInfo').style.display=repNo.classList.contains('on')?'':'none'; $('#repMain').hidden=true; $('#repDone').hidden=false; if(UT) utEvent('신고 접수'); },1000); };
+    $('#aToast').classList.remove('on'); $('#busy span').textContent='신고를 보내고 있어요'; $('#busy').classList.add('on');
+    setTimeout(()=>{ $('#busy').classList.remove('on'); $('#busy span').textContent='호출하고 있어요'; $('#aToast').classList.remove('on'); $('#repWhat').innerHTML=sel.map(x=>'<span class="nw">'+x+'</span>').join(' · '); $('#repInfo').style.display=repNo.classList.contains('on')?'':'none'; $('#repMain').hidden=true; $('#repDone').hidden=false; if(UT) utEvent('신고 접수'); },1000); };
   // 고객센터에 문의하기 → 문의 방법 시트 → 전화 / 직접 입력
   $('#repInq').onclick=()=>gsheet({t:'어떻게 문의할까요?',d:'전화 상담은 평일 낮에만 받아요.',center:true,hold:false,dim:true,
     acts:[['고객센터에 전화하기','p',()=>openCall('TAYU 고객센터','전화를 걸고 있어요…',IC_PHONE)],['직접 입력하기','o',repInput]]});
