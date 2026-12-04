@@ -308,7 +308,7 @@ body.kmap #s-search .map > .wave{display:none}
 .vbox .s{position:absolute;left:73px;font:400 16px/24px var(--font-body);color:#4a4a4a}
 .vbox .chg{position:absolute;left:257px;width:54px;height:44px;border-radius:8px;background:#305cde1a;color:var(--primary);font:500 16px/44px var(--font-body);text-align:center}
 .vtrip .ad,.vtrip .share{margin-top:12px}
-.vtrip #s-search .info{margin-top:18px}
+.vtrip #s-search .info{margin-top:14px}
 .ridecard .fare{font:700 16px/24px var(--font-body);white-space:nowrap}
 .ridecard .ln{display:flex;justify-content:space-between;font:400 16px/19px var(--font-body);color:#4a4a4a;margin-top:6px}
 .ridecard .ln span:last-child{font-weight:500;color:#1f1f1f}
@@ -458,7 +458,7 @@ button.crd:active{transform:scale(.98);filter:brightness(.96)}
 .mrow b{position:absolute;left:52px;top:19px;font:500 18px/22px var(--font-body);color:#1f1f1f;letter-spacing:-.01em}
 .mrow small{position:absolute;right:31px;top:20.5px;font:400 16px/19px var(--font-body);color:#4a4a4a;letter-spacing:-.01em}
 .mrow i.ch{position:absolute;right:12px;top:17px;font:500 22px/26px var(--font-body);font-style:normal;color:#4a4a4a}
-.mrow .dot{position:absolute;top:19px;width:8px;height:8px;border-radius:50%;background:#b91c1c}
+.mrow .dot{position:absolute;top:19px;width:8px;height:8px;border-radius:50%;background:#b91c1c;opacity:1;margin:0;border:0;box-shadow:none}
 .mdiv{position:absolute;left:56px;width:272px;height:1px;background:#eaeaea}
 .swc{all:unset;position:absolute;left:264px;width:52px;height:48px;cursor:pointer}
 .swc i{position:absolute;left:0;top:8px;width:52px;height:32px;border-radius:16px;background:#6b6b6b;transition:background .2s}
@@ -713,6 +713,27 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 .hul{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .cadd-btn{all:unset;position:absolute;left:232px;top:38px;width:124px;height:48px;border-radius:8px;cursor:pointer}
 .cadd-btn:active{background:#1f1f1f0d}
+/* 버튼 글자 시각 보정 — Noto Sans KR 한글은 줄 높이 가운데보다 약 0.055em 아래에 그려져서, 버튼·칩 글자를 1–1.5px 올림 (사용자 '버튼 안 텍스트 시각적으로 가운데로', 2026-12-04) */
+.cta{padding-bottom:3px}
+.helppill{line-height:44px}.helpbtn{line-height:44px}
+/* <button>은 줄 높이와 상관없이 글을 상자 가운데 두므로 아래 여백으로 올림 */
+.phone button.chg,.chip2,.cin,.creg,.all,.pbtn,.sbtn,.obtn,.cpsort{padding-bottom:2px;box-sizing:border-box}
+.phone button.chg,.phone .chip2.tm,.phone .cin,.phone .creg,.phone .all,.phone .pbtn,.phone .sbtn{line-height:24px!important}
+.phone button.chg,.chip2,.creg,.cin{padding-bottom:3px} /* 줄 상자가 버튼보다 크면 가운데 맞춤이 안 돼서 줄 높이를 줄임 */
+.tbub{line-height:36px}
+.share,.mini,.hint,.infobox,.tip,.assist,.search,.pop .btn{padding-bottom:2px}
+.fhdr .finput span{top:12px}
+.startchip{line-height:32px}
+.bdg.pend{line-height:26px}.bdg b,.fbody .badge span{top:3.5px}
+.evc .bdg{line-height:26px}
+.dist{padding-bottom:2px}
+/* 지도와 아래 정보 영역 구분 — 위쪽 연한 회색 선 + 약한 그림자 (사용자 '지도랑 정보영역 사이 약한 쉐도우나 연한 그레이 외곽선') */
+.sheet,.panel{box-shadow:0 -1px 0 #e5e5e5,0 -4px 12px #00000012}
+.panel{z-index:4}
+/* 한글 줄바꿈은 Figma처럼 낱말 단위로 ('알 수 없어\n요' 방지) */
+.phone{word-break:keep-all;overflow-wrap:break-word}
+/* 택시 찾는 중 시트 간격 — Figma 택시 찾는 중(2327:22083)에 맞춤 */
+#s-search .sheet{padding-top:25px!important}#s-search #sSub{margin-top:5px!important}#s-search .info{margin-top:14px;gap:9px}
 </style>
 
 <div class="wrap">
@@ -875,9 +896,9 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <div class="scr" id="s-rate" data-pos="right">
       <div class="topbar"><button class="iconbtn" data-go="@home" aria-label="닫기" style="left:8px;top:8px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
       <img class="avbig" src="assets/avatar_big.png" alt="김O호 기사님">
-      <div class="abs center" style="left:0;top:337px;width:360px"><div style="font:700 30px/39px var(--font-body);letter-spacing:-.03em;color:var(--primary)">김O호 기사님</div><div style="font:700 22px/33px var(--font-body);margin-top:1px">어떠셨나요?</div></div>
+      <div class="abs center" style="left:0;top:335px;width:360px"><div style="font:700 30px/39px var(--font-body);letter-spacing:-.03em;color:var(--primary)">김O호 기사님</div><div style="font:700 22px/33px var(--font-body);margin-top:8px">어떠셨나요?</div></div>
       <div class="stars" id="stars" role="radiogroup" aria-label="별점"></div>
-      <p class="b2 abs center" style="left:0;top:545px;width:360px;margin:0">남겨 주신 평가는 기사님께 알려지지 않아요.</p>
+      <p class="b2 abs center" style="left:0;top:541px;width:360px;margin:0">남겨 주신 평가는 기사님께 알려지지 않아요.</p>
       <div class="check" id="again" role="checkbox" aria-checked="false" tabindex="0"><span class="box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>이 기사님 또 만나기</div>
       <img src="assets/ic_question.png" width="28" height="28" alt="" class="abs" style="left:306px;top:626px">
       <button class="cta disabled" id="sendRate" aria-disabled="true">별점을 골라 주세요</button>
@@ -1131,7 +1152,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <div class="scr pg" id="s-ialarm" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>알림 설정</span></div>
       <div class="crd" style="top:110px;height:230px" id="iaList"></div>
-      <p class="ab t16r g4" style="left:18px;top:352px;line-height:24px">배차·도착 알림을 끄시면 택시가 와도 알 수 없어요.</p>
+      <p class="ab t16r g4" style="left:18px;top:352px;width:324px;line-height:24px">배차·도착 알림을 끄시면 택시가 와도 알 수 없어요.</p>
     </div>
     <div class="scr pg" id="s-ipoint" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>포인트</span></div>
@@ -1652,7 +1673,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       const b=document.createElement('button'); b.type='button'; b.className='swc'; b.setAttribute('role','switch'); b.setAttribute('aria-label',t); b.setAttribute('aria-checked',!!state[i]); b.style.top=(y+(two?(h-48)/2:14))+'px'; b.innerHTML='<i aria-hidden="true"></i>';
       b.onclick=()=>{ state[i]=state[i]?0:1; b.setAttribute('aria-checked',!!state[i]); onT&&onT(); }; el.appendChild(b); y+=h; }); }
   function renderInfo(){ const W=pin($('#imBody'),0), O=-30; let h='';
-    h+=`<h1 class="ab t24" style="left:16px;top:${54+O}px">내 정보</h1>`;
+    h+=`<h1 class="ab t24" style="left:16px;top:${44+O}px">내 정보</h1>`;
     h+=`<div class="crd" style="top:${94+O}px;height:100px"><img class="ab" src="assets/tabs/avatar.png" alt="" style="left:16px;top:18px;width:64px;height:64px;border-radius:32px"><p class="ab" style="left:94px;top:25.5px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">김영수 님</p><p class="ab t16r g4" style="left:94px;top:55.5px">010-1324-7327</p><i class="ab" style="left:305px;top:37px;font:500 22px/26px var(--font-body);font-style:normal;color:#4a4a4a">›</i></div>`;
     h+=`<div class="crd" style="top:${206+O}px;height:100px">`+[['포인트','1,200P',54],['쿠폰',cpTotal()+'장',164],['이벤트','3개',273.5]].map(([a,b,c])=>`<p class="ab t16r g4" style="left:${c-60}px;width:120px;text-align:center;top:26.5px">${a}</p><p class="ab t20b" style="left:${c-60}px;width:120px;text-align:center;top:49.5px;color:var(--primary)">${b}</p>`).join('')+`<i class="ab" style="left:108.7px;top:30px;width:1px;height:40px;background:#eaeaea"></i><i class="ab" style="left:218.3px;top:30px;width:1px;height:40px;background:#eaeaea"></i>`+[['ipoint','포인트 1,200P',0],['icoupon','쿠폰 '+(cpAdded?3:2)+'장',110],['ievent','이벤트 3개',219]].map(([to,l,x])=>`<button type="button" class="myhit" data-to="${to}" aria-label="${l}" style="left:${x}px"></button>`).join('')+`</div>`;
     W.innerHTML=h; W.querySelectorAll('.myhit').forEach(b=>b.onclick=()=>go(b.dataset.to));
@@ -1755,7 +1776,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // 검색해서 호출 — 검색 화면 한 장 안의 상태 (원본: 최근 목적지 → 키보드 열림 → 입력 "모"~"모란시장" → 목록 내림 → 스켈레톤 → 검색 결과)
   const FQ=['','모','모란','모란시','모란시장'];
   const KW={'모':['모텔','목욕탕'],'모란':['모란역','모란시장','모란'],'모란시':['모란시장','모란시장사거리','모란시장공영주차장'],'모란시장':['모란시장','모란시장사거리','모란시장공영주차장']};
-  const PL=[['모란시장','경기 성남시 중원구 둔촌대로 68'],['모란시장한우직판장','경기 성남시 중원구 성남대로 1115'],['모란시장 형제방앗간','경기 성남시 중원구 둔촌대로63번길 10-7'],['와이투짐 모란시장점','경기 성남시 중원구 성남동 4214'],['올리브영 모란시장점','경기 성남시 중원구 성남동 4180']];
+  const PL=[['모란시장','경기 성남시 중원구 둔촌대로 68'],['모란시장한우직판장','경기 성남시 중원구 성남대로 1115'],['모란시장 형제방앗간','경기 성남시 중원구 둔촌대로 63번길 10-7'],['와이투짐 모란시장점','경기 성남시 중원구 성남동 4214'],['올리브영 모란시장점','경기 성남시 중원구 성남동 4180']];
   const RECENT=[['모란시장','중원구 둔촌대로 68'],['분당서울대학교병원','분당구 구미로173번길 82'],['이마트 성남점','수정구 수정로 201'],['수정구 사송로 48','']];
   let fq=0, fLast=null, fmFrom='flist', tFrom='fhome';
   const fb=$('#fBody'), fs=$('#s-find');
@@ -2003,7 +2024,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261204172628';
+  const BUILD='20261204175732';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
