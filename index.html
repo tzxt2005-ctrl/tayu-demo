@@ -1147,7 +1147,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>쿠폰함</span></div>
       <p class="ab t16b hul" style="right:16px;top:52.5px;font:700 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--primary)">쿠폰 추가하기</p><button type="button" class="cadd-btn" id="cpAdd" aria-label="쿠폰 추가하기"></button>
       <div class="cprow"><span class="cptot">총 <b id="cpCnt">2장</b></span><button type="button" class="cpq" id="cpQ" aria-label="쿠폰 사용 안내"><img src="assets/ic_question.png" width="20" height="20" alt=""></button>
-        <div class="cptip" id="cpTip" role="tooltip">할인율이 가장 높은 쿠폰 먼저<br>자동으로 사용해요.<br>결제하실 때 1장만 쓰실 수 있어요.</div></div>
+        <div class="cptip" id="cpTip" role="tooltip">할인이 가장 큰 쿠폰을<br>자동으로 써 드려요.<br>결제수단 관리에서 바꾸실 수 있어요.<br>결제하실 때 1장만 쓰실 수 있어요.</div></div>
       <button type="button" class="cpsort" id="cpSort"><svg width="14" height="12" style="position:relative;top:1px" viewBox="3 4 14 12" overflow="visible" aria-hidden="true"><path d="M6 4v12M3 7l3-3 3 3M14 4v12M11 13l3 3 3-3" fill="none" stroke="#6b6b6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="cpSortT">최근 발급순</span></button>
       <div id="cpList"></div>
     </div>
@@ -1362,7 +1362,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     ihist:{t:'이용 기록',d:'달마다 묶어 보여 주고, 할인 · 포인트 사용도 함께 적어요. 분당서울대학교병원 줄을 누르면 상세로 가요.',acts:[['idet','분당서울대학교병원 상세','',1]]},
     idet:{t:'이용 기록 상세',d:'운행 정보와 결제 금액을 한 카드에 모았어요.',acts:[['ihist','이용 기록으로','',1]]},
     ipoint:{t:'포인트',d:'남은 포인트와 곧 사라질 포인트, 받고 쓴 내역을 보여 드려요. 자동 사용을 켜 두면 카드로 결제할 때 알아서 써요.',acts:[['imain','내 정보로','',1]]},
-    icoupon:{t:'쿠폰함',d:'쿠폰은 할인율이 가장 높은 것부터 자동으로 써요(결제 한 번에 1장). [받기]로 쿠폰을 받고, ⇅로 보는 순서를 바꿔요. [쿠폰 추가하기]로 쿠폰 번호를 넣을 수 있어요. 결제수단 관리에서 쿠폰 자동 사용을 끄면 받은 쿠폰을 눌러 직접 골라요(다시 누르면 해제).',acts:[['icadd','쿠폰 추가하기','',1],['@cpAuto','쿠폰 자동 사용 끄기 · 켜기','결제수단 관리의 스위치와 같아요'],['imain','내 정보로','']]},
+    icoupon:{t:'쿠폰함',d:'쿠폰은 할인이 가장 큰 것부터 자동으로 써요(결제 한 번에 1장). 다른 쿠폰은 결제수단 관리 → 쿠폰 [변경]에서 골라요. [받기]로 쿠폰을 받고, ⇅로 보는 순서를 바꿔요. [쿠폰 추가하기]로 쿠폰 번호를 넣을 수 있어요.',acts:[['icadd','쿠폰 추가하기','',1],['imain','내 정보로','']]},
     icadd:{t:'쿠폰 추가',d:'칸을 누르시면 쿠폰 번호가 들어가요. [등록]을 누르시면 쿠폰함에 쿠폰이 더해져요. 번호가 틀렸을 때는 칸 아래 빨간 글로 알려 드려요.',acts:[['@cpType','칸 누르기','쿠폰 번호 넣기',1],['@cpErr1','번호가 맞지 않을 때',''],['@cpErr2','이미 등록한 쿠폰일 때',''],['@cpErr3','기간이 지난 쿠폰일 때','']]},
     ievent:{t:'이벤트',d:'진행 중인 이벤트를 모았어요. 첫 호출 이벤트를 누르면 상세로 가요.',acts:[['ievdet','첫 호출 이벤트 상세','',1]]},
     ievdet:{t:'이벤트 상세',d:'[호출하러 가기]를 누르시면 홈으로 가요.',acts:[['ievent','이벤트로','',1]]},
@@ -1454,7 +1454,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const f=n=>{const p=Math.min(1,(n-t0)/ms);$('#progF').style.width=(p*100)+'%';if(p<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);tm=setTimeout(()=>go(next),ms);}
   function act(to){ if(to==='@drag'){ toMoved(); return;} if(to==='@call'){ $('#callBtn').click(); return;} if(to==='@vcall'){ $('#vCallBtn').click(); return;}
     if(to==='@arrive'){ comeScene('arrived'); return;} if(to==='@soon'){ if(comePhase==='dispatch') comeScene('soon'); return;} if(to==='@nopick'){ $('#boardPop').classList.add('on'); return;} if(to==='@vfail'){ showFail(); return;} if(to==='@tcall'){ $('#tCallBtn').click(); return;} if(to==='@homecall'){ $('#vHomeCall').click(); return;}
-    if(to==='@cpAuto'){ cpAuto=!cpAuto; if(cpAuto) cpPick=null; cpRender(); return;} if(to==='@sayhome'){ sayHome(); return;} if(to==='@locoff'){ locOff(); return;} if(to==='@cpType'){ cpSet('type'); return;} if(/^@cpErr[123]$/.test(to)){ cpSet('e'+to.slice(-1)); return;} if(to==='@offline'){ offline(); return;} if(to==='@nofound'){ noFound(); return;} if(to==='@netband'){ netBand(); return;}
+    if(to==='@sayhome'){ sayHome(); return;} if(to==='@locoff'){ locOff(); return;} if(to==='@cpType'){ cpSet('type'); return;} if(/^@cpErr[123]$/.test(to)){ cpSet('e'+to.slice(-1)); return;} if(to==='@offline'){ offline(); return;} if(to==='@nofound'){ noFound(); return;} if(to==='@netband'){ netBand(); return;}
     if(to.startsWith('@tab:')){ goTab(to.slice(5)); return;} if(to==='@r6ok'){ $('#r6Ok').click(); return;} if(to==='@rcancel'){ $('#rCancel').click(); return;} if(to.startsWith('@pchg:')){ openChg(to.slice(6)); return;}
     if(to==='@type'){ typeNext(); return;} if(to==='@frecall'){ $('#homeRecall').click(); return;}
     if(to==='@pay'){ openPay(); return;} if(to==='@req'){ openReq(); return;}
@@ -1510,17 +1510,17 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   const PAYIC={'카드 결제':'assets/ic_pay_card.png','직접 결제':'assets/pay/ic_direct.png','가족계정 결제':'assets/pay/ic_family.png'};
   function refreshConfirm(){ const T=TRIP();
     document.querySelectorAll('.csheet').forEach(sh=>{ const scr=sh.closest('.scr'); const t=scr.id==='s-tconfirm'?(isTrip()?T:null):(scr.id==='s-vconfirm'?(flow==='voice'?T:null):null); if(!t) return;
-      const box=sh.querySelector('.paybox'), dir=!!t.direct, up=dir?32:0; // 보조 줄이 없으면 줄이 32 줄고, 시트는 아래에 붙은 채 내려감
-      box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=t.pay; const s=box.querySelector('.s'); s.textContent=t.paySub; s.style.display=dir?'none':'';
-      box.style.height=(115-up)+'px'; box.querySelector('.pic').style.top=(dir?18:34)+'px'; box.querySelector('.chg').style.top=(dir?19:35)+'px';
+      const box=sh.querySelector('.paybox'), dir=!!t.direct, card=t.pay==='카드 결제', up=(dir?32:0)-(card?48:0); // 보조 줄이 없으면 줄이 32 줄고, 카드 결제는 쿠폰·포인트 두 줄(48)이 늘고, 시트는 아래에 붙은 채 움직임
+      box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=t.pay; const s=box.querySelector('.s'); s.innerHTML=t.paySub+(card?'<br>쿠폰 2,000원 할인<br>포인트 1,200P 사용':''); s.style.display=dir?'none':'';
+      const bh=115-up; box.style.height=bh+'px'; box.querySelector('.pic').style.top=Math.round((bh-48)/2)+'px'; box.querySelector('.chg').style.top=Math.floor((bh-44)/2)+'px';
       sh.querySelector('.reqbox').style.top=(195-up)+'px'; sh.querySelector('.feenote').style.top=(290-up)+'px';
-      sh.style.top=(357+up)+'px'; sh.style.height=(423-up)+'px'; });
+      sh.style.top=(357+up)+'px'; sh.style.height=(423-up)+'px'; const hb=scr.querySelector('.helpbtn'); if(hb) hb.style.top=(293+up)+'px'; });
     const r=reqText(); document.querySelectorAll('.reqv').forEach(e=>e.textContent=r); }
 
   // 결제수단 관리: 고른 값마다 한 장, 줄을 누르면 그 값으로 바꾸고 호출 확인으로 돌아감
   const PAYV={ // [그림, 본문 높이, 들어오면 아래 끝까지 스크롤, 누르는 판 [위, 높이, 값]]
-    card:{'카드 결제':['card_card',788,1,[[20,88,'직접 결제'],[274,48,'카드 결제']]],'직접 결제':['card_direct',436,0,[[20,88,'직접 결제'],[264,88,'카드 결제']]]},
-    home:{'가족계정 결제':['fam_family',639,0,[[20,88,'직접 결제'],[124,66,'가족계정 결제'],[455,88,'카드 결제']]],'직접 결제':['fam_direct',392,0,[[20,88,'직접 결제'],[124,88,'가족계정 결제'],[228,88,'카드 결제']]],'카드 결제':['fam_card',752,1,[[20,88,'직접 결제'],[124,88,'가족계정 결제'],[228,58,'카드 결제']]]}};
+    card:{'카드 결제':['card_card',750,1,[[20,88,'직접 결제'],[274,48,'카드 결제']]],'직접 결제':['card_direct',436,0,[[20,88,'직접 결제'],[264,88,'카드 결제']]]},
+    home:{'가족계정 결제':['fam_family',639,0,[[20,88,'직접 결제'],[124,66,'가족계정 결제'],[455,88,'카드 결제']]],'직접 결제':['fam_direct',392,0,[[20,88,'직접 결제'],[124,88,'가족계정 결제'],[228,88,'카드 결제']]],'카드 결제':['fam_card',714,1,[[20,88,'직접 결제'],[124,88,'가족계정 결제'],[228,58,'카드 결제']]]}};
   let payPrevSb=null;
   function openPay(){ const k=payKey(), v=PAY[k], [img,h,bottom,hots]=PAYV[k][v], pin=$('#payIn');
     $('#payImg').src='assets/pay/'+img+'.png'; $('#payImg').height=h; pin.style.height=h+'px';
@@ -1685,16 +1685,14 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const [code,msg]=CPE[st]; inp.textContent=code; reg.classList.add('on'); reg.removeAttribute('aria-disabled'); kb.classList.add('on');
     if(st==='type'){ inp.classList.add('on'); hint.hidden=true; ev.classList.add('up'); }
     else { inp.classList.add('err'); hint.classList.add('err'); hint.textContent=msg; } }
-  let cpGot=false, cpSortI=0, cpAuto=true, cpPick=null; const CPS=['최근 발급순','할인 큰 순','마감 임박순'];
+  let cpGot=false, cpSortI=0; const CPS=['최근 발급순','할인 큰 순','마감 임박순'];
   const CPL=()=>[{k:'reg',a:3000,d:'쿠폰 번호로 받은 쿠폰',e:'2026년 12월 31일까지',x:20261231,i:4,on:cpAdded,got:true},{k:'dec',a:1500,d:'12월 첫 호출 쿠폰',e:'2026년 12월 31일까지',x:20261231,i:3,on:true,got:cpGot},{k:'all',a:1000,d:'모든 택시 호출에 쓸 수 있어요.',e:'2027년 11월 30일까지',x:20271130,i:2,on:true,got:true},{k:'fam',a:2000,d:'가족계정 첫 연결 축하 쿠폰',e:'2027년 10월 31일까지',x:20271031,i:1,on:true,got:true}].filter(c=>c.on);
   const cpTotal=()=>CPL().filter(c=>c.got).length;
   const CKSVG='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#305cde"/><path d="M6.5 12l4 4 7-8" fill="none" stroke="#fafaf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const DLSVG='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14" fill="none" stroke="#305cde" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function cpRender(){ $('#cpCnt').textContent=cpTotal()+'장'; $('#cpSortT').textContent=CPS[cpSortI]; $('#cpTip').classList.remove('on');
     const L=CPL().sort(cpSortI===0?(a,b)=>b.i-a.i:cpSortI===1?(a,b)=>b.a-a.a||b.i-a.i:(a,b)=>a.x-b.x||b.i-a.i);
-    $('#cpList').innerHTML=L.map((c,n)=>`<div class="tk${!cpAuto&&c.got?' pk':''}${!cpAuto&&cpPick===c.k?' sel':''}" data-k="${c.k}"${!cpAuto&&c.got?` role="button" aria-pressed="${cpPick===c.k}"`:''} style="top:${158+116*n}px"><p class="a">${c.a.toLocaleString()}원 할인</p><p class="d">${c.d}</p><p class="e">${c.e}</p><i class="dv"></i>`+(c.got?(cpAuto?`<div class="st"><span>받음</span><b>자동적용</b></div>`:cpPick===c.k?`<div class="st on">${CKSVG}<span>선택됨</span></div>`:`<div class="st"><span>받음</span></div>`):`<button type="button" class="st" data-dl="${c.k}" aria-label="${c.a.toLocaleString()}원 할인 쿠폰 받기"><i>${DLSVG}</i>받기</button>`)+`<i class="nt t"></i><i class="nt b"></i></div>`).join('');
-    $('#cpList').querySelectorAll('.tk.pk').forEach(t=>t.onclick=()=>{ cpPick=cpPick===t.dataset.k?null:t.dataset.k; cpRender(); });
-    $('#cpTip').innerHTML=cpAuto?'할인율이 가장 높은 쿠폰 먼저<br>자동으로 사용해요.<br>결제하실 때 1장만 쓰실 수 있어요.':'쓰실 쿠폰을 눌러 골라 주세요.<br>결제하실 때 1장만 쓰실 수 있어요.';
+    $('#cpList').innerHTML=L.map((c,n)=>`<div class="tk" data-k="${c.k}" style="top:${158+116*n}px"><p class="a">${c.a.toLocaleString()}원 할인</p><p class="d">${c.d}</p><p class="e">${c.e}</p><i class="dv"></i>`+(c.got?`<div class="st"><span>받음</span></div>`:`<button type="button" class="st" data-dl="${c.k}" aria-label="${c.a.toLocaleString()}원 할인 쿠폰 받기"><i>${DLSVG}</i>받기</button>`)+`<i class="nt t"></i><i class="nt b"></i></div>`).join('');
     $('#cpList').querySelectorAll('[data-dl]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); cpGot=true; cpRender(); if(typeof renderInfo==='function') renderInfo(); toastAt('쿠폰을 받았어요.',627); });
     const q=$('#cpQ'), tip=$('#cpTip'); const qx=q.offsetLeft+22; const tx=Math.max(-2, qx-24); tip.style.setProperty('--tx',tx+'px'); tip.style.setProperty('--ax',(qx-tx-8)+'px'); }
   $('#cpQ').onclick=e=>{ e.stopPropagation(); $('#cpTip').classList.toggle('on'); };
@@ -2005,7 +2003,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261204144714';
+  const BUILD='20261204172628';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
