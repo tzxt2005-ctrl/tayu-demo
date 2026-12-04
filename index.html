@@ -252,7 +252,7 @@ body.kmap #s-search .map > .wave{display:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* 흐름 고르기 */
-.flows{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:22px;background:var(--panel);border:1px solid var(--line);margin:14px 0 2px}
+.flows{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:22px;background:var(--panel);border:1px solid var(--line);margin:14px 0 14px}
 .flows button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;white-space:nowrap;font-size:14px;font-weight:700;color:var(--ink-2)}
 .flows button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 .flows button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -1744,7 +1744,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   const PLATE={sel:()=>['#cCard .top span:first-child','#cCard .big b'],text:'이 번호의 택시를 타 주세요.',pos:'above'};
   const DESTG={sel:()=>[$('#dVoice').style.display==='none'?'#dQuick':'#dVoice'],pos:'above',text:()=>{ const T=TRIP(); return (!T||T.direct)?'이 요금을 기사님께 직접 내 주세요.':T.pay==='가족계정 결제'?'요금은 가족 카드로<br>결제됐어요.':'요금은 등록하신 결제수단으로<br>결제됐어요.'; }};
   const GUIDE={
-    call:{sel:()=>['#s-call .pinimg','#s-call .drag .mk:not(.pinimg)'],text:'지금 계신 곳이에요.<br>다르면 지도를 움직여 맞춰 주세요.',pos:'below'},
+    call:{sel:()=>['#s-call .pinimg','#s-call .drag .mk:not(.pinimg)','#s-call img.kimg[src*="mk_start"]'],text:'지금 계신 곳이에요.<br>다르면 지도를 움직여 맞춰 주세요.',pos:'below'},
     confirm:{sel:()=>['#callBtn'],text:'누르시면 이 위치로<br>택시를 호출해 드려요.',pos:'above'},
     arrived:PLATE, varrived:PLATE, sarrived:PLATE, farrived:PLATE,
     ride0:{sel:null,text:'가실 곳을 기사님께 말씀해 주세요.',pos:'center'},
@@ -1759,7 +1759,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const spot=$('#gSpot'), coach=$('#gCoach'); $('#gT').innerHTML=typeof g.text==='function'?g.text():g.text;
     $('#guide').classList.add('on'); const ch=coach.offsetHeight;
     if(!g.sel){ spot.className='spot none'; spot.style.cssText='box-shadow:0 0 0 2000px #00000099'; coach.style.top=((780-ch)/2)+'px'; return; }
-    const els=g.sel().map(s=>document.querySelector(s)).filter(Boolean); if(!els.length){ closeGuide(); return; }
+    const els=g.sel().map(s=>document.querySelector(s)).filter(e=>e&&e.getClientRects().length&&e.getBoundingClientRect().width>0); if(!els.length){ closeGuide(); return; }
     const R=els.map(prect).reduce((a,b)=>({l:Math.min(a.l,b.l),t:Math.min(a.t,b.t),r:Math.max(a.r,b.r),b:Math.max(a.b,b.b)}));
     const rad=g.round?'50%':((g.r!=null?g.r:parseFloat(getComputedStyle(els[0]).borderTopLeftRadius)||0)+4)+'px';
     spot.className='spot'; spot.style.cssText=`left:${R.l-4}px;top:${R.t-4}px;width:${R.r-R.l+8}px;height:${R.b-R.t+8}px;border-radius:${rad}`;
@@ -2027,7 +2027,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261205001529';
+  const BUILD='20261205004223';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
