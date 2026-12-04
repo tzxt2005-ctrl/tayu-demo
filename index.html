@@ -145,7 +145,8 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 .rows .rw+.rw{border-top:1px solid #e5e5e5;margin:0 12px;padding-left:0;padding-right:0}
 .rows .rw{display:flex;align-items:center;gap:12px;padding:7px 12px;min-height:62px}
 .rows .rw img{width:32px;height:32px}
-.rows .k{font:700 16px/20px var(--font-body);color:var(--label-neutral)} .rows .v{font:500 18px/27px var(--font-body);color:var(--label-strong);display:flex;align-items:center;gap:4px}
+/* 2026-12-04 사용자 결정(정보 위계 C2): 이름은 16 보통 회색, 값은 18 굵게, 빈 값 '없음'은 흐린 회색 보통 */
+.rows .k{font:400 16px/20px var(--font-body);color:var(--label-neutral)} .rows .n{font:400 16px/19px var(--font-body);color:var(--label-neutral);margin-top:3px} #s-confirm .infobox{margin-top:16px} .rows .reqv.none{font-weight:400;color:var(--label-alt)} .rows .v{font:700 18px/27px var(--font-body);color:var(--label-strong);display:flex;align-items:center;gap:4px}
 .rows .chg{margin-left:auto;height:44px;padding:0 13px;border-radius:8px;background:#305cde1a;color:var(--primary);font:500 16px/44px var(--font-body)}
 .infobox{margin:17px 16px 0;height:48px;background:#305cde1a;border-radius:var(--r-control);padding:0 16px;display:flex;gap:8px;align-items:center;color:var(--navy);font:500 16px/24px var(--font-body)}
 .infobox img{width:24px;height:24px}
@@ -795,19 +796,21 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 호출 확인 -->
     <div class="scr" id="s-confirm" data-pos="right">
-      <div class="map" style="height:500px"><img class="bg" src="assets/map_confirm.png" alt="" style="left:-54px;top:-257px;width:468px;height:936px">
-        <div class="mk" style="left:180px;top:212px"><div class="pulse"></div><div class="halo"></div></div>
-        <img class="mk" src="assets/pin_start.png" alt="" style="left:128px;top:152px;width:103.5px;height:76px">
-        <div class="kmapbox" id="confK" style="height:424px"></div>
+      <div class="map" style="height:500px"><img class="bg" src="assets/map_confirm.png" alt="" style="left:-54px;top:-277px;width:468px;height:936px">
+        <div class="mk" style="left:180px;top:192px"><div class="pulse"></div><div class="halo"></div></div>
+        <img class="mk" src="assets/pin_start.png" alt="" style="left:128px;top:132px;width:103.5px;height:76px">
+        <div class="kmapbox" id="confK" style="height:384px"></div>
       </div>
       <button class="iconbtn floatbtn" data-go="call" aria-label="뒤로" style="left:16px;top:38px;z-index:6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
       <div class="helppill">도움말</div>
-      <div class="sheet" style="height:483px;padding-top:24px">
+      <div class="sheet" style="height:524px;padding-top:24px">
         <div style="padding:0 18px"><h2 class="h1">가까운 택시를 호출할게요</h2><p class="b1" style="margin-top:6px">목적지는 타신 뒤 기사님께 말씀해 주세요.</p></div>
         <div class="rows">
           <div class="rw"><img src="assets/ic_clock.png" alt=""><div><div class="k">예상 도착 시간</div><div class="v">3~5분 내 도착</div></div></div>
-          <div class="rw"><img src="assets/ic_card.png" alt=""><div><div class="k">결제 방식</div><div class="v">기사님께 직접 결제 <img src="assets/ic_q.png" alt="" style="width:24px;height:24px"></div></div></div>
-          <div class="rw"><img src="assets/ic_people.png" alt=""><div><div class="k">기사님께 부탁</div><div class="v reqv">없음</div></div><button type="button" class="chg reqchg">변경</button></div>
+          <div class="rw"><img src="assets/ic_card.png" alt=""><div><div class="k">결제 방식</div><div class="v">기사님께 직접 결제</div><div class="n">쿠폰·포인트는 쓸 수 없어요.</div></div></div>
+        </div>
+        <div class="rows">
+          <div class="rw"><img src="assets/ic_people.png" alt=""><div><div class="k">기사님께 부탁</div><div class="v reqv none">없음</div></div><button type="button" class="chg reqchg">변경</button></div>
         </div>
         <div class="infobox"><img src="assets/ic_info.png" alt="">배차 후 2분 안에는 취소할 수 있어요.</div>
         <button class="cta primary" id="callBtn">호출하기</button>
@@ -1536,7 +1539,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       const bh=115-up; box.style.height=bh+'px'; box.querySelector('.pic').style.top=Math.round((bh-48)/2)+'px'; box.querySelector('.chg').style.top=Math.floor((bh-44)/2)+'px';
       sh.querySelector('.reqbox').style.top=(195-up)+'px'; sh.querySelector('.feenote').style.top=(290-up)+'px';
       sh.style.top=(357+up)+'px'; sh.style.height=(423-up)+'px'; const hb=scr.querySelector('.helpbtn'); if(hb) hb.style.top=(293+up)+'px'; });
-    const r=reqText(); document.querySelectorAll('.reqv').forEach(e=>e.textContent=r); }
+    const r=reqText(); document.querySelectorAll('.reqv').forEach(e=>{ e.textContent=r; e.classList.toggle('none',r==='없음'); }); }
 
   // 결제수단 관리: 고른 값마다 한 장, 줄을 누르면 그 값으로 바꾸고 호출 확인으로 돌아감
   const PAYV={ // [그림, 본문 높이, 들어오면 아래 끝까지 스크롤, 누르는 판 [위, 높이, 값]]
@@ -2024,7 +2027,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261204190936';
+  const BUILD='20261204192337';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
