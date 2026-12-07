@@ -139,7 +139,13 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 .sheet{position:absolute;left:0;bottom:0;width:360px;background:var(--bg-normal);border-radius:var(--r-sheet) var(--r-sheet) 0 0;box-shadow:0 -4px 16px #0000001a;z-index:8}
 .loc{margin:16px 16px 0;border-radius:var(--r-control);background:var(--bg-alt);border:1px solid var(--line-neutral);padding:10px 16px;display:flex;gap:10px;align-items:center}
 .loc img{width:24px;height:24px}
-.loc .k{font:700 16px/24px var(--font-body)} .loc .v{font:500 16px/24px var(--font-body);color:var(--label-strong)}
+.loc .k{font:400 16px/24px var(--font-body);color:var(--label-neutral)} .loc .v{font:700 20px/28px var(--font-body);color:var(--label-strong)}
+/* 2026-12-08 UT 피드백(바텀시트가 밋밋함) — 핵심 정보 칸은 Light/Select 10 바탕, 값 굵게. 고르거나 바꾸는 줄(기사님께 부탁)은 회색 그대로 */
+#s-call .loc{background:#305cde1a;border-color:transparent}
+/* 호출 확인 지도: 목적지 핀 끝까지 보이게 지도를 6 올림(출발 표시는 위 경로 알약에서 2 떨어짐) */
+#s-vconfirm .map>:not(.kmapbox),#s-tconfirm #tMap,#s-tconfirm #tBub{margin-top:-6px}
+.rows.key{background:#305cde1a;border-color:transparent} .rows.key .rw+.rw{border-top-color:#305cde26} .rows.key .v{font-size:20px;line-height:28px}
+.info{background:#305cde1a!important} .info .r{font-weight:700!important}
 .helppill{position:absolute;right:16px;top:38px;height:48px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line-normal);box-shadow:0 2px 8px #00000024;font:500 16px/48px var(--font-body);color:var(--primary);z-index:6}
 .rows{margin:16px 16px 0;background:var(--bg-alt);border:1px solid #eaeaea;border-radius:var(--r-control);padding:2px 0}
 .rows .rw+.rw{border-top:1px solid #e5e5e5;margin:0 12px;padding-left:0;padding-right:0}
@@ -186,7 +192,7 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 .badge{display:flex;width:fit-content;align-items:center;gap:4px;height:28px;padding:0 8px;border-radius:6px;background:#1b7c501a;color:var(--positive);font:700 16px/1 var(--font-body);margin-bottom:8px}
 .badge.off{visibility:hidden}
 .badge img{width:16px;height:16px}
-.ridecard{border:1px solid var(--line-normal);border-radius:var(--r-control);padding:10px 16px;display:grid;gap:0;background:var(--bg-alt)}
+.ridecard{border:1px solid transparent;border-radius:var(--r-control);padding:10px 16px;display:grid;gap:0;background:#305cde1a}
 .ridecard.hl{border-color:var(--primary)}
 .ridecard .top{display:flex;justify-content:space-between;align-items:baseline;font:500 16px/19px var(--font-body);color:var(--label-neutral)}
 .ridecard .big{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px}
@@ -839,7 +845,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div class="helppill">도움말</div>
       <div class="sheet" style="height:524px;padding-top:24px">
         <div style="padding:0 18px"><h2 class="h1">가까운 택시를 호출할게요</h2><p class="b1" style="margin-top:6px">목적지는 타신 뒤 기사님께 말씀해 주세요.</p></div>
-        <div class="rows">
+        <div class="rows key">
           <div class="rw"><img src="assets/ic_clock.png" alt=""><div><div class="k">예상 도착 시간</div><div class="v">3~5분 내 도착</div></div></div>
           <div class="rw"><img src="assets/ic_card.png" alt=""><div><div class="k">결제 방식</div><div class="v">기사님께 직접 결제</div><div class="n">쿠폰·포인트는 쓸 수 없어요.</div></div></div>
         </div>
@@ -983,11 +989,11 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       </div>
       <div class="route"><button class="iconbtn" data-go="vcands" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span class="from">수정구 수정로 137</span><span class="ar">→</span><span class="to">모란시장</span></div>
       <div class="helpbtn">도움말</div>
-      <div class="sheet csheet" style="top:357px;height:423px;bottom:auto">
+      <div class="sheet csheet" style="top:375px;height:405px;bottom:auto">
         <h2 class="h1" style="position:absolute;left:18px;top:24px">아래 내용으로 호출할게요.</h2>
-        <div class="vbox paybox" style="top:70px;height:115px"><img class="pic" src="assets/ic_pay_card.png" alt="" style="left:16px;top:34px;width:48px;height:48px"><span class="k" style="top:16px">결제수단</span><span class="v" style="top:43px">카드 결제</span><span class="s" style="top:75px">농협카드 6324</span><button type="button" class="chg paychg" style="top:35px">변경</button></div>
-        <div class="vbox reqbox" style="top:195px;height:83px"><img src="assets/ic_req_people.png" alt="" style="left:25px;top:27px"><span class="k" style="top:16px">기사님께 부탁</span><span class="v reqv none" style="top:43px">없음</span><button type="button" class="chg reqchg" style="top:19px">변경</button></div>
-        <p class="feenote farerow" style="position:absolute;left:16px;top:290px;width:328px;margin:0"><span class="k">예상 요금</span><b class="fv">5,000~8,000원</b></p>
+        <div class="vbox paybox" style="top:70px;height:107px"><img class="pic" src="assets/ic_pay_card.png" alt="" style="left:16px;top:30px;width:48px;height:48px"><span class="k" style="top:12px">결제수단</span><span class="v" style="top:39px">카드 결제</span><span class="s" style="top:71px">농협카드 6324</span><button type="button" class="chg paychg" style="top:35px">변경</button></div>
+        <div class="vbox reqbox" style="top:187px;height:75px"><img src="assets/ic_req_people.png" alt="" style="left:25px;top:23px"><span class="k" style="top:12px">기사님께 부탁</span><span class="v reqv none" style="top:39px">없음</span><button type="button" class="chg reqchg" style="top:15px">변경</button></div>
+        <p class="feenote farerow" style="position:absolute;left:16px;top:274px;width:328px;margin:0"><span class="k">예상 요금</span><b class="fv">5,000~8,000원</b></p>
         <button class="cta primary" id="vCallBtn">호출하기</button>
       </div>
     </div>
@@ -997,11 +1003,11 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div class="map" style="height:625px"><img class="bg" id="tMap" src="assets/trip/home_confirm.png" alt="" style="height:780px"><div class="mbub" id="tBub" style="left:124px;top:183px">약 7분</div><div class="kmapbox" id="tconfK" style="height:625px"></div></div>
       <div class="route"><button class="iconbtn" id="tBack" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span class="from" id="tFrom">중원구 둔촌대로 68</span><span class="ar">→</span><span class="to" id="tTo">집</span></div>
       <div class="helpbtn">도움말</div>
-      <div class="sheet csheet" style="top:357px;height:423px;bottom:auto">
+      <div class="sheet csheet" style="top:375px;height:405px;bottom:auto">
         <h2 class="h1" style="position:absolute;left:18px;top:24px">아래 내용으로 호출할게요.</h2>
-        <div class="vbox paybox" style="top:70px;height:115px"><img class="pic" src="assets/ic_pay_card.png" alt="" style="left:16px;top:34px;width:48px;height:48px"><span class="k" style="top:16px">결제수단</span><span class="v" id="tPay" style="top:43px">가족계정 결제</span><span class="s" id="tPaySub" style="top:75px">큰 아들 · 농협카드 2374</span><button type="button" class="chg paychg" style="top:35px">변경</button></div>
-        <div class="vbox reqbox" style="top:195px;height:83px"><img src="assets/ic_req_people.png" alt="" style="left:25px;top:27px"><span class="k" style="top:16px">기사님께 부탁</span><span class="v reqv none" style="top:43px">없음</span><button type="button" class="chg reqchg" style="top:19px">변경</button></div>
-        <p class="feenote farerow" style="position:absolute;left:16px;top:290px;width:328px;margin:0"><span class="k">예상 요금</span><b class="fv">5,000~8,000원</b></p>
+        <div class="vbox paybox" style="top:70px;height:107px"><img class="pic" src="assets/ic_pay_card.png" alt="" style="left:16px;top:30px;width:48px;height:48px"><span class="k" style="top:12px">결제수단</span><span class="v" id="tPay" style="top:39px">가족계정 결제</span><span class="s" id="tPaySub" style="top:71px">큰 아들 · 농협카드 2374</span><button type="button" class="chg paychg" style="top:35px">변경</button></div>
+        <div class="vbox reqbox" style="top:187px;height:75px"><img src="assets/ic_req_people.png" alt="" style="left:25px;top:23px"><span class="k" style="top:12px">기사님께 부탁</span><span class="v reqv none" style="top:39px">없음</span><button type="button" class="chg reqchg" style="top:15px">변경</button></div>
+        <p class="feenote farerow" style="position:absolute;left:16px;top:274px;width:328px;margin:0"><span class="k">예상 요금</span><b class="fv">5,000~8,000원</b></p>
         <button class="cta primary" id="tCallBtn">호출하기</button>
       </div>
     </div>
@@ -1580,9 +1586,9 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     document.querySelectorAll('.csheet').forEach(sh=>{ const scr=sh.closest('.scr'); const t=scr.id==='s-tconfirm'?(isTrip()?T:null):(scr.id==='s-vconfirm'?(flow==='voice'?T:null):null); if(!t) return;
       const box=sh.querySelector('.paybox'), dir=!!t.direct, card=t.pay==='카드 결제', up=(dir?32:0)-(card?48:0); // 보조 줄이 없으면 줄이 32 줄고, 카드 결제는 쿠폰·포인트 두 줄(48)이 늘고, 시트는 아래에 붙은 채 움직임
       box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=t.pay; const s=box.querySelector('.s'); s.innerHTML=t.paySub+(card?'<br>쿠폰 '+cpkAmt()+' 할인<br>포인트 1,200P 사용':''); s.style.display=dir?'none':'';
-      const bh=115-up; box.style.height=bh+'px'; box.querySelector('.pic').style.top=Math.round((bh-48)/2)+'px'; box.querySelector('.chg').style.top=Math.floor((bh-44)/2)+'px';
-      sh.querySelector('.reqbox').style.top=(195-up)+'px'; sh.querySelector('.feenote').style.top=(290-up)+'px';
-      sh.style.top=(357+up-13)+'px'; sh.style.height=(423-up+13)+'px'; const hb=scr.querySelector('.helpbtn'); if(hb) hb.style.top=(293+up-13)+'px'; });
+      const bh=107-up; /* 2026-12-08 칸 위아래 여백 12(원본 Sheet/호출 압축) */ box.style.height=bh+'px'; box.querySelector('.pic').style.top=Math.round((bh-48)/2)+'px'; box.querySelector('.chg').style.top=Math.floor((bh-44)/2)+'px';
+      sh.querySelector('.reqbox').style.top=(187-up)+'px'; sh.querySelector('.feenote').style.top=(274-up)+'px';
+      sh.style.top=(357+up+18)+'px'; sh.style.height=(423-up-18)+'px'; const hb=scr.querySelector('.helpbtn'); if(hb) hb.style.top=(293+up+18)+'px'; /* 예상 요금 ↔ 호출하기 16 */ });
     const r=reqText(); document.querySelectorAll('.reqv').forEach(e=>{ e.textContent=r; e.classList.toggle('none',r==='없음'); }); }
 
   // 결제수단 관리: 고른 값마다 한 장, 줄을 누르면 그 값으로 바꾸고 호출 확인으로 돌아감
@@ -2086,7 +2092,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261207203127';
+  const BUILD='20261208020923';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
