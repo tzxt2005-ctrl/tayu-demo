@@ -379,6 +379,9 @@ body.kmap #s-search .map > .wave{display:none}
 .reqs .sw i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fafaf8;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 .reqs .sw[aria-checked="true"] i{background:var(--primary)}
 .reqs .sw[aria-checked="true"] i::after{transform:translateX(20px)}
+.sx{left:308px;top:27px;z-index:2}
+.sx:active{background:#1f1f1f14}
+.sx:focus-visible{outline:3px solid #9db5ff}
 .reqs .note{position:absolute;left:18px;top:357px;margin:0;font:400 16px/19px var(--font-body);color:#4a4a4a;letter-spacing:-.01em}
 .reqs .hb{position:absolute;left:0;bottom:0;width:360px;height:20px;display:grid;place-items:center}
 .reqs .hb i{width:108px;height:4px;border-radius:4px;background:#1f1f1f}
@@ -908,8 +911,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div class="notice" id="rNotice" style="top:122px;display:none"><img src="assets/ic_mega.png" alt=""><span>기사님이 모란시장을 입력했어요.<br>다르면 기사님께 말씀해 주세요.</span></div>
       <div class="panel" id="ridePanel" style="top:430px;padding-top:10px;height:350px">
         <div class="ridecard"><div class="top"><span id="rK">탄 시각</span><span id="rK2">예상 요금</span></div><div class="big"><b id="rV">오전 9:30</b><span class="fare" id="rV2">5,000~8,000원</span></div><div class="foot" id="rFoot">내리실 때 기사님께 직접 결제해 주세요.</div></div>
-        <img class="ad" src="assets/ad.png" alt="광고 — 건강검진 예약하면 10% 할인 쿠폰 증정">
         <button type="button" class="share" id="shareBtn"><img src="assets/ic_pin.png" alt="">가족에게 내 위치 보내기</button>
+        <img class="ad" src="assets/ad.png" alt="광고 — 건강검진 예약하면 10% 할인 쿠폰 증정">
       </div>
     </div>
 
@@ -1036,6 +1039,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <!-- 기사님께 부탁 (바텀시트) -->
     <div class="reqs" id="reqs" role="dialog" aria-modal="true" aria-labelledby="reqT"><div class="dim" id="reqDim"></div><div class="bs">
       <h2 class="t" id="reqT">기사님께 부탁하기</h2>
+      <button class="iconbtn sx" type="button" id="reqX" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
       <div id="reqRows"></div>
       <p class="note">기사님 상황에 따라 어려울 수 있어요.</p>
       <button class="cta primary" type="button" id="reqOk">확인</button>
@@ -1623,7 +1627,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     b.onclick=()=>{ reqOn[i]=reqOn[i]?0:1; b.setAttribute('aria-checked',reqOn[i]?'true':'false'); }; $('#reqRows').appendChild(b); });
   function openReq(){ $('#reqs').classList.add('on'); }
   function closeReq(){ if(!$('#reqs').classList.contains('on')) return; $('#reqs').classList.remove('on'); refreshConfirm(); }
-  $('#reqDim').onclick=closeReq; $('#reqOk').onclick=closeReq;
+  $('#reqDim').onclick=closeReq; $('#reqOk').onclick=closeReq; $('#reqX').onclick=closeReq;
   document.querySelectorAll('.reqchg').forEach(b=>b.onclick=openReq);
   function closeOverlays(){ closeCpk(true); closeNew(); $('#reqs').classList.remove('on'); closePay(true); $('#phone').classList.remove('kbopen'); $('#guide').classList.remove('on'); $('#aPop').classList.remove('on'); $('#dlg').classList.remove('on'); $('#acceptBan').classList.remove('on'); }
 
@@ -1777,7 +1781,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   $('#cpQ').onclick=e=>{ e.stopPropagation(); $('#cpTip').classList.toggle('on'); };
   $('#s-icoupon').addEventListener('click',e=>{ if(!e.target.closest('#cpQ')) $('#cpTip').classList.remove('on'); });
   $('#cpSort').onclick=()=>{ let pick=cpSortI; const rows=()=>CPS.map((t,i)=>`<button type="button" class="srow" role="radio" aria-checked="${i===pick}" data-i="${i}"><img src="assets/tabs/radio_${i===pick?'on':'off'}.png" alt="">${t}</button>`).join('');
-    gsheet({t:'보는 순서 고르기',html:'<div class="srows" id="cpSR">'+rows()+'</div>',acts:[['확인','p',()=>{ cpSortI=pick; cpRender(); }]],dim:true,hold:false,gap:24});
+    gsheet({t:'보는 순서 고르기',html:'<div class="srows" id="cpSR">'+rows()+'</div>',acts:[['확인','p',()=>{ cpSortI=pick; cpRender(); }]],dim:true,close:true,hold:false,gap:24});
     const wire=()=>$('#cpSR').querySelectorAll('.srow').forEach(b=>b.onclick=()=>{ pick=+b.dataset.i; $('#cpSR').innerHTML=rows(); wire(); }); wire(); };
   $('#cpAdd').onclick=()=>go('icadd');
   $('#cIn').onclick=()=>{ if(!$('#cIn').classList.contains('on')&&!$('#cIn').classList.contains('err')) cpSet('type'); };
@@ -2082,7 +2086,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261207184745';
+  const BUILD='20261207192739';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2357,6 +2361,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function gsheet(o){ const g=$('#gs'), bs=$('#gsBs'); bs.className='bs'+(o.center?' c':''); bs.innerHTML='';
     if(o.img){ const im=document.createElement('img'); im.className='gimg'; im.src=o.img; im.alt=''; bs.appendChild(im); }
     const t=document.createElement('h2'); t.className='gt'; t.id='gsT'; t.innerHTML=o.t; bs.appendChild(t);
+    if(o.close){ const x=document.createElement('button'); x.type='button'; x.className='iconbtn sx'; x.setAttribute('aria-label','닫기'); x.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>'; x.onclick=()=>{ g.classList.remove('on'); if(o.hold!==false) holdOff(); }; bs.appendChild(x); }
     if(o.d){ const p=document.createElement('p'); p.className='gd'; p.innerHTML=o.d; bs.appendChild(p); }
     if(o.b){ const p=document.createElement('p'); p.className='gb'; p.innerHTML=o.b; bs.appendChild(p); }
     if(o.html){ const d=document.createElement('div'); d.innerHTML=o.html; bs.appendChild(d); }
