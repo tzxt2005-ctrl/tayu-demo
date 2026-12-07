@@ -1589,8 +1589,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   var cpkAuto=true, cpkPick=0;
   function cpkAmt(){ return CPK?CPK[cpkAuto?0:cpkPick].a.toLocaleString()+'원':'2,000원'; }
   function cpkRender(){ $('#cpkAuto').setAttribute('aria-checked',cpkAuto?'true':'false'); const y0=233;
-    $('#cpkList').innerHTML=CPK.map((c,i)=>{ const on=(cpkAuto?0:cpkPick)===i; return `<button type="button" class="tk${on?' sel':''}" data-i="${i}" role="radio" aria-checked="${on}" style="top:${y0+116*i}px"><p class="a">${c.a.toLocaleString()}원 할인</p><p class="d">${c.d}</p><p class="e">${c.e}</p><i class="dv"></i><i class="nt t"></i><i class="nt b"></i><i class="ck"></i><span class="lb">${cpkAuto?'자동 적용':'선택됨'}</span></button>`; }).join('');
-    $('#cpkList').querySelectorAll('.tk').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(cpkAuto&&i===0) return; const was=cpkAuto; cpkAuto=false; cpkPick=i; cpkRender(); if(was) toastAt('쿠폰 자동 사용을 껐어요.',627); }); }
+    $('#cpkList').innerHTML=CPK.map((c,i)=>{ const on=!cpkAuto&&cpkPick===i; return `<button type="button" class="tk${on?' sel':''}" data-i="${i}" role="radio" aria-checked="${on}" style="top:${y0+116*i}px"><p class="a">${c.a.toLocaleString()}원 할인</p><p class="d">${c.d}</p><p class="e">${c.e}</p><i class="dv"></i><i class="nt t"></i><i class="nt b"></i><i class="ck"></i><span class="lb">선택됨</span></button>`; }).join('');
+    $('#cpkList').querySelectorAll('.tk').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; const was=cpkAuto; cpkAuto=false; cpkPick=i; cpkRender(); if(was) toastAt('쿠폰 자동 사용을 껐어요.',627); }); }
   $('#cpkAuto').onclick=()=>{ cpkAuto=!cpkAuto; cpkPick=0; cpkRender(); };
   function openCpk(){ cpkRender(); $('#cpk').classList.add('on'); }
   function closeCpk(instant){ const c=$('#cpk'); if(!c.classList.contains('on')) return; if(instant){ c.style.transition='none'; } c.classList.remove('on'); if(instant){ void c.offsetWidth; c.style.transition=''; } payCoupon(); applyTrip(); }
@@ -2079,7 +2079,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261207171559';
+  const BUILD='20261207171934';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
