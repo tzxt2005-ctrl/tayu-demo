@@ -333,6 +333,37 @@ body.kmap #s-search .map > .wave{display:none}
 .payscr .hot{all:unset;position:absolute;left:16px;width:328px;border-radius:10px;cursor:pointer;transition:background .12s}
 .payscr .hot:active{background:#1f1f1f14}
 .payscr .hot:focus-visible{outline:3px solid #9db5ff}
+/* 쿠폰 고르기 (결제수단 관리 쿠폰 [변경]에서, 원본 4176:52270 · 4176:52377) */
+.cpk{position:absolute;inset:0;z-index:26;background:#f4f4f4;transform:translateX(100%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.cpk.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.cpk::before{content:"";position:absolute;left:0;top:0;width:360px;height:30px;background:var(--bg-normal)}
+.cpk::after{content:"";position:absolute;left:0;bottom:0;width:360px;height:20px;background:var(--bg-normal)}
+.cpk .auto{all:unset;position:absolute;left:16px;top:110px;width:328px;height:72px;border-radius:12px;background:var(--bg-normal);cursor:pointer;box-shadow:0 2px 8px #1f1f1f0f,0 0 2px #1f1f1f0a}
+.cpk .auto:active{filter:brightness(.96)}
+.cpk .auto:focus-visible{outline:3px solid #9db5ff}
+.cpk .auto .t{position:absolute;left:18px;top:15px;margin:0;font:700 18px/22px var(--font-body);letter-spacing:-.01em;color:var(--label-strong)}
+.cpk .auto .s{position:absolute;left:18px;top:39px;margin:0;font:400 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)}
+.cpk .auto i{position:absolute;left:268px;top:20px;width:52px;height:32px;border-radius:16px;background:#6b6b6b;transition:background .2s}
+.cpk .auto i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fafaf8;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.cpk .auto[aria-checked="true"] i{background:var(--primary)}
+.cpk .auto[aria-checked="true"] i::after{transform:translateX(20px)}
+.cpk .sub{position:absolute;left:16px;top:194px;margin:0;font:700 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)}
+.cpk .tk{all:unset;box-sizing:border-box;position:absolute;left:16px;width:328px;height:104px;border-radius:12px;background:var(--bg-normal);overflow:hidden;cursor:pointer;box-shadow:0 2px 8px #1f1f1f0f,0 0 2px #1f1f1f0a}
+.cpk .tk::before{content:"";position:absolute;left:0;top:0;width:8px;height:100%;background:var(--primary)}
+.cpk .tk:active{filter:brightness(.96)}
+.cpk .tk:focus-visible{outline:3px solid #9db5ff}
+.cpk .tk.sel{box-shadow:inset 0 0 0 2px var(--primary),0 2px 8px #1f1f1f0f,0 0 2px #1f1f1f0a}
+.cpk .tk .ck{position:absolute;left:258px;width:24px;height:24px;border-radius:50%;box-sizing:border-box;border:2px solid #949494;top:40px}
+.cpk .tk.sel .ck{border:0;background:var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%23fafaf8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat;top:28px}
+.cpk .tk .lb{position:absolute;left:244px;top:58px;width:84px;text-align:center;font:700 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--primary);display:none}
+.cpk .tk.sel .lb{display:block}
+.payscr .cpchg{all:unset;position:absolute;left:268px;width:54px;height:44px;border-radius:10px;cursor:pointer}
+.payscr .cpchg:active{background:#1f1f1f14}
+.payscr .cpchg:focus-visible{outline:3px solid #9db5ff}
+.payscr .cppatch{position:absolute;left:36px;width:220px;height:48px;background:#e0e4f1;pointer-events:none}
+.payscr .cppatch p{position:absolute;left:2px;margin:0;letter-spacing:-.01em}
+.payscr .cppatch .t{top:2px;font:700 18px/22px var(--font-body);color:var(--label-strong)}
+.payscr .cppatch .s{top:26px;font:400 16px/19px var(--font-body);color:var(--label-neutral)}
 /* 기사님께 부탁 시트 */
 .reqs{position:absolute;inset:0;z-index:50;display:none}
 .reqs.on{display:block}
@@ -993,6 +1024,14 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div class="pbody" id="payBody"><div class="pin" id="payIn"><img id="payImg" src="assets/pay/card_card.png" alt="" width="360"></div></div>
     </div>
 
+    <!-- 쿠폰 고르기 (결제수단 관리 → 쿠폰 [변경]) -->
+    <div class="cpk" id="cpk" role="dialog" aria-label="쿠폰 고르기">
+      <div class="vhdr" style="top:30px"><button class="iconbtn" type="button" id="cpkBack" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>쿠폰 고르기</span></div>
+      <button type="button" class="auto" id="cpkAuto" role="switch" aria-checked="true"><p class="t">쿠폰 자동 사용</p><p class="s">할인이 가장 큰 쿠폰을 써 드려요.</p><i aria-hidden="true"></i></button>
+      <p class="sub">쓰실 수 있는 쿠폰 2장</p>
+      <div id="cpkList"></div>
+    </div>
+
     <!-- 기사님께 부탁 (바텀시트) -->
     <div class="reqs" id="reqs" role="dialog" aria-modal="true" aria-labelledby="reqT"><div class="dim" id="reqDim"></div><div class="bs">
       <h2 class="t" id="reqT">기사님께 부탁하기</h2>
@@ -1535,7 +1574,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function refreshConfirm(){ const T=TRIP();
     document.querySelectorAll('.csheet').forEach(sh=>{ const scr=sh.closest('.scr'); const t=scr.id==='s-tconfirm'?(isTrip()?T:null):(scr.id==='s-vconfirm'?(flow==='voice'?T:null):null); if(!t) return;
       const box=sh.querySelector('.paybox'), dir=!!t.direct, card=t.pay==='카드 결제', up=(dir?32:0)-(card?48:0); // 보조 줄이 없으면 줄이 32 줄고, 카드 결제는 쿠폰·포인트 두 줄(48)이 늘고, 시트는 아래에 붙은 채 움직임
-      box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=t.pay; const s=box.querySelector('.s'); s.innerHTML=t.paySub+(card?'<br>쿠폰 2,000원 할인<br>포인트 1,200P 사용':''); s.style.display=dir?'none':'';
+      box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=t.pay; const s=box.querySelector('.s'); s.innerHTML=t.paySub+(card?'<br>쿠폰 '+cpkAmt()+' 할인<br>포인트 1,200P 사용':''); s.style.display=dir?'none':'';
       const bh=115-up; box.style.height=bh+'px'; box.querySelector('.pic').style.top=Math.round((bh-48)/2)+'px'; box.querySelector('.chg').style.top=Math.floor((bh-44)/2)+'px';
       sh.querySelector('.reqbox').style.top=(195-up)+'px'; sh.querySelector('.feenote').style.top=(290-up)+'px';
       sh.style.top=(357+up)+'px'; sh.style.height=(423-up)+'px'; const hb=scr.querySelector('.helpbtn'); if(hb) hb.style.top=(293+up)+'px'; });
@@ -1546,11 +1585,26 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     card:{'카드 결제':['card_card',750,1,[[20,88,'직접 결제'],[274,48,'카드 결제']]],'직접 결제':['card_direct',436,0,[[20,88,'직접 결제'],[264,88,'카드 결제']]]},
     home:{'가족계정 결제':['fam_family',639,0,[[20,88,'직접 결제'],[124,66,'가족계정 결제'],[455,88,'카드 결제']]],'직접 결제':['fam_direct',392,0,[[20,88,'직접 결제'],[124,88,'가족계정 결제'],[228,88,'카드 결제']]],'카드 결제':['fam_card',714,1,[[20,88,'직접 결제'],[124,88,'가족계정 결제'],[228,58,'카드 결제']]]}};
   let payPrevSb=null;
+  // 쿠폰 고르기: 자동 사용이면 할인 큰 쿠폰, 끄면 고른 쿠폰. 한 번에 1장, 토스트 없음, ←로 돌아감
+  var CPK=[{a:2000,d:'가족계정 첫 연결 축하 쿠폰',e:'2027년 10월 31일까지'},{a:1000,d:'모든 택시 호출에 쓸 수 있어요.',e:'2027년 11월 30일까지'}];
+  var CPKPOS={card_card:[592,590],fam_card:[556,554]}; // [변경] 위, 글 덮개 위
+  var cpkAuto=true, cpkPick=0;
+  function cpkAmt(){ return CPK?CPK[cpkAuto?0:cpkPick].a.toLocaleString()+'원':'2,000원'; }
+  function cpkRender(){ $('#cpkAuto').setAttribute('aria-checked',cpkAuto?'true':'false');
+    $('#cpkList').innerHTML=CPK.map((c,i)=>{ const on=(cpkAuto?0:cpkPick)===i; return `<button type="button" class="tk${on?' sel':''}" data-i="${i}" role="radio" aria-checked="${on}" style="top:${225+116*i}px"><p class="a">${c.a.toLocaleString()}원 할인</p><p class="d">${c.d}</p><p class="e">${c.e}</p><i class="dv"></i><i class="nt t"></i><i class="nt b"></i><i class="ck"></i><span class="lb">${cpkAuto?'자동 적용':'선택됨'}</span></button>`; }).join('');
+    $('#cpkList').querySelectorAll('.tk').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(cpkAuto&&i===0) return; cpkAuto=false; cpkPick=i; cpkRender(); }); }
+  $('#cpkAuto').onclick=()=>{ cpkAuto=!cpkAuto; cpkPick=0; cpkRender(); };
+  function openCpk(){ cpkRender(); $('#cpk').classList.add('on'); }
+  function closeCpk(instant){ const c=$('#cpk'); if(!c.classList.contains('on')) return; if(instant){ c.style.transition='none'; } c.classList.remove('on'); if(instant){ void c.offsetWidth; c.style.transition=''; } payCoupon(); applyTrip(); }
+  $('#cpkBack').onclick=()=>closeCpk();
+  function payCoupon(){ const pin=$('#payIn'); pin.querySelectorAll('.cppatch').forEach(e=>e.remove()); const img=$('#payImg').src.split('/').pop().replace('.png',''), q=CPKPOS[img]; if(!q) return;
+    if(cpkAuto) return; const d=document.createElement('div'); d.className='cppatch'; d.style.top=q[1]+'px'; d.innerHTML='<p class="t">쿠폰 사용</p><p class="s">'+cpkAmt()+' 할인</p>'; pin.appendChild(d); }
   function openPay(){ const k=payKey(), v=PAY[k], [img,h,bottom,hots]=PAYV[k][v], pin=$('#payIn');
     $('#payImg').src='assets/pay/'+img+'.png'; $('#payImg').height=h; pin.style.height=h+'px';
     pin.querySelectorAll('.hot').forEach(b=>b.remove());
     hots.forEach(([y,hh,val])=>{ const b=document.createElement('button'); b.type='button'; b.className='hot'; b.style.top=y+'px'; b.style.height=hh+'px'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',val===v?'true':'false'); b.setAttribute('aria-label',val);
       b.onclick=()=>{ PAY[k]=val; applyTrip(); closePay(); }; pin.appendChild(b); });
+    pin.querySelectorAll('.cpchg').forEach(b=>b.remove()); const cq=CPKPOS[img]; if(cq){ const b=document.createElement('button'); b.type='button'; b.className='cpchg'; b.style.top=cq[0]+'px'; b.setAttribute('aria-label','쿠폰 변경'); b.onclick=openCpk; pin.appendChild(b); } payCoupon();
     const ps=$('#payScr'), from=$('#s-'+SCR[cur]); from.style.transition=''; from.dataset.pos='left'; ps.classList.add('on');
     $('#payBody').scrollTop=bottom?h:0; // 원본: 카드 결제가 켜진 화면은 들어오면 더보기까지 자동 스크롤
     payPrevSb=$('#status').getAttribute('src'); $('#status').src='assets/sb_dark.png'; }
@@ -1570,7 +1624,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function closeReq(){ if(!$('#reqs').classList.contains('on')) return; $('#reqs').classList.remove('on'); refreshConfirm(); }
   $('#reqDim').onclick=closeReq; $('#reqOk').onclick=closeReq;
   document.querySelectorAll('.reqchg').forEach(b=>b.onclick=openReq);
-  function closeOverlays(){ closeNew(); $('#reqs').classList.remove('on'); closePay(true); $('#phone').classList.remove('kbopen'); $('#guide').classList.remove('on'); $('#aPop').classList.remove('on'); $('#dlg').classList.remove('on'); $('#acceptBan').classList.remove('on'); }
+  function closeOverlays(){ closeCpk(true); closeNew(); $('#reqs').classList.remove('on'); closePay(true); $('#phone').classList.remove('kbopen'); $('#guide').classList.remove('on'); $('#aPop').classList.remove('on'); $('#dlg').classList.remove('on'); $('#acceptBan').classList.remove('on'); }
 
   // ── 예약 · 내 장소 · 내 정보 ──
   const josa=(w,a,b)=>{ const c=w.charCodeAt(w.length-1)-0xAC00; const has=c>=0&&c<11172&&c%28!==0; return w+(has?a:b); };
@@ -2027,7 +2081,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261205004223';
+  const BUILD='20261207143301';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
