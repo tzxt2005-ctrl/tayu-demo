@@ -807,7 +807,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
         <div class="short"><div class="it press" role="button" tabindex="0" data-trip="home"><img src="assets/sc_home.png" alt="">집</div><div class="it press" role="button" tabindex="0" data-trip="hosp"><img src="assets/sc_hosp.png" alt="">병원</div><div class="it press" role="button" tabindex="0" data-trip="shop"><img src="assets/sc_shop.png" alt="">쇼핑</div></div>
         <h2 class="sec-t">최근 목적지</h2>
         <div class="recent">
-          <div class="row"><div><div class="n">모란시장</div><div class="a">중원구 둔촌대로 68</div></div><div class="mini press" id="homeRecall" role="button" tabindex="0">호출</div></div>
+          <div class="row"><div><div class="n">모란시장</div><div class="a">중원구 둔촌대로 68</div></div><div class="mini press" id="homeRecall" role="button" tabindex="0" aria-label="모란시장 호출">호출</div></div>
           <div class="row"><div><div class="n">분당서울대학교병원</div><div class="a">분당구 구미로173번길 82</div></div><div class="mini">호출</div></div>
         </div>
       </div>
@@ -859,7 +859,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
         <div class="rows">
           <div class="rw"><img src="assets/ic_people.png" alt=""><div><div class="k">기사님께 부탁</div><div class="v reqv none">없음</div></div><button type="button" class="chg reqchg">변경</button></div>
         </div>
-        <div class="infobox"><img src="assets/ic_info.png" alt="">배차 후 2분 안에는 취소할 수 있어요.</div>
+        <div class="infobox"><img src="assets/ic_info.png" alt="">배차 후 2분 안에는 무료로 취소돼요.</div>
         <button class="cta primary" id="callBtn">호출하기</button>
       </div>
     </div>
@@ -880,7 +880,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
           <div class="r"><b>목적지</b><span id="sTo">기사님께 직접 말씀해 주세요</span></div>
           <div class="r"><b>결제</b><span id="sPay">직접 결제</span></div>
         </div>
-        <p class="b2 center" style="margin:12px 0 0">지금 취소해도 불이익이 없어요.</p>
+        <p class="b2 center" style="margin:12px 0 0">지금 취소하셔도 수수료가 없어요.</p>
         <button class="cta outline callcancel" type="button">호출 취소</button>
       </div>
     </div>
@@ -896,7 +896,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       </div>
       <div class="busy" id="routeBusy"><div class="spin"></div><span>경로를 설정하고 있어요</span></div>
       <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님</div><div class="sub">흰색 쏘나타 <span class="sc">★</span> 4.9</div><img class="bt" src="assets/btn_help.png" alt="도움말" style="left:236px"><img class="bt" src="assets/btn_call.png" alt="전화" style="left:296px"></header>
-      <div class="notice" style="top:122px"><img src="assets/ic_mega.png" alt=""><span id="cNotice">목적지는 기사님께<br>직접 말씀해 주세요.</span><span class="fold">접기<img src="assets/ic_chev.png" alt=""></span></div>
+      <div class="notice" style="top:122px"><img src="assets/ic_mega.png" alt=""><span id="cNotice">목적지는 기사님께 <br>직접 말씀해 주세요.</span><span class="fold">접기<img src="assets/ic_chev.png" alt=""></span></div>
       <div class="panel" id="comePanel" style="top:453px;padding-top:13px">
                 <h2 class="h1" id="cT">배차 완료!</h2><p class="b1" id="cS" style="margin-top:6px">기사님이 출발지로 오고 계세요.</p>
         <div class="ridecard" id="cCard" style="margin-top:12px"></div>
@@ -920,8 +920,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
         <div class="kmapbox" id="rideK" style="height:434px"></div>
       </div>
       <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님<span class="rt"><span class="sc">★</span> 4.9</span></div><div class="sub">목적지로 가고 있어요</div><img class="bt" src="assets/btn_help.png" alt="도움말" style="left:240px"><img class="bt" src="assets/btn_sos.png" alt="SOS" style="left:296px"></header>
-      <div class="notice" id="netBand" style="display:none"><img src="assets/ic_mega.png" alt=""><span>인터넷이 잠시 끊겼어요.<br>운행은 그대로 이어져요.</span></div>
-      <div class="notice" id="rNotice" style="top:122px;display:none"><img src="assets/ic_mega.png" alt=""><span>기사님이 모란시장을 입력했어요.<br>다르면 기사님께 말씀해 주세요.</span></div>
+      <div class="notice" id="netBand" style="display:none"><img src="assets/ic_mega.png" alt=""><span>인터넷이 잠시 끊겼어요. <br>운행은 그대로 이어져요.</span></div>
+      <div class="notice" id="rNotice" style="top:122px;display:none"><img src="assets/ic_mega.png" alt=""><span>기사님이 모란시장을 입력했어요. <br>다르면 기사님께 말씀해 주세요.</span></div>
       <div class="panel" id="ridePanel" style="top:430px;padding-top:10px;height:350px">
         <div class="ridecard"><div class="top"><span id="rK">탄 시각</span><span id="rK2">예상 요금</span></div><div class="big"><b id="rV">오전 9:30</b><span class="fare" id="rV2">5,000~8,000원</span></div><div class="foot" id="rFoot">내리실 때 기사님께 직접 결제해 주세요.</div></div>
         <img class="ad" src="assets/ad.webp" alt="광고 — 건강검진 예약하면 10% 할인 쿠폰 증정">
@@ -1056,7 +1056,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <button class="iconbtn sx" type="button" id="reqX" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
       <div id="reqRows"></div>
       <p class="note">기사님 상황에 따라 어려울 수 있어요.</p>
-      <button class="cta primary" type="button" id="reqOk">확인</button>
+      <button class="cta primary" type="button" id="reqOk">부탁하기</button>
       <div class="hb"><i></i></div>
     </div></div>
 
@@ -1092,7 +1092,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div id="rNone">
         <img class="ab" src="assets/tabs/taxi3d.png" alt="" style="left:112px;top:163px;width:136px;height:90px">
         <p class="ab t20b" style="left:16px;top:277px;width:328px;text-align:center">예약한 택시가 없어요.</p>
-        <p class="ab t16r g4" style="left:16px;top:309px;width:328px;text-align:center;line-height:24px">병원 가는 날처럼 정해진 날에<br>미리 예약해 두세요.</p>
+        <p class="ab t16r g4" style="left:16px;top:309px;width:328px;text-align:center;line-height:24px">병원 가는 날처럼 정해진 날에 <br>미리 예약해 두세요.</p>
         <button type="button" class="pbtn" style="left:80px;top:381px;width:200px" data-go="r1">예약 추가하기</button>
       </div>
       <div id="rHave" hidden>
@@ -1175,7 +1175,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <div class="scr pg" id="s-rdet" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="rmain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>예약 내용</span></div>
       <div class="crd" style="top:110px;height:209px"><span class="bdg pend" style="left:16px;top:20px" hidden>배정 중</span><span class="bdg ok" style="left:16px;top:20px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1b7c50"/><path d="M4.8 8.2l2.1 2 4.3-4.4" fill="none" stroke="#fafaf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>예약됨</b></span><p class="ab t20m rDate" style="left:16px;top:52px">10월 28일 (수)</p><p class="ab rTime" style="left:16px;top:80px;font:700 32px/38px var(--font-body);letter-spacing:-.03em">오전 9:30</p><i class="ab" style="left:16px;top:122px;width:296px;height:1px;background:#eaeaea"></i><p class="ab t24 rTo" style="left:16px;top:139px">성남중앙병원</p><p class="ab t16r g4 rToA" style="left:16px;top:170px">중원구 산성대로 476</p></div><p class="ab t16r g4" style="left:18px;top:339px;width:56px">출발</p><p class="ab t18m rFrom" style="left:86px;top:339px">수정구 수정로 137</p><p class="ab t16r g4" style="left:18px;top:373px;width:56px">기사님</p><p class="ab t18m rDrv" style="left:86px;top:373px">김O호 · 흰색 쏘나타</p><p class="ab t16r g4" style="left:18px;top:407px;width:56px">결제</p><p class="ab t18m " style="left:86px;top:407px">농협카드 6324</p>
-      <p class="ab t16r g6 rNoteD" style="left:16px;top:449px;line-height:24px">출발 30분 전에 알려 드려요.<br>출발 1시간 전까지는 무료로 취소할 수 있어요.</p>
+      <p class="ab t16r g6 rNoteD" style="left:16px;top:449px;line-height:24px">출발 30분 전에 알려 드려요. <br>출발 1시간 전까지는 무료로 취소할 수 있어요.</p>
       <button type="button" class="cta outline" id="rCancel">예약 취소</button>
     </div>
 
@@ -1229,7 +1229,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>쿠폰함</span></div>
       <p class="ab t16b hul" style="right:16px;top:52.5px;font:700 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--primary)">쿠폰 추가하기</p><button type="button" class="cadd-btn" id="cpAdd" aria-label="쿠폰 추가하기"></button>
       <div class="cprow"><span class="cptot">받은 쿠폰 <b id="cpCnt">2장</b></span><button type="button" class="cpq" id="cpQ" aria-label="쿠폰 사용 안내"><img src="assets/ic_question.png" width="20" height="20" alt=""></button>
-        <div class="cptip" id="cpTip" role="tooltip">할인이 가장 큰 쿠폰을<br>자동으로 써 드려요.<br>결제수단 관리에서 바꾸실 수 있어요.<br>결제하실 때 1장만 쓰실 수 있어요.</div></div>
+        <div class="cptip" id="cpTip" role="tooltip">할인이 가장 큰 쿠폰을 <br>자동으로 써 드려요. <br>결제수단 관리에서 바꾸실 수 있어요. <br>결제하실 때 1장만 쓰실 수 있어요.</div></div>
       <button type="button" class="cpsort" id="cpSort"><svg width="14" height="12" style="position:relative;top:1px" viewBox="3 4 14 12" overflow="visible" aria-hidden="true"><path d="M6 4v12M3 7l3-3 3 3M14 4v12M11 13l3 3 3-3" fill="none" stroke="#6b6b6b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="cpSortT">최근 발급순</span></button>
       <div id="cpList"></div>
     </div>
@@ -1276,7 +1276,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <div class="scr pg" id="s-idrv" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>단골 기사님</span></div>
       <span class="ab t16b bl hul" style="right:16px;top:51px">편집</span>
-      <p class="ab t18r g4" style="left:16px;top:110px;line-height:27px">평가할 때 '이 기사님 또 만나기'를<br>고르신 기사님이에요.</p>
+      <p class="ab t18r g4" style="left:16px;top:110px;line-height:27px">평가할 때 '이 기사님 또 만나기'를 <br>고르신 기사님이에요.</p>
       <div id="idrList"></div>
       <div class="ab" style="left:16px;top:404px;width:328px;height:48px;border-radius:10px;background:#305cde1a"><img class="ab" src="assets/tabs/info24.png" alt="" style="left:16px;top:12px;width:24px;height:24px"><p class="ab t16m" style="left:48px;top:14.5px;color:#002f6c">예약하실 때 먼저 여쭤봐요.</p></div>
     </div>
@@ -1297,21 +1297,21 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
         <button type="button" class="rinq" id="repInq"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#1b7c50"/><path d="M10.2 7.6c.5-.4 1.2-.3 1.6.2l1.4 2c.3.5.3 1.1-.1 1.5l-.9.9c.6 1.4 1.7 2.6 3.1 3.3l.9-.9c.4-.4 1-.5 1.5-.1l2 1.4c.5.4.6 1.1.2 1.6l-.9 1.1c-.6.7-1.6 1-2.5.7-3.6-1.2-6.4-4-7.6-7.6-.3-.9 0-1.9.7-2.5z" fill="#fafaf8"/></svg>고객센터에 문의하기</button>
         <div class="check" id="repNo" role="checkbox" aria-checked="false" tabindex="0"><span class="box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>이 기사님 만나지 않기</div>
         <button type="button" class="rq2" id="repQ" aria-label="이 기사님 만나지 않기 설명"><img src="assets/ic_question.png" width="28" height="28" alt=""></button>
-        <div class="rtip" id="repTip" role="tooltip">체크하시면 앞으로 이 기사님은<br>연결해 드리지 않아요.</div>
+        <div class="rtip" id="repTip" role="tooltip">체크하시면 앞으로 이 기사님은 <br>연결해 드리지 않아요.</div>
         <button class="cta disabled" type="button" id="repGo" aria-disabled="true">신고하기</button>
       </div>
       <div id="repDone" hidden>
         <p class="rdT">신고를 받았어요.</p>
         <p class="rdS">이용에 불편을 드려 죄송합니다.</p>
         <div class="rdB"><p class="rdL"><b>신고내용</b><i></i><span id="repWhat"></span></p>
-        <div class="rdI" id="repInfo"><img src="assets/ic_info.png" alt=""><span>앞으로 이 기사님은<br>연결해 드리지 않을게요.</span></div></div>
+        <div class="rdI" id="repInfo"><img src="assets/ic_info.png" alt=""><span>앞으로 이 기사님은 <br>연결해 드리지 않을게요.</span></div></div>
         <button class="cta primary" type="button" id="repOk">확인</button>
       </div>
       <div class="gs rin" id="repIn" role="dialog" aria-modal="true" aria-labelledby="repInT"><div class="dim" id="repInDim"></div><div class="bs2">
         <h2 class="t" id="repInT">직접 입력하기</h2>
         <div class="ta" id="repTa"></div>
         <p class="rhint">고객센터에서 확인하고 문자로 알려 드려요.</p>
-        <button class="cta primary" type="button" id="repInOk" style="bottom:104px">완료</button>
+        <button class="cta primary" type="button" id="repInOk" style="bottom:104px">보내기</button>
         <button class="cta outline" type="button" id="repInNo">취소</button>
       </div><img class="kb" id="repKb" src="assets/find/keyboard.png" alt="키보드 — 누르면 입력돼요" width="360" height="292"></div>
     </div>
@@ -1365,16 +1365,16 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       steps:[{id:'fhome',t:'홈에서 검색창'},{id:'frecent',t:'최근 목적지'},{id:'ftype',t:'목적지 입력'},{id:'flist',t:'결과 목록'},{id:'fresult',t:'검색 결과'},{id:'fmap',t:'목적지 확인'},{id:'fconfirm',t:'호출 확인'},{id:'fsearch',t:'택시 찾기'},{id:'fcome',t:'배차 · 곧 도착 · 도착'},{id:'fride7',t:'목적지로 출발'},{id:'fsoon',t:'목적지 곧 도착'},{id:'fdest',t:'도착 · 결제'},{id:'frate',t:'기사님 평가'}]}
   };
   // 목적지가 정해진 호출의 내용 (원본: 음성호출 · 메인화면 = 모란시장, 집 호출 = 가족계정, 병원 호출 = 성남중앙병원)
-  const CARD={pay:'카드 결제',paySub:'농협카드 6324',notice:'요금은 도착하면<br>자동으로 결제돼요.',rideFoot:'요금은 도착하면 자동으로 결제돼요.',discount:'쿠폰·포인트 할인',destFoot:'등록한 결제수단으로 요금이 결제되었습니다.'};
+  const CARD={pay:'카드 결제',paySub:'농협카드 6324',notice:'요금은 도착하면 <br>자동으로 결제돼요.',rideFoot:'요금은 도착하면 자동으로 결제돼요.',discount:'쿠폰·포인트 할인',destFoot:'등록한 결제수단으로 요금이 결제되었습니다.'};
   const TRIPS={
     moran:{...CARD,from:'수정구 수정로 137',to:'모란시장',searchSub:'단골 기사님께 먼저 연결해 드려요.',destMap:'assets/anim/end_m.webp'},
     shop:{...CARD,name:'쇼핑',from:'수정구 수정로 137',to:'모란시장',searchSub:'잠시만 기다려 주세요.',destMap:'assets/anim/end_m.webp'},
     hosp:{...CARD,name:'병원',from:'수정구 수정로 137',to:'성남중앙병원',searchSub:'잠시만 기다려 주세요.',destMap:'assets/anim/end_p.webp'},
-    home:{name:'집',from:'중원구 둔촌대로 68',to:'집',pay:'가족계정 결제',paySub:'큰 아들 · 농협카드 2374',searchSub:'잠시만 기다려 주세요.',notice:'요금은 도착하면<br>가족 카드로 결제돼요.',rideFoot:'요금은 도착하면 가족 카드로 결제돼요.',discount:'가족 쿠폰·포인트 할인',destFoot:'가족 카드로 요금이 결제되었습니다.',destMap:'assets/anim/end_h.webp'}
+    home:{name:'집',from:'중원구 둔촌대로 68',to:'집',pay:'가족계정 결제',paySub:'큰 아들 · 농협카드 2374',searchSub:'잠시만 기다려 주세요.',notice:'요금은 도착하면 <br>가족 카드로 결제돼요.',rideFoot:'요금은 도착하면 가족 카드로 결제돼요.',discount:'가족 쿠폰·포인트 할인',destFoot:'가족 카드로 요금이 결제되었습니다.',destMap:'assets/anim/end_h.webp'}
   };
   let trip='home';
   // 호출 확인에서 고른 결제수단 (원본 변수 결제수단/값 · 결제수단 (집 호출)/값과 같게 두 갈래)
-  const DIRECT={pay:'직접 결제',paySub:'',direct:true,notice:'내리실 때 기사님께<br>직접 결제해 주세요.',rideFoot:'내리실 때 기사님께 직접 결제해 주세요.'};
+  const DIRECT={pay:'직접 결제',paySub:'',direct:true,notice:'내리실 때 기사님께 <br>직접 결제해 주세요.',rideFoot:'내리실 때 기사님께 직접 결제해 주세요.'};
   const FAMILY=(({pay,paySub,notice,rideFoot,discount,destFoot})=>({pay,paySub,notice,rideFoot,discount,destFoot}))(TRIPS.home);
   const PAY={card:'카드 결제',home:'가족계정 결제'};
   const payKey=()=>(flow==='short'&&trip==='home')?'home':'card';
@@ -1546,7 +1546,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function applyTrip(){ const T=TRIP(), D=!!T; $('#phone').classList.toggle('vtrip',D);
     $('#sTo').textContent=D?T.to:'기사님께 직접 말씀해 주세요'; $('#sPay').textContent=D&&!T.direct?T.paySub:'직접 결제'; if(D) $('#sFrom').textContent=T.from;
     $('#sSub').textContent=D?T.searchSub:'단골 기사님께 먼저 연결해 드려요.';
-    $('#cNotice').innerHTML=D?T.notice:'목적지는 기사님께<br>직접 말씀해 주세요.';
+    $('#cNotice').innerHTML=D?T.notice:'목적지는 기사님께 <br>직접 말씀해 주세요.';
     document.querySelectorAll('.ride-h .reg').forEach(e=>e.style.display=D?'none':''); // 원본 목적지 흐름에는 단골 표시 없음
     $('#rK2').style.display=$('#rV2').style.display=D?'':'none';
     $('#rFoot').textContent=D?T.rideFoot:'내리실 때 기사님께 직접 결제해 주세요.';
@@ -1593,7 +1593,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function refreshConfirm(){ const T=TRIP();
     document.querySelectorAll('.csheet').forEach(sh=>{ const scr=sh.closest('.scr'); const t=scr.id==='s-tconfirm'?(isTrip()?T:null):(scr.id==='s-vconfirm'?(flow==='voice'?T:null):null); if(!t) return;
       const box=sh.querySelector('.paybox'), dir=!!t.direct, card=t.pay==='카드 결제', up=(dir?32:0)-(card?48:0); // 보조 줄이 없으면 줄이 32 줄고, 카드 결제는 쿠폰·포인트 두 줄(48)이 늘고, 시트는 아래에 붙은 채 움직임
-      box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=t.pay; const s=box.querySelector('.s'); s.innerHTML=t.paySub+(card?'<br>쿠폰 '+cpkAmt()+' 할인<br>포인트 1,200P 사용':''); s.style.display=dir?'none':'';
+      box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=t.pay; const s=box.querySelector('.s'); s.innerHTML=t.paySub+(card?' <br>쿠폰 '+cpkAmt()+' 할인 <br>포인트 1,200P 사용':''); s.style.display=dir?'none':'';
       const bh=107-up; /* 2026-12-08 칸 위아래 여백 12(원본 Sheet/호출 압축) */ box.style.height=bh+'px'; box.querySelector('.pic').style.top=Math.round((bh-48)/2)+'px'; box.querySelector('.chg').style.top=Math.floor((bh-44)/2)+'px';
       sh.querySelector('.reqbox').style.top=(187-up)+'px'; sh.querySelector('.feenote').style.top=(274-up)+'px';
       sh.style.top=(357+up+18)+'px'; sh.style.height=(423-up-18)+'px'; const hb=scr.querySelector('.helpbtn'); if(hb) hb.style.top=(293+up+18)+'px'; /* 예상 요금 ↔ 호출하기 16 */ });
@@ -1655,6 +1655,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function toastAbove(text,sel){ const a=$('#aToast'), el=document.querySelector(sel); $('#aToastT').textContent=text; a.style.top='0px'; const h=a.offsetHeight, R=prect(el); a.style.top=Math.round(R.t-16-h)+'px'; a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); }
   function toastAt(text,top){ const a=$('#aToast'); $('#aToastT').textContent=text; a.style.top=top+'px'; a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); }
   let snackTm=null, undoFn=null;
+  // 스낵바 글이 [되돌리기]와 겹치지 않게 이름만 줄임(점검 2026-12-08): pre + 이름 + tail이 212px 안에 들게
+  function fitSnack(pre,nm,tail){ const c=fitSnack.c||(fitSnack.c=document.createElement('canvas').getContext('2d')); c.font='500 18px '+getComputedStyle(document.documentElement).getPropertyValue('--font-body'); let n=nm; while(n.length>1&&c.measureText(pre+n+(n===nm?'':'…')+tail).width>212) n=n.slice(0,-1); return pre+(n===nm?nm:n.trimEnd()+'…')+tail; }
   function snack(text,undo){ $('#snackT').textContent=text; undoFn=undo; const n=$('#snack'); n.classList.add('on'); clearTimeout(snackTm); snackTm=setTimeout(()=>n.classList.remove('on'),5000); }
   $('#snackU').onclick=()=>{ $('#snack').classList.remove('on'); clearTimeout(snackTm); if(undoFn) undoFn(); undoFn=null; };
   function dialog(o){ const d=$('#dlg'); d.className='dlg on '+o.kind; const b=$('#dlgBox'); b.style.top=o.top+'px'; b.style.height=o.h+'px';
@@ -1670,7 +1672,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function radioList(el,list,key){ el.innerHTML=''; list.forEach(([n,a],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='rrow'; b.style.top=(10+60*i)+'px'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',RS[key]===i);
     b.innerHTML='<img src="assets/tabs/radio_'+(RS[key]===i?'on':'off')+'.png" alt=""><b>'+n+'</b><small>'+a+'</small>'; b.onclick=()=>{ RS[key]=i; radioList(el,list,key); fillResv(); }; el.appendChild(b); }); }
   function chips(){ const d=$('#r3Date'); d.innerHTML=''; RD.forEach(([l,v],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip2'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',RS.date===i); b.style.cssText=`left:${16+112*i}px;top:211px;width:104px;height:67px`; b.innerHTML='<small>'+l+'</small><b>'+v+'</b>'; b.onclick=()=>{RS.date=i;chips();fillResv();}; d.appendChild(b); });
-    const t=$('#r3Time'); t.innerHTML=''; const MIN=RS.date===0?7:0; if(RS.time<MIN) RS.time=MIN; $('#r3Note').innerHTML=(RS.date===0?'오늘은 11:30부터 고르실 수 있어요.<br>':'')+'고르신 시간에 택시가 도착해요.';
+    const t=$('#r3Time'); t.innerHTML=''; const MIN=RS.date===0?7:0; if(RS.time<MIN) RS.time=MIN; $('#r3Note').innerHTML=(RS.date===0?'오늘은 11:30부터 고르실 수 있어요. <br>':'')+'고르신 시간에 택시가 도착해요.';
     RT.forEach((v,i)=>{ const b=document.createElement('button'); b.type='button'; const off=i<MIN; b.className='chip2 tm'+(off?' off':''); b.setAttribute('role','radio'); b.setAttribute('aria-checked',!off&&RS.time===i); if(off) b.setAttribute('aria-disabled','true'); b.style.cssText=`left:${16+112*(i%3)}px;top:${368+56*Math.floor(i/3)}px;width:104px;height:48px`; b.textContent=v; b.onclick=()=>{ if(off) return; RS.time=i;chips();fillResv();}; t.appendChild(b); }); }
   function drvList(){ const el=$('#r4List'); el.innerHTML=''; DRV.forEach(([n,a],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='rrow'+(RS.drv[i]?' chk':''); b.style.top=(10+60*i)+'px'; b.setAttribute('role','checkbox'); b.setAttribute('aria-checked',!!RS.drv[i]);
     b.innerHTML=(RS.drv[i]?'<img src="assets/tabs/check_on.png" alt="">':'<i class="cb"></i>')+'<b>'+n+'</b><small>'+a+'</small>'; b.onclick=()=>{ RS.drv[i]=RS.drv[i]?0:1; drvList(); fillResv(); }; el.appendChild(b); }); }
@@ -1679,11 +1681,11 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     document.querySelectorAll('.rTo').forEach(e=>e.textContent=R2[RS.to][0]); document.querySelectorAll('.rToA').forEach(e=>e.textContent=R2[RS.to][1]);
     document.querySelectorAll('.rFrom').forEach(e=>e.textContent=R1[RS.from][1]); const pend=RS.has==='pending';
     document.querySelectorAll('.bdg.pend').forEach(e=>e.hidden=!pend); const hc=$('#homeResv'); hc.hidden=!RS.has; hc.classList.toggle('ok',RS.has==='done'); document.querySelectorAll('.bdg.ok').forEach(e=>e.hidden=pend);
-    document.querySelectorAll('#s-rdet .rNoteD').forEach(e=>e.innerHTML=(pend?'기사님이 정해지면 알려 드려요.':'출발 30분 전에 알려 드려요.')+'<br>출발 1시간 전까지는 무료로 취소할 수 있어요.'); document.querySelectorAll('.rDrv').forEach(e=>e.textContent=pend&&e.closest('#s-rdet')?'단골 기사님께 요청 중':DRV[d][2]); document.querySelectorAll('.rDrvL').forEach(e=>e.textContent=pend?'단골 기사님께 요청 중':DRV[d][3]); }
+    document.querySelectorAll('#s-rdet .rNoteD').forEach(e=>e.innerHTML=(pend?'기사님이 정해지면 알려 드려요.':'출발 30분 전에 알려 드려요.')+' <br>출발 1시간 전까지는 무료로 취소할 수 있어요.'); document.querySelectorAll('.rDrv').forEach(e=>e.textContent=pend&&e.closest('#s-rdet')?'단골 기사님께 요청 중':DRV[d][2]); document.querySelectorAll('.rDrvL').forEach(e=>e.textContent=pend?'단골 기사님께 요청 중':DRV[d][3]); }
   function rmainState(){ $('#rNone').hidden=!!RS.has; $('#rHave').hidden=!RS.has; fillResv();
     SIDE.rmain.acts=RS.has==='pending'?[['rdet','예약 카드 누르기','배정 중 예약 내용',1],['@tab:home','홈으로','3초 뒤 수락 알림이 떠요']]:RS.has?[['rdet','예약 카드 누르기','예약 내용으로',1],['r1','예약 추가하기','']]:[['r1','예약 추가하기','4단계로 예약해요',1]]; }
   $('#r6Ok').onclick=()=>{ RS.has='done'; go('rmain',false,'f'); };
-  $('#rCancel').onclick=()=>dialog({kind:'r',top:243,h:294,t:'예약을 취소할까요?',d:'기사님께도 취소를 알려 드려요.',d2:'지금 취소하시면 수수료가 없습니다.',a:'예약 유지',b:'예약 취소',aTop:162,bTop:222,
+  $('#rCancel').onclick=()=>dialog({kind:'r',top:243,h:294,t:'예약을 취소할까요?',d:'기사님께도 취소를 알려 드려요.',d2:'지금 취소하셔도 수수료가 없어요.',a:'예약 유지하기',b:'예약 취소하기',aTop:162,bTop:222,
     onB:()=>{ RS.has=false; go('rmain',false,'b'); toastAt('예약을 취소했어요.',610); }});
 
   // 내 장소 상태
@@ -1721,16 +1723,16 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const lc=document.createElement('div'); lc.className='crd ln'; lc.style.top='201px'; lc.innerHTML='<div class="ab" style="left:17px;top:21px;width:294px;height:52px;box-sizing:border-box;border:1px solid #6b6b6b;border-radius:8px"><img class="ab" src="assets/tabs/search36.png" alt="" style="left:8px;top:7px;width:36px;height:36px"><span class="ab t18r g6" style="left:50px;top:14px">장소 검색</span></div><p class="ab t16m g4" style="left:17px;top:93px">즐겨찾기에서 선택</p>'; C.appendChild(lc);
     FAV.forEach(([n,a],i)=>{ const r=document.createElement('div'); r.className='prow'+(i===FAV.length-1?' last':''); r.style.cssText=`top:${122+78*i}px;height:78px`; r.innerHTML=`<p class="ab t18b" style="left:0;top:16px">${n}</p><p class="ab t16r g4" style="left:0;top:42px">${a}</p>`;
       r.appendChild(ob('blu','선택',237,16.5,57,()=>{ if(!SCP[chgSlot]) return; const old=SCP[chgSlot][0];
-        dialog({kind:'p',top:231,h:300,t:`${lab} 바로가기를<br>${roeul(n)} 바꿀까요?`,d:`${josa(old,'은','는')}<br>즐겨찾기로 옮겨요.`,a:'바꾸기',b:'취소',aTop:168,bTop:228,
-          onA:()=>{ const j=snap(); const prev=SCP[chgSlot]; SCP[chgSlot]=FAV[i]; FAV.splice(i,1,prev); renderPlaces(); go('pmain'); snack('장소를 변경했어요.',()=>restore(j)); }}); })); lc.appendChild(r); });
+        dialog({kind:'p',top:231,h:300,t:`${lab} 바로가기를 <br>${roeul(n)} 바꿀까요?`,d:`${josa(old,'은','는')} <br>즐겨찾기로 옮겨요.`,a:'바꾸기',b:'취소',aTop:168,bTop:228,
+          onA:()=>{ const j=snap(); const prev=SCP[chgSlot]; SCP[chgSlot]=FAV[i]; FAV.splice(i,1,prev); renderPlaces(); go('pmain'); snack(SLOT[chgSlot][0]+' 바로가기를 바꿨어요.',()=>restore(j)); }}); })); lc.appendChild(r); });
     lc.style.height=(122+78*FAV.length+4)+'px'; C.style.height=(201+122+78*FAV.length+4+24)+'px';
     // 즐겨찾기 편집
-    const E=pin($('#peBody'),0); E.insertAdjacentHTML('beforeend','<p class="ab t16r g4" style="left:18px;top:24px">이름을 바꾸거나 지울 수 있어요.</p>');
+    const E=pin($('#peBody'),0); E.insertAdjacentHTML('beforeend','<p class="ab t16r g4" style="left:18px;top:24px">이름을 바꾸거나 삭제하실 수 있어요.</p>');
     const ec=document.createElement('div'); ec.className='crd ln'; ec.style.top='53px'; E.appendChild(ec);
     FAV.forEach(([n,a],i)=>{ const r=document.createElement('div'); r.className='prow'+(i===FAV.length-1?' last':''); r.style.cssText=`top:${5+134*i}px;height:134px`; r.innerHTML=`<p class="ab t18b" style="left:0;top:16px">${n}</p><p class="ab t16r g4" style="left:0;top:42px">${a}</p>`;
       r.appendChild(ob('gr','이름 변경',0,73,88,null));
-      r.appendChild(ob('red','삭제',96,73,57,()=>dialog({kind:'p',top:261,h:271,t:`${josa(n,'을','를')}<br>즐겨찾기에서 지울까요?`,d:'지운 뒤에도 다시 추가할 수 있어요.',a:'지우기',b:'취소',red:true,aTop:139,bTop:199,
-        onA:()=>{ const j=snap(); FAV.splice(i,1); renderPlaces(); snack('장소를 삭제했어요.',()=>restore(j)); }}))); ec.appendChild(r); });
+      r.appendChild(ob('red','삭제',96,73,57,()=>dialog({kind:'p',top:261,h:271,t:`${josa(n,'을','를')} <br>즐겨찾기에서 삭제할까요?`,d:'나중에 다시 추가하실 수 있어요.',a:'삭제하기',b:'취소',red:true,aTop:139,bTop:199,
+        onA:()=>{ const j=snap(); FAV.splice(i,1); renderPlaces(); snack(fitSnack('',n,josa(n,'을','를').slice(n.length)+' 삭제했어요.'),()=>restore(j)); }}))); ec.appendChild(r); });
     ec.style.height=(5+134*FAV.length+4)+'px'; E.style.height=(53+5+134*FAV.length+4+24)+'px';
     // 장소 추가
     const A=pin($('#paBody'),0); A.insertAdjacentHTML('beforeend','<h2 class="ab t22" style="left:18px;top:24px">추가할 곳 고르기</h2>');
@@ -1813,17 +1815,17 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   renderPlaces(); fillResv();
   // 보조모드 (원본: 보조모드/켤까요 · 끌까요 팝업 → 토스트 / ON이면 흐름마다 정한 곳에서만 딤드 가이드: 어둡게 + 한 곳 강조 + 한 문장 + [알겠어요])
   let assist=false;
-  const PAYG={sel:()=>['#s-'+SCR[cur]+' .paybox'],text:'결제 방법은 [변경]을 누르시면<br>바꾸실 수 있어요.',pos:'above'};
+  const PAYG={sel:()=>['#s-'+SCR[cur]+' .paybox'],text:'결제 방법은 [변경]을 누르시면 <br>바꾸실 수 있어요.',pos:'above'};
   const PLATE={sel:()=>['#cCard .top span:first-child','#cCard .big b'],text:'이 번호의 택시를 타 주세요.',pos:'above'};
-  const DESTG={sel:()=>[$('#dVoice').style.display==='none'?'#dQuick':'#dVoice'],pos:'above',text:()=>{ const T=TRIP(); return (!T||T.direct)?'이 요금을 기사님께 직접 내 주세요.':T.pay==='가족계정 결제'?'요금은 가족 카드로<br>결제됐어요.':'요금은 등록하신 결제수단으로<br>결제됐어요.'; }};
+  const DESTG={sel:()=>[$('#dVoice').style.display==='none'?'#dQuick':'#dVoice'],pos:'above',text:()=>{ const T=TRIP(); return (!T||T.direct)?'이 요금을 기사님께 직접 내 주세요.':T.pay==='가족계정 결제'?'요금은 가족 카드로 <br>결제됐어요.':'요금은 등록하신 결제수단으로 <br>결제됐어요.'; }};
   const GUIDE={
-    call:{sel:()=>['#s-call .pinimg','#s-call .drag .mk:not(.pinimg)','#s-call img.kimg[src*="mk_start"]'],text:'지금 계신 곳이에요.<br>다르면 지도를 움직여 맞춰 주세요.',pos:'below'},
-    confirm:{sel:()=>['#callBtn'],text:'누르시면 이 위치로<br>택시를 호출해 드려요.',pos:'above'},
+    call:{sel:()=>['#s-call .pinimg','#s-call .drag .mk:not(.pinimg)','#s-call img.kimg[src*="mk_start"]'],text:'지금 계신 곳이에요. <br>다르면 지도를 움직여 맞춰 주세요.',pos:'below'},
+    confirm:{sel:()=>['#callBtn'],text:'누르시면 이 위치로 <br>택시를 호출해 드려요.',pos:'above'},
     arrived:PLATE, varrived:PLATE, sarrived:PLATE, farrived:PLATE,
     ride0:{sel:null,text:'가실 곳을 기사님께 말씀해 주세요.',pos:'center'},
     dest:DESTG, vdest:DESTG, sdest:DESTG, fdest:DESTG,
-    vstart:{sel:()=>['#orbBtn'],text:'가운데를 누르시고<br>가실 곳을 말씀해 주세요.',pos:'below',round:true},
-    vheard:{sel:()=>['#vHomeCall'],text:'말씀하신 곳이 맞으면<br>[호출하기]를 눌러 주세요.',pos:'above'},
+    vstart:{sel:()=>['#orbBtn'],text:'가운데를 누르시고 <br>가실 곳을 말씀해 주세요.',pos:'below',round:true},
+    vheard:{sel:()=>['#vHomeCall'],text:'말씀하신 곳이 맞으면 <br>[호출하기]를 눌러 주세요.',pos:'above'},
     vconfirm:PAYG, sconfirm:PAYG, fconfirm:PAYG,
     frecent:{sel:()=>['#fBack','#fInput'],text:'가실 곳을 여기에 써 주세요.',pos:'below',r:0},
     ftyped:{sel:()=>['#fBody .rr.pn'],text:'가실 곳을 눌러 주세요.',pos:'above',r:4}};
@@ -2100,7 +2102,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261208155742';
+  const BUILD='20261208163731';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2430,7 +2432,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   document.querySelectorAll('#phone .ride-h img[alt="전화"]').forEach(b=>{ const f=b.onclick; b.onclick=()=>{ openCall('김O호 기사님','전화를 걸고 있어요…'); if(UT) utEvent('전화'); }; });
   $('#callDriver').onclick=()=>{ $('#boardPop').classList.remove('on'); openCall('김O호 기사님','전화를 걸고 있어요…'); };
 
-  const REPS=['난폭운전','비위생','불친절','고의적<br>경로 이탈'], repOn=[0,0,0,0]; let repPrevSb=null;
+  const REPS=['난폭운전','비위생','불친절','고의적 <br>경로 이탈'], repOn=[0,0,0,0]; let repPrevSb=null;
   REPS.forEach((n,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='rt'; b.style.left=(i%2?188:16)+'px'; b.style.top=(i<2?164:298)+'px'; b.innerHTML=n; b.setAttribute('aria-pressed','false');
     b.onclick=()=>{ repOn[i]=repOn[i]?0:1; b.setAttribute('aria-pressed',repOn[i]?'true':'false'); repCta(); }; $('#repTiles').appendChild(b); });
   function repCta(){ const on=repOn.some(Boolean), b=$('#repGo'); b.className='cta '+(on?'primary':'disabled'); b.setAttribute('aria-disabled',on?'false':'true'); }
@@ -2443,7 +2445,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const from=$('#s-'+SCR[cur]); from.style.transition=''; from.dataset.pos='left'; $('#repScr').classList.add('on'); repPrevSb=$('#status').getAttribute('src'); $('#status').src='assets/sb_dark.png'; }
   function closeRep(){ const from=$('#s-'+SCR[cur]); $('#repScr').classList.remove('on'); from.dataset.pos='here'; if(repPrevSb) $('#status').src=repPrevSb; holdOff(); } // 원본 '신고 돌아갈 곳': 마치거나 닫으면 그 운행 화면으로
   $('#repX').onclick=closeRep; $('#repOk').onclick=closeRep;
-  $('#repGo').onclick=()=>{ if(!repOn.some(Boolean)) return; const sel=REPS.filter((n,i)=>repOn[i]).map(n=>n.replace('<br>',' '));
+  $('#repGo').onclick=()=>{ if(!repOn.some(Boolean)) return; const sel=REPS.filter((n,i)=>repOn[i]).map(n=>n.replace(' <br>',' '));
     $('#aToast').classList.remove('on'); $('#busy span').textContent='신고를 보내고 있어요'; $('#busy').classList.add('on');
     setTimeout(()=>{ $('#busy').classList.remove('on'); $('#busy span').textContent='호출하고 있어요'; $('#aToast').classList.remove('on'); $('#repWhat').innerHTML=sel.map(x=>'<span class="nw">'+x+'</span>').join(' · '); $('#repInfo').style.display=repNo.classList.contains('on')?'':'none'; $('#repMain').hidden=true; $('#repDone').hidden=false; if(UT) utEvent('신고 접수'); },1000); };
   // 고객센터에 문의하기 → 문의 방법 시트 → 전화 / 직접 입력
@@ -2458,14 +2460,14 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
   // ⑤ 오류 · 상태 (원본 '오류·상태 (인터넷·위치)' · 배차 실패) — 진행 판의 버튼으로 띄움
   function noFound(){ clearAll(); $('#prog').hidden=true; $('#sTitle').textContent='조금 더 넓게 찾고 있어요.'; $('#sSub').textContent='잠시만 기다려 주세요.'; $('#dist').style.display='none';
-    const again=cur; gsheet({img:'assets/state/no_taxi.png',t:'택시를 찾지 못했어요',d:'주변에 빈 택시가 없어요.<br>잠시 후 다시 호출해 주세요.',center:true,
-      acts:[['다시 호출','p',()=>go(again)],['호출 취소','o',()=>go('@home')]]}); if(UT) utEvent('배차 실패 시트'); }
+    const again=cur; gsheet({img:'assets/state/no_taxi.png',t:'택시를 찾지 못했어요',d:'주변에 빈 택시가 없어요. <br>잠시 후 다시 호출해 주세요.',center:true,
+      acts:[['다시 호출하기','p',()=>go(again)],['홈으로','o',()=>go('@home')]]}); if(UT) utEvent('배차 실패 시트'); }
   function offline(){ const btn={confirm:'#callBtn',vconfirm:'#vCallBtn'}[cur]||'#tCallBtn';
     gsheet({img:'assets/state/no_net.png',t:'인터넷 연결이 끊겼어요',d:'와이파이나 데이터를 확인해 주세요.',center:true,
       acts:[['다시 하기','p',closeAndGo(()=>$(btn).click())],['닫기','o',holdOff]]}); }
   function netBand(){ const b=$('#netBand'); b.style.display=''; later(()=>{ b.style.display='none'; },3000); }
-  function locOff(){ gsheet({img:'assets/state/loc_off.png',t:'위치 기능이 꺼져 있어요',d:'출발지를 찾으려면 위치가 필요해요.',center:true,gap:16,dim:true,
-      acts:[['위치 켜기','lk',closeAndGo(()=>go('call'))],['확인','p',holdOff]]}); }
+  function locOff(){ gsheet({img:'assets/state/loc_off.png',t:'위치 기능이 꺼져 있어요',d:'출발지를 찾으려면 위치가 필요해요.',center:true,dim:true,
+      acts:[['위치 켜기','p',closeAndGo(()=>go('call'))],['닫기','o',holdOff]]}); }
 
   // ===== UT 모드 (?ut=1 · &task=1~6 · &p=P1) =====
   // 폰만 화면 가득. 진행자 판 = 폰 왼쪽 위 상태줄을 1초 길게 누르기(또는 키보드 U). 누른 곳 · 바뀐 화면 · 30초 넘게 멈춘 곳을 자동으로 적고 CSV로 내려받음
