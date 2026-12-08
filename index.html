@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="ko">
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,15 +23,20 @@
 :root[data-theme="dark"]{ --page:#12151c; --ink:#eef0f5; --ink-2:#c3c8d4; --ink-3:#9aa1b0; --line:#2b3140; --panel:#1a1f29; --accent:#9db5ff; --accent-ink:#12151c; --accent-soft:#9db5ff1f; color-scheme:dark }
 body{background:var(--page);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1280px;margin:0 auto;padding-block:36px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,300px) auto minmax(0,300px);gap:40px;align-items:start;justify-content:center}
-@media (max-width:1100px){.wrap{grid-template-columns:minmax(0,1fr) auto;}.intro{grid-column:1 / -1;position:static!important}}
-@media (max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:16px 40px}.stage{order:1}.side{order:2}.intro{order:3}}
+@media (max-width:1100px){.wrap{grid-template-columns:auto minmax(0,1fr);}.intro{grid-column:1 / -1;position:static!important}}
+@media (max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:0 40px}.stage{order:1}.side{order:2}.intro{order:3}
+  /* 휴대폰: 테두리(베젤) 없이 앱 화면만 화면 폭에 맞춰 보여 줌(2026-12-08 점검) */
+  body:not(.ut):not(.shot){margin:0}
+  body:not(.ut):not(.shot) .stage{margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+  body:not(.ut):not(.shot) .device{width:360px;height:780px;padding:0;border-radius:0;box-shadow:none;background:none}
+  body:not(.ut):not(.shot) .phone{border-radius:0}}
 .intro{min-width:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px)}
 .eyebrow{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.03em}
 h1{font-family:var(--font-display);font-weight:900;font-size:clamp(40px,5vw,56px);line-height:1.1;letter-spacing:-.03em;margin:6px 0 12px}
 .lead{font-size:16px;color:var(--ink-2);margin:0 0 20px;text-wrap:pretty}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:s}
 .steps li{counter-increment:s}
-.steps button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;color:var(--ink-2);font-size:15px}
+.steps button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;min-height:44px;padding:8px 10px;border-radius:10px;cursor:pointer;color:var(--ink-2);font-size:15px}
 .steps button::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .steps button:hover{background:var(--accent-soft)}
 .steps button:focus-visible,.side button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -124,8 +131,8 @@ h1{font-family:var(--font-display);font-weight:900;font-size:clamp(40px,5vw,56px
 .halo{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:var(--primary);opacity:.22}
 .dot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--primary);border:2px solid #fff;box-shadow:0 1px 3px #0003;opacity:0}
 .moved .dot{opacity:1} .pinimg{transition:opacity .2s} .moved .pinimg{opacity:0}
-.taxistop{position:absolute;width:152px;height:80px;pointer-events:none;transition:left .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1)}
-.chip{position:absolute;height:36px;padding:0 14px;border-radius:999px;background:var(--inverse-bg);color:var(--inverse-label);font:500 16px/36px var(--font-body);white-space:nowrap;box-shadow:0 2px 6px #00000033;pointer-events:none;transition:left .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1)}
+.taxistop{position:absolute;width:152px;height:80px;pointer-events:none;transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.chip{position:absolute;height:36px;padding:0 14px;border-radius:999px;background:var(--inverse-bg);color:var(--inverse-label);font:500 16px/36px var(--font-body);white-space:nowrap;box-shadow:0 2px 6px #00000033;pointer-events:none;transition:translate .3s cubic-bezier(.2,.8,.2,1)}
 svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:none;z-index:3}
 .pickup{position:absolute;left:130px;top:230px;width:99px;height:76px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:4}
 .moved .pickup,.kdrag .pickup{opacity:1} /* 처음 끌 때부터 가운데 탑승지 핀을 보여 줌(사용자 '내 위치에서 처음 이동할 때 탑승지 커서가 안 보여') */
@@ -258,8 +265,8 @@ body.kmap #s-search .map > .wave{display:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* 흐름 고르기 */
-.flows{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:22px;background:var(--panel);border:1px solid var(--line);margin:14px 0 14px}
-.flows button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;white-space:nowrap;font-size:14px;font-weight:700;color:var(--ink-2)}
+.flows{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:26px;background:var(--panel);border:1px solid var(--line);margin:14px 0 14px}
+.flows button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;cursor:pointer;padding:0 16px;border-radius:999px;white-space:nowrap;font-size:14px;font-weight:700;color:var(--ink-2)}
 .flows button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 .flows button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -793,8 +800,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div class="top"><img src="assets/logo.png" alt="TAYU" width="90" height="21"><button type="button" class="assist" id="assistBtn" aria-pressed="false">보조모드 OFF</button></div>
       <div class="scroll">
         <button type="button" class="hcard" id="homeResv" hidden><span class="bdg pend" style="left:16px;top:16px">배정 중</span><span class="bdg ok" style="left:16px;top:16px" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1b7c50"/><path d="M4.8 8.2l2.1 2 4.3-4.4" fill="none" stroke="#fafaf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>예약됨</b></span><span class="ab t18b rWhen" style="left:16px;top:52px">10월 26일 (월) 오전 11:30</span><span class="ab t16r g4 rTo" style="left:16px;top:78px">성남중앙병원</span><span class="ab t16b bl" style="left:239px;top:47px">예약 보기 ›</span></button>
-        <img class="card-img press" id="goQuick" tabindex="0" role="button" src="assets/card_quick.png" alt="빠른호출 — 목적지를 정하지 않아도 바로 택시를 호출해요" width="328" height="132">
-        <img class="card-img press" id="goVoice" tabindex="0" role="button" src="assets/card_voice.png" alt="음성호출 — 목적지를 말씀하시면 택시를 호출해 드려요" width="328" height="138">
+        <img class="card-img press" id="goQuick" tabindex="0" role="button" src="assets/card_quick.webp" alt="빠른호출 — 목적지를 정하지 않아도 바로 택시를 호출해요" width="328" height="132">
+        <img class="card-img press" id="goVoice" tabindex="0" role="button" src="assets/card_voice.webp" alt="음성호출 — 목적지를 말씀하시면 택시를 호출해 드려요" width="328" height="138">
         <h2 class="sec-t">어디로 갈까요?</h2>
         <div class="search press" id="homeSearch" role="button" tabindex="0"><img src="assets/ic_search.png" width="48" height="48" alt="">목적지를 입력해 주세요.</div>
         <div class="short"><div class="it press" role="button" tabindex="0" data-trip="home"><img src="assets/sc_home.png" alt="">집</div><div class="it press" role="button" tabindex="0" data-trip="hosp"><img src="assets/sc_hosp.png" alt="">병원</div><div class="it press" role="button" tabindex="0" data-trip="shop"><img src="assets/sc_shop.png" alt="">쇼핑</div></div>
@@ -811,7 +818,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <div class="scr" id="s-call" data-pos="right">
       <div class="map" style="height:780px">
         <div class="drag" id="drag">
-          <img class="bg" src="assets/map_call.png" alt="" draggable="false">
+          <img class="bg" src="assets/map_call.webp" alt="" draggable="false">
           <div class="mk" style="left:234px;top:469px"><div class="pulse"></div><div class="halo"></div><div class="dot"></div></div>
           <img class="mk pinimg" src="assets/pin_start.png" alt="" style="left:182px;top:409px;width:103.5px;height:76px">
         </div>
@@ -836,7 +843,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 호출 확인 -->
     <div class="scr" id="s-confirm" data-pos="right">
-      <div class="map" style="height:500px"><img class="bg" src="assets/map_confirm.png" alt="" style="left:-54px;top:-277px;width:468px;height:936px">
+      <div class="map" style="height:500px"><img class="bg" src="assets/map_confirm.webp" alt="" style="left:-54px;top:-277px;width:468px;height:936px">
         <div class="mk" style="left:180px;top:192px"><div class="pulse"></div><div class="halo"></div></div>
         <img class="mk" src="assets/pin_start.png" alt="" style="left:128px;top:132px;width:103.5px;height:76px">
         <div class="kmapbox" id="confK" style="height:384px"></div>
@@ -859,7 +866,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 찾는 중 -->
     <div class="scr" id="s-search" data-pos="right">
-      <div class="map searchmap"><img class="bg" id="searchBg" src="assets/map_search.png" alt="">
+      <div class="map searchmap"><img class="bg" id="searchBg" src="assets/map_search.webp" alt="">
         <div class="area"></div><div class="wave"></div><div class="wave w2"></div>
         <div class="mk" style="left:180px;top:200px"><div class="pulse"></div><div class="halo"></div></div>
         <img class="mk" src="assets/pin_start.png" alt="" style="left:128px;top:140px;width:103.5px;height:76px">
@@ -880,7 +887,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 배차 → 곧 도착 → 도착 (한 화면, 20초) -->
     <div class="scr" id="s-come" data-pos="right">
-      <div class="map" id="comeMap" style="height:453px"><img class="bg" id="comeBg" src="assets/anim/bg_pm.png" alt="" style="height:453px">
+      <div class="map" id="comeMap" style="height:453px"><img class="bg" id="comeBg" src="assets/anim/bg_pm.webp" alt="" style="height:453px">
         <svg class="ov" id="routeSvg" viewBox="0 0 360 453" style="height:453px;z-index:1" aria-hidden="true"><path id="route" d="M 85 358.86 L 231 304.36 C 240.33 299.2 261.3 286.16 270.5 275.36" fill="none" stroke="#305cde" stroke-width="4"/></svg>
         <img class="amk" id="comeStart" src="assets/anim/mk_start.png" alt="" style="z-index:2">
         <img class="amk" id="comePlate" src="assets/anim/mk_plate.png" alt="" style="z-index:3">
@@ -903,7 +910,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 운행 중 (목적지 없음 → 기사님 입력 → 곧 도착) -->
     <div class="scr" id="s-ride" data-pos="right">
-      <div class="map" id="rideMap" style="top:71px;height:558px"><img class="bg" id="rideBg" src="assets/map_ride0.png" alt="" style="height:558px">
+      <div class="map" id="rideMap" style="top:71px;height:558px"><img class="bg" id="rideBg" src="assets/map_ride0.webp" alt="" style="height:558px">
         <svg class="ov" id="soonSvg" viewBox="0 0 360 558" style="height:558px;z-index:1;display:none" aria-hidden="true"><path id="pastRoute" d="" fill="none" stroke="#6b6b6b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path id="soonRoute" d="M 173.5 304 L 185.75 307 L 196.5 307 L 217.5 301.5" fill="none" stroke="#305cde" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <img class="amk" id="rBoard" src="assets/anim/mk_board.png" alt="" style="z-index:2;display:none">
         <img class="amk" id="rBubImg" src="assets/anim/mk_eta7.png" alt="" style="z-index:3;display:none">
@@ -917,14 +924,14 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div class="notice" id="rNotice" style="top:122px;display:none"><img src="assets/ic_mega.png" alt=""><span>기사님이 모란시장을 입력했어요.<br>다르면 기사님께 말씀해 주세요.</span></div>
       <div class="panel" id="ridePanel" style="top:430px;padding-top:10px;height:350px">
         <div class="ridecard"><div class="top"><span id="rK">탄 시각</span><span id="rK2">예상 요금</span></div><div class="big"><b id="rV">오전 9:30</b><span class="fare" id="rV2">5,000~8,000원</span></div><div class="foot" id="rFoot">내리실 때 기사님께 직접 결제해 주세요.</div></div>
-        <img class="ad" src="assets/ad.png" alt="광고 — 건강검진 예약하면 10% 할인 쿠폰 증정">
+        <img class="ad" src="assets/ad.webp" alt="광고 — 건강검진 예약하면 10% 할인 쿠폰 증정">
         <button type="button" class="share" id="shareBtn"><img src="assets/ic_pin.png" alt="">가족에게 내 위치 보내기</button>
       </div>
     </div>
 
     <!-- 목적지 도착 -->
     <div class="scr" id="s-dest" data-pos="right">
-      <div class="map" style="height:558px"><img class="bg" id="destBg" src="assets/map_end.png" alt="" style="height:558px">
+      <div class="map" style="height:558px"><img class="bg" id="destBg" src="assets/map_end.webp" alt="" style="height:558px">
         <div class="taxi" id="destTaxi" style="left:179.4px;top:305.5px"><img src="assets/taxi_top.png" alt="" style="transform:rotate(-76deg)"></div><div class="kmapbox" id="destK" style="height:506px"></div></div>
       <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님<span class="rt"><span class="sc">★</span> 4.9</span></div><div class="sub">목적지에 도착했어요</div><img class="bt" src="assets/btn_help.png" alt="도움말" style="left:240px"><img class="bt" src="assets/btn_sos.png" alt="SOS" style="left:296px"></header>
       <div class="notice" style="top:122px"><img src="assets/ic_mega.png" alt=""><span>잠시 후 운행을 종료합니다.</span></div>
@@ -978,7 +985,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 음성호출: 호출 확인 (목적지 모란시장 · 카드 결제) -->
     <div class="scr" id="s-vconfirm" data-pos="right">
-      <div class="map" style="height:625px"><img class="bg" src="assets/map_vconfirm.png" alt="" style="height:625px">
+      <div class="map" style="height:625px"><img class="bg" src="assets/map_vconfirm.webp" alt="" style="height:625px">
         <svg class="ov" viewBox="0 0 360 625" style="height:625px;z-index:1" aria-hidden="true"><path d="M 261.12 162 L 142.4 162 L 102.08 326.08 L 97.04 328.32 L 92 326.08" fill="none" stroke="#305cde" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <img class="mk" src="assets/pin_dest.png" alt="목적지 모란시장" style="left:33px;top:249px;width:116px;height:78px;z-index:2">
         <div class="startchip" style="left:219px;top:102px">출발</div>
@@ -1000,7 +1007,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 바로가기(집 · 병원 · 쇼핑) 호출 확인: 지도는 원본 Frame 257(경로 · 표시 포함) -->
     <div class="scr" id="s-tconfirm" data-pos="right">
-      <div class="map" style="height:625px"><img class="bg" id="tMap" src="assets/trip/home_confirm.png" alt="" style="height:780px"><div class="mbub" id="tBub" style="left:124px;top:183px">약 7분</div><div class="kmapbox" id="tconfK" style="height:625px"></div></div>
+      <div class="map" style="height:625px"><img class="bg" id="tMap" src="assets/trip/home_confirm.webp" alt="" style="height:780px"><div class="mbub" id="tBub" style="left:124px;top:183px">약 7분</div><div class="kmapbox" id="tconfK" style="height:625px"></div></div>
       <div class="route"><button class="iconbtn" id="tBack" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span class="from" id="tFrom">중원구 둔촌대로 68</span><span class="ar">→</span><span class="to" id="tTo">집</span></div>
       <div class="helpbtn">도움말</div>
       <div class="sheet csheet" style="top:375px;height:405px;bottom:auto">
@@ -1068,7 +1075,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 검색해서 호출: 목적지 확인 (지도) -->
     <div class="scr" id="s-fmap" data-pos="right">
-      <div class="map" style="height:780px"><img class="bg" src="assets/find/map_dest.png" alt="" style="height:780px"></div>
+      <div class="map" style="height:780px"><img class="bg" src="assets/find/map_dest.webp" alt="" style="height:780px"></div>
       <button class="iconbtn floatbtn" type="button" id="fmBack" aria-label="뒤로" style="left:16px;top:38px;z-index:6"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button>
       <div class="sheet" style="height:294px">
         <h2 class="h1" style="position:absolute;left:18px;top:24px;margin:0;line-height:30px">목적지를 확인해 주세요</h2>
@@ -1360,10 +1367,10 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // 목적지가 정해진 호출의 내용 (원본: 음성호출 · 메인화면 = 모란시장, 집 호출 = 가족계정, 병원 호출 = 성남중앙병원)
   const CARD={pay:'카드 결제',paySub:'농협카드 6324',notice:'요금은 도착하면<br>자동으로 결제돼요.',rideFoot:'요금은 도착하면 자동으로 결제돼요.',discount:'쿠폰·포인트 할인',destFoot:'등록한 결제수단으로 요금이 결제되었습니다.'};
   const TRIPS={
-    moran:{...CARD,from:'수정구 수정로 137',to:'모란시장',searchSub:'단골 기사님께 먼저 연결해 드려요.',destMap:'assets/anim/end_m.png'},
-    shop:{...CARD,name:'쇼핑',from:'수정구 수정로 137',to:'모란시장',searchSub:'잠시만 기다려 주세요.',destMap:'assets/anim/end_m.png'},
-    hosp:{...CARD,name:'병원',from:'수정구 수정로 137',to:'성남중앙병원',searchSub:'잠시만 기다려 주세요.',destMap:'assets/anim/end_p.png'},
-    home:{name:'집',from:'중원구 둔촌대로 68',to:'집',pay:'가족계정 결제',paySub:'큰 아들 · 농협카드 2374',searchSub:'잠시만 기다려 주세요.',notice:'요금은 도착하면<br>가족 카드로 결제돼요.',rideFoot:'요금은 도착하면 가족 카드로 결제돼요.',discount:'가족 쿠폰·포인트 할인',destFoot:'가족 카드로 요금이 결제되었습니다.',destMap:'assets/anim/end_h.png'}
+    moran:{...CARD,from:'수정구 수정로 137',to:'모란시장',searchSub:'단골 기사님께 먼저 연결해 드려요.',destMap:'assets/anim/end_m.webp'},
+    shop:{...CARD,name:'쇼핑',from:'수정구 수정로 137',to:'모란시장',searchSub:'잠시만 기다려 주세요.',destMap:'assets/anim/end_m.webp'},
+    hosp:{...CARD,name:'병원',from:'수정구 수정로 137',to:'성남중앙병원',searchSub:'잠시만 기다려 주세요.',destMap:'assets/anim/end_p.webp'},
+    home:{name:'집',from:'중원구 둔촌대로 68',to:'집',pay:'가족계정 결제',paySub:'큰 아들 · 농협카드 2374',searchSub:'잠시만 기다려 주세요.',notice:'요금은 도착하면<br>가족 카드로 결제돼요.',rideFoot:'요금은 도착하면 가족 카드로 결제돼요.',discount:'가족 쿠폰·포인트 할인',destFoot:'가족 카드로 요금이 결제되었습니다.',destMap:'assets/anim/end_h.webp'}
   };
   let trip='home';
   // 호출 확인에서 고른 결제수단 (원본 변수 결제수단/값 · 결제수단 (집 호출)/값과 같게 두 갈래)
@@ -1545,10 +1552,10 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     $('#rFoot').textContent=D?T.rideFoot:'내리실 때 기사님께 직접 결제해 주세요.';
     $('#ridePanel').style.top=D?'438px':'430px';
     // 직접 결제를 고르면 도착은 빠른호출 도착(미터기 요금 · 직접 결제) 모양
-    const DD=D&&!T.direct; $('#dQuick').style.display=DD?'none':''; $('#dVoice').style.display=DD?'':'none'; $('#destPanel').style.top=DD?'502px':'555px'; $('#destBg').src=D?T.destMap:'assets/anim/end_q.png'; const homeTaxi=flow==='short'&&trip==='home'; // 원본 집 도착은 택시가 지도 밖 층(Group 326, −75°)이라 그림 대신 택시 아이콘을 올림
+    const DD=D&&!T.direct; $('#dQuick').style.display=DD?'none':''; $('#dVoice').style.display=DD?'':'none'; $('#destPanel').style.top=DD?'502px':'555px'; $('#destBg').src=D?T.destMap:'assets/anim/end_q.webp'; const homeTaxi=flow==='short'&&trip==='home'; // 원본 집 도착은 택시가 지도 밖 층(Group 326, −75°)이라 그림 대신 택시 아이콘을 올림
     const dt=$('#destTaxi'); dt.style.display='none'; // 목적지 도착 지도는 택시까지 Figma 원본 그대로 내보낸 그림(2026-12-01) dt.style.left=homeTaxi?'179.6px':'179.4px'; dt.style.top=homeTaxi?'261.6px':'305.5px'; dt.firstElementChild.style.transform=homeTaxi?'rotate(-75deg)':'rotate(-76deg)';
     if(D){ $('#dDisc').textContent=T.discount; $('#dFoot').textContent=T.destFoot; }
-    if(isTrip()){ $('#tMap').src='assets/trip/'+trip+'_confirm.png'; const bp={home:[124,183],hosp:[67,218],shop:[100,176]}[trip]||[100,176]; $('#tBub').style.left=bp[0]+'px'; $('#tBub').style.top=bp[1]+'px'; $('#tFrom').textContent=T.from; $('#tTo').textContent=T.to; } refreshConfirm(); }
+    if(isTrip()){ $('#tMap').src='assets/trip/'+trip+'_confirm.webp'; const bp={home:[124,183],hosp:[67,218],shop:[100,176]}[trip]||[100,176]; $('#tBub').style.left=bp[0]+'px'; $('#tBub').style.top=bp[1]+'px'; $('#tFrom').textContent=T.from; $('#tTo').textContent=T.to; } refreshConfirm(); }
 
   let tick=null;
   const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -1890,7 +1897,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
   // 음성호출: 한 화면 안의 상태 변화(전환 없이 바로)
   // 구슬 영상은 처음에 한 번 다 받아 두고(Blob), 누를 때마다 새 주소로 처음부터 재생 — 받으면서 재생하면 받은 데까지만 돌다 처음으로 되돌아감
-  const ORB={}; ['start','wait','listen','stop'].forEach(k=>fetch('assets/orb_'+k+'.webp').then(r=>r.ok?r.blob():null).then(b=>{if(b)ORB[k]=b;}).catch(()=>{}));
+  const ORB={}; const preOrb=k=>fetch('assets/orb_'+k+'.webp',{cache:'force-cache'}).then(r=>r.ok?r.blob():null).then(b=>{if(b)ORB[k]=b;}).catch(()=>{});
+  ['wait','listen','stop'].forEach(preOrb); { const o0=$('#orbV'); if(o0.complete) preOrb('start'); else o0.addEventListener('load',()=>preOrb('start'),{once:true}); } // start는 화면 그림이 다 받은 뒤 캐시에서(점검: 같은 파일을 두 번 받던 것)
   let orbUrl=null;
   function playOrb(k){ const ov=$('#orbV'), old=orbUrl; orbUrl=null;
     if(ORB[k]){ orbUrl=URL.createObjectURL(ORB[k]); ov.onerror=()=>{ov.onerror=null; ov.src='assets/orb_'+k+'.webp';}; ov.src=orbUrl; }
@@ -1918,8 +1926,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const taxi={x:STOP0.x+76+sx,y:STOP0.y+20+sy};
     seg($('#grayLine'),moved?center:me,taxi,13,12);
     const bl=$('#blueLine'); if(moved){seg(bl,me,center,12,10);bl.setAttribute('opacity','1');} else bl.setAttribute('opacity','0');
-    $('#taxiStop').style.left=(STOP0.x+sx)+'px'; $('#taxiStop').style.top=(STOP0.y+sy)+'px';
-    $('#stopChip').style.left=(STOP0.x+sx)+'px'; $('#stopChip').style.top=(STOP0.y+44+sy)+'px'; }
+    $('#taxiStop').style.translate=sx+'px '+sy+'px'; $('#stopChip').style.translate=sx+'px '+sy+'px'; /* 자리 옮김은 translate로(점검: left·top 애니메이션 대신) */ }
   function seg(el,a,b,s,e){const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;el.setAttribute('x1',a.x+ux*s);el.setAttribute('y1',a.y+uy*s);el.setAttribute('x2',b.x-ux*e);el.setAttribute('y2',b.y-uy*e);}
   function anim(on){ drag.classList.toggle('anim',on); ['#taxiStop','#stopChip'].forEach(s=>$(s).style.transition=on?'':'none'); }
   function setLoc(m){ $('#locK').textContent=m?'탑승지':'내 위치'; $('#locV').textContent=m?'수정구 수정로 139':'수정구 수정로 137'; $('#sFrom').textContent=$('#locV').textContent; }
@@ -1971,8 +1978,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function comeScene(ph,delay){
     cancelAnimationFrame(comeRaf); comePhase=ph; if(KM){ kCome(ph,delay); return; } const S=PK[comeSet];
     const parts=on=>['#routeSvg','#comeStart','#comePlate','#taxi'].forEach(s=>$(s).style.display=on?'':'none');
-    if(ph==='arrived'){ $('#comeBg').src=ANIM+S.arr+'.png'; parts(false); comeState='arrived'; comeView('arrived'); return; }
-    const D=ph==='dispatch'?S.d1:S.d2, r=$('#route'), pl=$('#comePlate'); $('#comeBg').src=ANIM+D.bg+'.png'; parts(true);
+    if(ph==='arrived'){ $('#comeBg').src=ANIM+S.arr+'.webp'; parts(false); comeState='arrived'; comeView('arrived'); return; }
+    const D=ph==='dispatch'?S.d1:S.d2, r=$('#route'), pl=$('#comePlate'); $('#comeBg').src=ANIM+D.bg+'.webp'; parts(true);
     r.setAttribute('d',pathAbs(...D.path)); r.setAttribute('stroke-width',D.sw);
     putMk($('#comeStart'),'mk_start',D.start,MKB.start); putMk(pl,'mk_plate',D.plate,MKB.plate);
     comeState=ph; comeView(ph); $('#eta').textContent=ph==='dispatch'?'약 2분':'약 1분';
@@ -2015,7 +2022,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function rideParts(){ ['#soonSvg','#rBoard','#rBubImg','#rDestImg','#rBub'].forEach(s=>$(s).style.display='none'); $('#rTaxi').style.display=''; }
   // 목적지 쪽 장면: 첫 화면은 10초(병원 15초) 동안 경로를 따라 오다가 저절로 또는 누르면 곧 도착 → 곧 도착은 4초 만에 목적지까지 → 0.3초 뒤 목적지 도착 (넘김은 옆 판 자동 진행)
   function rideScene(set,k){ if(KM){ kRide(set,k); return; } const S=RIDE_SC[set][k], bg=$('#rideBg'), svg=$('#soonSvg'), r=$('#soonRoute'), b=$('#rBubImg');
-    rideParts(); bg.src=ANIM+S.bg+'.png'; bg.style.height=S.h+'px'; $('#rideMap').style.top=S.top+'px';
+    rideParts(); bg.src=ANIM+S.bg+'.webp'; bg.style.height=S.h+'px'; $('#rideMap').style.top=S.top+'px';
     svg.style.display=''; svg.setAttribute('viewBox','0 0 360 '+S.h); svg.style.height=S.h+'px';
     r.setAttribute('d',pathAbs(...S.path)); r.setAttribute('stroke-width',S.sw); $('#pastRoute').setAttribute('d',S.past||'');
     if(S.board){ putMk($('#rBoard'),'mk_board',S.board,MKB.board); $('#rBoard').style.display=''; }
@@ -2027,7 +2034,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     if(n===1&&!V()&&flow==='quick'&&scene!==false) later(()=>toastAbove('기사님이 목적지를 모란시장으로 입력했어요.','#ridePanel .share'),300);
     $('#rK').textContent=n===0?'탄 시각':'도착 예정 시각'; $('#rV').textContent=n===0?'오전 9:30':'오전 9:37';
     if(n===0){ // 목적지 없이 출발: 지나온 길만, 말풍선은 이동 시간 (원본 그대로 내보낸 지도)
-      $('#rideBg').src='assets/map_ride0.png'; $('#rideBg').style.height='558px'; $('#rideMap').style.top='71px';
+      $('#rideBg').src='assets/map_ride0.webp'; $('#rideBg').style.height='558px'; $('#rideMap').style.top='71px';
       const rt=$('#rTaxi'), rb=$('#rBub'); rb.style.display=''; rt.style.left=rb.style.left='191.5px'; rt.style.top=rb.style.top='145px'; rt.firstElementChild.style.transform='rotate(-90deg)';
       if(KM) kRide0(); let s=0; rb.textContent='이동 중 0:00'; tick=setInterval(()=>{s++; rb.textContent='이동 중 '+fmt(s); if(KM&&kB0) kB0.textContent=rb.textContent;},1000); return; }
     if(scene!==false) rideScene('q',n===1?'r1':'r2'); }
@@ -2093,7 +2100,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261208153907';
+  const BUILD='20261208155742';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2556,9 +2563,13 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   let scale=1; const dev=$('#device'), sc=$('#scaler');
   function fit(){ if(SHOT) return;
     if(UT){ scale=Math.min(window.innerWidth/360,window.innerHeight/780); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(780*scale)+'px'; const hs=$('#utHot'); if(hs) hs.style.height=Math.max(28,24*scale)+'px'; return; }
-    const w=Math.min(window.innerWidth-32,380); const h=window.innerHeight-24; scale=window.innerWidth<=760?Math.min(1,w/380):Math.min(1,Math.max(.6,h/800));
+    if(window.innerWidth<=760){ const sw=document.querySelector('.stage').clientWidth||window.innerWidth; scale=Math.min(sw/360,1.2); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(780*scale)+'px'; return; } // 휴대폰: 베젤 없이 폭에 맞춤
+    const h=window.innerHeight-24; scale=Math.min(1,Math.max(.6,h/800));
     dev.style.transform=`scale(${scale})`; sc.style.width=(380*scale)+'px'; sc.style.height=(800*scale)+'px'; }
   addEventListener('resize',fit); fit();
+  // 보이지 않는 화면은 inert(점검: 화면 밖 버튼이 Tab·스크린리더에 잡히던 것)
+  const syncInert=()=>document.querySelectorAll('#phone .scr').forEach(s=>{ s.inert=s.dataset.pos!=='here'; });
+  new MutationObserver(syncInert).observe($('#phone'),{subtree:true,attributes:true,attributeFilter:['data-pos']}); syncInert();
   if(new URLSearchParams(location.search).get('assist')==='1') setAssist(true,false);
   if(SHOT){ document.body.classList.add('shot'); paused=true; const s=SHOT.split(':'); if(s[1]) trip=s[1]; if(s[3]){ const v={card:'카드 결제',direct:'직접 결제',family:'가족계정 결제'}[s[3]]; PAY[(s[1]==='home')?'home':'card']=v; } go(s[0]==='vfail'?'vlisten':s[0],true); if(s[0]==='vfail') showFail(); if(s[0]==='ftype'&&s[1]) for(let i=0;i<+s[1];i++) typeNext(); if(s[2]==='req') openReq(); if(s[2]==='pay') openPay(); }
   else if(UT) utBoot();
