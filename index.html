@@ -2103,7 +2103,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261211012538';
+  const BUILD='20261211015050';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2333,8 +2333,20 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const o=new KM.CustomOverlay({position:st,content:w,xAnchor:0,yAnchor:0,zIndex:3}); o.setMap(K.map); K.ov.push(o);
     kImg(K,dm,end,dx,.982,4); kFit(K,R.map(kLL),170,80,333,80);
     // 걸리는 시간: 경로선 가운데에 흰 알약(2026-12-07 사용자 '걸리는 시간은 경로선 위 말풍선')
-    let L=0; const d=[]; for(let i=1;i<R.length;i++){ const a=R[i-1],b=R[i], s=Math.hypot((b[0]-a[0])*111320,(b[1]-a[1])*88200); d.push(s); L+=s; } let h=L/2, mid=R[0]; for(let i=1;i<R.length;i++){ if(h<=d[i-1]){ const t=d[i-1]?h/d[i-1]:0; mid=[R[i-1][0]+(R[i][0]-R[i-1][0])*t,R[i-1][1]+(R[i][1]-R[i-1][1])*t]; break; } h-=d[i-1]; }
-    const bw=document.createElement('div'); bw.style.cssText='position:relative;width:0;height:0'; bw.innerHTML='<div class="kbub" style="left:-33px;top:-16px">약 7분</div>'; const bo=new KM.CustomOverlay({position:kLL(mid),content:bw,xAnchor:0,yAnchor:0,zIndex:3}); bo.setMap(K.map); K.ov.push(bo); }
+    // 경로 가운데에 두되, 출발 · 목적지 표시와 겹치지 않는 자리를 고름 — 경로 위가 막히면 옆으로 비켜 둠(2026-12-11 사용자 '모바일에서 경로 시간이랑 출발이 겹쳐')
+    let mid=kAt(R,.5).p, off=[0,0]; const pr=K.map.m&&K.map.m.getProjection&&K.map.m.getProjection();
+    if(pr){ const W=K.map.el.offsetWidth, H=K.map.el.offsetHeight; let c0; const px=ll=>{ const o=pr.fromCoordToOffset(ll); return [o.x-c0.x+W/2,o.y-c0.y+H/2]; };
+      const ds=KSZ[dm]||[120,84], ov=(r,o)=>Math.max(0,Math.min(r[2],o[2])-Math.max(r[0],o[0]))*Math.max(0,Math.min(r[3],o[3])-Math.max(r[1],o[1]));
+      const boxes=()=>{ c0=pr.fromCoordToOffset(K.map.m.getCenter()); const S=px(st), E=px(end); return [[S[0]-42,S[1]-66,S[0]+51,S[1]-16],[S[0]-20,S[1]-20,S[0]+20,S[1]+20],[E[0]-ds[0]/2*dx*2-4,E[1]-ds[1]*.982-4,E[0]+ds[0]/2*(2-dx*2)+4,E[1]+4],S,E]; };
+      // 출발 표시와 목적지 표시가 서로 겹치면 한 단계 가깝게(두 점이 보이는 칸 안에 들어올 때만)
+      let ob=boxes(); if(ov(ob[0],ob[2])+ov(ob[1],ob[2])>0){ const lv=K.map.getLevel(), cs=K.map.getCenter(); K.map.setLevel(lv-1); const m=kLL([(R[0][0]+R[R.length-1][0])/2,(R[0][1]+R[R.length-1][1])/2]); K.map.centerAt(m,170,80,333,80);
+        const nb=boxes(), inb=P=>P[0]>40&&P[0]<W-40&&P[1]>150&&P[1]<H-320; if(inb(nb[3])&&inb(nb[4])) ob=nb; else { K.map.setLevel(lv); K.map.setCenter(cs); ob=boxes(); } }
+      const obs=ob.slice(0,3);
+      let best=1e12; for(let f=.1;f<=.901;f+=.02){ const q=kAt(R,f).p, P=px(kLL(q));
+        for(const [ox,oy,pen] of [[0,0,0],[52,0,30],[-52,0,30],[0,-34,40],[0,34,40]]){ const x=P[0]+ox, y=P[1]+oy, r=[x-37,y-20,x+37,y+20];
+          const hit=obs.reduce((t,o)=>t+ov(r,o),0), out=(r[1]<112||r[3]>H-305||r[0]<8||r[2]>W-8)?5000:0, v=hit*10+out+pen+Math.abs(f-.5)*150;
+          if(v<best){ best=v; mid=q; off=[ox,oy]; } } } }
+    const bw=document.createElement('div'); bw.style.cssText='position:relative;width:0;height:0'; bw.innerHTML=`<div class="kbub" style="left:${off[0]-33}px;top:${off[1]-16}px">약 7분</div>`; const bo=new KM.CustomOverlay({position:kLL(mid),content:bw,xAnchor:0,yAnchor:0,zIndex:3}); bo.setMap(K.map); K.ov.push(bo); }
   function kEnter(id){ const b=base(id);
     if(id==='call') kCall(); if(id==='confirm') kConf(); if(SCR[id]==='search') kSearch();
     if(id==='vconfirm') kRouteConf('vconf','m'); if(b==='sconfirm') kRouteConf('tconf',{home:'h',hosp:'p',shop:'m'}[trip]||'m'); }
