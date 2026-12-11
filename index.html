@@ -1960,14 +1960,14 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   const pathAbs=(x,y,d)=>{ let isX=true; return d.trim().split(/\s+/).map(t=>{ if(/^[A-Za-z]$/.test(t)){ isX=true; return t; } const v=(+t)+(isX?x:y); isX=!isX; return +v.toFixed(3); }).join(' '); };
   const putMk=(el,src,xy,b)=>{ el.src=ANIM+src+'.png'; el.style.left=(xy[0]+b[0])+'px'; el.style.top=(xy[1]+b[1])+'px'; el.style.width=b[2]+'px'; el.style.height=b[3]+'px'; };
   // 표시 그림은 그림자까지 내보내서 틀 밖으로 나간 만큼 [x, y, 너비, 높이]
-  const MKB={start:[-8,-6,120,82],plate:[-8,-6,163,97],eta6:[-8,0,148,101],eta7:[-8,-6,148,97],soon:[-8,0,98,101],soonUp:[-8,-6,98,97],shop:[-8,-6,132,84],home:[-8,-6,83,84],hosp:[-8,-6,165,84],board:[0,0,32,32]};
+  const MKB={start:[-8,-6,120,82],plate:[-8,-6,163,97],eta6:[-8,0,148,101],eta7:[-8,-6,148,97],soon:[-8,0,98,101],soonUp:[-8,-6,98,97],shop:[-8,-6,132,84],shopDn:[-8,47.4,132,81],home:[-8,-6,83,84],hosp:[-8,-6,165,84],board:[0,0,32,32]};
   const PK={ // 배차 쪽: M = 수정구 수정로 137에서 타는 지도(빠른호출 · 음성 · 쇼핑 · 병원 · 검색), H = 집 호출(중원구 둔촌대로 68)
     M:{d1:{bg:'bg_pm',path:[85,275.365,'M 0 83.5 L 146 29 C 155.333 23.833 176.3 10.8 185.5 0'],sw:4,start:[33,299],plate:[196,204]},
        d2:{bg:'bg_sm',path:[103.164,293.318,'M 0 57.36 L 153.67 0'],sw:9,start:[51,291],plate:[183,222]},arr:'arr_m'},
     H:{d1:{bg:'bg_ph',path:[58,253,'M 19 11 L 0 9 L 5 0 L 29.5 3 L 173.5 59 L 221 77.5'],sw:4,start:[25,204],plate:[202,258]},
        d2:{bg:'bg_sh',path:[99.959,297.651,'M 30.4 17.6 L 0 14.4 L 8 0 L 47.2 4.8 L 160.08 48.7'],sw:9,start:[78,255],plate:[187,275]},arr:'arr_h'}};
   const RIDE_SC={ // 목적지 쪽: 첫 화면(r1) → 곧 도착(r2). mode E = 택시가 경로 끝 쪽에서 시작해 줄어듦, S = 경로 시작 쪽에서 출발
-    q:{r1:{bg:'bg_rq',top:71,h:558,path:[101.5,145,'M 91 0 L 45 0 L 9 146.5 L 4.5 148.5 L 0 146.5'],mode:'S',sw:6,from:0,to:.5,dur:10000,bub:['mk_eta6',126,125,'eta6'],past:'M 252.5 145 L 192.5 145',board:[237,129],dest:['mk_dest_shop',43,215,'shop']},
+    q:{r1:{bg:'bg_rq',top:71,h:558,path:[101.5,145,'M 91 0 L 45 0 L 9 146.5 L 4.5 148.5 L 0 146.5'],mode:'S',sw:6,from:0,to:.38,dur:10000,bub:['mk_eta6',126,125,'eta6'],past:'M 252.5 145 L 192.5 145',board:[237,129],dest:['mk_dest_shop_dn',43,215,'shopDn']}, // 목적지 표시는 이름 칸을 핀 아래로 — 택시 말풍선(아래쪽)이 내려오며 '모란시장' 칸을 덮었음(2026-12-12 포트폴리오 다시 찍다 발견). 택시도 .5 → .38까지만 가서 말풍선이 핀에 닿지 않게
        r2:{bg:'bg_sq',top:0,h:558,path:[154.949,197.757,'M 0 145.29 L 7.2 148.49 L 14.4 145.29 L 50.1 0'],mode:'E',sw:6,from:1,to:0,dur:4000,bub:['mk_soon',164,178,'soon'],dest:['mk_dest_shop',97,265,'shop']}},
     m:{r1:{bg:'bg_rm',top:71,h:558,path:[101.5,145,'M 0 146.5 L 4.5 148.5 L 9 146.5 L 45 0 L 151 0'],mode:'E',sw:6,from:1,to:.5,dur:10000,bub:['mk_eta7',186,75,'eta7'],dest:['mk_dest_shop',43,215,'shop']},
        r2:{bg:'bg_srm',top:0,h:558,path:[149.222,178.451,'M 0 191.9 L 7.2 195.1 L 14.4 191.9 L 61.56 0'],mode:'E',sw:6,from:1,to:0,dur:4000,bub:['mk_soon_up',170,107,'soonUp'],dest:['mk_dest_shop',91,292,'shop']}},
@@ -2115,7 +2115,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261212005426';
+  const BUILD='20261212012808';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
