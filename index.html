@@ -215,9 +215,9 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 .tip img{width:24px;height:24px}
 
 /* 택시 다가오기 */
-.taxi{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;z-index:3}
+.taxi{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;z-index:4}
 .taxi img{width:40px;height:40px;display:block}
-.tbub{position:absolute;transform:translate(-50%,-100%);margin-top:-26px;background:var(--score);border:1px solid var(--score-line);border-radius:10px;padding:0 12px;height:40px;font:700 18px/38px var(--font-body);white-space:nowrap;box-shadow:0 2px 6px #00000033;pointer-events:none;z-index:4}
+.tbub{position:absolute;transform:translate(-50%,-100%);margin-top:-26px;background:var(--score);border:1px solid var(--score-line);border-radius:10px;padding:0 12px;height:40px;font:700 18px/38px var(--font-body);white-space:nowrap;box-shadow:0 2px 6px #00000033;pointer-events:none;z-index:5}
 .tbub::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:var(--score);border-right:1px solid var(--score-line);border-bottom:1px solid var(--score-line);transform:translateX(-50%) rotate(45deg)}
 .tbub.down{transform:translate(-50%,0);margin-top:26px}
 .tbub.down::after{bottom:auto;top:-7px;border:0;border-left:1px solid var(--score-line);border-top:1px solid var(--score-line)}
@@ -239,6 +239,7 @@ body.kmap #s-search .map > .wave{display:none}
 .kcar{width:40px;height:40px}.kcar img{width:40px;height:40px;display:block}
 .kimg{display:block;pointer-events:none}
 .kb0{position:relative;width:0;height:0}
+.tbub.kt{--dx:0px;--dy:0px;margin-top:-31px;transform:translate(calc(-50% + var(--dx)),-100%);transition:transform .15s ease-out}.tbub.kt.down{margin-top:31px;transform:translate(calc(-50% + var(--dx)),0)}.tbub.kt::after{left:calc(50% - var(--dx))}.tbub.kt.sl,.tbub.kt.sr{margin-top:0}.tbub.kt.sl{transform:translate(calc(-100% - 31px),calc(-50% + var(--dy)))}.tbub.kt.sr{transform:translate(31px,calc(-50% + var(--dy)))}.tbub.kt.sl::after,.tbub.kt.sr::after{top:calc(50% - var(--dy));bottom:auto;transform:translateY(-50%) rotate(-45deg)}.tbub.kt.sl::after{left:auto;right:-7px}.tbub.kt.sr::after{left:-7px;border:0;border-left:1px solid var(--score-line);border-top:1px solid var(--score-line)}.tbub.kt.nt{transition:none} /* 움직이는 택시 말풍선: 겹치면 택시 위·아래·왼쪽·오른쪽 중 빈 곳으로 옮기고 꼬리도 그쪽으로(몸통은 조금 밀 수 있음, 꼬리는 늘 택시에) */
 
 /* 팝업 */
 .modal{position:absolute;inset:0;background:var(--dimmer);display:none;place-items:center;z-index:50}
@@ -311,7 +312,7 @@ body.kmap #s-search .map > .wave{display:none}
 .route .from{position:absolute;left:64px;top:18px;width:102px;overflow:hidden;white-space:nowrap;font:500 16px/19px var(--font-body);-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
 .route .ar{position:absolute;left:178px;top:16px;font:500 18px/22px var(--font-body);color:var(--label-alt)}
 .route .to{position:absolute;left:208px;top:18px;width:102px;text-align:center;font:700 16px/19px var(--font-body)}
-.startchip{position:absolute;height:40px;padding:0 13px 0 30px;border:3px solid var(--primary);border-radius:20px;background:var(--bg-normal);box-sizing:border-box;font:700 18px/34px var(--font-body);z-index:2}
+.startchip{position:absolute;height:40px;padding:0 13px 0 30px;border:3px solid var(--primary);border-radius:20px;background:var(--bg-normal);box-sizing:border-box;font:700 18px/34px var(--font-body);z-index:3}
 .startchip::before{content:"";position:absolute;left:14px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--primary)}
 .pt{position:absolute;width:19px;height:19px;margin:-9.5px 0 0 -9.5px;border-radius:50%;background:var(--primary);border:3px solid var(--bg-normal);box-sizing:border-box}
 .farerow{display:flex;align-items:center;gap:12px;height:27px;letter-spacing:-.01em}.farerow .k{font:400 16px/24px var(--font-body);color:var(--label-neutral)}.farerow .fv{font:700 18px/27px var(--font-body);color:var(--label-strong)}
@@ -897,8 +898,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <div class="scr" id="s-come" data-pos="right">
       <div class="map" id="comeMap" style="height:453px"><img class="bg" id="comeBg" src="assets/anim/bg_pm.webp" alt="" style="height:453px">
         <svg class="ov" id="routeSvg" viewBox="0 0 360 453" style="height:453px;z-index:1" aria-hidden="true"><path id="route" d="M 85 358.86 L 231 304.36 C 240.33 299.2 261.3 286.16 270.5 275.36" fill="none" stroke="#305cde" stroke-width="4"/></svg>
-        <img class="amk" id="comeStart" src="assets/anim/mk_start.png" alt="" style="z-index:2">
-        <img class="amk" id="comePlate" src="assets/anim/mk_plate.png" alt="" style="z-index:3">
+        <img class="amk" id="comeStart" src="assets/anim/mk_start.png" alt="" style="z-index:3">
+        <img class="amk" id="comePlate" src="assets/anim/mk_plate.png" alt="" style="z-index:5">
         <div class="taxi" id="taxi"><img src="assets/taxi_top.png" alt=""></div>
         <div class="kmapbox" id="comeK" style="height:453px"></div>
       </div>
@@ -921,9 +922,9 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div class="map" id="rideMap" style="top:71px;height:558px"><img class="bg" id="rideBg" src="assets/map_ride0.webp" alt="" style="height:558px">
         <svg class="ov" id="soonSvg" viewBox="0 0 360 558" style="height:558px;z-index:1;display:none" aria-hidden="true"><path id="pastRoute" d="" fill="none" stroke="#6b6b6b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path id="soonRoute" d="M 173.5 304 L 185.75 307 L 196.5 307 L 217.5 301.5" fill="none" stroke="#305cde" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <img class="amk" id="rBoard" src="assets/anim/mk_board.png" alt="" style="z-index:2;display:none">
-        <img class="amk" id="rBubImg" src="assets/anim/mk_eta7.png" alt="" style="z-index:3;display:none">
+        <img class="amk" id="rBubImg" src="assets/anim/mk_eta7.png" alt="" style="z-index:5;display:none">
         <div class="taxi" id="rTaxi" style="left:191.5px;top:145px"><img src="assets/taxi_top.png" alt="" style="transform:rotate(-90deg)"></div>
-        <img class="amk" id="rDestImg" src="assets/anim/mk_dest_shop.png" alt="" style="z-index:4;display:none">
+        <img class="amk" id="rDestImg" src="assets/anim/mk_dest_shop.png" alt="" style="z-index:3;display:none">
         <div class="tbub down" id="rBub" style="left:191.5px;top:145px">이동 중 0:00</div>
         <div class="kmapbox" id="rideK" style="height:434px"></div>
       </div>
@@ -995,7 +996,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <div class="scr" id="s-vconfirm" data-pos="right">
       <div class="map" style="height:625px"><img class="bg" src="assets/map_vconfirm.webp" alt="" style="height:625px">
         <svg class="ov" viewBox="0 0 360 625" style="height:625px;z-index:1" aria-hidden="true"><path d="M 261.12 162 L 142.4 162 L 102.08 326.08 L 97.04 328.32 L 92 326.08" fill="none" stroke="#305cde" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="mk" id="vDest" style="left:91px;top:327px;width:0;height:0;z-index:2" role="img" aria-label="목적지 모란시장, 약 7분"><div class="destchip" style="left:-83px"><img src="assets/anim/dest_flag.png" alt=""><span class="nm">모란시장</span><span class="dt">약 7분</span></div><img class="destpin" src="assets/anim/dest_pin.png" alt=""></div>
+        <div class="mk" id="vDest" style="left:91px;top:327px;width:0;height:0;z-index:3" role="img" aria-label="목적지 모란시장, 약 7분"><div class="destchip" style="left:-83px"><img src="assets/anim/dest_flag.png" alt=""><span class="nm">모란시장</span><span class="dt">약 7분</span></div><img class="destpin" src="assets/anim/dest_pin.png" alt=""></div>
         <div class="startchip" style="left:219px;top:102px">출발</div>
         <div class="mk" style="left:259px;top:142px;width:3px;height:4px;background:var(--primary)"></div>
         <div class="mk" style="left:260px;top:162px"><div class="pulse"></div><div class="halo"></div><div class="pt"></div></div>
@@ -2113,7 +2114,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261211172731';
+  const BUILD='20261211202040';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2154,28 +2155,58 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       map.setZoomable(false); KM.event.addListener(map,'click',()=>{ if(key==='come') toSoon(); else if(key==='ride') toRideSoon(); });
       K=KK[key]={map,ov:[],lines:[]}; }
     K.ov.forEach(o=>o.setMap(null)); K.lines.forEach(o=>o.setMap(null)); K.ov=[]; K.lines=[]; K.map.relayout(); if(K.map.ov){ clearTimeout(K.map.st); K.map.ov(true); } kLabels(K); return K; }
-  const KSZ={mk_me:[36,36],mk_arrived:[179,97],mk_start:[120,82],mk_plate:[163,97],mk_eta6:[148,101],mk_eta7:[148,97],mk_soon:[98,101],mk_soon_up:[98,97],mk_dest_shop:[132,84],mk_dest_home:[83,84],mk_dest_hosp:[165,84],mk_board:[32,32]};
+  const KSZ={mk_me:[36,36],mk_arrived:[179,97],mk_start:[120,82],mk_start_dn:[120,80],mk_dest_shop_dn:[132,81],mk_dest_home_dn:[83,81],mk_dest_hosp_dn:[165,81],mk_plate:[163,97],mk_eta6:[148,101],mk_eta7:[148,97],mk_soon:[98,101],mk_soon_up:[98,97],mk_dest_shop:[132,84],mk_dest_home:[83,84],mk_dest_hosp:[165,84],mk_board:[32,32]};
   const kImg=(K,src,pos,ax,ay,z)=>{ const im=new Image(); im.src=ANIM+src+'.png'; im.className='kimg'; im.style.width=KSZ[src][0]+'px'; im.style.height=KSZ[src][1]+'px';
-    const o=new KM.CustomOverlay({position:pos,content:im,xAnchor:ax,yAnchor:ay,zIndex:z}); o.setMap(K.map); K.ov.push(o); return o; };
+    const o=new KM.CustomOverlay({position:pos,content:im,xAnchor:ax,yAnchor:ay,zIndex:z}); o.setMap(K.map); K.ov.push(o); o.im=im; o.src=src; o.ax=ax; o.ay=ay; return o; };
   const kLine=(K,color,w,z)=>{ const l=new KM.Polyline({path:[],strokeWeight:w,strokeColor:color,strokeOpacity:1,strokeStyle:'solid',zIndex:z}); l.setMap(K.map); K.lines.push(l); return l; };
   const kCarO=(K,z)=>{ const d=document.createElement('div'); d.className='kcar'; d.style.width=d.style.height='40px'; d.innerHTML='<img src="assets/taxi_top.png" alt="">'; const o=new KM.CustomOverlay({position:kLL(KR.pick_M[0]),content:d,xAnchor:.5,yAnchor:.5,zIndex:z}); o.setMap(K.map); K.ov.push(o); o.el=d; return o; };
+  // 택시 말풍선은 글자 말풍선으로 — 출발·목적지 표시나 화면 위아래 막대와 겹치면 꼬리 방향을 바꿔 택시 반대쪽으로 옮김(2026-12-11 사용자 '말풍선 꼬리 방향 바꾸면서 위치 바꾸면 안 겹침')
+  const kFlexHide=F=>{ [F.u.im,F.d.im].forEach(e=>e.style.opacity='0'); setTimeout(()=>{ if(!F.shown){ F.shown=1; [F.u.im,F.d.im].forEach(e=>e.style.opacity=''); } },1500); }; // 첫 자리를 정할 때까지 숨김(못 정해도 1.5초 뒤엔 보임)
+  const kBub=(K,txt,down)=>{ const w=document.createElement('div'); w.className='kb0'; const b=document.createElement('div'); b.className='tbub kt'+(down?' down':''); b.textContent=txt; b.style.opacity='0'; w.appendChild(b); // 처음 자리를 정할 때까지 숨김
+    const o=new KM.CustomOverlay({position:kLL(KR.pick_M[0]),content:w,xAnchor:0,yAnchor:0,zIndex:5}); o.setMap(K.map); K.ov.push(o); o.el=b; o.K=K; o.dir=down?'d':'u'; o.dir0=o.dir; o.fit=()=>kBubFit(o); K.bub=o;
+    if(!K.bubL){ K.bubL=1; KM.event.addListener(K.map,'idle',()=>{ if(K.bub&&K.bub.el.isConnected) K.bub.fit(); }); } return o; }; // 지도가 멈출 때마다 한 번 더 맞춤(지도가 움직이는 중엔 자리가 덜 정해져 있음)
+  // 지도 표시 그림에서 실제로 보이는 곳(이미지 비율) — 글자 칸과 아래 점·핀만 피하고 투명한 빈 곳은 겹쳐도 됨
+  const KOBS={mk_start:[[.067,.073,.929,.555],[.367,.561,.629,.994]],mk_start_dn:[[.067,.45,.933,.95],[.367,0,.629,.45]],mk_dest_shop_dn:[[.061,.436,.939,.926],[.424,.025,.576,.362]],mk_dest_home_dn:[[.096,.436,.904,.926],[.38,.025,.62,.362]],mk_dest_hosp_dn:[[.048,.436,.952,.926],[.439,.025,.561,.362]],mk_dest_shop:[[.061,.071,.936,.542],[.424,.643,.572,.964]],mk_dest_home:[[.096,.071,.898,.542],[.38,.643,.614,.964]],mk_dest_hosp:[[.048,.071,.948,.542],[.439,.643,.558,.964]]};
+  function kBubFit(o){ const b=o.el, K=o.K, car=K.ov.find(x=>x.el&&x.el.classList&&x.el.classList.contains('kcar')); if(!car||!b.isConnected) return;
+    const c=car.el.getBoundingClientRect(); if(!c.width) return; const cx=c.left+c.width/2, cy=c.top+c.height/2, w=b.offsetWidth, hb=b.offsetHeight, m=K.map.el.getBoundingClientRect(), P=8, F=o.flex; // P: 표시끼리 띄울 여유(택시가 움직이는 사이에도 닿지 않게)
+    const box=(r,f)=>(f||[[0,0,1,1]]).map(q=>[r.left+r.width*q[0]-P,r.top+r.height*q[1]-P,r.left+r.width*q[2]+P,r.top+r.height*q[3]+P]);
+    const obs=[], bars=[]; K.map.el.querySelectorAll('img.kimg,.destchip,.destpin,.startchip').forEach(e=>{ if(F&&(e===F.u.im||e===F.d.im)) return; const r=e.getBoundingClientRect(); if(r.width) obs.push(...box(r,KOBS[(e.src||'').split('/').pop().replace('.png','')])); });
+    const scr=K.map.el.closest('.scr'); if(scr) scr.querySelectorAll('.ride-h,.notice,.panel').forEach(e=>{ if(e.offsetParent&&getComputedStyle(e).visibility!=='hidden'){ const r=e.getBoundingClientRect(); if(r.width) bars.push([r.left,r.top-P,r.right,r.bottom+P]); } });
+    // 출발(내 위치)·목적지 표시: 보이는 쪽 그림에서 점 자리를 구해, 위·아래 두 모양의 칸을 계산
+    let fb=null; if(F){ const v=F.down?F.d:F.u, r=v.im.getBoundingClientRect(); if(r.width){ const px=r.left+r.width*v.ax, py=r.top+r.height*v.ay;
+      fb=d=>{ const t=d?F.d:F.u, [W,H]=KSZ[t.src]; return box({left:px-W*t.ax,top:py-H*t.ay,width:W,height:H},KOBS[t.src]); }; } }
+    const ov=(a,q)=>Math.max(0,Math.min(a[2],q[2])-Math.max(a[0],q[0]))*Math.max(0,Math.min(a[3],q[3])-Math.max(a[1],q[1])), M=[m.left,m.top,m.right,m.bottom], area=q=>(q[2]-q[0])*(q[3]-q[1]);
+    const rect=(d,k)=>d==='u'?[cx-w/2+k,cy-31-hb-P,cx+w/2+k,cy-24]:d==='d'?[cx-w/2+k,cy+24,cx+w/2+k,cy+31+hb+P]:d==='l'?[cx-31-w-P,cy-hb/2+k,cx-24,cy+hb/2+k]:[cx+24,cy-hb/2+k,cx+31+w+P,cy+hb/2+k];
+    const hitOf=(d,k,fd)=>{ const r=rect(d,k), mk=fb?fb(fd):[]; let t=0; for(const q of obs.concat(bars,mk)) t+=ov(r,q); t+=area(r)-ov(r,M);
+      const CR=[c.left-P,c.top-P,c.right+P,c.bottom+P], C0=[c.left,c.top,c.right,c.bottom]; for(const q of mk){ t+=area(q)-ov(q,M)+ov(q,CR)+8*ov([q[0]+P,q[1]+P,q[2]-P,q[3]-P],C0); for(const y of bars) t+=ov(q,y); } return t; }; // 표시가 화면 밖·위아래 막대 밑으로 숨거나 택시 그림에 덮이는 것도 피함
+    const SH={u:w/2-18,d:w/2-18,l:hb/2-14,r:hb/2-14}, FS=fb?[F.down,!F.down]:[false];
+    const cost=(d,k,fd)=>hitOf(d,k,fd)+Math.abs(k)*6+(d!==o.dir?400:0)+(d!==o.dir0?120:0)+(d==='l'||d==='r'?150:0)+(fb&&fd!==F.down?400:0)+(fb&&fd?60:0);
+    let best=null; for(const fd of FS) for(const d of ['u','d','l','r']){ const X=SH[d]; for(const k of [0,-X/2,X/2,-X,X]){ const v=cost(d,k,fd); if(!best||v<best.v) best={d,k,fd,v}; } }
+    const cur=o.k||0, curHit=hitOf(o.dir,cur,fb?F.down:false), fade=e=>{ if(e.animate) e.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'}); };
+    const reveal=()=>{ if(fb&&!F.shown){ F.shown=1; [F.u.im,F.d.im].forEach(e=>e.style.opacity=''); fade(F.down?F.d.im:F.u.im); } };
+    if(o.shown&&(!F||F.shown)&&(curHit<1||cost(o.dir,cur,fb?F.down:false)<=best.v)) return; // 지금 자리가 안 겹치면 그대로(깜빡이지 않게), 겹치면 더 나은 곳으로
+    const nv=best.d!==o.dir||!o.shown; if(nv) b.classList.add('nt');
+    o.dir=best.d; b.classList.toggle('down',o.dir==='d'); b.classList.toggle('sl',o.dir==='l'); b.classList.toggle('sr',o.dir==='r');
+    b.style.setProperty('--dx',(o.dir==='u'||o.dir==='d'?best.k:0)+'px'); b.style.setProperty('--dy',(o.dir==='l'||o.dir==='r'?best.k:0)+'px'); o.k=best.k;
+    if(nv){ void b.offsetWidth; b.classList.remove('nt'); } if(!o.shown){ o.shown=1; b.style.opacity=''; fade(b); } else if(nv) fade(b);
+    if(fb&&best.fd!==F.down){ F.down=best.fd; F.u.im.style.display=F.down?'none':''; F.d.im.style.display=F.down?'':'none'; if(F.shown) fade(F.down?F.d.im:F.u.im); } reveal(); }
   const kFit=(K,pts,t,r,b,l)=>{ const bd=new KM.LatLngBounds(); pts.forEach(p=>bd.extend(p)); K.map.setBounds(bd,t,r,b,l); };
   // 가까워진 장면(곧 도착 · 도착): 내 위치 · 목적지를 보이는 지도 가운데에 — 남은 길을 그 점 기준으로 뒤집어 함께 넣고 맞춤 (2026-12-02 사용자 '가까워지면 지도 가운데로')
   const kCenterFit=(K,pts,end,t,b,side)=>{ const e=[end.getLat(),end.getLng()]; const all=pts.concat(pts.map(p=>new KM.LatLng(2*e[0]-p.getLat(),2*e[1]-p.getLng()))); kFit(K,all,t,side,b,side);
     const lv=K.map.getLevel(); if(lv>2){ K.map.setLevel(lv-1); K.map.centerAt(end,t,side,b,side); if(!K.map.getBounds().contain(pts[0])){ K.map.setLevel(lv); K.map.centerAt(end,t,side,b,side); } } }; // 택시 출발점이 화면 밖으로 나가면 되돌림 // 한 단계 더 가깝게 (2026-12-02 사용자 '좀 더 줌인')
   // 경로를 따라 택시 · 말풍선을 움직이고 남은 길(파랑) · 지나온 길(회색)을 그림
   function kRun(o){ cancelAnimationFrame(comeRaf); const R=o.R;
-    const draw=f=>{ const a=kAt(R,f), ll=kLL(a.p); o.car.setPosition(ll); o.car.el.firstChild.style.transform=`rotate(${a.rot}deg)`; if(o.bub) o.bub.setPosition(ll);
+    const draw=f=>{ const a=kAt(R,f), ll=kLL(a.p); o.car.setPosition(ll); o.car.el.firstChild.style.transform=`rotate(${a.rot}deg)`; if(o.bub){ o.bub.setPosition(ll); const tn=performance.now(); if(o.bub.fit&&(!o.ft||tn-o.ft>50)){ o.ft=tn; o.bub.fit(); } }
       o.blue.setPath(f<1?kCut(R,f,1):[]); if(o.past) o.past.setPath(kCut(R,0,f)); };
     draw(o.from); const t0=performance.now()+(o.delay||0);
-    const step=n=>{ const t=Math.max(0,Math.min(1,(n-t0)/o.dur)); draw(o.from+(o.to-o.from)*t); if(t<1) comeRaf=requestAnimationFrame(step); else if(o.onEnd) o.onEnd(); };
+    const step=n=>{ const t=Math.max(0,Math.min(1,(n-t0)/o.dur)); draw(o.from+(o.to-o.from)*t); if(t<1) comeRaf=requestAnimationFrame(step); else { if(o.bub&&o.bub.fit) [300,900].forEach(d=>setTimeout(o.bub.fit,d)); if(o.onEnd) o.onEnd(); } };
     comeRaf=requestAnimationFrame(step); }
   // 배차 쪽: 배차 완료(택시 0 → 50%) → 곧 도착(남은 길만 크게, 50 → 100%) → 도착
   function kCome(ph,delay){ const R=kPrep(comeSet==='H'?KR.pick_H:KR.pick_M), K=kMap('come'), end=kLL(R[R.length-1]);
     const kV=(fn)=>K.map.smooth?K.map.smooth(fn):fn();
     if(ph==='arrived'){ kImg(K,'mk_me',end,.5,.5,2); kImg(K,'mk_arrived',end,.497,.794,5); kV(()=>kCenterFit(K,kCut(R,KT.s[0],1),end,200,40,70)); comeState='arrived'; comeView('arrived'); return; }
-    const blue=kLine(K,'#305CDE',ph==='dispatch'?5:8,1); kImg(K,'mk_start',end,.5,.803,2);
-    const bub=kImg(K,'mk_plate',end,.497,.798,4), car=kCarO(K,5);
+    const blue=kLine(K,'#305CDE',ph==='dispatch'?5:8,1), stU=kImg(K,'mk_start',end,.5,.803,3), stD=kImg(K,'mk_start_dn',end,.5,.196,3); stD.im.style.display='none';
+    const bub=kBub(K,'경기 12가 1234',false), car=kCarO(K,4); bub.flex={u:stU,d:stD,down:false}; kFlexHide(bub.flex); // 내 위치 표시도 택시 말풍선과 겹치면 아래로 뒤집음(점 아래 '내 위치') — 2026-12-11 사용자 '내 위치 말풍선도 방향 바꾸면'
     const T=ph==='dispatch'?KT.d:KT.s, view=()=>{ if(ph==='dispatch') kFit(K,kCut(R,T[0],1),260,90,50,90); else kCenterFit(K,kCut(R,T[0],1),end,200,40,70); };
     if(ph==='dispatch'&&delay){ K.map.setLevel(3); K.map.setCenter(end); later(()=>kV(view),2000); } // 찾는 중처럼 내 위치에서 시작해 스피너가 걷히며 경로까지 넓어짐
     else if(ph==='dispatch') view(); else kV(view);
@@ -2187,10 +2218,10 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function kRideSet(){ return flow==='quick'?'q':flow==='voice'?'m':({home:'h',hosp:'p',shop:'m'}[trip]||'m'); }
   function kRide(set,k){ const [rk,dm,dx]=kTrip(set), R=kPrep(KR[rk]), K=kMap('ride'), end=kLL(R[R.length-1]), q=set==='q';
     $('#rideK').style.height=(parseInt($('#ridePanel').style.top)+4)+'px'; K.map.relayout();
-    const past=null, blue=kLine(K,'#305CDE',k==='r1'?6:8,2); // 빠른호출도 탄 곳에서 바로 출발(회색 지나온 길 없앰, 사용자 '출발지에서 떨어진 검은 경로')
+    const past=null, blue=kLine(K,'#305CDE',k==='r1'?6:8,1); // 빠른호출도 탄 곳에서 바로 출발(회색 지나온 길 없앰, 사용자 '출발지에서 떨어진 검은 경로')
     const r1=k==='r1', T=r1?(q?KT.r1q:set==='p'?KT.r1p:KT.r1):KT.r2, from=T[0], to=T[1];
-    const bub=r1?kImg(K,q?'mk_eta6':'mk_eta7',end,q?.497:.5,q?.198:.794,3):kImg(K,q?'mk_soon':'mk_soon_up',end,q?.5:.498,q?.196:.799,3);
-    const car=kCarO(K,4); kImg(K,dm,end,dx,.982,6);
+    const bub=kBub(K,r1?(q?'약 6분 뒤 도착':'약 7분 뒤 도착'):'곧 도착',q);
+    const car=kCarO(K,4), dU=kImg(K,dm,end,dx,.982,3), dD=kImg(K,dm+'_dn',end,dx,.359,3); dD.im.style.display='none'; bub.flex={u:dU,d:dD,down:false}; kFlexHide(bub.flex); // 목적지 표시도 겹치면 이름 칸을 핀 아래로(2026-12-11 사용자 '목적지 말풍선도 방향 바꿔줘') // 겹침 순서(위부터): 택시 말풍선 5 > 택시 4 > 출발·도착 표시 3 > 내 위치 2 > 경로선 1 (2026-12-11 사용자 '지도 위 구성요소 위계')
     const view=()=>{ if(r1) kFit(K,kCut(R,from,1),q?200:170,60,40,60); else kCenterFit(K,kCut(R,from,1),end,q?170:130,40,70); };
     if(SCR[prevStep]==='ride'&&K.map.smooth) K.map.smooth(view); else view(); // 같은 지도에서 넘어올 때(목적지 없이 → 기사님 입력, 첫 화면 → 곧 도착)는 부드럽게
     kRun({R,blue,past,car,bub,from,to,dur:T[2]}); }
