@@ -150,7 +150,7 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 /* 2026-12-08 UT 피드백(바텀시트가 밋밋함) — 핵심 정보 칸은 Light/Select 10 바탕, 값 굵게. 고르거나 바꾸는 줄(기사님께 부탁)은 회색 그대로 */
 #s-call .loc{background:#305cde1a;border-color:transparent}
 /* 호출 확인 지도: 목적지 핀 끝까지 보이게 지도를 6 올림(출발 표시는 위 경로 알약에서 2 떨어짐) */
-#s-vconfirm .map>:not(.kmapbox),#s-tconfirm #tMap,#s-tconfirm #tBub{margin-top:-6px}
+#s-vconfirm .map>:not(.kmapbox),#s-tconfirm #tMap,#s-tconfirm #tDest{margin-top:-6px}
 .rows.key{background:#305cde1a;border-color:transparent} .rows.key .rw+.rw{border-top-color:#305cde26} .rows.key .v{font-size:20px;line-height:28px}
 .info{background:#305cde1a!important} .info .r{font-weight:700!important}
 .helppill{position:absolute;right:16px;top:38px;height:48px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line-normal);box-shadow:0 2px 8px #00000024;font:500 16px/48px var(--font-body);color:var(--primary);z-index:6}
@@ -328,6 +328,7 @@ body.kmap #s-search .map > .wave{display:none}
 .vbox .k{position:absolute;left:73px;font:400 16px/19px var(--font-body);color:var(--label-neutral)} /* 2026-12-04 정보 위계: 이름 보통 회색 · 값 굵게 · '없음' 흐린 회색 보통 */
 .vbox .v{position:absolute;left:73px;font:700 20px/24px var(--font-body);color:var(--label-strong)} .vbox .reqv.none{font-weight:400;color:var(--label-alt)}
 .vbox .s{position:absolute;left:73px;font:400 16px/24px var(--font-body);color:var(--label-neutral)}
+.vbox .s .disc{font-weight:700;color:var(--primary)} /* 할인 금액 강조 — 쿠폰·포인트 숫자는 파랑 예외(2026-12-11 사용자) */
 .vbox .chg{position:absolute;left:257px;width:54px;height:44px;border-radius:8px;background:#305cde1a;color:var(--primary);font:500 16px/44px var(--font-body);text-align:center}
 .vtrip .ad,.vtrip .share{margin-top:12px}
 .vtrip #s-search .info{margin-top:14px}
@@ -994,9 +995,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <div class="scr" id="s-vconfirm" data-pos="right">
       <div class="map" style="height:625px"><img class="bg" src="assets/map_vconfirm.webp" alt="" style="height:625px">
         <svg class="ov" viewBox="0 0 360 625" style="height:625px;z-index:1" aria-hidden="true"><path d="M 261.12 162 L 142.4 162 L 102.08 326.08 L 97.04 328.32 L 92 326.08" fill="none" stroke="#305cde" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <img class="mk" src="assets/pin_dest.png" alt="목적지 모란시장" style="left:33px;top:249px;width:116px;height:78px;z-index:2">
+        <div class="mk" id="vDest" style="left:91px;top:327px;width:0;height:0;z-index:2" role="img" aria-label="목적지 모란시장, 약 7분"><div class="destchip" style="left:-83px"><img src="assets/anim/dest_flag.png" alt=""><span class="nm">모란시장</span><span class="dt">약 7분</span></div><img class="destpin" src="assets/anim/dest_pin.png" alt=""></div>
         <div class="startchip" style="left:219px;top:102px">출발</div>
-        <div class="mbub" style="left:100px;top:176px">약 7분</div>
         <div class="mk" style="left:259px;top:142px;width:3px;height:4px;background:var(--primary)"></div>
         <div class="mk" style="left:260px;top:162px"><div class="pulse"></div><div class="halo"></div><div class="pt"></div></div>
         <div class="kmapbox" id="vconfK" style="height:625px"></div>
@@ -1014,7 +1014,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 바로가기(집 · 병원 · 쇼핑) 호출 확인: 지도는 원본 Frame 257(경로 · 표시 포함) -->
     <div class="scr" id="s-tconfirm" data-pos="right">
-      <div class="map" style="height:625px"><img class="bg" id="tMap" src="assets/trip/home_confirm.webp" alt="" style="height:780px"><div class="mbub" id="tBub" style="left:124px;top:183px">약 7분</div><div class="kmapbox" id="tconfK" style="height:625px"></div></div>
+      <div class="map" style="height:625px"><img class="bg" id="tMap" src="assets/trip/home_confirm.webp" alt="" style="height:780px"><div class="destchip" id="tDest" style="left:217px;top:102.5px;bottom:auto"><img src="assets/anim/dest_flag.png" alt=""><span class="nm">집</span><span class="dt">약 7분</span></div><div class="kmapbox" id="tconfK" style="height:625px"></div></div>
       <div class="route"><button class="iconbtn" id="tBack" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span class="from" id="tFrom">중원구 둔촌대로 68</span><span class="ar">→</span><span class="to" id="tTo">집</span></div>
       <div class="helpbtn">도움말</div>
       <div class="sheet csheet" style="top:375px;height:405px;bottom:auto">
@@ -1562,8 +1562,11 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const DD=D&&!T.direct; $('#dQuick').style.display=DD?'none':''; $('#dVoice').style.display=DD?'':'none'; $('#destPanel').style.top=DD?'502px':'555px'; $('#destBg').src=D?T.destMap:'assets/anim/end_q.webp'; const homeTaxi=flow==='short'&&trip==='home'; // 원본 집 도착은 택시가 지도 밖 층(Group 326, −75°)이라 그림 대신 택시 아이콘을 올림
     const dt=$('#destTaxi'); dt.style.display='none'; // 목적지 도착 지도는 택시까지 Figma 원본 그대로 내보낸 그림(2026-12-01) dt.style.left=homeTaxi?'179.6px':'179.4px'; dt.style.top=homeTaxi?'261.6px':'305.5px'; dt.firstElementChild.style.transform=homeTaxi?'rotate(-75deg)':'rotate(-76deg)';
     if(D){ $('#dDisc').textContent=T.discount; $('#dFoot').textContent=T.destFoot; }
-    if(isTrip()){ $('#tMap').src='assets/trip/'+trip+'_confirm.webp'; const bp={home:[124,183],hosp:[67,218],shop:[100,176]}[trip]||[100,176]; $('#tBub').style.left=bp[0]+'px'; $('#tBub').style.top=bp[1]+'px'; $('#tFrom').textContent=T.from; $('#tTo').textContent=T.to; } refreshConfirm(); }
+    if(isTrip()){ $('#tMap').src='assets/trip/'+trip+'_confirm.webp'; // 그림 지도: 그림에 박힌 목적지 표시 위를 '이름 | 약 7분' 표시로 덮음(핀 끝 x · 표시 위 y는 그림에서 잰 값, 2026-12-11)
+      const sd={home:[283.2,102.5],hosp:[268.2,110],shop:[91,249]}[trip]||[91,249], dc=$('#tDest'); dc.querySelector('.nm').textContent=T.to; dc.style.top=sd[1]+'px'; staticChip(dc,sd[0],0); $('#tFrom').textContent=T.from; $('#tTo').textContent=T.to; } refreshConfirm(); }
 
+  function staticChip(c,tipX,rel){ const put=()=>{ const cw=c.offsetWidth||(c.textContent.length*16+60), L=Math.max(8,Math.min(352-cw,tipX-cw/2)); c.style.left=(L-rel)+'px'; }; put(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(put); }
+  { const vd=document.querySelector('#vDest .destchip'); if(vd) staticChip(vd,91,91); }
   let tick=null;
   const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   function enter(id){
@@ -1599,8 +1602,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   const PAYIC={'카드 결제':'assets/ic_pay_card.png','직접 결제':'assets/pay/ic_direct.png','가족계정 결제':'assets/pay/ic_family.png'};
   function refreshConfirm(){ const T=TRIP();
     document.querySelectorAll('.csheet').forEach(sh=>{ const scr=sh.closest('.scr'); const t=scr.id==='s-tconfirm'?(isTrip()?T:null):(scr.id==='s-vconfirm'?(flow==='voice'?T:null):null); if(!t) return;
-      const box=sh.querySelector('.paybox'), dir=!!t.direct, card=t.pay==='카드 결제', up=(dir?32:0)-(card?48:0); // 보조 줄이 없으면 줄이 32 줄고, 카드 결제는 쿠폰·포인트 두 줄(48)이 늘고, 시트는 아래에 붙은 채 움직임
-      box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=t.pay; const s=box.querySelector('.s'); s.innerHTML=t.paySub+(card?' <br>쿠폰 '+cpkAmt()+' 할인 <br>포인트 1,200P 사용':''); s.style.display=dir?'none':'';
+      const box=sh.querySelector('.paybox'), dir=!!t.direct, card=t.pay==='카드 결제', up=(dir?32:0); // 보조 줄이 없으면 줄이 32 줄고 시트는 아래에 붙은 채 움직임. 카드 결제는 값 = 카드 이름, 보조 = '쿠폰·포인트 −N원' 한 줄(2026-12-11 사용자 결정 B — 그전엔 카드 결제 아래 세 줄)
+      box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=card?t.paySub:t.pay; const s=box.querySelector('.s'); if(card){ s.textContent='쿠폰·포인트 '; const b=document.createElement('b'); b.className='disc'; b.textContent='−'+cpkTotal()+'원'; s.appendChild(b); } else s.textContent=t.paySub; s.style.display=dir?'none':'';
       const bh=107-up; /* 2026-12-08 칸 위아래 여백 12(원본 Sheet/호출 압축) */ box.style.height=bh+'px'; box.querySelector('.pic').style.top=Math.round((bh-48)/2)+'px'; box.querySelector('.chg').style.top=Math.floor((bh-44)/2)+'px';
       sh.querySelector('.reqbox').style.top=(187-up)+'px'; sh.querySelector('.feenote').style.top=(274-up)+'px';
       sh.style.top=(357+up+18)+'px'; sh.style.height=(423-up-18)+'px'; const hb=scr.querySelector('.helpbtn'); if(hb) hb.style.top=(293+up+18)+'px'; /* 예상 요금 ↔ 호출하기 16 */ });
@@ -1615,6 +1618,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   var CPK=[{a:2000,d:'가족계정 첫 연결 축하 쿠폰',e:'2027년 10월 31일까지'},{a:1000,d:'모든 택시 호출에 쓸 수 있어요.',e:'2027년 11월 30일까지'}];
   var CPKPOS={card_card:[592,590],fam_card:[556,554]}; // [변경] 위, 글 덮개 위
   var cpkAuto=true, cpkPick=0;
+  function cpkTotal(){ return ((CPK?CPK[cpkAuto?0:cpkPick].a:2000)+1200).toLocaleString(); } // 쿠폰 + 포인트 1,200P
   function cpkAmt(){ return CPK?CPK[cpkAuto?0:cpkPick].a.toLocaleString()+'원':'2,000원'; }
   function cpkRender(){ $('#cpkAuto').setAttribute('aria-checked',cpkAuto?'true':'false'); const y0=233;
     $('#cpkList').innerHTML=CPK.map((c,i)=>{ const on=!cpkAuto&&cpkPick===i; return `<button type="button" class="tk${on?' sel':''}" data-i="${i}" role="radio" aria-checked="${on}" style="top:${y0+116*i}px"><p class="a">${c.a.toLocaleString()}원 할인</p><p class="d">${c.d}</p><p class="e">${c.e}</p><i class="dv"></i><i class="nt t"></i><i class="nt b"></i><i class="ck"></i><span class="lb">선택됨</span></button>`; }).join('');
@@ -2109,7 +2113,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261211155418';
+  const BUILD='20261211172731';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
