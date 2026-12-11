@@ -232,7 +232,7 @@ body.kmap #rideMap{top:0!important}
 body.kmap #s-call .drag,body.kmap #s-call svg.ov,body.kmap #taxiStop,body.kmap #stopChip,body.kmap #s-confirm .map>:not(.kmapbox),body.kmap #s-search .map>:not(.kmapbox):not(.wave):not(.dist),body.kmap #s-vconfirm .map>:not(.kmapbox),body.kmap #s-tconfirm .map>:not(.kmapbox){display:none!important}
 body.kmap #s-search .map > .wave{display:none}
 .kmapbox{-webkit-user-select:none;user-select:none} /* 지도를 끌 때 표시가 파랗게 선택되지 않게 */
-.kwave .wave{left:-20px;top:-20px}.klab{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:700 14px/1 'Noto Sans KR',sans-serif;letter-spacing:-.01em;color:var(--label-neutral);text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;pointer-events:none}.klab.st::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;border:2.5px solid var(--label-neutral);margin-right:4px;vertical-align:-1px;box-sizing:border-box}.klab.pk{color:var(--positive)}.kstop{position:absolute;left:-20px;top:-20px;width:40px;height:40px}.kstop img{width:40px;height:40px;display:block;opacity:.8;filter:drop-shadow(0 0 4px #305cde99)}.kstop svg{position:absolute;left:8px;top:-34px}.kchip{position:absolute;left:0;top:26px;transform:translateX(-50%);height:36px;padding:0 14px;border-radius:999px;background:var(--inverse-bg);color:#fff;font:500 16px/36px 'Noto Sans KR',sans-serif;white-space:nowrap;box-shadow:0 2px 6px #00000033;pointer-events:none}.klab.sm{font-weight:500;color:var(--label-alt)}.klab.sm.pk{color:var(--positive)}body.kmap #s-search .dist{z-index:3}
+.kwave .wave{left:-20px;top:-20px}.klab{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:700 14px/1 'Noto Sans KR',sans-serif;letter-spacing:-.01em;color:var(--label-neutral);text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;pointer-events:none}.klab.st::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;border:2.5px solid var(--label-neutral);margin-right:4px;vertical-align:-1px;box-sizing:border-box}.klab.pk{color:var(--positive)}.klab.off{display:none!important}.klab.gu{font-size:16px;color:var(--label-alt)}.kstop{position:absolute;left:-20px;top:-20px;width:40px;height:40px}.kstop img{width:40px;height:40px;display:block;opacity:.8;filter:drop-shadow(0 0 4px #305cde99)}.kstop svg{position:absolute;left:8px;top:-34px}.kchip{position:absolute;left:0;top:26px;transform:translateX(-50%);height:36px;padding:0 14px;border-radius:999px;background:var(--inverse-bg);color:#fff;font:500 16px/36px 'Noto Sans KR',sans-serif;white-space:nowrap;box-shadow:0 2px 6px #00000033;pointer-events:none}.klab.sm{font-weight:500;color:var(--label-alt)}.klab.sm.pk{color:var(--positive)}body.kmap #s-search .dist{z-index:3}
 #callK{cursor:grab}
 .kmapbox{background:var(--bg-normal)}
 .kmapbox .kimg,.kmapbox .kcar img{opacity:1;filter:none}
@@ -312,15 +312,16 @@ body.kmap #s-search .map > .wave{display:none}
 .route .from{position:absolute;left:64px;top:18px;width:102px;overflow:hidden;white-space:nowrap;font:500 16px/19px var(--font-body);-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
 .route .ar{position:absolute;left:178px;top:16px;font:500 18px/22px var(--font-body);color:var(--label-alt)}
 .route .to{position:absolute;left:208px;top:18px;width:102px;text-align:center;font:700 16px/19px var(--font-body)}
-.startchip{position:absolute;height:40px;padding:0 13px 0 30px;border:3px solid var(--primary);border-radius:20px;background:var(--bg-normal);box-sizing:border-box;font:700 18px/34px var(--font-body);z-index:3}
+.startchip{position:absolute;height:40px;padding:0 13px 0 30px;border:3px solid var(--label-alt);color:var(--label-strong);border-radius:20px;background:var(--bg-normal);box-sizing:border-box;font:700 18px/34px var(--font-body);z-index:3}
+/* 지도 위 표시 색 D안(2026-12-12 사용자): 출발·내 위치 칸 = 흰 칸 + Gray 275 테두리(점만 파랑), 목적지 칸·핀 = 검정. 파랑은 경로선·내 위치만 — Figma Map/Marker 원본과 같음 */
 .startchip::before{content:"";position:absolute;left:14px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--primary)}
 .pt{position:absolute;width:19px;height:19px;margin:-9.5px 0 0 -9.5px;border-radius:50%;background:var(--primary);border:3px solid var(--bg-normal);box-sizing:border-box}
 .farerow{display:flex;align-items:center;gap:12px;height:27px;letter-spacing:-.01em}.farerow .k{font:400 16px/24px var(--font-body);color:var(--label-neutral)}.farerow .fv{font:700 18px/27px var(--font-body);color:var(--label-strong)}
-.destchip{position:absolute;left:0;bottom:39px;display:flex;align-items:center;min-height:40px;padding:0 14px 0 12px;border-radius:8px;background:#002F6C;box-shadow:0 2px 6px rgba(0,0,0,.18);color:#fff;font:700 18px/23px var(--font-body);letter-spacing:-.01em;white-space:nowrap;box-sizing:border-box;pointer-events:none}
+.destchip{position:absolute;left:0;bottom:39px;display:flex;align-items:center;min-height:40px;padding:0 14px 0 12px;border-radius:8px;background:var(--inverse-bg);box-shadow:0 2px 6px rgba(0,0,0,.18);color:#fff;font:700 18px/23px var(--font-body);letter-spacing:-.01em;white-space:nowrap;box-sizing:border-box;pointer-events:none}
 .destchip img{flex:none;width:13px;height:19px;margin-right:8px}
 /* 이름이 길면 한 줄 150에서 끝을 말줄임(…) — 두 줄은 표시가 너무 커져서 안 씀(2026-12-11 사용자) */
 .destchip .nm{max-width:150px;overflow:hidden;text-overflow:ellipsis}
-.destchip .dt{flex:none;align-self:center;margin-left:10px;padding-left:10px;border-left:1px solid rgba(255,255,255,.35);color:#9DB5FF;line-height:18px}
+.destchip .dt{flex:none;align-self:center;margin-left:10px;padding-left:10px;border-left:1px solid rgba(255,255,255,.35);color:rgba(250,250,248,.82);line-height:18px}
 .destpin{position:absolute;left:-11.5px;top:-39px;width:23px;height:38px;display:block;pointer-events:none}
 .kbub,.mbub{position:absolute;height:32px;padding:0 12px;border-radius:16px;background:var(--bg-normal);border:1px solid var(--line-normal);box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.22);font:700 16px/30px var(--font-body);color:var(--label-strong);white-space:nowrap;letter-spacing:-.01em;z-index:3}
 .helpbtn{position:absolute;left:265px;top:293px;width:78px;height:48px;border-radius:24px;background:var(--bg-normal);border:1px solid var(--line-normal);box-sizing:border-box;font:700 16px/46px var(--font-body);color:var(--primary);text-align:center;z-index:6}
@@ -2114,7 +2115,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261211202040';
+  const BUILD='20261212005426';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2379,16 +2380,67 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     dw.innerHTML=`<div class="destchip"><img src="${ANIM}dest_flag.png" alt=""><span class="nm"></span><span class="dt">약 7분</span></div><img class="destpin" src="${ANIM}dest_pin.png" alt="">`;
     dw.querySelector('.nm').textContent=nm;
     const dO=new KM.CustomOverlay({position:end,content:dw,xAnchor:0,yAnchor:0,zIndex:4}); dO.setMap(K.map); K.ov.push(dO);
-    const chip=dw.querySelector('.destchip'), tp=170; kFit(K,R.map(kLL),tp,80,333,80);
+    // 표시 자리 고르기(2026-12-11 사용자 '경로가 잘 안 보여 말풍선 위치 변경', '지도가 너무 넓게 보여 적당히 조절')
+    // 경로를 위 경로 막대 ~ 아래 시트 사이 빈칸에 꽉 차게 맞춘 뒤, 출발·목적지 표시를 위·아래·왼쪽·오른쪽 중 경로·서로·막대·도움말을 안 가리는 자리에 둠
+    // 그 줌에서 안 가리는 자리가 없으면 한 단계 멀리 보고 다시 고름(최대 두 번)
+    const chip=dw.querySelector('.destchip'), sch=w.querySelector('.startchip'), el=K.map.el, W=el.offsetWidth, H=el.offsetHeight;
+    chip.style.bottom='auto'; const mr=el.getBoundingClientRect(), sk=(mr.width/W)||1, scr=el.closest('.scr');
+    const rel=q=>{ const e=scr&&scr.querySelector(q); if(!e||!e.offsetParent) return null; const b=e.getBoundingClientRect(); return [(b.left-mr.left)/sk,(b.top-mr.top)/sk,(b.right-mr.left)/sk,(b.bottom-mr.top)/sk]; };
+    const rb=rel('.route'), sh=rel('.sheet'), hp=rel('.helpbtn')||[265,311,343,359], topY=rb?rb[3]:94, botY=sh?sh[1]:375;
+    const bars=[[0,-200,W,topY],[0,botY,W,H+200]].concat(hp?[hp]:[]);
+    kFit(K,R.map(kLL),topY+28,44,H-botY+28,44);
     const pr=K.map.m&&K.map.m.getProjection&&K.map.m.getProjection();
-    if(pr){ const W=K.map.el.offsetWidth, H=K.map.el.offsetHeight, cw=chip.offsetWidth||(nm.length*18+100); let c0; const px=ll=>{ const o=pr.fromCoordToOffset(ll); return [o.x-c0.x+W/2,o.y-c0.y+H/2]; };
-      const ov=(r,o)=>Math.max(0,Math.min(r[2],o[2])-Math.max(r[0],o[0]))*Math.max(0,Math.min(r[3],o[3])-Math.max(r[1],o[1]));
-      const boxes=()=>{ c0=pr.fromCoordToOffset(K.map.m.getCenter()); const S=px(st), E=px(end); return [[S[0]-42,S[1]-66,S[0]+51,S[1]-16],[S[0]-20,S[1]-20,S[0]+20,S[1]+20],[E[0]-cw/2-4,E[1]-39-(chip.offsetHeight||40)-4,E[0]+cw/2+4,E[1]+4],S,E]; };
-      // 출발 표시와 목적지 표시가 겹치면 한 단계 가깝게(두 점이 보이는 칸 안에 들어올 때만)
-      let ob=boxes(); if(ov(ob[0],ob[2])+ov(ob[1],ob[2])>0){ const lv=K.map.getLevel(), cs=K.map.getCenter(); K.map.setLevel(lv-1); K.map.centerAt(kLL([(R[0][0]+R[R.length-1][0])/2,(R[0][1]+R[R.length-1][1])/2]),tp,80,333,80);
-        const nb=boxes(), inb=P=>P[0]>40&&P[0]<W-40&&P[1]>tp-20&&P[1]<H-320; if(inb(nb[3])&&inb(nb[4])) ob=nb; else { K.map.setLevel(lv); K.map.setCenter(cs); ob=boxes(); } }
-      // 화면 가장자리에서는 핀은 그대로 두고 표시만 안쪽으로 밀기(양옆 8 남김)
-      const E=ob[4], L=Math.max(8,Math.min(W-8-cw,E[0]-cw/2)); chip.style.left=(L-E[0])+'px'; } else chip.style.left=(-(chip.offsetWidth||120)/2)+'px';
+    if(!pr){ chip.style.left=(-(chip.offsetWidth||120)/2)+'px'; chip.style.top=(-39-(chip.offsetHeight||40))+'px'; return; }
+    const cw=chip.offsetWidth||(nm.length*18+100), ch=chip.offsetHeight||40, sw=sch.offsetWidth||80, shh=40;
+    const ov=(r,o)=>Math.max(0,Math.min(r[2],o[2])-Math.max(r[0],o[0]))*Math.max(0,Math.min(r[3],o[3])-Math.max(r[1],o[1]));
+    const pad=(r,p)=>[r[0]-p,r[1]-p,r[2]+p,r[3]+p];
+    // 출발 표시 자리: [left, top, 덤 점수] (점 기준)
+    const sC=[], dC=[];
+    [0,-1,1].forEach(k=>{ const dx=k*(sw/2-16); sC.push([-sw/2+dx,-62,Math.abs(k)*8],[-sw/2+dx,22,25+Math.abs(k)*8]); });
+    sC.push([-sw-24,-20,45],[24,-20,45]);
+    [0,-1,1].forEach(k=>{ const dx=k*(cw/2-16); dC.push([-cw/2+dx,-39-ch,Math.abs(k)*8],[-cw/2+dx,6,25+Math.abs(k)*8]); });
+    dC.push([-cw-16,-28-ch/2,45],[16,-28-ch/2,45]);
+    // 지도를 조금 옮겨 보는 칸(ox, oy): 경로가 빈칸 밖으로 나가면 크게 깎음
+    const vis=[16,topY+14,W-16,botY-22], hpP=hp?pad(hp,6):null;
+    const solve=(ox,oy)=>{ const c0=pr.fromCoordToOffset(K.map.m.getCenter()), px=ll=>{ const o=pr.fromCoordToOffset(ll); return [o.x-c0.x+W/2+ox,o.y-c0.y+H/2+oy]; };
+      const S=px(st), E=px(end), P=R.map(p=>px(kLL(p))), pts=[];
+      for(let i=1;i<P.length;i++){ const a=P[i-1], b=P[i], n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4)); for(let j=0;j<=n;j++) pts.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]); }
+      let out=0; pts.forEach(p=>{ if(p[0]<vis[0]||p[0]>vis[2]||p[1]<vis[1]||p[1]>vis[3]||(hpP&&p[0]>hpP[0]&&p[0]<hpP[2]&&p[1]>hpP[1]&&p[1]<hpP[3])) out+=40; });
+      const outA=r=>(r[2]-r[0])*(r[3]-r[1])-ov(r,vis); out+=(outA([S[0]-24,S[1]-24,S[0]+24,S[1]+24])+outA([E[0]-12,E[1]-39,E[0]+12,E[1]+4]))*20;
+      const meB=[S[0]-18,S[1]-18,S[0]+18,S[1]+18], pinB=[E[0]-12,E[1]-39,E[0]+12,E[1]];
+      const hitOf=(r,marks)=>{ let h=0; const rp=pad(r,5); pts.forEach(p=>{ if(p[0]>rp[0]&&p[0]<rp[2]&&p[1]>rp[1]&&p[1]<rp[3]) h+=40; });
+        marks.forEach(m=>h+=ov(pad(r,4),m)); bars.forEach(b=>h+=ov(pad(r,8),b)); h+=Math.max(0,8-r[0])*(r[3]-r[1])+Math.max(0,r[2]-(W-8))*(r[3]-r[1]); return h; };
+      let best=null;
+      sC.forEach(s=>{ const sr=[S[0]+s[0],S[1]+s[1],S[0]+s[0]+sw,S[1]+s[1]+shh], sh0=hitOf(sr,[pinB]);
+        dC.forEach(d=>{ const dr=[E[0]+d[0],E[1]+d[1],E[0]+d[0]+cw,E[1]+d[1]+ch], hit=out+sh0+hitOf(dr,[meB])+ov(pad(sr,6),dr), cost=hit*10+s[2]+d[2]+(Math.abs(ox)+Math.abs(oy))/6;
+          if(!best||cost<best.cost) best={cost,hit,s,d,ox,oy}; }); });
+      return best; };
+    const OFF=[0,-30,30,-60,60,-90,90];
+    const solveAll=()=>{ let b=null; OFF.forEach(ox=>OFF.forEach(oy=>{ const r=solve(ox,oy); if(!b||r.cost<b.cost) b=r; })); return b; };
+    const shift=b=>{ if(!b.ox&&!b.oy) return; const c=pr.fromCoordToOffset(K.map.m.getCenter()); K.map.setCenter(pr.fromOffsetToCoord(new naver.maps.Point(c.x-b.ox,c.y-b.oy))); };
+    // 한 단계 가깝게부터 해 보고(경로가 빈칸에 들어가면), 안 가리는 자리가 나오는 가장 가까운 줌을 씀
+    const lv0=K.map.getLevel(), mid=kLL([(R[0][0]+R[R.length-1][0])/2,(R[0][1]+R[R.length-1][1])/2]), c00=K.map.getCenter();
+    let best=null, bl=lv0, bc=c00;
+    for(const L of [lv0-1,lv0,lv0+1,lv0+2]){ if(L<1) continue; K.map.setLevel(L); K.map.setCenter(c00); if(L!==lv0) K.map.centerAt(mid,topY+28,44,H-botY+28,44);
+      const r=solveAll(); if(!best||r.hit<best.hit){ best=r; bl=L; bc=K.map.getCenter(); } if(r.hit===0) break; }
+    K.map.setLevel(bl); K.map.setCenter(bc); shift(best);
+    sch.style.left=best.s[0]+'px'; sch.style.top=best.s[1]+'px'; chip.style.left=best.d[0]+'px'; chip.style.top=best.d[1]+'px';
+    // 핀 그림 맨 위의 연결선은 이름 칸이 핀 바로 위에 있을 때만 보임
+    dw.querySelector('.destpin').style.clipPath=(best.d[1]<0&&best.d[0]<=-12&&best.d[0]+cw>=12&&best.d[1]+ch<=-39)?'':'inset(7px 0 0 0)';
+    K.confPick={s:best.s,d:best.d,ox:best.ox,oy:best.oy,hit:best.hit,level:bl};
+    // 장소 이름은 구 이름만(2026-12-12 사용자 '지역 정도만 보여 줘도 좋을 것 같아, 중원구 수정구 이런 거') — 역·건물 이름은 숨김
+    // 구마다 후보 자리(네이버 주소로 그 구 한가운데인지 확인한 격자 점) 중 경로선·표시·막대를 안 가리고 보이는 칸 가운데에 가장 가까운 자리 하나
+    K.labs.forEach(l=>l.classList.add('off'));
+    { const c0=pr.fromCoordToOffset(K.map.m.getCenter()), px=ll=>{ const o=pr.fromCoordToOffset(ll); return [o.x-c0.x+W/2,o.y-c0.y+H/2]; }, pts=[];
+      const P=R.map(p=>px(kLL(p))); for(let i=1;i<P.length;i++){ const a=P[i-1], b=P[i], n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4)); for(let j=0;j<=n;j++) pts.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]); }
+      const mr2=el.getBoundingClientRect(), rr=e=>{ const b=e.getBoundingClientRect(); return [(b.left-mr2.left)/sk,(b.top-mr2.top)/sk,(b.right-mr2.left)/sk,(b.bottom-mr2.top)/sk]; };
+      const taken=[sch,chip,dw.querySelector('.destpin')].map(rr), S0=px(st); taken.push([S0[0]-20,S0[1]-20,S0[0]+20,S0[1]+20]);
+      const KGU=[['수정구',[[37.434,127.115],[37.438,127.115],[37.438,127.12],[37.438,127.125],[37.438,127.13],[37.442,127.115],[37.442,127.12],[37.442,127.125],[37.442,127.13],[37.442,127.135],[37.442,127.14],[37.446,127.115],[37.446,127.12],[37.446,127.125],[37.446,127.13],[37.446,127.135],[37.446,127.14],[37.446,127.145],[37.446,127.15],[37.45,127.115],[37.45,127.12],[37.45,127.125],[37.45,127.13],[37.45,127.135],[37.45,127.14],[37.45,127.145],[37.45,127.15],[37.454,127.115],[37.454,127.12],[37.454,127.125],[37.454,127.13],[37.454,127.135],[37.454,127.14],[37.454,127.145],[37.454,127.15],[37.454,127.155],[37.458,127.12],[37.458,127.125],[37.458,127.13],[37.458,127.135],[37.458,127.14],[37.458,127.145],[37.458,127.15],[37.458,127.155],[37.462,127.125],[37.462,127.13],[37.462,127.135],[37.462,127.14],[37.462,127.145],[37.462,127.15],[37.462,127.155],[37.462,127.16]]],['중원구',[[37.418,127.125],[37.418,127.13],[37.418,127.135],[37.418,127.14],[37.418,127.145],[37.418,127.15],[37.418,127.155],[37.418,127.16],[37.422,127.125],[37.422,127.13],[37.422,127.135],[37.422,127.14],[37.422,127.145],[37.422,127.15],[37.422,127.155],[37.422,127.16],[37.422,127.165],[37.426,127.125],[37.426,127.13],[37.426,127.135],[37.426,127.14],[37.426,127.145],[37.426,127.15],[37.426,127.155],[37.426,127.16],[37.426,127.165],[37.43,127.135],[37.43,127.14],[37.43,127.145],[37.43,127.15],[37.43,127.155],[37.43,127.16],[37.43,127.165],[37.434,127.145],[37.434,127.15],[37.434,127.155],[37.434,127.16],[37.434,127.165],[37.438,127.155],[37.438,127.16],[37.438,127.165],[37.442,127.16],[37.442,127.165],[37.446,127.165],[37.45,127.165]]],['분당구',[[37.405,127.12],[37.412,127.14]]]];
+      const mid2=[(vis[0]+vis[2])/2,(vis[1]+vis[3])/2]; KGU.forEach(([nm,cs])=>{ cs=cs.map(c=>[c,px(new KM.LatLng(c[0],c[1]))]).sort((a,b)=>Math.hypot(a[1][0]-mid2[0],a[1][1]-mid2[1])-Math.hypot(b[1][0]-mid2[0],b[1][1]-mid2[1])); for(const [[la,ln],q] of cs){ const w=nm.length*16+8, h=22, r=[q[0]-w/2,q[1]-h/2,q[0]+w/2,q[1]+h/2];
+          if(r[0]<vis[0]||r[2]>vis[2]||r[1]<vis[1]||r[3]>vis[3]) continue; if(hpP&&ov(r,hpP)) continue;
+          if(taken.some(t=>ov(pad(r,8),t))) continue; if(pts.some(p=>p[0]>r[0]-10&&p[0]<r[2]+10&&p[1]>r[1]-10&&p[1]<r[3]+10)) continue;
+          const lw=document.createElement('div'); lw.style.cssText='position:relative;width:0;height:0'; lw.innerHTML='<div class="klab gu"></div>'; lw.firstChild.textContent=nm;
+          const o=new KM.CustomOverlay({position:new KM.LatLng(la,ln),content:lw,xAnchor:0,yAnchor:0,zIndex:0}); o.setMap(K.map); K.ov.push(o); taken.push(r); break; } }); }
   }
   function kEnter(id){ const b=base(id);
     if(id==='call') kCall(); if(id==='confirm') kConf(); if(SCR[id]==='search') kSearch();
