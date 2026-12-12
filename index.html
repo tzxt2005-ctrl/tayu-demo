@@ -147,12 +147,11 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 .loc{margin:16px 16px 0;border-radius:var(--r-control);background:var(--bg-alt);border:1px solid var(--line-neutral);padding:10px 16px;display:flex;gap:10px;align-items:center}
 .loc img{width:24px;height:24px}
 .loc .k{font:400 16px/24px var(--font-body);color:var(--label-neutral)} .loc .v{font:700 20px/28px var(--font-body);color:var(--label-strong)}
-/* 2026-12-08 UT 피드백(바텀시트가 밋밋함) — 핵심 정보 칸은 Light/Select 10 바탕, 값 굵게. 고르거나 바꾸는 줄(기사님께 부탁)은 회색 그대로 */
-#s-call .loc{background:#305cde1a;border-color:transparent}
+/* 핵심 정보 칸: 2026-12-08 연한 파랑(Select 10) → 2026-12-12 회색(Gray 100) 바탕으로 되돌리고 값은 굵게 그대로. 연한 파랑은 [변경] 버튼과 같은 색이라 누르는 것처럼 보이고, 노안 시뮬레이션에서 베이지로 보여 강조가 사라졌음. 차 번호만 노란 번호판 */
 /* 호출 확인 지도: 목적지 핀 끝까지 보이게 지도를 6 올림(출발 표시는 위 경로 알약에서 2 떨어짐) */
 #s-vconfirm .map>:not(.kmapbox),#s-tconfirm #tMap,#s-tconfirm #tDest{margin-top:-6px}
-.rows.key{background:#305cde1a;border-color:transparent} .rows.key .rw+.rw{border-top-color:#305cde26} .rows.key .v{font-size:20px;line-height:28px}
-.info{background:#305cde1a!important} .info .r{font-weight:700!important}
+.rows.key .v{font-size:20px;line-height:28px}
+.info .r{font-weight:700!important}
 .helppill{position:absolute;right:16px;top:38px;height:48px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line-normal);box-shadow:0 2px 8px #00000024;font:500 16px/48px var(--font-body);color:var(--primary);z-index:6}
 .rows{margin:16px 16px 0;background:var(--bg-alt);border:1px solid var(--disable);border-radius:var(--r-control);padding:2px 0}
 .rows .rw+.rw{border-top:1px solid var(--line-neutral);margin:0 12px;padding-left:0;padding-right:0}
@@ -199,8 +198,8 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 .badge{display:flex;width:fit-content;align-items:center;gap:4px;height:28px;padding:0 8px;border-radius:6px;background:#1b7c501a;color:var(--positive);font:700 16px/1 var(--font-body);margin-bottom:8px}
 .badge.off{visibility:hidden}
 .badge img{width:16px;height:16px}
-.ridecard{border:1px solid transparent;border-radius:var(--r-control);padding:10px 16px;display:grid;gap:0;background:#305cde1a}
-.ridecard.hl{border-color:var(--primary)}
+.ridecard{border:1px solid transparent;border-radius:var(--r-control);padding:10px 16px;display:grid;gap:0;background:var(--bg-alt)}
+.ridecard .plate{display:inline-block;background:#ffb700;border:1px solid #e0a100;border-radius:6px;padding:1px 9px}
 .ridecard .top{display:flex;justify-content:space-between;align-items:baseline;font:500 16px/19px var(--font-body);color:var(--label-neutral)}
 .ridecard .big{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px}
 .ridecard .big b{font:700 26px/36px var(--font-body);letter-spacing:-.02em;white-space:nowrap}
@@ -239,7 +238,7 @@ body.kmap #s-search .map > .wave{display:none}
 .kcar{width:40px;height:40px}.kcar img{width:40px;height:40px;display:block}
 .kimg{display:block;pointer-events:none}
 .kb0{position:relative;width:0;height:0}
-.tbub.kt{--dx:0px;--dy:0px;margin-top:-31px;transform:translate(calc(-50% + var(--dx)),-100%);transition:transform .15s ease-out}.tbub.kt.down{margin-top:31px;transform:translate(calc(-50% + var(--dx)),0)}.tbub.kt::after{left:calc(50% - var(--dx))}.tbub.kt.sl,.tbub.kt.sr{margin-top:0}.tbub.kt.sl{transform:translate(calc(-100% - 31px),calc(-50% + var(--dy)))}.tbub.kt.sr{transform:translate(31px,calc(-50% + var(--dy)))}.tbub.kt.sl::after,.tbub.kt.sr::after{top:calc(50% - var(--dy));bottom:auto;transform:translateY(-50%) rotate(-45deg)}.tbub.kt.sl::after{left:auto;right:-7px}.tbub.kt.sr::after{left:-7px;border:0;border-left:1px solid var(--score-line);border-top:1px solid var(--score-line)}.tbub.kt.nt{transition:none} /* 움직이는 택시 말풍선: 겹치면 택시 위·아래·왼쪽·오른쪽 중 빈 곳으로 옮기고 꼬리도 그쪽으로(몸통은 조금 밀 수 있음, 꼬리는 늘 택시에) */
+.tbub.kt{--dx:0px;--dy:0px;margin-top:-31px;transform:translate(calc(-50% + var(--dx)),-100%);transition:transform .15s ease-out}.tbub.kt.down{margin-top:31px;transform:translate(calc(-50% + var(--dx)),0)}.tbub.kt::after{left:calc(50% - var(--dx))}.tbub.kt.bsl,.tbub.kt.bsr{margin-top:0}.tbub.kt.bsl{transform:translate(calc(-100% - 31px),calc(-50% + var(--dy)))}.tbub.kt.bsr{transform:translate(31px,calc(-50% + var(--dy)))}.tbub.kt.bsl::after,.tbub.kt.bsr::after{top:calc(50% - var(--dy));bottom:auto;transform:translateY(-50%) rotate(-45deg)}.tbub.kt.bsl::after{left:auto;right:-7px}.tbub.kt.bsr::after{left:-7px;border:0;border-left:1px solid var(--score-line);border-top:1px solid var(--score-line)}.tbub.kt.nt{transition:none} /* 움직이는 택시 말풍선: 겹치면 택시 위·아래·왼쪽·오른쪽 중 빈 곳으로 옮기고 꼬리도 그쪽으로(몸통은 조금 밀 수 있음, 꼬리는 늘 택시에) */
 
 /* 팝업 */
 .modal{position:absolute;inset:0;background:var(--dimmer);display:none;place-items:center;z-index:50}
@@ -317,11 +316,12 @@ body.kmap #s-search .map > .wave{display:none}
 .startchip::before{content:"";position:absolute;left:14px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--primary)}
 .pt{position:absolute;width:19px;height:19px;margin:-9.5px 0 0 -9.5px;border-radius:50%;background:var(--primary);border:3px solid var(--bg-normal);box-sizing:border-box}
 .farerow{display:flex;align-items:center;gap:12px;height:27px;letter-spacing:-.01em}.farerow .k{font:400 16px/24px var(--font-body);color:var(--label-neutral)}.farerow .fv{font:700 18px/27px var(--font-body);color:var(--label-strong)}
-.destchip{position:absolute;left:0;bottom:39px;display:flex;align-items:center;min-height:40px;padding:0 14px 0 12px;border-radius:8px;background:var(--inverse-bg);box-shadow:0 2px 6px rgba(0,0,0,.18);color:#fff;font:700 18px/23px var(--font-body);letter-spacing:-.01em;white-space:nowrap;box-sizing:border-box;pointer-events:none}
-.destchip img{flex:none;width:13px;height:19px;margin-right:8px}
+/* 목적지 표시 (2026-12-12 사용자 결정 — Figma `Map/Marker` 종류=목적지와 같게): 빨강 이름 칸 + 흰 시간 칸, 전체 회색 테두리. 경로 지도(호출 확인)는 이름 대신 '도착' — 장소 이름은 위 경로 막대에만 */
+.destchip{position:absolute;left:0;bottom:39px;display:flex;align-items:stretch;min-height:40px;padding:0 0 0 12px;border-radius:6px;background:#b91c1c;border:1.5px solid #949494;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.18);color:#fff;font:700 18px/23px var(--font-body);letter-spacing:-.01em;white-space:nowrap;box-sizing:border-box;pointer-events:none}
+.destchip img{flex:none;align-self:center;width:13px;height:19px;margin-right:8px}
 /* 이름이 길면 한 줄 150에서 끝을 말줄임(…) — 두 줄은 표시가 너무 커져서 안 씀(2026-12-11 사용자) */
-.destchip .nm{max-width:150px;overflow:hidden;text-overflow:ellipsis}
-.destchip .dt{flex:none;align-self:center;margin-left:10px;padding-left:10px;border-left:1px solid rgba(255,255,255,.35);color:rgba(250,250,248,.82);line-height:18px}
+.destchip .nm{align-self:center;max-width:150px;overflow:hidden;text-overflow:ellipsis;padding-right:14px}
+.destchip .dt{flex:none;display:flex;align-items:center;padding:0 14px 0 12px;background:#fafaf8;color:#1f1f1f}
 .destpin{position:absolute;left:-11.5px;top:-39px;width:23px;height:38px;display:block;pointer-events:none}
 .kbub,.mbub{position:absolute;height:32px;padding:0 12px;border-radius:16px;background:var(--bg-normal);border:1px solid var(--line-normal);box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.22);font:700 16px/30px var(--font-body);color:var(--label-strong);white-space:nowrap;letter-spacing:-.01em;z-index:3}
 .helpbtn{position:absolute;left:265px;top:293px;width:78px;height:48px;border-radius:24px;background:var(--bg-normal);border:1px solid var(--line-normal);box-sizing:border-box;font:700 16px/46px var(--font-body);color:var(--primary);text-align:center;z-index:6}
@@ -997,7 +997,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <div class="scr" id="s-vconfirm" data-pos="right">
       <div class="map" style="height:625px"><img class="bg" src="assets/map_vconfirm.webp" alt="" style="height:625px">
         <svg class="ov" viewBox="0 0 360 625" style="height:625px;z-index:1" aria-hidden="true"><path d="M 261.12 162 L 142.4 162 L 102.08 326.08 L 97.04 328.32 L 92 326.08" fill="none" stroke="#305cde" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="mk" id="vDest" style="left:91px;top:327px;width:0;height:0;z-index:3" role="img" aria-label="목적지 모란시장, 약 7분"><div class="destchip" style="left:-83px"><img src="assets/anim/dest_flag.png" alt=""><span class="nm">모란시장</span><span class="dt">약 7분</span></div><img class="destpin" src="assets/anim/dest_pin.png" alt=""></div>
+        <div class="mk" id="vDest" style="left:91px;top:327px;width:0;height:0;z-index:3" role="img" aria-label="목적지 모란시장, 약 7분"><div class="destchip" style="left:-83px"><img src="assets/anim/dest_flag.png" alt=""><span class="nm">도착</span><span class="dt">약 7분</span></div><img class="destpin" src="assets/anim/dest_pin.png" alt=""></div>
         <div class="startchip" style="left:219px;top:102px">출발</div>
         <div class="mk" style="left:259px;top:142px;width:3px;height:4px;background:var(--primary)"></div>
         <div class="mk" style="left:260px;top:162px"><div class="pulse"></div><div class="halo"></div><div class="pt"></div></div>
@@ -1016,7 +1016,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 바로가기(집 · 병원 · 쇼핑) 호출 확인: 지도는 원본 Frame 257(경로 · 표시 포함) -->
     <div class="scr" id="s-tconfirm" data-pos="right">
-      <div class="map" style="height:625px"><img class="bg" id="tMap" src="assets/trip/home_confirm.webp" alt="" style="height:780px"><div class="destchip" id="tDest" style="left:217px;top:102.5px;bottom:auto"><img src="assets/anim/dest_flag.png" alt=""><span class="nm">집</span><span class="dt">약 7분</span></div><div class="kmapbox" id="tconfK" style="height:625px"></div></div>
+      <div class="map" style="height:625px"><img class="bg" id="tMap" src="assets/trip/home_confirm.webp" alt="" style="height:780px"><div class="destchip" id="tDest" style="left:217px;top:102.5px;bottom:auto"><img src="assets/anim/dest_flag.png" alt=""><span class="nm">도착</span><span class="dt">약 7분</span></div><div class="kmapbox" id="tconfK" style="height:625px"></div></div>
       <div class="route"><button class="iconbtn" id="tBack" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span class="from" id="tFrom">중원구 둔촌대로 68</span><span class="ar">→</span><span class="to" id="tTo">집</span></div>
       <div class="helpbtn">도움말</div>
       <div class="sheet csheet" style="top:375px;height:405px;bottom:auto">
@@ -1565,7 +1565,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const dt=$('#destTaxi'); dt.style.display='none'; // 목적지 도착 지도는 택시까지 Figma 원본 그대로 내보낸 그림(2026-12-01) dt.style.left=homeTaxi?'179.6px':'179.4px'; dt.style.top=homeTaxi?'261.6px':'305.5px'; dt.firstElementChild.style.transform=homeTaxi?'rotate(-75deg)':'rotate(-76deg)';
     if(D){ $('#dDisc').textContent=T.discount; $('#dFoot').textContent=T.destFoot; }
     if(isTrip()){ $('#tMap').src='assets/trip/'+trip+'_confirm.webp'; // 그림 지도: 그림에 박힌 목적지 표시 위를 '이름 | 약 7분' 표시로 덮음(핀 끝 x · 표시 위 y는 그림에서 잰 값, 2026-12-11)
-      const sd={home:[283.2,102.5],hosp:[268.2,110],shop:[91,249]}[trip]||[91,249], dc=$('#tDest'); dc.querySelector('.nm').textContent=T.to; dc.style.top=sd[1]+'px'; staticChip(dc,sd[0],0); $('#tFrom').textContent=T.from; $('#tTo').textContent=T.to; } refreshConfirm(); }
+      const sd={home:[283.2,102.5],hosp:[268.2,110],shop:[91,249]}[trip]||[91,249], dc=$('#tDest'); dc.querySelector('.nm').textContent='도착'; dc.style.top=sd[1]+'px'; staticChip(dc,sd[0],0); $('#tFrom').textContent=T.from; $('#tTo').textContent=T.to; } refreshConfirm(); }
 
   function staticChip(c,tipX,rel){ const put=()=>{ const cw=c.offsetWidth||(c.textContent.length*16+60), L=Math.max(8,Math.min(352-cw,tipX-cw/2)); c.style.left=(L-rel)+'px'; }; put(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(put); }
   { const vd=document.querySelector('#vDest .destchip'); if(vd) staticChip(vd,91,91); }
@@ -2027,7 +2027,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     } else {
       $('#cT').textContent='기사님이 도착했어요!'; $('#cS').textContent='번호판을 확인하고 타 주세요.';
       card.classList.add('hl');
-      card.innerHTML=`<div class="top"><span>번호판</span><span>탑승까지</span></div><div class="big"><b>경기 12가 1234</b><span class="left">${CLOCK}<span id="waitLeft" data-s="252">4:12</span> 남음</span></div><div class="foot"><img src="assets/ic_phone.png" alt="">택시가 안 보이면 전화해 보세요.</div>`;
+      card.innerHTML=`<div class="top"><span>번호판</span><span>탑승까지</span></div><div class="big"><b><span class="plate">경기 12가 1234</span></b><span class="left">${CLOCK}<span id="waitLeft" data-s="252">4:12</span> 남음</span></div><div class="foot"><img src="assets/ic_phone.png" alt="">택시가 안 보이면 전화해 보세요.</div>`;
       side(flow==='voice'?'varrived':flow==='short'?'sarrived':flow==='find'?'farrived':'arrived');
     }
   }
@@ -2115,7 +2115,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261212012808';
+  const BUILD='20261212163207';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2187,7 +2187,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const reveal=()=>{ if(fb&&!F.shown){ F.shown=1; [F.u.im,F.d.im].forEach(e=>e.style.opacity=''); fade(F.down?F.d.im:F.u.im); } };
     if(o.shown&&(!F||F.shown)&&(curHit<1||cost(o.dir,cur,fb?F.down:false)<=best.v)) return; // 지금 자리가 안 겹치면 그대로(깜빡이지 않게), 겹치면 더 나은 곳으로
     const nv=best.d!==o.dir||!o.shown; if(nv) b.classList.add('nt');
-    o.dir=best.d; b.classList.toggle('down',o.dir==='d'); b.classList.toggle('sl',o.dir==='l'); b.classList.toggle('sr',o.dir==='r');
+    o.dir=best.d; b.classList.toggle('down',o.dir==='d'); b.classList.toggle('bsl',o.dir==='l'); b.classList.toggle('bsr',o.dir==='r'); // 옆 자리 이름: 'sr'은 화면 읽기 전용 숨김 칸(.sr)과 겹쳐 말풍선이 사라졌음 (2026-12-12 고침)
     b.style.setProperty('--dx',(o.dir==='u'||o.dir==='d'?best.k:0)+'px'); b.style.setProperty('--dy',(o.dir==='l'||o.dir==='r'?best.k:0)+'px'); o.k=best.k;
     if(nv){ void b.offsetWidth; b.classList.remove('nt'); } if(!o.shown){ o.shown=1; b.style.opacity=''; fade(b); } else if(nv) fade(b);
     if(fb&&best.fd!==F.down){ F.down=best.fd; F.u.im.style.display=F.down?'none':''; F.d.im.style.display=F.down?'':'none'; if(F.shown) fade(F.down?F.d.im:F.u.im); } reveal(); }
@@ -2378,7 +2378,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const hd=K.map.el.closest('.scr'), hdTo=hd&&hd.querySelector('.route .to'), nm=(hdTo&&hdTo.textContent.trim())||{mk_dest_home:'집',mk_dest_hosp:'성남중앙병원',mk_dest_shop:'모란시장'}[dm]||'목적지';
     const dw=document.createElement('div'); dw.style.cssText='position:relative;width:0;height:0';
     dw.innerHTML=`<div class="destchip"><img src="${ANIM}dest_flag.png" alt=""><span class="nm"></span><span class="dt">약 7분</span></div><img class="destpin" src="${ANIM}dest_pin.png" alt="">`;
-    dw.querySelector('.nm').textContent=nm;
+    dw.querySelector('.nm').textContent='도착'; // 경로 지도는 역할 이름 '도착' 고정(2026-12-12 사용자) — 장소 이름(nm)은 경로 막대에만
     const dO=new KM.CustomOverlay({position:end,content:dw,xAnchor:0,yAnchor:0,zIndex:4}); dO.setMap(K.map); K.ov.push(dO);
     // 표시 자리 고르기(2026-12-11 사용자 '경로가 잘 안 보여 말풍선 위치 변경', '지도가 너무 넓게 보여 적당히 조절')
     // 경로를 위 경로 막대 ~ 아래 시트 사이 빈칸에 꽉 차게 맞춘 뒤, 출발·목적지 표시를 위·아래·왼쪽·오른쪽 중 경로·서로·막대·도움말을 안 가리는 자리에 둠
@@ -2441,6 +2441,39 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
           if(taken.some(t=>ov(pad(r,8),t))) continue; if(pts.some(p=>p[0]>r[0]-10&&p[0]<r[2]+10&&p[1]>r[1]-10&&p[1]<r[3]+10)) continue;
           const lw=document.createElement('div'); lw.style.cssText='position:relative;width:0;height:0'; lw.innerHTML='<div class="klab gu"></div>'; lw.firstChild.textContent=nm;
           const o=new KM.CustomOverlay({position:new KM.LatLng(la,ln),content:lw,xAnchor:0,yAnchor:0,zIndex:0}); o.setMap(K.map); K.ov.push(o); taken.push(r); break; } }); }
+    kConfAnim(K,R,st,end,l,sch,chip,dw,bl,nm,topY,botY,H);
+  }
+  // 호출 확인 지도 등장 (2026-12-12 사용자 제안): 출발 근처를 가까이 → 경로선이 목적지까지 그려지고 끝에 장소 이름('⚑ 모란시장')이 뜸 →
+  // 지도가 지금 범위로 넓어지며 이름은 사라짐 → '출발' · '⚑ 도착 | 약 n분'이 제자리에 위에서 0.3초 이즈 아웃으로 떨어짐.
+  // 앞으로 들어올 때만(뒤로 돌아오면 바로 마지막 모습), 움직임 줄이기 설정 · 캡처 모드는 바로 마지막 모습. 그동안에도 카드 · [호출하기]는 그대로 누를 수 있음
+  function kConfAnim(K,R,st,end,line,sch,chip,dw,bl,nm,topY,botY,H){
+    const pin=dw.querySelector('.destpin'), drop=[sch,chip];
+    const fwdIn=prevStep&&prevStep!==cur&&idx(cur)>idx(prevStep);
+    if(SHOT||!fwdIn||matchMedia('(prefers-reduced-motion: reduce)').matches||!K.map.m.morph) return;
+    const tok={}; K.anim=tok; const alive=()=>K.anim===tok&&K.map.el.isConnected;
+    const cF=K.map.getCenter(), P=R.map(kLL);
+    // 이름 말풍선(빨강 이름 칸만) — 핀 바로 위 가운데
+    const nw=document.createElement('div'); nw.className='destchip namechip'; nw.innerHTML=`<img src="${ANIM}dest_flag.png" alt=""><span class="nm"></span>`; nw.querySelector('.nm').textContent=nm; dw.insertBefore(nw,dw.firstChild);
+    nw.style.bottom='auto'; nw.style.opacity='0'; nw.style.left=(-(nw.offsetWidth||nm.length*18+60)/2)+'px'; nw.style.top=(-39-(nw.offsetHeight||40))+'px';
+    drop.forEach(e=>{ e.style.transition='none'; e.style.opacity='0'; }); pin.style.opacity='0'; pin.style.transition='opacity .15s ease-out'; nw.style.transition='opacity .15s ease-out, transform .15s ease-out'; nw.style.transform='scale(.9)';
+    const subPath=f=>{ const d=f*R.L, c=R.cum, out=[P[0]]; let i=1; for(;i<R.length&&c[i]<=d;i++) out.push(P[i]); if(i<R.length){ const t=(d-c[i-1])/((c[i]-c[i-1])||1), a=R[i-1], b=R[i]; out.push(kLL([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])); } return out; };
+    line.setPath([]);
+    // 시작: 한 단계 가까이, 출발 쪽을 보이는 칸 가운데에
+    const vis=(ll)=>K.map.centerAt(ll,topY+28,44,H-botY+28,44);
+    K.map.setLevel(bl-1); vis(st);
+    const DRAW=1200, ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    later(()=>{ if(!alive()) return; const t0=performance.now();
+      const fr=now=>{ if(!alive()) return; const t=Math.min(1,(now-t0)/DRAW), e=ease(t); line.setPath(subPath(Math.max(.002,e)));
+        // 카메라는 선 끝을 따라가되 출발과 끝의 가운데 쪽으로(멀미 덜 나게 절반만 따라감)
+        const h=kAt(R,e).p, s0=R[0]; vis(kLL([s0[0]+(h[0]-s0[0])*(.35+.65*e),s0[1]+(h[1]-s0[1])*(.35+.65*e)]));
+        if(t<1) requestAnimationFrame(fr); else arrive(); };
+      requestAnimationFrame(fr); },350); // 화면 넘김(0.3초)이 끝난 뒤 시작
+    const arrive=()=>{ pin.style.opacity='1'; nw.style.opacity='1'; nw.style.transform='scale(1)';
+      later(()=>{ if(!alive()) return; nw.style.opacity='0';
+        // 넓어지기: 네이버는 줌 동안 경로 · 표시 층을 숨겼다 다시 보여서, 미리 흐리게 감추고 다 넓어진 뒤 보여 줌
+        K.map.ov(false,150); later(()=>{ if(!alive()) return; K.map.m.morph(cF,20-bl,{duration:600,easing:'easeInOutCubic'});
+          later(()=>{ if(!alive()) return; nw.remove(); K.map.ov(true,200);
+            later(()=>{ if(!alive()) return; drop.forEach((e,k)=>{ e.style.transform='translateY(-24px)'; void e.offsetWidth; e.style.transition='opacity .3s ease-out, transform .3s ease-out'; e.style.transitionDelay=(k*60)+'ms'; e.style.opacity='1'; e.style.transform=''; }); },200); },650); },150); },900); };
   }
   function kEnter(id){ const b=base(id);
     if(id==='call') kCall(); if(id==='confirm') kConf(); if(SCR[id]==='search') kSearch();
