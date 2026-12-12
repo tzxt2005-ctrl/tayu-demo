@@ -310,6 +310,8 @@ body.kmap #s-search .map > .wave{display:none}
 .route .iconbtn{left:4px;top:3px}
 .route .from{position:absolute;left:64px;top:18px;width:102px;overflow:hidden;white-space:nowrap;font:500 16px/19px var(--font-body);-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
 .route .ar{position:absolute;left:178px;top:16px;font:500 18px/22px var(--font-body);color:var(--label-alt)}
+.route .rhit{all:unset;position:absolute;top:0;height:54px;cursor:pointer;border-radius:27px}.route .rhit.f{left:56px;width:120px}.route .rhit.t{left:196px;width:128px}.route .rhit:active{background:#1f1f1f14}.route .rhit:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+/* 헤더 출발 칸 · 목적지 칸을 누르면 그 이름이 검색창에 들어간 검색 결과로 (2026-12-12 사용자) */
 .route .to{position:absolute;left:208px;top:18px;width:102px;text-align:center;font:700 16px/19px var(--font-body)}
 .startchip{position:absolute;height:40px;padding:0 13px 0 30px;border:3px solid var(--label-alt);color:var(--label-strong);border-radius:20px;background:var(--bg-normal);box-sizing:border-box;font:700 18px/34px var(--font-body);z-index:3}
 /* 지도 위 표시 색 D안(2026-12-12 사용자): 출발·내 위치 칸 = 흰 칸 + Gray 275 테두리(점만 파랑), 목적지 칸·핀 = 검정. 파랑은 경로선·내 위치만 — Figma Map/Marker 원본과 같음 */
@@ -1003,7 +1005,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
         <div class="mk" style="left:260px;top:162px"><div class="pulse"></div><div class="halo"></div><div class="pt"></div></div>
         <div class="kmapbox" id="vconfK" style="height:625px"></div>
       </div>
-      <div class="route"><button class="iconbtn" data-go="vcands" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span class="from">수정구 수정로 137</span><span class="ar">→</span><span class="to">모란시장</span></div>
+      <div class="route"><button class="iconbtn" data-go="vcands" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span class="from">수정구 수정로 137</span><span class="ar">→</span><span class="to">모란시장</span><button type="button" class="rhit f" data-r="from" aria-label="출발지 바꾸기"></button><button type="button" class="rhit t" data-r="dest" aria-label="목적지 바꾸기"></button></div>
       <div class="helpbtn">도움말</div>
       <div class="sheet csheet" style="top:375px;height:405px;bottom:auto">
         <h2 class="h1" style="position:absolute;left:18px;top:24px">아래 내용으로 호출할게요.</h2>
@@ -1017,7 +1019,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <!-- 바로가기(집 · 병원 · 쇼핑) 호출 확인: 지도는 원본 Frame 257(경로 · 표시 포함) -->
     <div class="scr" id="s-tconfirm" data-pos="right">
       <div class="map" style="height:625px"><img class="bg" id="tMap" src="assets/trip/home_confirm.webp" alt="" style="height:780px"><div class="destchip" id="tDest" style="left:217px;top:102.5px;bottom:auto"><img src="assets/anim/dest_flag.png" alt=""><span class="nm">도착</span><span class="dt">약 7분</span></div><div class="kmapbox" id="tconfK" style="height:625px"></div></div>
-      <div class="route"><button class="iconbtn" id="tBack" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span class="from" id="tFrom">중원구 둔촌대로 68</span><span class="ar">→</span><span class="to" id="tTo">집</span></div>
+      <div class="route"><button class="iconbtn" id="tBack" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span class="from" id="tFrom">중원구 둔촌대로 68</span><span class="ar">→</span><span class="to" id="tTo">집</span><button type="button" class="rhit f" data-r="from" aria-label="출발지 바꾸기"></button><button type="button" class="rhit t" data-r="dest" aria-label="목적지 바꾸기"></button></div>
       <div class="helpbtn">도움말</div>
       <div class="sheet csheet" style="top:375px;height:405px;bottom:auto">
         <h2 class="h1" style="position:absolute;left:18px;top:24px">아래 내용으로 호출할게요.</h2>
@@ -1398,7 +1400,10 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     mhome:'home',rmain:'rmain',r1:'r1',r2:'r2',r3:'r3',r4:'r4',r5:'r5',r6:'r6',rdet:'rdet',pmain:'pmain',pchg:'pchg',pedit:'pedit',padd:'padd',imain:'imain',ireq:'ireq',ialarm:'ialarm',ihist:'ihist',idet:'idet',idrv:'idrv',ipoint:'ipoint',icoupon:'icoupon',icadd:'icadd',ievent:'ievent',ievdet:'ievdet',
     fhome:'home',frecent:'find',ftype:'find',flist:'find',fresult:'find',fmap:'fmap',fconfirm:'tconfirm',fsearch:'search',fcome:'come',fride7:'ride',fride3:'ride',fsoon:'ride',fdest:'dest',frate:'rate'};
   const RATE={t:'기사님 평가',d:'별점은 기사님께 알려지지 않아요. 별을 고르면 버튼이 켜져요.',acts:[]};
+  SCR.rfrom='find'; SCR.rdest='find';
   const SIDE={
+    rdest:{t:'목적지 바꾸기',d:'헤더의 목적지를 누르면 지금 목적지가 검색창에 들어간 채로 결과가 바로 보여요. 같은 곳을 누르면 그대로 돌아가요.',acts:[['@rback','지금 목적지 누르기','호출 확인으로 돌아가요',1]]},
+    rfrom:{t:'출발지 바꾸기',d:'헤더의 출발지를 누르면 지금 출발지가 검색창에 들어간 채로 결과가 바로 보여요. 같은 곳을 누르면 그대로 돌아가요.',acts:[['@rback','지금 출발지 누르기','호출 확인으로 돌아가요',1]]},
     home:{t:'홈 첫 화면',d:'가장 큰 카드가 빠른호출이에요. 목적지를 고르지 않아도 돼요.',acts:[['call','빠른호출 누르기','폰의 파란 카드를 눌러도 돼요',1],['@locoff','위치 기능이 꺼져 있을 때','처음 실행 때 위치를 허용하지 않은 경우']]},
     call:{t:'타실 곳 확인',d:'지도를 끌면 가운데에 탑승지가 생기고, 택시가 설 자리도 함께 옮겨 가요. [내 위치로]를 누르면 처음 자리로 돌아와요.',acts:[['@drag','지도 끌어 보기','탑승지를 옮긴 화면으로'],['confirm','위치 확인','',1]]},
     confirm:{t:'호출 확인',d:'목적지 칸이 없어요. 결제는 처음부터 기사님께 직접 결제예요.',acts:[['@call','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@req','기사님께 부탁 바꾸기','부축 · 짐 싣기 · 휠체어 · 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
@@ -1416,7 +1421,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     vlisten:{t:'듣는 중',d:'들은 말이 제목 자리에 한 글자씩 써지고, 구슬은 말소리에 맞춰 커졌다 작아져요. 말이 끝나면 앱이 알아서 넘어가요.',acts:[['vcands','다 말함','들은 말로 목적지 후보를 찾아요',1],['@sayhome','“집으로”라고 말함','등록된 집 주소로 알아들어요'],['@vfail','알아듣지 못함','다시 말하도록 안내해요']],auto:['vcands',3000]},
     vfail:{t:'잘 알아듣지 못했을 때',d:'실패는 직접 닫는 바텀시트로 알리고, 다시 말하기와 목적지 검색 두 길을 남겨요.',acts:[['vwait','다시 말하기','',1]]},
     vcands:{t:'목적지 후보',d:'주소를 다 말하지 않고 “모란”처럼 이름만 말해도, 후보를 번호로 보여 드려요. 번호를 말씀하시거나 누르시면 돼요.',acts:[['vconfirm','1 모란시장 고르기','',1]]},
-    vconfirm:{t:'호출 확인',d:'출발지에서 모란시장까지 길을 보여 줘요. 등록해 둔 카드가 있으면 그 카드로 결제해요. 예상 요금은 시트에, 걸리는 시간은 경로선 위에 보여 드려요.',acts:[['@vcall','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@pay','결제수단 바꾸기','카드 결제 · 직접 결제'],['@req','기사님께 부탁 바꾸기','부축 · 짐 싣기 · 휠체어 · 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
+    vconfirm:{t:'호출 확인',d:'출발지에서 모란시장까지 길을 보여 줘요. 등록해 둔 카드가 있으면 그 카드로 결제해요. 예상 요금은 시트에, 걸리는 시간은 도착 표시 옆에 보여 드려요.',acts:[['@vcall','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@rdest','목적지 바꾸기','헤더의 목적지 누르기'],['@rfrom','출발지 바꾸기','헤더의 출발지 누르기'],['@pay','결제수단 바꾸기','카드 결제 · 직접 결제'],['@req','기사님께 부탁 바꾸기','부축 · 짐 싣기 · 휠체어 · 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
     vsearch:{t:'택시 찾기',d:'3분 → 4분 → 5분 거리로 넓혀 가며 찾아요. 단골 기사님께 먼저 연결해요.',acts:[['vcome','택시 잡힘','기다리지 않고 바로 배차로',1],['@nofound','택시를 못 찾았을 때','5분 거리까지 넓혀도 빈 택시가 없는 경우']],auto:['vcome',5400]},
     vcome:{t:'택시가 오는 중',d:'배차 완료에서 택시가 길을 따라 10초 동안 오고, 10초가 지나거나 지도 · 카드를 누르면 곧 도착으로 바뀌어요. 목적지가 정해져 있어서 요금은 도착하면 자동으로 결제된다고 알려 드려요.',acts:[['@soon','곧 도착으로','지도나 아래 카드를 눌러도 돼요',1],['@arrive','바로 도착시키기','곧 도착 4초도 건너뛰어요']]},
     varrived:{t:'택시 도착',d:'기사님이 미터기에서 탑승을 누르시면(화면을 누르면) \'탑승이 완료되어 출발합니다.\' 알림 뒤 운행 화면으로 넘어가요. 도착하고 10초가 지나도 타지 않으면 \'택시에 타셨나요?\'를 물어요.',acts:[['vride7','택시에 탐','앱이 탑승을 알아챈 경우',1],['@nopick','10초 동안 타지 않음','탑승 확인 팝업이 떠요']]},
@@ -1426,7 +1431,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     vrate:RATE,
     vheard:{t:'알아들음 — 집',d:'“집으로”는 등록해 둔 집 주소로 알아들어요. [호출하기]를 누르면 집 바로가기와 같은 호출 확인으로 이어져요.',acts:[['@homecall','호출하기','집 · 병원 · 쇼핑 흐름의 집 호출로',1]]},
     shome:{t:'홈 바로가기',d:'자주 가는 곳은 바로가기 한 번이면 호출 확인으로 가요. 목적지를 찾거나 말하지 않아도 돼요.',acts:[['@trip:home','집','가족계정 결제 · 큰 아들 카드',1],['@trip:hosp','병원','성남중앙병원 · 등록한 카드'],['@trip:shop','쇼핑','모란시장 · 등록한 카드']]},
-    sconfirm:{t:'호출 확인',d:'',acts:[['@tcall','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@pay','결제수단 바꾸기',''],['@req','기사님께 부탁 바꾸기','부축 · 짐 싣기 · 휠체어 · 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
+    sconfirm:{t:'호출 확인',d:'',acts:[['@tcall','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@rdest','목적지 바꾸기','헤더의 목적지 누르기'],['@rfrom','출발지 바꾸기','헤더의 출발지 누르기'],['@pay','결제수단 바꾸기',''],['@req','기사님께 부탁 바꾸기','부축 · 짐 싣기 · 휠체어 · 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
     ssearch:{t:'택시 찾기',d:'3분 → 4분 → 5분 거리로 넓혀 가며 찾아요.',acts:[['scome','택시 잡힘','기다리지 않고 바로 배차로',1],['@nofound','택시를 못 찾았을 때','5분 거리까지 넓혀도 빈 택시가 없는 경우']],auto:['scome',5400]},
     scome:{t:'배차 · 곧 도착 · 도착',d:'배차 완료에서 택시가 길을 따라 10초 동안 오고, 10초가 지나거나 지도 · 카드를 누르면 곧 도착으로 바뀌어요. 곧 도착에서는 택시가 4초 만에 내 위치까지 와서 도착으로 넘어가요.',acts:[['@soon','곧 도착으로','지도나 아래 카드를 눌러도 돼요',1],['@arrive','바로 도착시키기','곧 도착 4초도 건너뛰어요']]},
     sarrived:{t:'택시 도착',d:'기사님이 미터기에서 탑승을 누르시면(화면을 누르면) \'탑승이 완료되어 출발합니다.\' 알림 뒤 운행 화면으로 넘어가요. 도착하고 10초가 지나도 타지 않으면 \'택시에 타셨나요?\'를 물어요.',acts:[['sride7','택시에 탐','앱이 탑승을 알아챈 경우',1],['@nopick','10초 동안 타지 않음','탑승 확인 팝업이 떠요']]},
@@ -1543,7 +1548,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return hosp?15000:ms; }; // 병원 운행 첫 화면은 넓은 지도라 15초 (Figma와 같게)
   function progress(next,ms){const t0=performance.now();$('#prog').hidden=false;$('#progT').textContent='다음 · '+steps()[idx(next)].t;
     const f=n=>{const p=Math.min(1,(n-t0)/ms);$('#progF').style.width=(p*100)+'%';if(p<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);tm=setTimeout(()=>go(next),ms);}
-  function act(to){ if(to==='@drag'){ toMoved(); return;} if(to==='@call'){ $('#callBtn').click(); return;} if(to==='@vcall'){ $('#vCallBtn').click(); return;}
+  function act(to){ if(to==='@rdest'||to==='@rfrom'){ routeOpen(to.slice(2)); return;} if(to==='@rback'){ routeBack(); return;} if(to==='@drag'){ toMoved(); return;} if(to==='@call'){ $('#callBtn').click(); return;} if(to==='@vcall'){ $('#vCallBtn').click(); return;}
     if(to==='@arrive'){ comeScene('arrived'); return;} if(to==='@soon'){ if(comePhase==='dispatch') comeScene('soon'); return;} if(to==='@nopick'){ $('#boardPop').classList.add('on'); return;} if(to==='@vfail'){ showFail(); return;} if(to==='@tcall'){ $('#tCallBtn').click(); return;} if(to==='@homecall'){ $('#vHomeCall').click(); return;}
     if(to==='@sayhome'){ sayHome(); return;} if(to==='@locoff'){ locOff(); return;} if(to==='@cpType'){ cpSet('type'); return;} if(/^@cpErr[123]$/.test(to)){ cpSet('e'+to.slice(-1)); return;} if(to==='@offline'){ offline(); return;} if(to==='@nofound'){ noFound(); return;} if(to==='@netband'){ netBand(); return;}
     if(to.startsWith('@tab:')){ goTab(to.slice(5)); return;} if(to==='@r6ok'){ $('#r6Ok').click(); return;} if(to==='@rcancel'){ $('#rCancel').click(); return;} if(to.startsWith('@pchg:')){ openChg(to.slice(6)); return;}
@@ -1893,6 +1898,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     PL.slice(1).forEach(([nm,ad],i)=>parts.push(row('pn',306+85*i,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b>'+hl(nm,'모란시장')+'</b><small>'+ad+'</small>',null)));
     body(660,parts); }
   function findState(id){ const from=fLast; fLast=id; const kb=id==='ftype'; fs.classList.toggle('kb',kb); $('#phone').classList.toggle('kbopen',kb);
+    if(id==='rdest'||id==='rfrom'){ routeBody(); return; }
     if(id==='frecent'){ fq=0; hdr('',false,'mic'); recentBody(); }
     if(id==='ftype'){ if(from!=='flist') fq=0; renderTyped(); if(!paused&&fq<4) [900,1700,2500,3300].slice(0,4-fq).forEach(ms=>later(typeNext,ms)); }
     if(id==='flist'){ fq=4; hdr('모란시장',true,'clear'); typedBody('모란시장',true); fb.scrollTop=57; }
@@ -1900,9 +1906,25 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function renderTyped(){ const q=FQ[fq]; hdr(q,true,q?'clear':'mic'); if(q) typedBody(q,false); else recentBody(); if(fq===4) side('ftyped'); }
   function typeNext(){ if(cur!=='ftype') return; if(fq<4){ fq++; renderTyped(); } else go('flist'); }
   $('#fKb').onclick=typeNext;
-  $('#fInput').onclick=()=>{ if(cur==='frecent') go('ftype'); else if(cur==='flist') go('ftype'); else if(cur==='fresult') go('flist'); };
-  $('#fRight').onclick=()=>{ if($('#fRightIc').src.endsWith('mic.png')) go('vstart'); else { fq=0; if(cur!=='ftype') go('ftype'); else { clearAll(); renderTyped(); side('ftype'); } } };
-  $('#fBack').onclick=()=>go({frecent:'fhome',ftype:'frecent',flist:'ftype',fresult:'flist'}[cur]||'fhome');
+  // 호출 확인 헤더에서 온 검색: 지금 이름이 검색창에 들어 있고 결과가 바로 보임 (Figma '목적지 변경 · 출발지 변경 (검색창에 지금 …)')
+  let rRet=null, rName='', rClear=false;
+  const RADDR={'모란시장':'경기 성남시 중원구 둔촌대로 68','집':'낙원스카이뷰 · 수정구 수정로 131','성남중앙병원':'경기 성남시 중원구 산성대로 476'};
+  function routeOpen(kind){ const scr=$('#s-'+SCR[cur]); if(!scr||!scr.querySelector('.route')) return; rRet=cur; rClear=false;
+    rName=scr.querySelector(kind==='from'?'.route .from':'.route .to').textContent.trim(); const id=kind==='from'?'rfrom':'rdest'; FLOW_OF[id]=flow; go(id,false,'f'); }
+  function routeBack(){ if(rRet) go(rRet,false,'b'); }
+  function routeBody(){ const dest=cur==='rdest', ph=dest?'목적지를 입력해 주세요.':'출발지를 입력해 주세요.';
+    $('#fInput').setAttribute('aria-label',dest?'목적지 입력':'출발지 입력');
+    if(rClear){ hdr('',true,'mic'); $('#fText').textContent=ph; $('#fRightIc').src='assets/find/clear.png'; $('#fRight').setAttribute('aria-label','지우기'); $('#fRight').style.visibility='hidden'; recentBody(); if(!dest) fb.querySelectorAll('.rr').forEach(b=>{ b.onclick=null; b.setAttribute('aria-disabled','true'); }); return; } // 출발지는 Figma '출발지 검색'처럼 최근 목적지를 보여 주되 데모에선 고르지 않음
+    $('#fRight').style.visibility=''; hdr(rName,false,'clear');
+    const addr=dest?(RADDR[rName]||''):'경기 성남시 '+rName;
+    const parts=['<h2 class="t" style="top:26px">검색 결과</h2>','<div class="badge" style="top:74px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1b7c50"/><path d="M4.8 8.2l2.1 2 4.3-4.4" fill="none" stroke="#fafaf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>정확한 장소</span></div>'];
+    const ex=row('pn',108,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b><em>'+rName+'</em></b><small>'+addr+'</small>',null); ex.removeAttribute('aria-disabled'); ex.onclick=routeBack; parts.push(ex);
+    if(dest&&rName==='모란시장'){ parts.push('<i class="hr" style="top:197px"></i>','<p class="sub" style="top:225px">비슷한 이름의 장소</p>'); PL.slice(1).forEach(([nm,ad],i)=>parts.push(row('pn',266+85*i,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b>'+hl(nm,'모란시장')+'</b><small>'+ad+'</small>',null))); }
+    body(dest&&rName==='모란시장'?640:220,parts); }
+  document.querySelectorAll('.route .rhit').forEach(b=>b.onclick=()=>routeOpen(b.dataset.r));
+  $('#fInput').onclick=()=>{ if(cur==='rdest'||cur==='rfrom'){ if(!rClear){ rClear=true; routeBody(); } return; } if(cur==='frecent') go('ftype'); else if(cur==='flist') go('ftype'); else if(cur==='fresult') go('flist'); };
+  $('#fRight').onclick=()=>{ if(cur==='rdest'||cur==='rfrom'){ rClear=true; routeBody(); return; } if($('#fRightIc').src.endsWith('mic.png')) go('vstart'); else { fq=0; if(cur!=='ftype') go('ftype'); else { clearAll(); renderTyped(); side('ftype'); } } };
+  $('#fBack').onclick=()=>(cur==='rdest'||cur==='rfrom')?routeBack():go({frecent:'fhome',ftype:'frecent',flist:'ftype',fresult:'flist'}[cur]||'fhome');
   $('#fmBack').onclick=()=>go(fmFrom);
   $('#tBack').onclick=()=>go(flow==='find'?tFrom:'@home');
   $('#homeSearch').onclick=()=>go('frecent'); $('#homeSearch').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('frecent');}};
@@ -2115,7 +2137,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261212163207';
+  const BUILD='20261212164951';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2448,7 +2470,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // 앞으로 들어올 때만(뒤로 돌아오면 바로 마지막 모습), 움직임 줄이기 설정 · 캡처 모드는 바로 마지막 모습. 그동안에도 카드 · [호출하기]는 그대로 누를 수 있음
   function kConfAnim(K,R,st,end,line,sch,chip,dw,bl,nm,topY,botY,H){
     const pin=dw.querySelector('.destpin'), drop=[sch,chip];
-    const fwdIn=prevStep&&prevStep!==cur&&idx(cur)>idx(prevStep);
+    const fwdIn=prevStep&&prevStep!==cur&&prevStep!=='rdest'&&prevStep!=='rfrom'&&idx(cur)>idx(prevStep);
     if(SHOT||!fwdIn||matchMedia('(prefers-reduced-motion: reduce)').matches||!K.map.m.morph) return;
     const tok={}; K.anim=tok; const alive=()=>K.anim===tok&&K.map.el.isConnected;
     const cF=K.map.getCenter(), P=R.map(kLL);
