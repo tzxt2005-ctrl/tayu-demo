@@ -1213,9 +1213,10 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 내 장소 (원본 내 장소/일부 등록 · 바로가기 변경 (병원) · 즐겨찾기 편집 · 장소 추가) -->
     <div class="scr" id="s-pmain" data-pos="right">
-      <div class="vhdr"><button class="iconbtn" data-go="@home" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>내 장소</span></div>
-      <div class="pscroll" id="pmBody"></div>
-      <div class="pbar"></div><button type="button" class="cta outline" data-go="padd">+ 장소 추가하기</button>
+      <!-- 하단 탭 화면(2026-12-13 사용자 '탭 막대 넣기'): ← 헤더 · 하단 버튼 대신 제목 + 탭 막대, [+ 장소 추가하기]는 목록 끝으로 -->
+      <h1 class="ab t24" style="left:16px;top:54px;margin:0">내 장소</h1>
+      <div class="pscroll" id="pmBody" style="bottom:98px"></div>
+      <div class="tabimg"><img src="assets/tabs/tab_place.png" alt=""></div>
     </div>
     <div class="scr" id="s-pchg" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="pmain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>병원 바꾸기</span></div>
@@ -1758,7 +1759,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const fc=document.createElement('div'); fc.className='crd ln'; fc.style.top=(y+78)+'px'; W.appendChild(fc);
     FAV.forEach(([n,a],i)=>{ const r=document.createElement('div'); r.className='prow'+(i===FAV.length-1?' last':''); r.style.cssText=`top:${5+78*i}px;height:78px`; r.innerHTML=`<p class="ab t18b" style="left:0;top:16px">${n}</p><p class="ab t16r g4" style="left:0;top:42px">${a}</p>`;
       r.appendChild(ob('blu','호출',237,16.5,57,n==='모란시장'?()=>go('fconfirm'):null)); fc.appendChild(r); });
-    fc.style.height=(5+78*FAV.length+4)+'px'; W.style.height=(y+78+5+78*FAV.length+4+24)+'px';
+    fc.style.height=(5+78*FAV.length+4)+'px'; const addY=y+78+5+78*FAV.length+4+24; W.insertAdjacentHTML('beforeend',`<button type="button" class="sbtn" style="top:${addY}px">+ 장소 추가하기</button>`); W.lastElementChild.onclick=()=>go('padd'); W.style.height=(addY+52+24)+'px';
     // 바로가기 바꾸기
     const C=pin($('#pcBody'),0), cur=SCP[chgSlot], [lab,ic]=SLOT[chgSlot]; $('#s-pchg .vhdr span').textContent=lab+' 바꾸기';
     C.insertAdjacentHTML('beforeend',`<h2 class="ab t22" style="left:18px;top:24px">지금 등록된 곳</h2>`);
@@ -2175,7 +2176,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261213165652';
+  const BUILD='20261213225107';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2568,39 +2569,30 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
           let dm=1e9; for(let i=1;i<Q.length;i++){ const a=Q[i-1], b=Q[i], vx=b[0]-a[0], vy=b[1]-a[1], t=Math.max(0,Math.min(1,((q[0]-a[0])*vx+(q[1]-a[1])*vy)/((vx*vx+vy*vy)||1))); dm=Math.min(dm,Math.hypot(a[0]+vx*t-q[0],a[1]+vy*t-q[1])); }
           if(dm<=22) tog(); else hide(); };
         el.addEventListener('pointerdown',pd,true); el.addEventListener('click',ck); K.rh=[pd,ck]; } }
-    K.anim=null; kConfAnim(K,R,st,end,l,sch,chip,dw,bl,nm,topY,botY,H); kFlow(K,R,K.anim?2400:300);
+    K.anim=null; kConfAnim(K,R,st,end,l,sch,chip,dw); kFlow(K,R,K.anim?2500:300);
   }
-  // 호출 확인 지도 등장 (2026-12-12 사용자 제안): 출발 근처를 가까이 → 경로선이 목적지까지 그려지고 끝에 장소 이름('⚑ 모란시장')이 뜸 →
-  // 지도가 지금 범위로 넓어지며 이름은 사라짐 → '출발' · '⚑ 도착 | 약 n분'이 제자리에 위에서 0.3초 이즈 아웃으로 떨어짐.
+  // 호출 확인 지도 등장 (2026-12-13 사용자 '출발지 · 도착지가 지도에 먼저 둘 다 떨어지고 그다음 경로선이 이어지게'):
+  // 지도는 처음부터 지금 범위 그대로 → '출발'(점 · 막대 · 말풍선)이 위에서 0.3초 이즈 아웃으로 떨어지고 0.12초 뒤 '도착'(원 · 막대 · 말풍선)도 떨어짐 →
+  // 경로선이 출발에서 도착까지 1초 동안 그려짐 → 방향 화살표가 뜨고 경로 흐름이 시작됨.
   // 앞으로 들어올 때만(뒤로 돌아오면 바로 마지막 모습), 움직임 줄이기 설정 · 캡처 모드는 바로 마지막 모습. 그동안에도 카드 · [호출하기]는 그대로 누를 수 있음
-  function kConfAnim(K,R,st,end,line,sch,chip,dw,bl,nm,topY,botY,H){
-    const pin=dw.querySelector('.destpin'), drop=[sch,chip,sch.parentNode.querySelector('.sstk'),dw.querySelector('.dstk')].filter(Boolean).concat(K.rarr?[K.rarr]:[]);
+  // (2026-12-12판: 출발 근처를 가까이 보며 선을 먼저 그리고 넓어진 뒤 표시가 떨어지던 방식은 이 판으로 바뀜)
+  function kConfAnim(K,R,st,end,line,sch,chip,dw){
     const fwdIn=prevStep&&prevStep!==cur&&prevStep!=='rdest'&&prevStep!=='rfrom'&&idx(cur)>idx(prevStep);
-    if(SHOT||!fwdIn||matchMedia('(prefers-reduced-motion: reduce)').matches||!K.map.m.morph) return;
+    if(SHOT||!fwdIn||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const tok={}; K.anim=tok; const alive=()=>K.anim===tok&&K.map.el.isConnected;
-    const cF=K.map.getCenter(), P=R.map(kLL);
-    // 이름 말풍선(빨강 이름 칸만) — 핀 바로 위 가운데
-    const nw=document.createElement('div'); nw.className='destchip namechip'; nw.innerHTML=`<img src="${ANIM}dest_flag.png" alt=""><span class="nm"></span>`; nw.querySelector('.nm').textContent=nm; dw.insertBefore(nw,dw.firstChild);
-    nw.style.bottom='auto'; nw.style.opacity='0'; nw.style.left=(-(nw.offsetWidth||nm.length*18+60)/2)+'px'; nw.style.top=(-24-(nw.offsetHeight||40))+'px';
-    drop.forEach(e=>{ e.style.transition='none'; e.style.opacity='0'; }); pin.style.opacity='0'; pin.style.transition='opacity .15s ease-out'; nw.style.transition='opacity .15s ease-out, transform .15s ease-out'; nw.style.transform='scale(.9)';
+    const me=(K.ov.find(o=>o.src==='mk_me')||{}).im;
+    const gS=[me,sch.parentNode.querySelector('.sstk'),sch].filter(Boolean), gD=[dw.querySelector('.destpin'),dw.querySelector('.dstk'),chip].filter(Boolean), arr=K.rarr?[K.rarr]:[];
+    // transform은 위치 맞춤에 쓰일 수 있어 따로 쓰는 translate로 떨어뜨림
+    gS.concat(gD,arr).forEach(e=>{ e.style.transition='none'; e.style.opacity='0'; e.style.translate='0 -24px'; });
+    const full=line.full||R.map(kLL), P=R.map(kLL); line.setPath([]);
     const subPath=f=>{ const d=f*R.L, c=R.cum, out=[P[0]]; let i=1; for(;i<R.length&&c[i]<=d;i++) out.push(P[i]); if(i<R.length){ const t=(d-c[i-1])/((c[i]-c[i-1])||1), a=R[i-1], b=R[i]; out.push(kLL([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])); } return out; };
-    line.setPath([]);
-    // 시작: 한 단계 가까이, 출발 쪽을 보이는 칸 가운데에
-    const vis=(ll)=>K.map.centerAt(ll,topY+28,44,H-botY+28,44);
-    K.map.setLevel(bl-1); vis(st);
-    const DRAW=1200, ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-    later(()=>{ if(!alive()) return; const t0=performance.now();
-      const fr=now=>{ if(!alive()) return; const t=Math.min(1,(now-t0)/DRAW), e=ease(t); line.setPath(e>=1&&line.full?line.full:subPath(Math.max(.002,e)));
-        // 카메라는 선 끝을 따라가되 출발과 끝의 가운데 쪽으로(멀미 덜 나게 절반만 따라감)
-        const h=kAt(R,e).p, s0=R[0]; vis(kLL([s0[0]+(h[0]-s0[0])*(.35+.65*e),s0[1]+(h[1]-s0[1])*(.35+.65*e)]));
-        if(t<1) requestAnimationFrame(fr); else arrive(); };
-      requestAnimationFrame(fr); },350); // 화면 넘김(0.3초)이 끝난 뒤 시작
-    const arrive=()=>{ pin.style.opacity='1'; nw.style.opacity='1'; nw.style.transform='scale(1)';
-      later(()=>{ if(!alive()) return; nw.style.opacity='0';
-        // 넓어지기: 네이버는 줌 동안 경로 · 표시 층을 숨겼다 다시 보여서, 미리 흐리게 감추고 다 넓어진 뒤 보여 줌
-        K.map.ov(false,150); later(()=>{ if(!alive()) return; K.map.m.morph(cF,20-bl,{duration:600,easing:'easeInOutCubic'});
-          later(()=>{ if(!alive()) return; nw.remove(); K.map.ov(true,200);
-            later(()=>{ if(!alive()) return; drop.forEach((e,k)=>{ e.style.transform='translateY(-24px)'; void e.offsetWidth; e.style.transition='opacity .3s ease-out, transform .3s ease-out'; e.style.transitionDelay=(k*60)+'ms'; e.style.opacity='1'; e.style.transform=''; }); },200); },650); },150); },900); };
+    const drop=(g,dl)=>g.forEach(e=>{ void e.offsetWidth; e.style.transition='opacity .3s ease-out, translate .3s ease-out'; e.style.transitionDelay=dl+'ms'; e.style.opacity='1'; e.style.translate='0 0'; });
+    const DRAW=1000, ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    later(()=>{ if(!alive()) return; drop(gS,0); drop(gD,120); // 화면 넘김(0.3초)이 끝난 뒤
+      later(()=>{ if(!alive()) return; const t0=performance.now();
+        const fr=now=>{ if(!alive()) return; const t=Math.min(1,(now-t0)/DRAW), e=ease(t); line.setPath(e>=1?full:subPath(Math.max(.002,e*(full===P?1:.995))));
+          if(t<1) requestAnimationFrame(fr); else drop(arr,0); };
+        requestAnimationFrame(fr); },520); },350);
   }
   function kEnter(id){ const b=base(id);
     if(id==='call') kCall(); if(id==='confirm') kConf(); if(SCR[id]==='search') kSearch();
