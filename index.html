@@ -2176,7 +2176,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261213225107';
+  const BUILD='20261213232209';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2468,7 +2468,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     requestAnimationFrame(fr); }
   function kRouteConf(key,set){ const [rk,dm,dx]=kTrip(set), R=kPrep(KR[rk]), K=kMap(key), st=kLL(R[0]), end=kLL(R[R.length-1]);
     const l=kLine(K,'#305CDE',6,1); l.setPath(R.map(kLL)); kImg(K,'mk_me',st,.5,.5,2);
-    const w=document.createElement('div'); w.style.cssText='position:relative;width:0;height:0'; w.innerHTML='<i class="sstk"></i><div class="startchip" style="left:-38px;top:-62px;white-space:nowrap">출발</div>';
+    const w=document.createElement('div'); w.style.cssText='position:relative;width:0;height:0'; w.innerHTML='<i class="sstk"></i><div class="startchip" style="left:-38px;top:-82px;white-space:nowrap">출발</div>';
     const o=new KM.CustomOverlay({position:st,content:w,xAnchor:0,yAnchor:0,zIndex:3}); o.setMap(K.map); K.ov.push(o);
     // 목적지 표시 안에 걸리는 시간을 함께 적음 — 이름 옆에 다른 색으로 '약 7분'(2026-12-11 사용자 '도착지 말풍선 텍스트 옆에 다른색으로 약 n분, 카카오T 같은 앱들도 이 방식')
     // 이름은 같은 화면 위 경로 막대의 목적지 글을 그대로 씀 — 막대와 지도 표시가 늘 같게(2026-12-11 사용자 '헤더 목적지랑 지도 위 목적지가 다른데')
@@ -2490,39 +2490,48 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     if(pr&&pr.fromCoordToOffset){ try{ const off=q=>pr.fromCoordToOffset(kLL(q)); let left=3, k=R.length-1, b=off(R[k]), q=null; // 끝에서 3px 거슬러 올라간 점을 찾음(마지막 칸이 짧아도)
       while(k>0){ const a=off(R[k-1]), d=Math.hypot(b.x-a.x,b.y-a.y); if(d>=left){ const t=left/d, P1=R[k-1], P2=R[k]; q=[P2[0]+(P1[0]-P2[0])*t,P2[1]+(P1[1]-P2[1])*t]; break; } left-=d; b=a; k--; }
       if(q&&k>0){ l.full=R.slice(0,k).map(kLL).concat([kLL(q)]); l.setPath(l.full); } }catch(e){} } // 경로선 끝(둥근 끝 3px)이 핀 끝 너머로 삐져나오지 않게 — 맞춘 줌에서 3px 당김 (2026-12-12 사용자 '경로선 끝에 핀이 안 박힘')
-    if(!pr){ chip.style.left=(-(chip.offsetWidth||120)/2)+'px'; chip.style.top=(-24-(chip.offsetHeight||40))+'px'; kStick(dw.querySelector('.dstk'),chip,0); kStick(w.querySelector('.sstk'),sch,9); return; }
+    if(!pr){ sch.style.left=(-(sch.offsetWidth||76)/2)+'px'; chip.style.left=(-(chip.offsetWidth||120)/2)+'px'; chip.style.top=(-24-(chip.offsetHeight||40))+'px'; kStick(dw.querySelector('.dstk'),chip,0); kStick(w.querySelector('.sstk'),sch,9); return; }
     const cw=chip.offsetWidth||(nm.length*18+100), ch=chip.offsetHeight||40, sw=sch.offsetWidth||80, shh=40;
     const ov=(r,o)=>Math.max(0,Math.min(r[2],o[2])-Math.max(r[0],o[0]))*Math.max(0,Math.min(r[3],o[3])-Math.max(r[1],o[1]));
     const pad=(r,p)=>[r[0]-p,r[1]-p,r[2]+p,r[3]+p];
     // 출발 표시 자리: [left, top, 덤 점수] (점 기준)
     const sC=[], dC=[];
-    [0,-1,1].forEach(k=>{ const dx=k*(sw/2-16); sC.push([-sw/2+dx,-62,Math.abs(k)*8],[-sw/2+dx,22,25+Math.abs(k)*8]); });
-    sC.push([-sw-24,-20,45],[24,-20,45]);
-    [0,-1,1].forEach(k=>{ const dx=k*(cw/2-16); dC.push([-cw/2+dx,-24-ch,Math.abs(k)*8],[-cw/2+dx,24,25+Math.abs(k)*8]); }); // 막대 24로 이음
-    dC.push([-cw-24,-ch/2,45],[24,-ch/2,45]);
+    // 출발 · 도착 말풍선은 언제나 점 바로 위 가운데, 막대는 곧게 세로로(2026-12-13 사용자 '출발이랑 막대 가운데로 정렬, 처음 출발지 목적지 화면에선 무조건 말풍선은 위에서') —
+    // 자리를 바꾸지 않고, 가리는 게 없도록 지도 줌 · 위치만 고름. 출발 막대도 도착처럼 내 위치 점 둘레(18) 밖으로 24 보이게
+    // 막대 길이는 짧게(12)부터, 가리는 게 있을 때만 길게(2026-12-13 사용자 '막대 길이 좀 긴 것 같으니 유동적으로') — 출발은 내 위치 점 둘레(18) 밖 길이, 도착은 원(6) 밖 길이
+    [12,18,26,36,48].forEach(L=>{ sC.push([-sw/2,-18-L-shh,(L-12)*1.5]); dC.push([-cw/2,-6-L-ch,(L-12)*1.5]); });
     // 지도를 조금 옮겨 보는 칸(ox, oy): 경로가 빈칸 밖으로 나가면 크게 깎음
-    const vis=[16,topY+14,W-16,botY-22], hpP=hp?pad(hp,6):null;
+    const vis=[16,topY+8,W-16,botY-8], hpP=hp?pad(hp,6):null;
     const solve=(ox,oy)=>{ const c0=pr.fromCoordToOffset(K.map.m.getCenter()), px=ll=>{ const o=pr.fromCoordToOffset(ll); return [o.x-c0.x+W/2+ox,o.y-c0.y+H/2+oy]; };
       const S=px(st), E=px(end), P=R.map(p=>px(kLL(p))), pts=[];
       for(let i=1;i<P.length;i++){ const a=P[i-1], b=P[i], n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4)); for(let j=0;j<=n;j++) pts.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]); }
       let out=0; pts.forEach(p=>{ if(p[0]<vis[0]||p[0]>vis[2]||p[1]<vis[1]||p[1]>vis[3]||(hpP&&p[0]>hpP[0]&&p[0]<hpP[2]&&p[1]>hpP[1]&&p[1]<hpP[3])) out+=40; });
-      const outA=r=>(r[2]-r[0])*(r[3]-r[1])-ov(r,vis); out+=(outA([S[0]-24,S[1]-24,S[0]+24,S[1]+24])+outA([E[0]-8,E[1]-8,E[0]+8,E[1]+8]))*20;
+      const outA=r=>(r[2]-r[0])*(r[3]-r[1])-ov(r,vis); out+=(outA([S[0]-24,S[1]-24,S[0]+24,S[1]+24])+outA([E[0]-6,E[1]-6,E[0]+6,E[1]+6]))*20;
       const meB=[S[0]-18,S[1]-18,S[0]+18,S[1]+18], pinB=[E[0]-8,E[1]-8,E[0]+8,E[1]+8];
       const hitOf=(r,marks)=>{ let h=0; const rp=pad(r,5); pts.forEach(p=>{ if(p[0]>rp[0]&&p[0]<rp[2]&&p[1]>rp[1]&&p[1]<rp[3]) h+=40; });
-        marks.forEach(m=>h+=ov(pad(r,4),m)); bars.forEach(b=>h+=ov(pad(r,8),b)); h+=Math.max(0,8-r[0])*(r[3]-r[1])+Math.max(0,r[2]-(W-8))*(r[3]-r[1]); return h; };
+        return h+hardOf(r,marks); };
+      // 꼭 피할 것(막대 · 도움말 · 점 · 화면 밖) — 경로선 일부를 가리는 건 어쩔 수 없음(2026-12-13 사용자)
+      const hardOf=(r,marks)=>{ let h=0; marks.forEach(m=>h+=ov(pad(r,4),m)); bars.forEach(b=>h+=ov(pad(r,3),b)); h+=Math.max(0,8-r[0])*(r[3]-r[1])+Math.max(0,r[2]-(W-8))*(r[3]-r[1]); return h; };
+      // 경로 가운데 방향 화살표(32칸)가 말풍선 · 점 · 막대 · 도움말에 안 가리고 들어갈 자리가 있는지(2026-12-13 사용자 '화살표 가리지 않게')
+      const C=[0]; for(let i=1;i<P.length;i++) C.push(C[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])); const tot=C[C.length-1]||1;
+      const at=d=>{ d=Math.max(0,Math.min(tot,d)); let k=1; while(k<C.length-1&&C[k]<d) k++; const a=P[k-1], b=P[k], t=(d-C[k-1])/((C[k]-C[k-1])||1); return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]; };
+      const spots=[]; for(let d=14;d<=tot-14;d+=2){ const [x,y]=at(d), a=at(d-12), b=at(d+12); if(x<32||x>W-32) continue; if(Math.hypot(b[0]-a[0],b[1]-a[1])<18) continue; const r=[x-16,y-16,x+16,y+16]; if(bars.some(o=>ov(r,pad(o,4)))) continue; spots.push(r); }
+      const arrOK=(sr,dr)=>spots.some(r=>![sr,dr,meB,pinB].some(o=>ov(r,pad(o,4))));
       let best=null;
       sC.forEach(s=>{ const sr=[S[0]+s[0],S[1]+s[1],S[0]+s[0]+sw,S[1]+s[1]+shh], sh0=hitOf(sr,[pinB]);
-        dC.forEach(d=>{ const dr=[E[0]+d[0],E[1]+d[1],E[0]+d[0]+cw,E[1]+d[1]+ch], hit=out+sh0+hitOf(dr,[meB])+ov(pad(sr,6),dr), cost=hit*10+s[2]+d[2]+(Math.abs(ox)+Math.abs(oy))/6;
-          if(!best||cost<best.cost) best={cost,hit,s,d,ox,oy}; }); });
+        dC.forEach(d=>{ const dr=[E[0]+d[0],E[1]+d[1],E[0]+d[0]+cw,E[1]+d[1]+ch], hard=out+hardOf(sr,[pinB])+hardOf(dr,[meB])+ov(pad(sr,6),dr), hit=out+sh0+hitOf(dr,[meB])+ov(pad(sr,6),dr)+(arrOK(sr,dr)?0:300), cost=hard*1000+hit*10+s[2]+d[2]+(Math.abs(ox)+Math.abs(oy))/6;
+          if(!best||cost<best.cost) best={cost,hit,hard,s,d,ox,oy}; }); });
       return best; };
-    const OFF=[0,-30,30,-60,60,-90,90];
-    const solveAll=()=>{ let b=null; OFF.forEach(ox=>OFF.forEach(oy=>{ const r=solve(ox,oy); if(!b||r.cost<b.cost) b=r; })); return b; };
+    const OFF=[0], OFFY=[0]; for(let v=10;v<=120;v+=10) OFF.push(-v,v); for(let v=5;v<=120;v+=5) OFFY.push(-v,v); // 가로 10 · 세로 5 간격 — 빈칸이 빠듯할 때도 맞는 자리를 찾게
+    const solveAll=()=>{ let b=null; OFF.forEach(ox=>OFFY.forEach(oy=>{ const r=solve(ox,oy); if(!b||r.cost<b.cost) b=r; })); return b; };
     const shift=b=>{ if(!b.ox&&!b.oy) return; const c=pr.fromCoordToOffset(K.map.m.getCenter()); K.map.setCenter(pr.fromOffsetToCoord(new naver.maps.Point(c.x-b.ox,c.y-b.oy))); };
     // 한 단계 가깝게부터 해 보고(경로가 빈칸에 들어가면), 안 가리는 자리가 나오는 가장 가까운 줌을 씀
     const lv0=K.map.getLevel(), mid=kLL([(R[0][0]+R[R.length-1][0])/2,(R[0][1]+R[R.length-1][1])/2]), c00=K.map.getCenter();
     let best=null, bl=lv0, bc=c00;
+    // 멀리 볼수록 경로가 짧아져 가리는 점 수가 줄어드는 만큼(한 단계에 절반) 보정해서 비교 — 경로가 너무 작아지지 않게 한 단계 멀리까지만
+    // 가까운 줌부터: 꼭 피할 것이 하나도 안 걸리는 가장 가까운 줌을 씀(경로를 크게) — 없으면 가장 덜 걸리는 줌
     for(const L of [lv0-1,lv0,lv0+1,lv0+2]){ if(L<1) continue; K.map.setLevel(L); K.map.setCenter(c00); if(L!==lv0) K.map.centerAt(mid,topY+28,44,H-botY+28,44);
-      const r=solveAll(); if(!best||r.hit<best.hit){ best=r; bl=L; bc=K.map.getCenter(); } if(r.hit===0) break; }
+      const r=solveAll(); if(!best||r.hard<best.hard){ best=r; bl=L; bc=K.map.getCenter(); } if(r.hard===0) break; }
     K.map.setLevel(bl); K.map.setCenter(bc); shift(best);
     sch.style.left=best.s[0]+'px'; sch.style.top=best.s[1]+'px'; chip.style.left=best.d[0]+'px'; chip.style.top=best.d[1]+'px';
     kStick(dw.querySelector('.dstk'),chip,0); kStick(w.querySelector('.sstk'),sch,9); // 표시 칸 ~ 점(원) 막대
@@ -2548,9 +2557,10 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       const S0=px(st), obs=[rr(sch),rr(chip),rr(dw.querySelector('.destpin')),[S0[0]-20,S0[1]-20,S0[0]+20,S0[1]+20]].concat(bars);
       const C=[0]; for(let i=1;i<P.length;i++) C.push(C[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])); const tot=C[C.length-1]||1;
       const at=d=>{ d=Math.max(0,Math.min(tot,d)); let k=1; while(k<C.length-1&&C[k]<d) k++; const a=P[k-1], b=P[k], t=(d-C[k-1])/((C[k]-C[k-1])||1); return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]; };
-      let best=null; for(let d=14;d<=tot-14;d+=2){ const [x,y]=at(d), r=[x-16,y-16,x+16,y+16]; if(r[0]<16||r[2]>W-16) continue; if(obs.some(o=>ov(r,pad(o,4)))) continue;
-        const a=at(d-12), b=at(d+12); if(Math.hypot(b[0]-a[0],b[1]-a[1])<18) continue; // 굽는 곳은 피함(앞뒤 12px가 거의 곧게 이어질 때만)
-        const sc=Math.abs(d/tot-.5); if(!best||sc<best.sc) best={sc,x,y,ang:Math.atan2(b[1]-a[1],b[0]-a[0])}; }
+      let best=null; // 자리가 없으면 여백 · 곧은 길이 조건을 늦춰 다시 찾음 — 화살표는 늘 보이게(2026-12-13 사용자 '화살표 가리지 않게')
+      for(const [pd,sl,mg] of [[4,12,16],[1,8,8],[-4,6,4]]){ for(let d=10;d<=tot-10;d+=2){ const [x,y]=at(d), r=[x-16,y-16,x+16,y+16]; if(r[0]<mg||r[2]>W-mg) continue; if(obs.some(o=>ov(r,pad(o,pd)))) continue;
+        const a=at(d-sl), b=at(d+sl); if(Math.hypot(b[0]-a[0],b[1]-a[1])<sl*1.5) continue; // 굽는 곳은 피함(앞뒤가 거의 곧게 이어질 때만)
+        const sc=Math.abs(d/tot-.5); if(!best||sc<best.sc) best={sc,x,y,ang:Math.atan2(b[1]-a[1],b[0]-a[0])}; } if(best) break; }
       if(best){ const aw=document.createElement('div'); aw.style.cssText='position:relative;width:0;height:0';
         aw.innerHTML='<div class="rarr" role="button" tabindex="0" aria-label="파란 선 설명 보기"><svg width="22" height="27" viewBox="0 0 24 30" aria-hidden="true" style="transform:rotate('+(best.ang*180/Math.PI+90).toFixed(1)+'deg)"><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="#305CDE" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="rtip" role="status" hidden>택시가 갈 예상 경로예요.</div>';
         const ao=new KM.CustomOverlay({position:pr.fromOffsetToCoord(new naver.maps.Point(best.x-W/2+c0.x,best.y-H/2+c0.y)),content:aw,xAnchor:0,yAnchor:0,zIndex:5}); ao.setMap(K.map); K.ov.push(ao);
@@ -2569,30 +2579,32 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
           let dm=1e9; for(let i=1;i<Q.length;i++){ const a=Q[i-1], b=Q[i], vx=b[0]-a[0], vy=b[1]-a[1], t=Math.max(0,Math.min(1,((q[0]-a[0])*vx+(q[1]-a[1])*vy)/((vx*vx+vy*vy)||1))); dm=Math.min(dm,Math.hypot(a[0]+vx*t-q[0],a[1]+vy*t-q[1])); }
           if(dm<=22) tog(); else hide(); };
         el.addEventListener('pointerdown',pd,true); el.addEventListener('click',ck); K.rh=[pd,ck]; } }
-    K.anim=null; kConfAnim(K,R,st,end,l,sch,chip,dw); kFlow(K,R,K.anim?2500:300);
+    K.anim=null; kConfAnim(K,R,st,end,l,sch,chip,dw); kFlow(K,R,K.anim?2100:300);
   }
-  // 호출 확인 지도 등장 (2026-12-13 사용자 '출발지 · 도착지가 지도에 먼저 둘 다 떨어지고 그다음 경로선이 이어지게'):
-  // 지도는 처음부터 지금 범위 그대로 → '출발'(점 · 막대 · 말풍선)이 위에서 0.3초 이즈 아웃으로 떨어지고 0.12초 뒤 '도착'(원 · 막대 · 말풍선)도 떨어짐 →
-  // 경로선이 출발에서 도착까지 1초 동안 그려짐 → 방향 화살표가 뜨고 경로 흐름이 시작됨.
+  // 호출 확인 지도 등장 (2026-12-13 사용자 '말풍선 나오고 막대 밑으로 나오면 바로 경로선 이어지게'):
+  // 지도는 처음부터 지금 범위 그대로 → '출발' 말풍선이 0.25초 동안 살짝 내려오며 나타나고 → 막대가 말풍선에서 아래로 0.2초 동안 자라 내 위치 점에 닿으면 점이 뜸 →
+  // 곧바로 경로선이 출발에서 도착까지 1초 동안 그려짐. '도착'(말풍선 → 막대 → 원)은 0.12초 늦게 같은 순서. 선이 다 그려지면 방향 화살표가 뜨고 경로 흐름이 시작됨.
   // 앞으로 들어올 때만(뒤로 돌아오면 바로 마지막 모습), 움직임 줄이기 설정 · 캡처 모드는 바로 마지막 모습. 그동안에도 카드 · [호출하기]는 그대로 누를 수 있음
-  // (2026-12-12판: 출발 근처를 가까이 보며 선을 먼저 그리고 넓어진 뒤 표시가 떨어지던 방식은 이 판으로 바뀜)
   function kConfAnim(K,R,st,end,line,sch,chip,dw){
     const fwdIn=prevStep&&prevStep!==cur&&prevStep!=='rdest'&&prevStep!=='rfrom'&&idx(cur)>idx(prevStep);
     if(SHOT||!fwdIn||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const tok={}; K.anim=tok; const alive=()=>K.anim===tok&&K.map.el.isConnected;
-    const me=(K.ov.find(o=>o.src==='mk_me')||{}).im;
-    const gS=[me,sch.parentNode.querySelector('.sstk'),sch].filter(Boolean), gD=[dw.querySelector('.destpin'),dw.querySelector('.dstk'),chip].filter(Boolean), arr=K.rarr?[K.rarr]:[];
-    // transform은 위치 맞춤에 쓰일 수 있어 따로 쓰는 translate로 떨어뜨림
-    gS.concat(gD,arr).forEach(e=>{ e.style.transition='none'; e.style.opacity='0'; e.style.translate='0 -24px'; });
+    const me=(K.ov.find(o=>o.src==='mk_me')||{}).im, gS=[sch,sch.parentNode.querySelector('.sstk'),me], gD=[chip,dw.querySelector('.dstk'),dw.querySelector('.destpin')], arr=K.rarr;
+    // transform은 위치 맞춤에 쓰일 수 있어 따로 쓰는 translate · scale로 움직임
+    const hide=([c,k,pt])=>{ [c,k,pt].forEach(e=>{ if(e){ e.style.transition='none'; e.style.opacity='0'; } }); if(c) c.style.translate='0 -8px'; if(k){ k.style.transformOrigin='50% 0'; k.style.scale='1 0'; k.style.opacity='1'; } if(pt) pt.style.scale='.6'; };
+    const show=([c,k,pt],dl)=>{ const T=(e,v,d)=>{ if(!e) return; void e.offsetWidth; e.style.transition=v; e.style.transitionDelay=d+'ms'; };
+      T(c,'opacity .25s ease-out, translate .25s ease-out',dl); if(c){ c.style.opacity='1'; c.style.translate='0 0'; }
+      T(k,'scale .2s ease-out',dl+200); if(k) k.style.scale='1 1';
+      T(pt,'opacity .15s ease-out, scale .15s ease-out',dl+380); if(pt){ pt.style.opacity='1'; pt.style.scale='1'; } };
+    hide(gS); hide(gD); if(arr){ arr.style.transition='none'; arr.style.opacity='0'; arr.style.scale='.6'; }
     const full=line.full||R.map(kLL), P=R.map(kLL); line.setPath([]);
     const subPath=f=>{ const d=f*R.L, c=R.cum, out=[P[0]]; let i=1; for(;i<R.length&&c[i]<=d;i++) out.push(P[i]); if(i<R.length){ const t=(d-c[i-1])/((c[i]-c[i-1])||1), a=R[i-1], b=R[i]; out.push(kLL([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])); } return out; };
-    const drop=(g,dl)=>g.forEach(e=>{ void e.offsetWidth; e.style.transition='opacity .3s ease-out, translate .3s ease-out'; e.style.transitionDelay=dl+'ms'; e.style.opacity='1'; e.style.translate='0 0'; });
     const DRAW=1000, ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-    later(()=>{ if(!alive()) return; drop(gS,0); drop(gD,120); // 화면 넘김(0.3초)이 끝난 뒤
-      later(()=>{ if(!alive()) return; const t0=performance.now();
-        const fr=now=>{ if(!alive()) return; const t=Math.min(1,(now-t0)/DRAW), e=ease(t); line.setPath(e>=1?full:subPath(Math.max(.002,e*(full===P?1:.995))));
-          if(t<1) requestAnimationFrame(fr); else drop(arr,0); };
-        requestAnimationFrame(fr); },520); },350);
+    later(()=>{ if(!alive()) return; show(gS,0); show(gD,120); // 화면 넘김(0.3초)이 끝난 뒤
+      later(()=>{ if(!alive()) return; const t0=performance.now(); // 출발 막대가 점에 닿는 때(0.4초)에 바로 이어 그림
+        const fr=now=>{ if(!alive()) return; const t=Math.min(1,(now-t0)/DRAW), e=ease(t); line.setPath(e>=1?full:subPath(Math.max(.002,e*.995)));
+          if(t<1) requestAnimationFrame(fr); else if(arr){ void arr.offsetWidth; arr.style.transition='opacity .2s ease-out, scale .2s ease-out'; arr.style.opacity='1'; arr.style.scale='1'; } };
+        requestAnimationFrame(fr); },400); },350);
   }
   function kEnter(id){ const b=base(id);
     if(id==='call') kCall(); if(id==='confirm') kConf(); if(SCR[id]==='search') kSearch();
