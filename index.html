@@ -2176,7 +2176,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261213232209';
+  const BUILD='20261213233538';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2499,7 +2499,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     // 출발 · 도착 말풍선은 언제나 점 바로 위 가운데, 막대는 곧게 세로로(2026-12-13 사용자 '출발이랑 막대 가운데로 정렬, 처음 출발지 목적지 화면에선 무조건 말풍선은 위에서') —
     // 자리를 바꾸지 않고, 가리는 게 없도록 지도 줌 · 위치만 고름. 출발 막대도 도착처럼 내 위치 점 둘레(18) 밖으로 24 보이게
     // 막대 길이는 짧게(12)부터, 가리는 게 있을 때만 길게(2026-12-13 사용자 '막대 길이 좀 긴 것 같으니 유동적으로') — 출발은 내 위치 점 둘레(18) 밖 길이, 도착은 원(6) 밖 길이
-    [12,18,26,36,48].forEach(L=>{ sC.push([-sw/2,-18-L-shh,(L-12)*1.5]); dC.push([-cw/2,-6-L-ch,(L-12)*1.5]); });
+    [12,18,26,36,48].forEach(L=>{ sC.push([-sw/2,-18-L-shh,(L-12)*8]); dC.push([-cw/2,-6-L-ch,(L-12)*8]); });
     // 지도를 조금 옮겨 보는 칸(ox, oy): 경로가 빈칸 밖으로 나가면 크게 깎음
     const vis=[16,topY+8,W-16,botY-8], hpP=hp?pad(hp,6):null;
     const solve=(ox,oy)=>{ const c0=pr.fromCoordToOffset(K.map.m.getCenter()), px=ll=>{ const o=pr.fromCoordToOffset(ll); return [o.x-c0.x+W/2+ox,o.y-c0.y+H/2+oy]; };
@@ -2508,7 +2508,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       let out=0; pts.forEach(p=>{ if(p[0]<vis[0]||p[0]>vis[2]||p[1]<vis[1]||p[1]>vis[3]||(hpP&&p[0]>hpP[0]&&p[0]<hpP[2]&&p[1]>hpP[1]&&p[1]<hpP[3])) out+=40; });
       const outA=r=>(r[2]-r[0])*(r[3]-r[1])-ov(r,vis); out+=(outA([S[0]-24,S[1]-24,S[0]+24,S[1]+24])+outA([E[0]-6,E[1]-6,E[0]+6,E[1]+6]))*20;
       const meB=[S[0]-18,S[1]-18,S[0]+18,S[1]+18], pinB=[E[0]-8,E[1]-8,E[0]+8,E[1]+8];
-      const hitOf=(r,marks)=>{ let h=0; const rp=pad(r,5); pts.forEach(p=>{ if(p[0]>rp[0]&&p[0]<rp[2]&&p[1]>rp[1]&&p[1]<rp[3]) h+=40; });
+      const hitOf=(r,marks)=>{ let h=0; const rp=pad(r,5); pts.forEach(p=>{ if(p[0]>rp[0]&&p[0]<rp[2]&&p[1]>rp[1]&&p[1]<rp[3]) h+=1; }); // 경로선을 조금 가리는 건 받아들임 — 막대를 늘려 피하지 않음(2026-12-13 사용자 '집 출발 막대 왜 이렇게 길어')
         return h+hardOf(r,marks); };
       // 꼭 피할 것(막대 · 도움말 · 점 · 화면 밖) — 경로선 일부를 가리는 건 어쩔 수 없음(2026-12-13 사용자)
       const hardOf=(r,marks)=>{ let h=0; marks.forEach(m=>h+=ov(pad(r,4),m)); bars.forEach(b=>h+=ov(pad(r,3),b)); h+=Math.max(0,8-r[0])*(r[3]-r[1])+Math.max(0,r[2]-(W-8))*(r[3]-r[1]); return h; };
