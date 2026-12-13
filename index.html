@@ -231,9 +231,14 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 .mypin{position:absolute;width:103.5px;height:76px;pointer-events:none;z-index:2}
 .amk{position:absolute;pointer-events:none;display:block}
 #routeBusy{z-index:55;transition:opacity .3s}#routeBusy.out{opacity:0}
-/* 배차 완료 직후 경로 잡을 때 지도 전체 화면(2026-12-13 사용자 '배차 로딩하고 지도 보여 줄 때 지도 전체 화면이 나을 것 같아') — 경로가 다 보이고 1초 남짓 뒤(들어온 지 5초) 배차 카드가 아래에서 0.3초 이즈 아웃으로 올라옴 */
-#comePanel,#s-come>.callcancel{transition:transform .3s ease-out}
-#s-come.mapfull #comePanel,#s-come.mapfull>.callcancel{transform:translateY(420px)}
+/* 경로 잡는 동안(2026-12-13 사용자 '로딩 동안 정보 영역은 스켈레톤, 로딩 끝나면 보여 줘') — 스피너는 지도 칸에만, 아래 배차 카드는 같은 자리 스켈레톤.
+   (같은 날 해 본 '지도 전체 화면 → 5초 뒤 카드 올라옴'은 이걸로 바뀜) */
+#routeBusy{top:0;bottom:auto;height:453px}
+#comePanel .cskel{display:none}
+#comePanel.skel .cskel{display:block}
+#comePanel.skel>:not(.cskel){visibility:hidden}
+#comePanel>:not(.cskel){transition:opacity .2s ease-out}
+#comePanel.skel>:not(.cskel){opacity:0}
 #comeMap,#rideMap{cursor:pointer}
 .kmapbox{position:absolute;left:0;top:0;width:360px;z-index:1;display:none}
 body.kmap .kmapbox{display:block}
@@ -459,7 +464,7 @@ body.shot .payscr{transition:none!important}
 .fbody .badge span{position:absolute;left:28px;top:4.5px;font:700 16px/19px var(--font-body)}
 .fbody .hr{position:absolute;left:16px;top:237px;width:328px;height:1px;background:var(--line-normal)}
 .fbody .sub{position:absolute;left:16px;top:265px;margin:0;font:500 16px/19px var(--font-body);color:var(--label-neutral)}
-.fbody .sk{position:absolute;background:var(--disable);border-radius:6px;animation:skp 1.2s ease-in-out infinite}
+.fbody .sk,#comePanel .sk{position:absolute;background:var(--disable);border-radius:6px;animation:skp 1.2s ease-in-out infinite}
 @keyframes skp{50%{opacity:.55}}
 .fkb{position:absolute;left:0;top:488px;z-index:45;cursor:pointer;display:none}
 #s-find.kb .fkb{display:block}
@@ -933,6 +938,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님</div><div class="sub">흰색 쏘나타 <span class="sc">★</span> 4.9</div><img class="bt" src="assets/btn_help.png" alt="도움말" style="left:236px"><img class="bt" src="assets/btn_call.png" alt="전화" style="left:296px"></header>
       <div class="notice" id="cNoticeBox" style="top:122px"><img src="assets/ic_mega.png" alt=""><span id="cNotice">목적지는 기사님께 <br>직접 말씀해 주세요.</span><button type="button" class="fold" id="cFold" aria-expanded="true">접기<img src="assets/ic_chev.png" alt=""></button></div>
       <div class="panel" id="comePanel" style="top:453px;padding-top:13px">
+        <div class="cskel" aria-hidden="true"><i class="sk" style="left:16px;top:14px;width:128px;height:28px"></i><i class="sk" style="left:16px;top:50px;width:220px;height:22px"></i><i class="sk" style="left:16px;top:88px;width:328px;height:116px;border-radius:var(--r-control)"></i></div>
                 <h2 class="h1" id="cT">배차 완료!</h2><p class="b1" id="cS" style="margin-top:6px">기사님이 출발지로 오고 계세요.</p>
         <div class="ridecard" id="cCard" style="margin-top:12px"></div>
       </div>
@@ -2061,8 +2067,11 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function startCome(){ boarding=false; if(typeof shareReset==='function') shareReset(); comeSet=(isTrip()&&trip==='home')?'H':'M'; $('#boardPop').classList.remove('on'); side(cur);
     // 찾는 중에서 넘어오면: 진동 대신 스피너 2초 + '경로를 설정하고 있어요', 0.3초 동안 사라진 뒤 택시가 움직임(Figma 2.3초)
     const sp=SCR[prevStep]==='search', bz=$('#routeBusy'); bz.classList.remove('out'); bz.classList.toggle('on',sp);
-    if(sp){ later(()=>bz.classList.add('out'),2000); later(()=>bz.classList.remove('on','out'),2300); }
-    comeTall(sp&&!!KM&&!SHOT); // 실제 지도일 때만(그림 지도는 배경이 453 높이)
+    if(sp){ const t0=performance.now(), ready=()=>{ const K=KK.come, el=$('#comeK'); if(!KM||!K) return true; const pn=K.map.m.getPanes&&K.map.m.getPanes().overlayImage;
+        return [...el.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0)&&(!pn||pn.style.opacity==='')&&!K.map.busy; };
+      const chk=()=>{ if(SCR[cur]!=='come') return; if(performance.now()-t0<5000&&!ready()) return later(chk,100); bz.classList.add('out'); $('#comePanel').classList.remove('skel'); later(()=>bz.classList.remove('on','out'),300); };
+      later(chk,2000); }
+    comeTall(false); $('#comePanel').classList.toggle('skel',sp); if(sp&&!KM) later(()=>$('#comePanel').classList.remove('skel'),2000); // 그림 지도는 2초 뒤 그대로
     comeScene('dispatch',sp?2300:0);
     let cancel=94; tick=setInterval(()=>{cancel=Math.max(0,cancel-1); const c=$('#cancelLeft'); if(c) c.textContent=fmt(cancel); const w=$('#waitLeft'); if(w){ w.dataset.s=Math.max(0,(+w.dataset.s)-1); w.textContent=fmt(+w.dataset.s);} },1000); }
   // 배차 완료에서 지도나 아래 카드를 누르면 곧 도착으로 (곧 도착부터는 저절로 도착)
@@ -2151,7 +2160,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       // 네이버 morph는 여러 단계 줌을 한 번에 빠르게 바꿔서, 한 단계씩 0.6초 간격으로 줌하며 가운데도 조금씩 옮김
       // 네이버는 줌 애니메이션 동안 경로 · 표시 층을 숨겼다(display:none) 다시 보여 깜빡임 → 줌하는 동안은 미리 흐리게 감추고, 다 넓어진 뒤 서서히 보여 줌
       ov(on,ms){ const P=this.m.getPanes(); ['overlayLayer','overlayImage'].forEach(k=>{ const p=P[k]; if(!p) return; p.style.transition='opacity '+(ms||0)+'ms ease'; p.style.opacity=on?'':'0'; }); }
-      smooth(fn){ const m=this.m, z0=m.getZoom(), c0=m.getCenter(); fn(); const z1=m.getZoom(), c1=m.getCenter(); m.setZoom(z0,false); m.setCenter(c0); clearTimeout(this.st); this.ov(true);
+      smooth(fn){ const m=this.m, z0=m.getZoom(), c0=m.getCenter(); fn(); const z1=m.getZoom(), c1=m.getCenter(); m.setZoom(z0,false); m.setCenter(c0); clearTimeout(this.st); this.ov(true); this.busy=true; clearTimeout(this.bt); this.bt=setTimeout(()=>this.busy=false,Math.abs(z1-z0)*600+1000);
         const k=Math.abs(z1-z0), sg=Math.sign(z1-z0), L=(t)=>new n.LatLng(c0.lat()+(c1.lat()-c0.lat())*t,c0.lng()+(c1.lng()-c0.lng())*t);
         if(!k){ m.panTo(c1,{duration:700,easing:'easeOutCubic'}); return; } this.ov(false,180); let i=0; const step=()=>{ i++; m.morph(L(i/k),z0+sg*i,{duration:560,easing:'easeInOutCubic'}); this.st=i<k?setTimeout(step,600):setTimeout(()=>this.ov(true,400),420); }; this.st=setTimeout(step,180); }
       setCenter(c){ this.m.setCenter(c); } getCenter(){ return this.m.getCenter(); } panTo(c){ this.m.panTo(c); } panBy(dx,dy){ this.m.panBy(new n.Point(dx,dy)); }
@@ -2180,7 +2189,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261213234928';
+  const BUILD='20261213235744';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2188,7 +2197,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     chk(); addEventListener('pageshow',e=>{ if(e.persisted) chk(); }); })();
   (function naverInit(){ if(SHOT) return; if(!/github\.io$/.test(location.hostname)&&!/[?&](nmap|kakao)=1\b/.test(location.search)) return;
     window.navermap_authFailure=()=>{ KM=null; document.body.classList.remove('kmap'); };
-    window.__tayuNaverReady=()=>{ if(KM) return; try{ KM=naverAdapter(); document.body.classList.add('kmap'); }catch(e){ return; }
+    window.__tayuNaverReady=()=>{ if(KM) return; try{ KM=naverAdapter(); document.body.classList.add('kmap'); }catch(e){ return; } kPreload();
       // 지도가 늦게 준비되면(사용자 '처음 누르면 예전 지도, 뒤로 갔다 다시 누르면 지금 지도') 지금 보고 있는 지도 화면을 그 자리에서 다시 그림
       try{ if(document.querySelector('.scr[data-pos="here"] .kmapbox')){ const p=prevStep; go(cur,true,'i'); prevStep=p; } }catch(e){} };
     // 네이버 지도는 주소 찾기(geocoder) 묶음을 document.write로 붙이는데, 나중에 붙인 스크립트에서는 막혀서 준비 신호가 안 오고 연습용 지도로 떨어지는 일이 있었음 →
@@ -2229,6 +2238,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       K=KK[key]={map,ov:[],lines:[]}; }
     K.ov.forEach(o=>o.setMap(null)); K.lines.forEach(o=>o.setMap(null)); K.ov=[]; K.lines=[]; K.map.relayout(); if(K.map.ov){ clearTimeout(K.map.st); K.map.ov(true); } kLabels(K); return K; }
   const KSZ={mk_me:[36,36],mk_arrived:[179,97],mk_start:[120,82],mk_start_dn:[120,80],mk_dest_shop_dn:[132,74.5],mk_dest_home_dn:[83,74.5],mk_dest_hosp_dn:[165,74.5],mk_plate:[163,97],mk_eta6:[148,101],mk_eta7:[148,97],mk_soon:[98,101],mk_soon_up:[98,97],mk_dest_shop:[132,74.5],mk_dest_home:[83,74.5],mk_dest_hosp:[165,74.5],mk_board:[32,32]};
+  // 지도 표시 그림은 처음 쓰일 때 받으면 휴대폰에서 하나씩 늦게 떠서, 실제 지도가 켜질 때 미리 받아 둠(2026-12-13 사용자 '지도만 보이다가 하나하나 나타남')
+  const kPreload=()=>{ Object.keys(KSZ).forEach(k=>{ const i=new Image(); i.src=ANIM+k+'.png'; }); ['assets/taxi_top.png',ANIM+'dest_flag.png'].forEach(u=>{ const i=new Image(); i.src=u; }); };
   const kImg=(K,src,pos,ax,ay,z)=>{ const im=new Image(); im.src=ANIM+src+'.png'; im.className='kimg'; im.style.width=KSZ[src][0]+'px'; im.style.height=KSZ[src][1]+'px';
     const o=new KM.CustomOverlay({position:pos,content:im,xAnchor:ax,yAnchor:ay,zIndex:z}); o.setMap(K.map); K.ov.push(o); o.im=im; o.src=src; o.ax=ax; o.ay=ay; return o; };
   const kLine=(K,color,w,z)=>{ const l=new KM.Polyline({path:[],strokeWeight:w,strokeColor:color,strokeOpacity:1,strokeStyle:'solid',zIndex:z}); l.setMap(K.map); K.lines.push(l); return l; };
@@ -2286,7 +2297,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const blue=kLine(K,'#305CDE',ph==='dispatch'?5:8,1), stU=kImg(K,'mk_start',end,.5,.803,3), stD=kImg(K,'mk_start_dn',end,.5,.196,3); stD.im.style.display='none';
     const bub=kBub(K,'경기 12가 1234',false), car=kCarO(K,4); bub.el.classList.add('pst'); bub.flex={u:stU,d:stD,down:false}; kFlexHide(bub.flex); // 내 위치 표시도 택시 말풍선과 겹치면 아래로 뒤집음(점 아래 '내 위치') — 2026-12-11 사용자 '내 위치 말풍선도 방향 바꾸면'
     const T=ph==='dispatch'?KT.d:KT.s, view=()=>{ if(ph==='dispatch') kFit(K,kCut(R,T[0],1),260,90,50,90); else kCenterFit(K,kCut(R,T[0],1),end,200,40,70); };
-    if(ph==='dispatch'&&delay){ K.map.setLevel(3); K.map.setCenter(end); later(()=>kV(view),100); // 찾는 중처럼 내 위치에서 시작해 경로까지 부드럽게 넓어짐 — 스피너(2초) 뒤에서 미리 넓혀, 스피너가 걷힐 때 경로 · 택시 · 표시가 한꺼번에 보이게(2026-12-13 사용자 '지도만 보이다가 하나하나 나타나는데 렉이야')
+    const fullView=()=>{ const pts=kCut(R,T[0],1); kFit(K,pts,260,90,50+327,90); const b=pts.reduce((a,p)=>[Math.min(a[0],p.getLat()),Math.max(a[1],p.getLat()),Math.min(a[2],p.getLng()),Math.max(a[3],p.getLng())],[90,-90,180,-180]); K.map.centerAt(new KM.LatLng((b[0]+b[1])/2,(b[2]+b[3])/2),260,90,50,90); };
+    if(ph==='dispatch'&&delay){ K.map.setLevel(3); K.map.setCenter(end); later(()=>kV($('#s-come').classList.contains('mapfull')?fullView:view),100); // 찾는 중처럼 내 위치에서 시작해 경로까지 부드럽게 넓어짐 — 스피너(2초) 뒤에서 미리 넓혀, 스피너가 걷힐 때 경로 · 택시 · 표시가 한꺼번에 보이게(2026-12-13 사용자 '지도만 보이다가 하나하나 나타나는데 렉이야')
       if($('#s-come').classList.contains('mapfull')) later(()=>{ if(SCR[cur]!=='come'||!$('#s-come').classList.contains('mapfull')) return; $('#s-come').classList.remove('mapfull'); // 카드가 올라오며 경로를 위쪽 칸에 다시 맞춤
         kV(()=>kFit(K,kCut(R,T[0],1),260,90,50+327,90)); later(()=>{ if(!$('#s-come').classList.contains('mapfull')&&$('#comeK').offsetHeight>500){ const c=K.map.getCenter(); ['#comeMap','#comeK'].forEach(q=>$(q).style.height='453px'); K.map.relayout(); const pr=K.map.m.getProjection(), q=pr.fromCoordToOffset(c); K.map.setCenter(pr.fromOffsetToCoord(new naver.maps.Point(q.x,q.y-163.5))); } },1300); },5000); } // 넓어지는 줌(약 2초)이 끝나고 경로가 전체 화면에 1초 남짓 보인 뒤
     else if(ph==='dispatch') view(); else kV(view);
