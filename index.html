@@ -2180,7 +2180,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261213234205';
+  const BUILD='20261213234928';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2286,7 +2286,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const blue=kLine(K,'#305CDE',ph==='dispatch'?5:8,1), stU=kImg(K,'mk_start',end,.5,.803,3), stD=kImg(K,'mk_start_dn',end,.5,.196,3); stD.im.style.display='none';
     const bub=kBub(K,'경기 12가 1234',false), car=kCarO(K,4); bub.el.classList.add('pst'); bub.flex={u:stU,d:stD,down:false}; kFlexHide(bub.flex); // 내 위치 표시도 택시 말풍선과 겹치면 아래로 뒤집음(점 아래 '내 위치') — 2026-12-11 사용자 '내 위치 말풍선도 방향 바꾸면'
     const T=ph==='dispatch'?KT.d:KT.s, view=()=>{ if(ph==='dispatch') kFit(K,kCut(R,T[0],1),260,90,50,90); else kCenterFit(K,kCut(R,T[0],1),end,200,40,70); };
-    if(ph==='dispatch'&&delay){ K.map.setLevel(3); K.map.setCenter(end); later(()=>kV(view),2000); // 찾는 중처럼 내 위치에서 시작해 스피너가 걷히며 경로까지 넓어짐
+    if(ph==='dispatch'&&delay){ K.map.setLevel(3); K.map.setCenter(end); later(()=>kV(view),100); // 찾는 중처럼 내 위치에서 시작해 경로까지 부드럽게 넓어짐 — 스피너(2초) 뒤에서 미리 넓혀, 스피너가 걷힐 때 경로 · 택시 · 표시가 한꺼번에 보이게(2026-12-13 사용자 '지도만 보이다가 하나하나 나타나는데 렉이야')
       if($('#s-come').classList.contains('mapfull')) later(()=>{ if(SCR[cur]!=='come'||!$('#s-come').classList.contains('mapfull')) return; $('#s-come').classList.remove('mapfull'); // 카드가 올라오며 경로를 위쪽 칸에 다시 맞춤
         kV(()=>kFit(K,kCut(R,T[0],1),260,90,50+327,90)); later(()=>{ if(!$('#s-come').classList.contains('mapfull')&&$('#comeK').offsetHeight>500){ const c=K.map.getCenter(); ['#comeMap','#comeK'].forEach(q=>$(q).style.height='453px'); K.map.relayout(); const pr=K.map.m.getProjection(), q=pr.fromCoordToOffset(c); K.map.setCenter(pr.fromOffsetToCoord(new naver.maps.Point(q.x,q.y-163.5))); } },1300); },5000); } // 넓어지는 줌(약 2초)이 끝나고 경로가 전체 화면에 1초 남짓 보인 뒤
     else if(ph==='dispatch') view(); else kV(view);
