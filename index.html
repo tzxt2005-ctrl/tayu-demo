@@ -880,13 +880,13 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
         <img class="pickup" src="assets/pin_pickup.png" alt="">
         <div class="kmapbox" id="callK" style="height:580px"></div>
       </div>
-      <button class="iconbtn floatbtn" data-go="home" aria-label="뒤로" style="left:16px;top:38px;z-index:6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+      <button class="iconbtn floatbtn" id="callBack" aria-label="뒤로" style="left:16px;top:38px;z-index:6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
       <div class="hint"><img src="assets/ic_move.png" alt="">지도를 움직여 타실 곳을 맞춰 주세요</div>
       <button class="gps" id="gps" aria-label="내 위치로"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#305cde" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="14" r="8.5"/><path d="M14 2.5v7M14 18.5v7M2.5 14h7M18.5 14h7"/></svg><span>내 위치로</span></button>
       <div class="sheet" style="height:297px;padding-top:24px">
         <div style="padding:0 18px"><h2 class="h1">지금 계신 곳을 확인해 주세요</h2><p class="b1" style="margin-top:6px">이 위치로 택시를 호출해 드려요.</p></div>
         <div class="loc"><img src="assets/ic_pin.png" alt=""><div><div class="k" id="locK">내 위치</div><div class="v" id="locV">수정구 수정로 137</div></div></div>
-        <button class="cta primary" data-go="confirm">위치 확인</button>
+        <button class="cta primary" id="callOk">위치 확인</button>
       </div>
     </div>
 
@@ -1027,9 +1027,9 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <p class="vheard" style="top:157px;font:700 36px/45px var(--font-body);letter-spacing:-.03em">“모란”</p>
       <p class="vheard" style="top:242px;font:700 26px/39px var(--font-body);letter-spacing:-.02em">어디로 가실까요?</p>
       <p class="vheard b1" style="top:301px;font-size:18px;line-height:26px">번호를 말씀하시거나 눌러 주세요.</p>
-      <button class="vrow" type="button" style="top:413px" data-go="vconfirm"><i>1</i><b>모란시장</b><small>중원구 둔촌대로 68</small></button>
-      <button class="vrow" type="button" style="top:498px" data-go="vconfirm"><i>2</i><b>모란역</b><small>중원구 성남대로 지하</small></button>
-      <button class="vrow" type="button" style="top:583px" data-go="vconfirm"><i>3</i><b>모란민속5일장</b><small>중원구 성남동</small></button>
+      <button class="vrow" type="button" style="top:413px" data-go="vcall"><i>1</i><b>모란시장</b><small>중원구 둔촌대로 68</small></button>
+      <button class="vrow" type="button" style="top:498px" data-go="vcall"><i>2</i><b>모란역</b><small>중원구 성남대로 지하</small></button>
+      <button class="vrow" type="button" style="top:583px" data-go="vcall"><i>3</i><b>모란민속5일장</b><small>중원구 성남동</small></button>
       <button class="cta outline" style="bottom:30px" data-go="vwait">다시 말하기</button>
     </div>
 
@@ -1109,7 +1109,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
         <h2 class="h1" style="position:absolute;left:18px;top:24px;margin:0;line-height:30px">목적지를 확인해 주세요</h2>
         <p style="position:absolute;left:18px;top:60px;margin:0;font:400 18px/30px var(--font-body);color:#4a4a4a">택시가 이곳으로 가요.</p>
         <div class="fmcard"><img src="assets/find/dpin.png" alt="" width="48" height="48"><b>모란시장</b><span>경기 성남시 중원구 둔촌대로 68</span></div>
-        <button class="cta primary" type="button" data-go="fconfirm">목적지로 정하기</button>
+        <button class="cta primary" type="button" data-go="fcall">목적지로 정하기</button>
       </div>
     </div>
 
@@ -1383,15 +1383,15 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     quick:{name:'빠른호출',home:'home',lead:'목적지를 넣지 않고, 지금 계신 곳으로 바로 택시를 불러요. 목적지는 타신 뒤 기사님께 말씀하시면 기사님이 넣어 드려요.',
       steps:[{id:'home',t:'홈에서 빠른호출'},{id:'call',t:'타실 곳 확인'},{id:'confirm',t:'호출 확인'},{id:'search',t:'택시 찾기'},{id:'come',t:'배차 · 곧 도착 · 도착'},{id:'ride0',t:'타면 목적지 없이 출발'},{id:'ride1',t:'기사님이 목적지 입력'},{id:'ride2',t:'목적지 곧 도착'},{id:'dest',t:'도착 · 직접 결제'},{id:'rate',t:'기사님 평가'}]},
     voice:{name:'음성호출',home:'vhome',lead:'목적지를 말로 넣어요. 가운데 원을 누르고 “모란”처럼 이름만 말씀하시면, 후보를 보여 드리고 바로 호출해 드려요.',
-      steps:[{id:'vhome',t:'홈에서 음성호출'},{id:'vstart',t:'눌러서 말하기'},{id:'vwait',t:'말 기다림'},{id:'vlisten',t:'듣는 중'},{id:'vcands',t:'목적지 후보 고르기'},{id:'vconfirm',t:'호출 확인'},{id:'vsearch',t:'택시 찾기'},{id:'vcome',t:'배차 · 곧 도착 · 도착'},{id:'vride7',t:'목적지로 출발'},{id:'vsoon',t:'목적지 곧 도착'},{id:'vdest',t:'도착 · 자동 결제'},{id:'vrate',t:'기사님 평가'}]},
+      steps:[{id:'vhome',t:'홈에서 음성호출'},{id:'vstart',t:'눌러서 말하기'},{id:'vwait',t:'말 기다림'},{id:'vlisten',t:'듣는 중'},{id:'vcands',t:'목적지 후보 고르기'},{id:'vcall',t:'타실 곳 확인'},{id:'vconfirm',t:'호출 확인'},{id:'vsearch',t:'택시 찾기'},{id:'vcome',t:'배차 · 곧 도착 · 도착'},{id:'vride7',t:'목적지로 출발'},{id:'vsoon',t:'목적지 곧 도착'},{id:'vdest',t:'도착 · 자동 결제'},{id:'vrate',t:'기사님 평가'}]},
     short:{name:'집 · 병원 · 쇼핑',home:'shome',lead:'자주 가는 곳은 홈의 바로가기를 누르기만 하면 돼요. 집은 가족계정(자녀 카드)으로, 병원 · 쇼핑은 등록해 둔 카드로 결제해요.',
-      steps:[{id:'shome',t:'홈에서 바로가기'},{id:'sconfirm',t:'호출 확인'},{id:'ssearch',t:'택시 찾기'},{id:'scome',t:'배차 · 곧 도착 · 도착'},{id:'sride7',t:'목적지로 출발'},{id:'ssoon',t:'목적지 곧 도착'},{id:'sdest',t:'도착 · 자동 결제'},{id:'srate',t:'기사님 평가'}]},
+      steps:[{id:'shome',t:'홈에서 바로가기'},{id:'scall',t:'타실 곳 확인'},{id:'sconfirm',t:'호출 확인'},{id:'ssearch',t:'택시 찾기'},{id:'scome',t:'배차 · 곧 도착 · 도착'},{id:'sride7',t:'목적지로 출발'},{id:'ssoon',t:'목적지 곧 도착'},{id:'sdest',t:'도착 · 자동 결제'},{id:'srate',t:'기사님 평가'}]},
     my:{name:'예약 · 내 장소 · 내 정보',home:'mhome',lead:'홈 아래 탭의 예약 · 내 장소 · 내 정보예요. 예약은 4단계로 하고, 내 장소에서 홈 바로가기와 즐겨찾기를 관리해요. 내 정보에서 기사님께 부탁 · 알림을 켜고 끌 수 있어요.',
       steps:[{id:'mhome',t:'홈 하단 탭'},{id:'rmain',t:'예약 탭'},{id:'r1',t:'예약 1 출발지'},{id:'r2',t:'예약 2 목적지'},{id:'r3',t:'예약 3 날짜 · 시간'},{id:'r4',t:'예약 4 기사님'},{id:'r5',t:'예약 요청 보냄'},{id:'r6',t:'수락 알림 → 예약 완료'},{id:'rdet',t:'예약 내용 · 취소'},
         {id:'pmain',t:'내 장소'},{id:'pchg',t:'바로가기 바꾸기'},{id:'pedit',t:'즐겨찾기 편집'},{id:'padd',t:'장소 추가'},
         {id:'imain',t:'내 정보'},{id:'ireq',t:'기사님께 부탁'},{id:'ialarm',t:'알림 설정'},{id:'ihist',t:'이용 기록'},{id:'idet',t:'이용 기록 상세'},{id:'idrv',t:'단골 기사님'},{id:'ipoint',t:'포인트'},{id:'icoupon',t:'쿠폰함'},{id:'icadd',t:'쿠폰 추가'},{id:'ievent',t:'이벤트'},{id:'ievdet',t:'이벤트 상세'}]},
     find:{name:'검색해서 호출',home:'fhome',lead:'홈 검색창에서 목적지를 찾아 호출해요. 다녀온 곳은 최근 목적지에서 바로 고르고, 처음 가는 곳은 이름을 쳐서 찾은 뒤 지도로 한 번 더 확인해요.',
-      steps:[{id:'fhome',t:'홈에서 검색창'},{id:'frecent',t:'최근 목적지'},{id:'ftype',t:'목적지 입력'},{id:'flist',t:'결과 목록'},{id:'fresult',t:'검색 결과'},{id:'fmap',t:'목적지 확인'},{id:'fconfirm',t:'호출 확인'},{id:'fsearch',t:'택시 찾기'},{id:'fcome',t:'배차 · 곧 도착 · 도착'},{id:'fride7',t:'목적지로 출발'},{id:'fsoon',t:'목적지 곧 도착'},{id:'fdest',t:'도착 · 자동 결제'},{id:'frate',t:'기사님 평가'}]}
+      steps:[{id:'fhome',t:'홈에서 검색창'},{id:'frecent',t:'최근 목적지'},{id:'ftype',t:'목적지 입력'},{id:'flist',t:'결과 목록'},{id:'fresult',t:'검색 결과'},{id:'fmap',t:'목적지 확인'},{id:'fcall',t:'타실 곳 확인'},{id:'fconfirm',t:'호출 확인'},{id:'fsearch',t:'택시 찾기'},{id:'fcome',t:'배차 · 곧 도착 · 도착'},{id:'fride7',t:'목적지로 출발'},{id:'fsoon',t:'목적지 곧 도착'},{id:'fdest',t:'도착 · 자동 결제'},{id:'frate',t:'기사님 평가'}]}
   };
   // 목적지가 정해진 호출의 내용 (집 = 가족계정, 병원 = 성남중앙병원, 쇼핑 = 모란시장 — 음성호출 · 검색해서 호출도 모란시장이라 쇼핑과 같은 한 벌을 씀, 2026-12-14 일관성 정리)
   const CARD={pay:'카드 결제',paySub:'농협카드 6324',notice:'요금은 도착하면 <br>자동으로 결제돼요.',rideFoot:'요금은 도착하면 자동으로 결제돼요.',discount:'쿠폰·포인트 할인',destFoot:'등록한 결제수단으로 요금이 결제되었습니다.'};
@@ -1408,15 +1408,15 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   const payKey=()=>(flow==='short'&&trip==='home')?'home':'card';
   const isTrip=()=>flow==='short'||flow==='find'||flow==='voice'; // 목적지 있는 호출(음성 · 바로가기 · 검색)은 호출 확인 · 운행 화면을 같이 씀
   const SP=()=>({find:'f',voice:'v'}[flow]||'s'); // 단계 이름 앞 글자(같은 화면, 흐름만 다름)
-  const ALIAS={}; ['f','v'].forEach(p=>['confirm','search','come','arrived','ride7','ride3','soon','dest','rate'].forEach(x=>ALIAS[p+x]='s'+x)); const base=id=>ALIAS[id]||id; // 음성 · 검색 단계는 바로가기(s) 단계와 같은 화면 · 설명
+  const ALIAS={}; ['f','v'].forEach(p=>['call','confirm','search','come','arrived','ride7','ride3','soon','dest','rate'].forEach(x=>ALIAS[p+x]='s'+x)); const base=id=>ALIAS[id]||id; // 음성 · 검색 단계는 바로가기(s) 단계와 같은 화면 · 설명
   const TRIP=()=>{ const b=isTrip()?TRIPS[trip]:null; if(!b) return null; const v=PAY[payKey()];
     return {...b,...(v==='직접 결제'?DIRECT:v==='카드 결제'?CARD:FAMILY)}; };
   const FLOW_OF={vheard:'voice'}; Object.entries(FLOWS).forEach(([k,f])=>f.steps.forEach(s=>FLOW_OF[s.id]=k));
   const SCR={home:'home',call:'call',confirm:'confirm',search:'search',come:'come',ride0:'ride',ride1:'ride',ride2:'ride',dest:'dest',rate:'rate',
-    vhome:'home',vstart:'voice',vwait:'voice',vlisten:'voice',vcands:'vcands',vconfirm:'tconfirm',vsearch:'search',vcome:'come',vride7:'ride',vride3:'ride',vsoon:'ride',vdest:'dest',vrate:'rate',vheard:'vheard',
-    shome:'home',sconfirm:'tconfirm',ssearch:'search',scome:'come',sride7:'ride',sride3:'ride',ssoon:'ride',sdest:'dest',srate:'rate',
+    vhome:'home',vstart:'voice',vwait:'voice',vlisten:'voice',vcands:'vcands',vcall:'call',vconfirm:'tconfirm',vsearch:'search',vcome:'come',vride7:'ride',vride3:'ride',vsoon:'ride',vdest:'dest',vrate:'rate',vheard:'vheard',
+    shome:'home',scall:'call',sconfirm:'tconfirm',ssearch:'search',scome:'come',sride7:'ride',sride3:'ride',ssoon:'ride',sdest:'dest',srate:'rate',
     mhome:'home',rmain:'rmain',r1:'r1',r2:'r2',r3:'r3',r4:'r4',r5:'r5',r6:'r6',rdet:'rdet',pmain:'pmain',pchg:'pchg',pedit:'pedit',padd:'padd',imain:'imain',ireq:'ireq',ialarm:'ialarm',ihist:'ihist',idet:'idet',idrv:'idrv',ipoint:'ipoint',icoupon:'icoupon',icadd:'icadd',ievent:'ievent',ievdet:'ievdet',
-    fhome:'home',frecent:'find',ftype:'find',flist:'find',fresult:'find',fmap:'fmap',fconfirm:'tconfirm',fsearch:'search',fcome:'come',fride7:'ride',fride3:'ride',fsoon:'ride',fdest:'dest',frate:'rate'};
+    fhome:'home',frecent:'find',ftype:'find',flist:'find',fresult:'find',fmap:'fmap',fcall:'call',fconfirm:'tconfirm',fsearch:'search',fcome:'come',fride7:'ride',fride3:'ride',fsoon:'ride',fdest:'dest',frate:'rate'};
   const RATE={t:'기사님 평가',d:'별점은 기사님께 알려지지 않아요. 별을 고르면 버튼이 켜져요.',acts:[]};
   SCR.rfrom='find'; SCR.rdest='find';
   const SIDE={
@@ -1438,7 +1438,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     vwait:{t:'말 기다림',d:'누르면 파란 막이 가운데부터 걷히며 구슬이 나오고, 뒤에서 고리가 피어나 퍼져요. 상태 표시줄에 마이크 사용 표시가 떠요.',acts:[['vlisten','말하기 시작','“모란”이라고 말한 경우',1]],auto:['vlisten',2000]},
     vlisten:{t:'듣는 중',d:'들은 말이 제목 자리에 한 글자씩 써지고, 구슬은 말소리에 맞춰 커졌다 작아져요. 말이 끝나면 앱이 알아서 넘어가요.',acts:[['vcands','다 말함','들은 말로 목적지 후보를 찾아요',1],['@sayhome','“집으로”라고 말함','등록된 집 주소로 알아들어요'],['@vfail','알아듣지 못함','다시 말하도록 안내해요']],auto:['vcands',3000]},
     vfail:{t:'잘 알아듣지 못했을 때',d:'실패는 직접 닫는 바텀시트로 알리고, 다시 말하기와 목적지 검색 두 길을 남겨요.',acts:[['vwait','다시 말하기','',1]]},
-    vcands:{t:'목적지 후보',d:'주소를 다 말하지 않고 “모란”처럼 이름만 말해도, 후보를 번호로 보여 드려요. 번호를 말씀하시거나 누르시면 돼요.',acts:[['vconfirm','1 모란시장 고르기','',1]]},
+    vcands:{t:'목적지 후보',d:'주소를 다 말하지 않고 “모란”처럼 이름만 말해도, 후보를 번호로 보여 드려요. 번호를 말씀하시거나 누르시면 돼요.',acts:[['vcall','1 모란시장 고르기','',1]]},
     vheard:{t:'알아들음 — 집',d:'“집으로”는 등록해 둔 집 주소로 알아들어요. [호출하기]를 누르면 집 바로가기와 같은 호출 확인으로 이어져요.',acts:[['@homecall','호출하기','집 · 병원 · 쇼핑 흐름의 집 호출로',1]]},
     shome:{t:'홈 바로가기',d:'자주 가는 곳은 바로가기 한 번이면 호출 확인으로 가요. 목적지를 찾거나 말하지 않아도 돼요.',acts:[['@trip:home','집','가족계정 결제 · 큰 아들 카드',1],['@trip:hosp','병원','성남중앙병원 · 등록한 카드'],['@trip:shop','쇼핑','모란시장 · 등록한 카드']]},
     sconfirm:{t:'호출 확인',d:'',acts:[['@tcall','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@rdest','목적지 바꾸기','헤더의 목적지 누르기'],['@rfrom','출발지 바꾸기','헤더의 출발지 누르기'],['@pay','결제수단 바꾸기',''],['@req','기사님께 부탁 바꾸기','부축 · 짐 싣기 · 휠체어 · 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
@@ -1474,17 +1474,18 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     ievdet:{t:'이벤트 상세',d:'[호출하러 가기]를 누르시면 홈으로 가요.',acts:[['ievent','이벤트로','',1]]},
     idrv:{t:'단골 기사님',d:'평가할 때 \'이 기사님 또 만나기\'를 고르신 기사님이에요. 예약하실 때 먼저 여쭤봐요.',acts:[['imain','내 정보로','',1]]},
     fhome:{t:'홈에서 검색창',d:'홈의 검색창을 누르면 목적지 검색으로 가요. 최근 목적지의 [호출]을 누르면 검색 없이 바로 호출 확인으로 가요.',acts:[['frecent','검색창 누르기','최근 목적지가 먼저 보여요',1],['@frecall','모란시장 [호출]','바로 호출 확인으로']]},
-    frecent:{t:'최근 목적지',d:'키보드를 열기 전에 다녀온 곳부터 보여 드려요. 줄을 누르면 바로 호출 확인으로 가요.',acts:[['ftype','검색창 누르기','키보드가 열려요',1],['fconfirm','모란시장 고르기','바로 호출 확인으로']]},
+    frecent:{t:'최근 목적지',d:'키보드를 열기 전에 다녀온 곳부터 보여 드려요. 줄을 누르면 바로 호출 확인으로 가요.',acts:[['ftype','검색창 누르기','키보드가 열려요',1],['fcall','모란시장 고르기','타실 곳 확인으로']]},
     ftype:{t:'목적지 입력',d:'한 글자 칠 때마다 결과가 바뀌어요. 친 글자와 같은 부분은 파랗게 보여 줘요. 데모에서는 키보드를 누르면 한 글자씩 쳐져요.',acts:[['@type','한 글자 치기','모 → 모란 → 모란시 → 모란시장',1]]},
     ftyped:{t:'목적지 입력',d:'돋보기 줄은 검색어, 핀 줄은 장소예요. 장소를 누르면 지도로 한 번 더 확인해요.',acts:[['flist','키보드 검색 누르기','키보드를 내리고 결과를 다 보여 줘요',1],['fmap','‘모란시장’ 장소 고르기','목적지 확인 지도로']]},
     flist:{t:'결과 목록',d:'키보드를 내려서 결과를 끝까지 볼 수 있어요.',acts:[['fresult','‘모란시장’ 검색어 누르기','검색 결과로',1],['fmap','‘모란시장’ 장소 고르기','목적지 확인 지도로']]},
     fresult:{t:'검색 결과',d:'이름이 딱 맞는 곳은 ‘정확한 장소’로 맨 위에, 이름이 비슷한 곳은 아래에 따로 보여 줘요. 불러오는 동안은 스켈레톤을 보여 줘요.',acts:[['fmap','모란시장 고르기','목적지 확인 지도로',1]]},
-    fmap:{t:'목적지 확인',d:'고른 곳을 지도로 한 번 더 보여 드려요. 이름이 같은 다른 곳으로 잘못 부르지 않게요.',acts:[['fconfirm','목적지로 정하기','호출 확인으로',1]]},
+    fmap:{t:'목적지 확인',d:'고른 곳을 지도로 한 번 더 보여 드려요. 이름이 같은 다른 곳으로 잘못 부르지 않게요.',acts:[['fcall','목적지로 정하기','타실 곳 확인으로',1]]},
   };
   const TRIP_SIDE={home:{sconfirm:'집은 가족계정으로 결제해요. 자녀가 연결해 둔 카드로 결제되니 시니어 본인 카드가 없어도 돼요.',sdest:'가족 쿠폰 · 포인트가 먼저 빠지고, 남은 금액은 가족 카드로 결제돼요.'},
     hosp:{sconfirm:'성남중앙병원까지 길과 걸리는 시간을 보여 드려요. 등록해 둔 카드로 결제하고, 예상 요금도 미리 보여 드려요.',sdest:'쿠폰 · 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.'},
     shop:{sconfirm:'모란시장까지 길과 걸리는 시간을 보여 드려요. 등록해 둔 카드로 결제하고, 예상 요금도 미리 보여 드려요.',sdest:'쿠폰 · 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.'}};
   // 검색해서 호출의 호출 확인부터는 바로가기(쇼핑) 단계 설명을 그대로 씀
+  SIDE.scall={...SIDE.call,d:'목적지가 있는 호출도 빠른호출처럼 먼저 타실 곳을 확인해요. '+SIDE.call.d,acts:SIDE.call.acts.map(a=>[a[0]==='confirm'?'sconfirm':a[0],...a.slice(1)])}; // 모든 호출에 탑승지 확인(2026-12-14 사용자)
   Object.entries(ALIAS).forEach(([f,sid])=>{ const o=SIDE[sid]; if(!o) return; const m=x=>(x[0]==='s'&&ALIAS[f[0]+x.slice(1)])?f[0]+x.slice(1):x; SIDE[f]={...o,acts:o.acts.map(a=>[m(a[0]),...a.slice(1)]),auto:o.auto?[m(o.auto[0]),o.auto[1]]:undefined}; });
   let prevStep=null;
   let flow='quick', cur='home', paused=false, tm=null, raf=null, timers=[];
@@ -1499,7 +1500,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t;};
   function clearAll(){timers.forEach(clearTimeout);timers=[];clearTimeout(tm);cancelAnimationFrame(raf);cancelAnimationFrame(comeRaf);clearInterval(tick);}
 
-  const BLUE=['come','ride0','ride1','ride2','dest','vcome','vride7','vride3','vsoon','vdest','scome','sride7','sride3','ssoon','sdest','fcome','fride7','fride3','fsoon','fdest'], MAP=['call','confirm','search','vconfirm','vsearch','sconfirm','ssearch','fmap','fconfirm','fsearch'];
+  const BLUE=['come','ride0','ride1','ride2','dest','vcome','vride7','vride3','vsoon','vdest','scome','sride7','sride3','ssoon','sdest','fcome','fride7','fride3','fsoon','fdest'], MAP=['call','scall','vcall','fcall','confirm','search','vconfirm','vsearch','sconfirm','ssearch','fmap','fconfirm','fsearch'];
   function go(id,jump,dir){
     if(id==='@home') id=FLOWS[flow].home;
     closeOverlays();
@@ -1568,7 +1569,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
   // 흐름마다 다른 공통 화면 내용 (찾는 중 · 배차 · 운행 · 도착)
   function applyTrip(){ const T=TRIP(), D=!!T; $('#phone').classList.toggle('vtrip',D);
-    $('#sTo').textContent=D?T.to:'기사님께 직접 말씀해 주세요'; $('#sPay').textContent=D&&!T.direct?T.paySub:'직접 결제'; if(D) $('#sFrom').textContent=T.from;
+    $('#sTo').textContent=D?T.to:'기사님께 직접 말씀해 주세요'; $('#sPay').textContent=D&&!T.direct?T.paySub:'직접 결제'; if(D) $('#sFrom').textContent=pickAddr||T.from;
     $('#sSub').textContent='단골 기사님께 먼저 연결해 드려요.'; // 모든 호출에서 단골 기사님께 먼저(2026-12-14 사용자)
     $('#cNotice').innerHTML=D?T.notice:'목적지는 기사님께 <br>직접 말씀해 주세요.';
     $('#rK2').style.display=$('#rV2').style.display=D?'':'none';
@@ -1580,14 +1581,14 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     if(D){ $('#dDisc').textContent=T.discount; $('#dFoot').textContent=T.destFoot; }
     if(isTrip()){ const ta={home:[158,192,-75.9],hosp:[178,235,-3.5],shop:[138,173,-256.2]}[trip]||[138,173,-256.2]; sArr($('#tArr'),ta[0],ta[1],ta[2]); } // 그림 지도 경로 가운데 화살표(Figma `Map/경로 방향`과 같은 자리, 그림 지도는 6 위로)
     if(isTrip()){ $('#tMap').src='assets/trip/'+trip+'_confirm.webp'; // 그림 지도: 그림에 박힌 목적지 표시 위를 '이름 | 약 7분' 표시로 덮음(핀 끝 x · 표시 위 y는 그림에서 잰 값, 2026-12-11)
-      const sd={home:[283.5,172],hosp:[269,187.5],shop:[106.8,307.1]}[trip]||[106.8,307.1], dc=$('#tDest'); dc.querySelector('.nm').textContent='도착'; dc.style.left=sd[0]+'px'; dc.style.top=sd[1]+'px'; staticChip(dc.querySelector('.destchip'),sd[0],sd[0]); /* 그림 지도는 Figma 원본(목적지 표시 · 화살표 숨김)을 2배로 내보낸 것 — 표시는 경로선 끝(원 가운데)에 HTML로 얹음(2026-12-13) */ $('#tFrom').textContent=T.from; $('#tTo').textContent=T.to; } refreshConfirm(); }
+      const sd={home:[283.5,172],hosp:[269,187.5],shop:[106.8,307.1]}[trip]||[106.8,307.1], dc=$('#tDest'); dc.querySelector('.nm').textContent='도착'; dc.style.left=sd[0]+'px'; dc.style.top=sd[1]+'px'; staticChip(dc.querySelector('.destchip'),sd[0],sd[0]); /* 그림 지도는 Figma 원본(목적지 표시 · 화살표 숨김)을 2배로 내보낸 것 — 표시는 경로선 끝(원 가운데)에 HTML로 얹음(2026-12-13) */ $('#tFrom').textContent=pickAddr||T.from; $('#tTo').textContent=T.to; } refreshConfirm(); }
 
   function staticChip(c,tipX,rel){ const put=()=>{ const cw=c.offsetWidth||(c.textContent.length*16+60), L=Math.max(8,Math.min(352-cw,tipX-cw/2)); c.style.left=(L-rel)+'px'; }; put(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(put); }
   let tick=null;
   const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   function enter(id){
     applyTrip();
-    if(id==='call'){ resetMap(false); }
+    if(SCR[id]==='call'&&SCR[prevStep]!=='tconfirm'&&SCR[prevStep]!=='confirm'){ resetMap(false); } // 호출 확인에서 뒤로 왔으면 맞춘 자리 그대로
     if(KM) kEnter(id);
     if(id==='search'||base(id)==='ssearch'){ const bg=$('#searchBg'); bg.style.animation='none'; void bg.offsetWidth; bg.style.animation='';
       const d=$('#dist'); d.style.display=''; $('#sTitle').textContent='택시를 찾고 있어요.'; d.textContent='3분 거리 안에서 찾는 중'; later(()=>d.textContent='4분 거리 안에서 찾는 중',1980); later(()=>d.textContent='5분 거리 안에서 찾는 중',3960); }
@@ -1595,7 +1596,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     if(SCR[id]==='find') findState(id); else fLast=null;
     if(MY[id]) MY[id]();
     if(SCR[id]==='home'){ fillResv(); if(RS.has==='pending') later(showBan,3000); } // 원본: 홈 — 예약 카드 (배정 중) 3초 뒤 수락 알림
-    if(id==='fmap'&&SCR[prevStep]==='find') fmFrom=prevStep; if(id==='fconfirm'&&prevStep!=='fconfirm'&&SCR[prevStep]!=='search') tFrom=['fmap','frecent'].includes(prevStep)?prevStep:'fhome';
+    if(id==='fmap'&&SCR[prevStep]==='find') fmFrom=prevStep; if(id==='fcall'&&SCR[prevStep]!=='tconfirm'&&SCR[prevStep]!=='call') tFrom=['fmap','frecent'].includes(prevStep)?prevStep:'fhome';
     if(/^ride\d$/.test(id)) setRide(+id[4]);
     if(['sride7','ssoon'].includes(base(id))) setRideT(base(id));
     if(SCR[id]==='dest'&&KM) kDest();
@@ -1607,7 +1608,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // 홈 · 공통 이동
   const card=(el,to)=>{ el.onclick=()=>go(to); el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(to);}}; };
   card($('#goQuick'),'call'); card($('#goVoice'),'vstart');
-  function startTrip(k){ trip=k; if(flow!=='short') setFlow('short'); go('sconfirm'); }
+  function startTrip(k){ trip=k; if(flow!=='short') setFlow('short'); go('scall'); }
   document.querySelectorAll('.short .it[data-trip]').forEach(el=>{ el.onclick=()=>startTrip(el.dataset.trip); el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startTrip(el.dataset.trip);}}; });
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   const busy=next=>{ $('#busy').classList.add('on'); later(()=>{ $('#busy').classList.remove('on'); go(next); },1000); };
@@ -1742,7 +1743,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     W.insertAdjacentHTML('beforeend',`<h2 class="ab t22" style="left:18px;top:${y+33}px">즐겨찾기</h2>`); const ed=document.createElement('button'); ed.type='button'; ed.className='obtn'; ed.style.cssText=`left:296px;top:${y+24}px;width:46px;height:44px;background:none;color:var(--primary)`; ed.textContent='편집 ›'; ed.onclick=()=>go('pedit'); W.appendChild(ed);
     const fc=document.createElement('div'); fc.className='crd ln'; fc.style.top=(y+78)+'px'; W.appendChild(fc);
     FAV.forEach(([n,a],i)=>{ const r=document.createElement('div'); r.className='prow'+(i===FAV.length-1?' last':''); r.style.cssText=`top:${5+78*i}px;height:78px`; r.innerHTML=`<p class="ab t18b" style="left:0;top:16px">${n}</p><p class="ab t16r g4" style="left:0;top:42px">${a}</p>`;
-      r.appendChild(ob('blu','호출',237,16.5,57,n==='모란시장'?()=>go('fconfirm'):null)); fc.appendChild(r); });
+      r.appendChild(ob('blu','호출',237,16.5,57,n==='모란시장'?()=>go('fcall'):null)); fc.appendChild(r); });
     fc.style.height=(5+78*FAV.length+4)+'px'; const addY=y+78+5+78*FAV.length+4+24; W.insertAdjacentHTML('beforeend',`<button type="button" class="sbtn" style="top:${addY}px">+ 장소 추가하기</button>`); W.lastElementChild.onclick=()=>go('padd'); W.style.height=(addY+52+24)+'px';
     // 바로가기 바꾸기
     const C=pin($('#pcBody'),0), cur=SCP[chgSlot], [lab,ic]=SLOT[chgSlot]; $('#s-pchg .vhdr span').textContent=lab+' 바꾸기';
@@ -1860,6 +1861,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     frecent:{sel:()=>['#fBack','#fInput'],text:'가실 곳을 여기에 써 주세요.',pos:'below',r:0},
     ftyped:{sel:()=>['#fBody .rr.pn'],text:'가실 곳을 눌러 주세요.',pos:'above',r:4}};
   function prect(el){ const p=$('#phone').getBoundingClientRect(), r=el.getBoundingClientRect(), k=p.width/360; return {l:(r.left-p.left)/k,t:(r.top-p.top)/k,r:(r.right-p.left)/k,b:(r.bottom-p.top)/k}; }
+  GUIDE.scall=GUIDE.vcall=GUIDE.fcall=GUIDE.call; // 타실 곳 확인 안내는 어느 호출이든 같게
   function showGuide(key){ const g=GUIDE[key]; if(!g||!assist||sideKey!==key) return; clearTimeout(tm); cancelAnimationFrame(raf); $('#prog').hidden=true;
     const spot=$('#gSpot'), coach=$('#gCoach'); $('#gT').innerHTML=typeof g.text==='function'?g.text():g.text;
     $('#guide').classList.add('on'); const ch=coach.offsetHeight;
@@ -1938,9 +1940,11 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   $('#fRight').onclick=()=>{ if(cur==='rdest'||cur==='rfrom'){ rClear=true; routeBody(); return; } if($('#fRightIc').src.endsWith('mic.png')) go('vstart'); else { fq=0; if(cur!=='ftype') go('ftype'); else { clearAll(); renderTyped(); side('ftype'); } } };
   $('#fBack').onclick=()=>(cur==='rdest'||cur==='rfrom')?routeBack():go({frecent:'fhome',ftype:'frecent',flist:'ftype',fresult:'flist'}[cur]||'fhome');
   $('#fmBack').onclick=()=>go(fmFrom);
-  $('#tBack').onclick=()=>go(flow==='find'?tFrom:flow==='voice'?'vcands':'@home');
+  $('#callBack').onclick=()=>go(flow==='quick'?'home':flow==='voice'?'vcands':flow==='find'?tFrom:'@home');
+  $('#callOk').onclick=()=>go(isTrip()?SP()+'confirm':'confirm');
+  $('#tBack').onclick=()=>go(SP()+'call'); // 호출 확인 뒤로 = 타실 곳 확인
   $('#homeSearch').onclick=()=>go('frecent'); $('#homeSearch').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('frecent');}};
-  $('#homeRecall').onclick=()=>go('fconfirm'); $('#homeRecall').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('fconfirm');}};
+  $('#homeRecall').onclick=()=>go('fcall'); $('#homeRecall').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('fcall');}};
 
   $('#vHomeCall').onclick=()=>startTrip('home'); // 원본은 모란시장 호출 확인으로 이어져 목적지가 어긋나 — 집 호출 확인으로
 
@@ -1978,14 +1982,15 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     $('#taxiStop').style.translate=sx+'px '+sy+'px'; $('#stopChip').style.translate=sx+'px '+sy+'px'; /* 자리 옮김은 translate로(점검: left·top 애니메이션 대신) */ }
   function seg(el,a,b,s,e){const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;el.setAttribute('x1',a.x+ux*s);el.setAttribute('y1',a.y+uy*s);el.setAttribute('x2',b.x-ux*e);el.setAttribute('y2',b.y-uy*e);}
   function anim(on){ drag.classList.toggle('anim',on); ['#taxiStop','#stopChip'].forEach(s=>$(s).style.transition=on?'':'none'); }
-  function setLoc(m){ $('#locK').textContent=m?'탑승지':'내 위치'; $('#locV').textContent=m?'수정구 수정로 139':'수정구 수정로 137'; $('#sFrom').textContent=$('#locV').textContent; }
+  let pickAddr=null; // 타실 곳 확인에서 옮긴 탑승지 주소 — 호출 확인 · 찾기의 출발지에 이어 씀
+  function setLoc(m){ const T=TRIP(); $('#locK').textContent=m?'탑승지':'내 위치'; $('#locV').textContent=m?'수정구 수정로 139':(T?T.from:'수정구 수정로 137'); pickAddr=m?$('#locV').textContent:null; $('#sFrom').textContent=$('#locV').textContent; }
   function resetMap(a){ anim(!!a); moved=false; off={x:0,y:0}; scr.classList.remove('moved'); setLoc(false); place(); }
   function toMoved(){ anim(true); off={...MOVED}; moved=true; scr.classList.add('moved'); setLoc(true); place(); }
   drag.addEventListener('pointerdown',e=>{ start={x:e.clientX,y:e.clientY,ox:off.x,oy:off.y,s:scale}; anim(false); drag.setPointerCapture(e.pointerId); });
   drag.addEventListener('pointermove',e=>{ if(!start) return; off={x:start.ox+(e.clientX-start.x)/start.s,y:start.oy+(e.clientY-start.y)/start.s}; moved=false; scr.classList.remove('moved'); place(); });
   const end=()=>{ if(!start) return; const d=Math.hypot(off.x-start.ox,off.y-start.oy); start=null; if(d<4) return; toMoved(); };
   drag.addEventListener('pointerup',end); drag.addEventListener('pointercancel',end);
-  $('#gps').onclick=()=>{ if(KM&&KK.call){ KK.call.map.panTo(kLL(KP.home)); kCallMoved(false); if(KK.call.stopAt) KK.call.stopAt(kLL(KP.home)); return; } resetMap(true); };
+  $('#gps').onclick=()=>{ if(KM&&KK.call){ KK.call.map.panTo(kLL(kPickP())); kCallMoved(false); if(KK.call.stopAt) KK.call.stopAt(kLL(kPickP())); return; } resetMap(true); };
 
   // 택시 움직임 (2026-12-01 노트북, Figma 프로토타입과 같게 — 사용자 '데모도 맞추기')
   // 지도 바탕 · 경로 · 표시는 Figma 화면의 지도 원본에서 내보낸 것(assets/anim). 경로선은 Figma 벡터 좌표 그대로, 택시는 경로 다듬기(trim) 끝점을 따라 일정한 속도로 움직임
@@ -2169,7 +2174,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261214141643';
+  const BUILD='20261214153711';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2309,7 +2314,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   const kPick=()=>kLL((isTrip()&&trip==='home')?KP.moran:KP.home);
   function kCallMoved(m){ scr.classList.toggle('moved',m); moved=m; setLoc(m); }
   function kAddr(c){ if(!KM.services) return; (KK.gc||(KK.gc=new KM.services.Geocoder())).coord2Address(c.getLng(),c.getLat(),(r,st)=>{ if(st!=='OK'||!r[0]||!moved) return; const a=r[0].road_address||r[0].address, gu=(a.region_2depth_name||'').split(' ').pop();
-    const t=a.road_name?`${gu} ${a.road_name} ${a.main_building_no}${a.sub_building_no?'-'+a.sub_building_no:''}`:`${gu} ${a.region_3depth_name} ${a.main_address_no}${a.sub_address_no?'-'+a.sub_address_no:''}`; $('#locV').textContent=t; $('#sFrom').textContent=t; }); }
+    const t=a.road_name?`${gu} ${a.road_name} ${a.main_building_no}${a.sub_building_no?'-'+a.sub_building_no:''}`:`${gu} ${a.region_3depth_name} ${a.main_address_no}${a.sub_address_no?'-'+a.sub_address_no:''}`; $('#locV').textContent=t; $('#sFrom').textContent=t; pickAddr=t; }); }
   // 타실 곳 확인: 지도를 끌면 가운데 핀이 탑승지가 되고 실제 주소를 찾아 보여 줌, [내 위치로]는 처음 자리로
   // 택시 서는 곳 미리 보기(Figma `Preview/택시 서는 곳`과 같게): 흐린 택시(80%) + 앞 겹쇠 화살표 + 검정 칩 '택시가 여기쯤 서요' + 내 위치에서 택시까지 회색 점선.
   // 택시는 배차 경로 끝(수정로 위)에서 20m 앞, 다가오는 방향으로. 지도를 끌어 옮기면 가운데 탑승지 기준 같은 자리로 따라감
@@ -2345,7 +2350,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     // ref: 지도 그림(도로 = 흰색)으로 길가를 다시 맞출 때 쓰는 값(화면 px, 탑승지 기준)
     return {p:G([T.x,T.y]),rot:Math.atan2(hx0*dir,hy0*dir)*180/Math.PI,path:path.map(G),back:G([bk.x,bk.y]),chip,
       ref:{ow,c0:[q0.cx/S,-q0.cy/S],u:[hx0,-hy0],n:[-side*hy0,-side*hx0],h:[hx0*dir,-hy0*dir],S,obs,pin:(ax,ay,aw,ah)=>box(ax,ay,aw,ah,-52,52,-68,-20)||box(ax,ay,aw,ah,-12,12,-20,12)||box(ax,ay,aw,ah,48,168,126,186)||box(ax,ay,aw,ah,-150,150,-200,-146),G:([x,y])=>G([x*S,-y*S])}}; }
-  function kStop(K){ const R=kPrep(KR.pick_M), a=kAt(R,1-20/R.L), off=[a.p[0]-KP.home[0],a.p[1]-KP.home[1]];
+  function kStop(K){ const H=isTrip()&&trip==='home', P0=kPickP(), R=kPrep(H?KR.pick_H:KR.pick_M), a=kAt(R,1-20/R.L), off=[a.p[0]-P0[0],a.p[1]-P0[1]];
     const w=document.createElement('div'); w.style.cssText='position:relative;width:0;height:0';
     w.innerHTML='<div class="kstop" style="transform:rotate('+a.rot+'deg)"><svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true"><defs><linearGradient id="kchev" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#305CDE" stop-opacity=".3"/><stop offset="1" stop-color="#305CDE"/></linearGradient></defs><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="url(#kchev)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="assets/taxi_top.png" alt=""></div><div class="kchip">택시가 여기쯤 서요</div>';
     const o=new KM.CustomOverlay({position:kLL(a.p),content:w,xAnchor:0,yAnchor:0,zIndex:1}); o.setMap(K.map); K.ov.push(o);
@@ -2422,10 +2427,11 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
         const st=n=>{ const x=Math.min(1,(n-t0)/500), e=1-Math.pow(1-x,3); put({p:[fr[0]+(to.p[0]-fr[0])*e,fr[1]+(to.p[1]-fr[1])*e],rot:to.rot,chip:to.chip,cx:to.cx,chev:to.chev}); w.style.opacity=String(Math.min(1,x*2.5)); fitChip();
           if(x<1) raf=requestAnimationFrame(st); else { put(to,c); fitChip(); kDeclutter(K); } }; raf=requestAnimationFrame(st); },160); };
     // 처음: 규칙대로 바로 놓고, 지도 조각이 다 뜨면 길가를 지도 그림에 맞춰 조용히 다시 놓음
-    const h0=kLL(KP.home), q0=kSnap(h0,K.map.getLevel())||{p:a.p,rot:a.rot,back:bk0}; put(q0,h0);
+    const h0=kLL(P0), q0=kSnap(h0,K.map.getLevel())||{p:a.p,rot:a.rot,back:bk0}; put(q0,h0);
     setTimeout(async()=>{ if(!q0.ref||!near(h0,2)||scr.classList.contains('moved')) return; const my=seq; try{ const r=refine(q0,await mask()); if(my===seq&&near(h0,2)){ put(r,h0); fitChip(); kDeclutter(K); } }catch(e){} },900); }
-  function kCall(){ const K=kMap('call'), home=kLL(KP.home); K.map.setDraggable(true); K.map.setZoomable(true); K.map.setLevel(2); K.map.setCenter(home); kStop(K); kImg(K,'mk_start',home,.5,.803,2); kCallMoved(false);
-    if(!K.drag){ K.drag=true; const moved=()=>{ const c=K.map.getCenter(), d=Math.hypot((c.getLat()-KP.home[0])*111320,(c.getLng()-KP.home[1])*88200), m=d>12; kCallMoved(m); if(m) kAddr(c); else if(d>1) K.map.panTo(kLL(KP.home)); /* 조금만 끌었으면 내 위치로 되돌림 */ if(K.stopAt) K.stopAt(m?c:kLL(KP.home)); };
+  const kPickP=()=>(isTrip()&&trip==='home')?KP.moran:KP.home; // 타실 곳: 집 호출은 모란시장 앞, 나머지는 내 위치
+  function kCall(){ const K=kMap('call'), home=kLL(kPickP()); K.pp=kPickP(); K.map.setDraggable(true); K.map.setZoomable(true); K.map.setLevel(2); K.map.setCenter(home); kStop(K); kImg(K,'mk_start',home,.5,.803,2); kCallMoved(false);
+    if(!K.drag){ K.drag=true; const moved=()=>{ const c=K.map.getCenter(), d=Math.hypot((c.getLat()-K.pp[0])*111320,(c.getLng()-K.pp[1])*88200), m=d>12; kCallMoved(m); if(m) kAddr(c); else if(d>1) K.map.panTo(kLL(K.pp)); /* 조금만 끌었으면 내 위치로 되돌림 */ if(K.stopAt) K.stopAt(m?c:kLL(K.pp)); };
       KM.event.addListener(K.map,'dragstart',()=>scr.classList.add('kdrag')); KM.event.addListener(K.map,'dragend',()=>{ scr.classList.remove('kdrag'); moved(); });
       // 확대·축소(사용자 '지도 확대도 가능하게'): 두 손가락·휠로 15–20단계. 가운데 탑승지는 그대로 두고(확대 뒤 가운데를 되돌림), 끝나면 택시 자리를 새 축척에 맞춰 다시 놓음
       let zc=null, zt=0; KM.event.addListener(K.map,'zoom_changed',()=>{ if(!zc) zc=K.map.__c||K.map.getCenter(); clearTimeout(zt); zt=setTimeout(()=>{ const c=zc; zc=null; K.map.setCenter(c); moved(); },350); });
@@ -2609,7 +2615,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
         requestAnimationFrame(fr); },400); },350);
   }
   function kEnter(id){ const b=base(id);
-    if(id==='call') kCall(); if(id==='confirm') kConf(); if(SCR[id]==='search') kSearch();
+    if(SCR[id]==='call') kCall(); if(id==='confirm') kConf(); if(SCR[id]==='search') kSearch();
     if(b==='sconfirm') kRouteConf('tconf',{home:'h',hosp:'p',shop:'m'}[trip]||'m'); }
   // 목적지 도착: 택시가 목적지 표시 아래에 서 있음
   function kDest(){ const set=kRideSet(), [rk,dm,dx]=kTrip(set), R=kPrep(KR[rk]), K=kMap('dest'), end=kLL(R[R.length-1]);
