@@ -1448,7 +1448,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     sarrived:{t:'택시 도착',d:'기사님이 미터기에서 탑승을 누르시면(화면을 누르면) \'탑승이 완료되어 출발합니다.\' 알림 뒤 운행 화면으로 넘어가요. 도착하고 10초가 지나도 타지 않으면 \'택시에 타셨나요?\'를 물어요.',acts:[['sride7','택시에 탐','앱이 탑승을 알아챈 경우',1],['@nopick','10초 동안 타지 않음','탑승 확인 팝업이 떠요']]},
     sride7:{t:'목적지로 출발',d:'처음부터 남은 길 · 도착 예정 시각 · 예상 요금이 보여요. 택시가 10초(병원은 넓은 지도라 15초) 동안 길을 따라 움직이고, 지도 · 카드를 누르면 바로 곧 도착으로 가요.',acts:[['ssoon','목적지 가까이','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['ssoon',10000]},
     ssoon:{t:'목적지 곧 도착',d:'택시가 4초 만에 목적지까지 와요. 목적지 표시가 택시보다 위에 있어요.',acts:[['sdest','목적지 도착','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['sdest',4300]},
-    sdest:{t:'도착 · 자동 결제',d:'',acts:[['srate','평가로','실제 앱은 잠시 뒤 넘어가요',1]],auto:['srate',6000]},
+    sdest:{t:'도착 · 자동 결제',d:'',acts:[['srate','평가로','실제 앱은 잠시 뒤 넘어가요',1],['@payfail','결제가 안 될 때','카드 결제 실패 시트']],auto:['srate',6000]},
     srate:RATE,
     mhome:{t:'홈 하단 탭',d:'홈 아래 탭으로 예약 · 내 장소 · 내 정보에 들어가요. 탭끼리는 넘기지 않고 바로 바뀌어요. 예약 요청을 보낸 뒤 홈에 오면 맨 위에 예약 카드가 보이고, 3초 뒤 기사님 수락 알림이 위에 떠요. 알림을 누르면 예약 완료 화면으로 가요.',acts:[['@tab:resv','예약 탭','',1],['@tab:place','내 장소 탭',''],['@tab:info','내 정보 탭','']]},
     rmain:{t:'택시 예약',d:'병원 가는 날처럼 정해진 날에 미리 예약해요. 예약하면 이 탭에 카드로 남아요.',acts:[['r1','예약 추가하기','4단계로 예약해요',1]]},
@@ -1552,7 +1552,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   }
   let sideKey=null;
   function side(key){const s=SIDE[key]; sideKey=key; const g=assist&&GUIDE[key]?key:null; if(g) later(()=>showGuide(g),450); $('#sideT').textContent=s.t+(flow==='short'&&key!=='shome'?' · '+TRIPS[trip].name:''); $('#sideD').textContent=(isTrip()&&TRIP_SIDE[trip][base(key)])||s.d; const a=$('#acts'); a.innerHTML='';
-    s.acts.forEach(([to,label,sub,main])=>{const b=document.createElement('button');b.type='button';if(main)b.className='main';b.innerHTML=label+(sub?`<small>${sub}</small>`:'');b.onclick=()=>act(to);a.appendChild(b);});
+    s.acts.filter(([to])=>to!=='@payfail'||(TRIP()&&!TRIP().direct)).forEach(([to,label,sub,main])=>{const b=document.createElement('button');b.type='button';if(main)b.className='main';b.innerHTML=label+(sub?`<small>${sub}</small>`:'');b.onclick=()=>act(to);a.appendChild(b);});
     $('#prog').hidden=true;
     if(s.auto&&!paused&&!g) progress(s.auto[0],autoMs(key,s.auto[1])); }
   const autoMs=(key,ms)=>{ const b=base(key), hosp=b==='sride7'&&trip==='hosp';
@@ -1562,7 +1562,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const f=n=>{const p=Math.min(1,(n-t0)/ms);$('#progF').style.width=(p*100)+'%';if(p<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);tm=setTimeout(()=>go(next),ms);}
   function act(to){ if(to==='@rdest'||to==='@rfrom'){ routeOpen(to.slice(2)); return;} if(to==='@rback'){ routeBack(); return;} if(to==='@drag'){ toMoved(); return;} if(to==='@call'){ $('#callBtn').click(); return;} 
     if(to==='@arrive'){ comeScene('arrived'); return;} if(to==='@soon'){ if(comePhase==='dispatch') comeScene('soon'); return;} if(to==='@nopick'){ $('#boardPop').classList.add('on'); return;} if(to==='@vfail'){ showFail(); return;} if(to==='@tcall'){ $('#tCallBtn').click(); return;} if(to==='@homecall'){ $('#vHomeCall').click(); return;}
-    if(to==='@sayhome'){ sayHome(); return;} if(to==='@locoff'){ locOff(); return;} if(to==='@cpType'){ cpSet('type'); return;} if(/^@cpErr[123]$/.test(to)){ cpSet('e'+to.slice(-1)); return;} if(to==='@offline'){ offline(); return;} if(to==='@nofound'){ noFound(); return;} if(to==='@netband'){ netBand(); return;}
+    if(to==='@sayhome'){ sayHome(); return;} if(to==='@locoff'){ locOff(); return;} if(to==='@cpType'){ cpSet('type'); return;} if(/^@cpErr[123]$/.test(to)){ cpSet('e'+to.slice(-1)); return;} if(to==='@offline'){ offline(); return;} if(to==='@nofound'){ noFound(); return;} if(to==='@payfail'){ payFail(); return;} if(to==='@netband'){ netBand(); return;}
     if(to.startsWith('@tab:')){ goTab(to.slice(5)); return;} if(to==='@r6ok'){ $('#r6Ok').click(); return;} if(to==='@rcancel'){ $('#rCancel').click(); return;} if(to.startsWith('@pchg:')){ openChg(to.slice(6)); return;}
     if(to==='@type'){ typeNext(); return;} if(to==='@frecall'){ $('#homeRecall').click(); return;}
     if(to==='@pay'){ openPay(); return;} if(to==='@req'){ openReq(); return;}
@@ -1588,7 +1588,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   let tick=null;
   const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   function enter(id){
-    applyTrip();
+    applyTrip(); if(SCR[id]==='dest'&&typeof payReset==='function') payReset();
     if(SCR[id]==='call'&&SCR[prevStep]!=='tconfirm'&&SCR[prevStep]!=='confirm'){ resetMap(false); } // 호출 확인에서 뒤로 왔으면 맞춘 자리 그대로
     if(KM) kEnter(id);
     if(id==='search'||base(id)==='ssearch'){ const bg=$('#searchBg'); bg.style.animation='none'; void bg.offsetWidth; bg.style.animation='';
@@ -2177,7 +2177,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261214161055';
+  const BUILD='20261214162025';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2784,6 +2784,24 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function offline(){ const btn={confirm:'#callBtn'}[cur]||'#tCallBtn';
     gsheet({img:'assets/state/no_net.png',t:'인터넷 연결이 끊겼어요',d:'와이파이나 데이터를 확인해 주세요.',center:true,
       acts:[['다시 하기','p',closeAndGo(()=>$(btn).click())],['닫기','o',holdOff]]}); }
+  // 결제 실패(도착 후, 카드 · 가족 결제만 — 규칙_흐름별 '결제 실패', Figma 메인화면/목적지 도착 — 결제 실패 · 다른 카드 고르기 · 다른 카드로 결제됨 · 기사님께 직접 결제)
+  // 현장에서 기사님께 직접 결제를 먼저 권하고, 등록한 다른 카드가 있으면(카드 결제만) 회색 [다른 카드로 결제]. 실패 중엔 운행 종료 띠를 숨기고 넘어가지 않음
+  const DV0=$('#dVoice').innerHTML, OCARD=['신한카드 1234','우리카드 5678'];
+  function payPanel(top){ const P=$('#destPanel'), old=parseInt(P.style.top)||top; P.style.top=top+'px'; const K=KM&&KK.dest; if(K&&old!==top){ $('#destK').style.height=(top+4)+'px'; K.map.relayout(); K.map.panBy(0,Math.round((top-old)/2)); } } // 카드가 짧아지면 지도를 그만큼 늘림
+  function payReset(){ $('#dVoice').innerHTML=DV0; const T=TRIP(); if(T&&!T.direct){ $('#dDisc').textContent=T.discount; $('#dFoot').textContent=T.destFoot; } $('#s-dest .notice').style.visibility=''; if(T&&!T.direct) payPanel(502); }
+  function payDone(){ $('#s-dest .notice').style.visibility=''; holdOff(); } // 운행 종료 띠 다시 → 잠시 뒤 평가로
+  function payFail(){ const T=TRIP(); if(!T||T.direct||SCR[cur]!=='dest') return; payReset(); $('#s-dest .notice').style.visibility='hidden'; const fam=T.pay==='가족계정 결제', nm=fam?'가족 카드':T.paySub.split(' ')[0];
+    gsheet({img:'assets/state/pay_fail.png',t:'결제가 되지 않았어요',d:josa(nm,'으로','로')+' 결제되지 않았어요. <br>기사님께 직접 결제해 주세요.',center:true,
+      acts:[['기사님께 직접 결제','p',payDirect]].concat(fam?[]:[['다른 카드로 결제','o',payOther]])}); if(UT) utEvent('결제 실패 시트'); }
+  function payDirect(){ const T=TRIP(), fam=T&&T.pay==='가족계정 결제', c=$('#dVoice');
+    c.querySelector('.big b').textContent='7,200원'; c.querySelectorAll('.ln').forEach(e=>e.style.display='none');
+    $('#dFoot').innerHTML='요금은 기사님께 직접 결제해 주세요.'+(fam?'':'<span style="display:block;color:var(--label-neutral);font-weight:400">쓰려던 쿠폰·포인트는 돌려드렸어요.</span>'); $('#dFoot').style.cssText+=';display:block;margin-top:12px;font-weight:400';
+    payPanel(fam?550:526); payDone(); }
+  function payOther(){ let pick=0; const rows=()=>OCARD.map((t,i)=>`<button type="button" class="srow" role="radio" aria-checked="${i===pick}" data-i="${i}"><img src="assets/tabs/radio_${i===pick?'on':'off'}.png" alt="">${t}</button>`).join('');
+    gsheet({t:'다른 카드로 결제',html:'<div class="srows" id="pcSR">'+rows()+'</div>',close:true,gap:24,
+      acts:[['4,000원 결제하기','p',()=>{ $('#dFoot').textContent=OCARD[pick]+'로 요금이 결제되었습니다.'; payDone(); }]]});
+    const g=$('#gs'), x=g.querySelector('.sx'); if(x) x.onclick=()=>{ g.classList.remove('on'); payFail(); }; $('#gsDim').onclick=null; // 닫으면 결제 실패 시트로 돌아감(아직 결제 안 됨)
+    const wire=()=>$('#pcSR').querySelectorAll('.srow').forEach(b=>b.onclick=()=>{ pick=+b.dataset.i; $('#pcSR').innerHTML=rows(); wire(); }); wire(); }
   function netBand(){ const b=$('#netBand'); b.style.display=''; later(()=>{ b.style.display='none'; },3000); }
   function locOff(){ gsheet({img:'assets/state/loc_off.png',t:'위치 기능이 꺼져 있어요',d:'출발지를 찾으려면 위치가 필요해요.',center:true,dim:true,
       acts:[['위치 켜기','p',closeAndGo(()=>go('call'))],['닫기','o',holdOff]]}); }
