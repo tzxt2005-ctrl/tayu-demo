@@ -545,6 +545,7 @@ button.crd:active{transform:scale(.98);filter:brightness(.96)}
 .obtn:active{transform:scale(.95);filter:brightness(.93)}
 .obtn.gr{border:1px solid var(--line-strong);color:var(--label-strong)}
 .obtn.blu{border:1.5px solid var(--primary);color:var(--primary)}
+.r3pm{all:unset;position:absolute;box-sizing:border-box;width:104px;height:48px;display:grid;place-items:center;cursor:pointer;border-radius:10px;font:700 18px/18px var(--font-body);color:var(--label-neutral);letter-spacing:-.01em}
 .obtn.red{border:1.5px solid var(--warning);color:var(--warning)}
 .obtn.on{background:#305cde33;border:1.5px solid var(--primary);color:var(--label-strong);cursor:default}
 .prow{position:absolute;left:17px;width:294px;border-bottom:1px solid var(--line-neutral)}
@@ -1162,9 +1163,9 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <p class="ab t16m g4" style="left:18px;top:180px">날짜</p>
       <div id="r3Date" role="radiogroup" aria-label="날짜"></div>
       <p class="ab t16b g4" style="left:18px;top:298px">다른 날 고르기 ›</p>
-      <p class="ab t16m g4" style="left:18px;top:337px">시간 (오전)</p>
+      <p class="ab t16m g4" id="r3TL" style="left:18px;top:337px">시간 (오전)</p>
       <div id="r3Time" role="radiogroup" aria-label="시간"></div>
-      <p class="ab t18b g4" style="left:272px;top:493px">오후 ›</p>
+      <button type="button" class="r3pm press" id="r3Pm" style="left:240px;top:480px">오후 ›</button>
       <p class="ab t16r g4" id="r3Note" style="left:18px;top:540px;line-height:24px">고르신 시간에 택시가 도착해요.</p>
       <button type="button" class="cta primary" data-go="r4">다음</button>
     </div>
@@ -1696,7 +1697,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const close=()=>d.classList.remove('on'); A.onclick=()=>{ close(); o.onA&&o.onA(); }; B.onclick=()=>{ close(); o.onB&&o.onB(); }; $('#dlgDim').onclick=close; A.focus({preventScroll:true}); }
 
   // 예약 상태
-  const RS={from:0,to:0,date:0,time:7,drv:[1,1],has:false}; // 원본(11-28 사용자 결정): 날짜 기본 '오늘', 오늘은 지금(9:30)부터 2시간 뒤 11:30부터
+  const RS={from:0,to:0,date:0,time:7,pm:false,view:false,drv:[1,1],has:false}; const RTP=['12:00','12:30','1:00','1:30','2:00','2:30','3:00','3:30']; // pm = 고른 시간이 오후, view = 오후 시간표를 보는 중 // 원본(11-28 사용자 결정): 날짜 기본 '오늘', 오늘은 지금(9:30)부터 2시간 뒤 11:30부터
   const R1=[['지금 계신 곳','수정구 수정로 137'],['집','수정구 수정로 131'],['성남중앙병원','중원구 산성대로 476']];
   const R2=[['성남중앙병원','중원구 산성대로 476'],['모란시장','중원구 둔촌대로 68'],['분당서울대학교병원','분당구 구미로173번길 82']];
   const RD=[['오늘','26일 (월)'],['내일','27일 (화)'],['모레','28일 (수)']], RT=['8:00','8:30','9:00','9:30','10:00','10:30','11:00','11:30'];
@@ -1704,11 +1705,12 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function radioList(el,list,key){ el.innerHTML=''; list.forEach(([n,a],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='rrow'; b.style.top=(10+60*i)+'px'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',RS[key]===i);
     b.innerHTML='<img src="assets/tabs/radio_'+(RS[key]===i?'on':'off')+'.png" alt=""><b>'+n+'</b><small>'+a+'</small>'; b.onclick=()=>{ RS[key]=i; radioList(el,list,key); fillResv(); }; el.appendChild(b); }); }
   function chips(){ const d=$('#r3Date'); d.innerHTML=''; RD.forEach(([l,v],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip2'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',RS.date===i); b.style.cssText=`left:${16+112*i}px;top:211px;width:104px;height:67px`; b.innerHTML='<small>'+l+'</small><b>'+v+'</b>'; b.onclick=()=>{RS.date=i;chips();fillResv();}; d.appendChild(b); });
-    const t=$('#r3Time'); t.innerHTML=''; const MIN=RS.date===0?7:0; if(RS.time<MIN) RS.time=MIN; $('#r3Note').innerHTML=(RS.date===0?'오늘은 11:30부터 고르실 수 있어요. <br>':'')+'고르신 시간에 택시가 도착해요.';
-    RT.forEach((v,i)=>{ const b=document.createElement('button'); b.type='button'; const off=i<MIN; b.className='chip2 tm'+(off?' off':''); b.setAttribute('role','radio'); b.setAttribute('aria-checked',!off&&RS.time===i); if(off) b.setAttribute('aria-disabled','true'); b.style.cssText=`left:${16+112*(i%3)}px;top:${368+56*Math.floor(i/3)}px;width:104px;height:48px`; b.textContent=v; b.onclick=()=>{ if(off) return; RS.time=i;chips();fillResv();}; t.appendChild(b); }); }
+    const t=$('#r3Time'); t.innerHTML=''; const MIN=RS.date===0?7:0; if(!RS.pm&&RS.time<MIN) RS.time=MIN; const V=RS.view, L=V?RTP:RT; $('#r3TL').textContent=V?'시간 (오후)':'시간 (오전)'; $('#r3Pm').textContent=V?'‹ 오전':'오후 ›'; $('#r3Pm').setAttribute('aria-label',V?'오전 시간 보기':'오후 시간 보기'); $('#r3Note').innerHTML=(RS.date===0?'오늘은 11:30부터 고르실 수 있어요. <br>':'')+'고르신 시간에 택시가 도착해요.';
+    L.forEach((v,i)=>{ const b=document.createElement('button'); b.type='button'; const off=!V&&i<MIN, sel=RS.pm===V&&RS.time===i; b.className='chip2 tm'+(off?' off':''); b.setAttribute('role','radio'); b.setAttribute('aria-checked',!off&&sel); if(off) b.setAttribute('aria-disabled','true'); b.style.cssText=`left:${16+112*(i%3)}px;top:${368+56*Math.floor(i/3)}px;width:104px;height:48px`; b.textContent=v; b.onclick=()=>{ if(off) return; RS.time=i; RS.pm=V; chips();fillResv();}; t.appendChild(b); }); }
+  $('#r3Pm').onclick=()=>{ RS.view=!RS.view; chips(); }; // 오전 ↔ 오후 시간표(2026-12-14 사용성 점검 — 눌러도 아무 일 없던 '오후 ›')
   function drvList(){ const el=$('#r4List'); el.innerHTML=''; DRV.forEach(([n,a],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='rrow'+(RS.drv[i]?' chk':''); b.style.top=(10+60*i)+'px'; b.setAttribute('role','checkbox'); b.setAttribute('aria-checked',!!RS.drv[i]);
     b.innerHTML=(RS.drv[i]?'<img src="assets/tabs/check_on.png" alt="">':'<i class="cb"></i>')+'<b>'+n+'</b><small>'+a+'</small>'; b.onclick=()=>{ RS.drv[i]=RS.drv[i]?0:1; drvList(); fillResv(); }; el.appendChild(b); }); }
-  function fillResv(){ const date='10월 '+RD[RS.date][1], time='오전 '+RT[RS.time], d=RS.drv[0]?0:RS.drv[1]?1:0;
+  function fillResv(){ const date='10월 '+RD[RS.date][1], time=RS.pm?'오후 '+RTP[RS.time]:'오전 '+RT[RS.time], d=RS.drv[0]?0:RS.drv[1]?1:0;
     document.querySelectorAll('.rDate').forEach(e=>e.textContent=date); document.querySelectorAll('.rTime').forEach(e=>e.textContent=time); document.querySelectorAll('.rWhen').forEach(e=>e.textContent=date+' '+time);
     document.querySelectorAll('.rTo').forEach(e=>e.textContent=R2[RS.to][0]); document.querySelectorAll('.rToA').forEach(e=>e.textContent=R2[RS.to][1]);
     document.querySelectorAll('.rFrom').forEach(e=>e.textContent=R1[RS.from][1]); const pend=RS.has==='pending';
@@ -1763,7 +1765,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const ec=document.createElement('div'); ec.className='crd ln'; ec.style.top='53px'; E.appendChild(ec);
     FAV.forEach(([n,a],i)=>{ const r=document.createElement('div'); r.className='prow'+(i===FAV.length-1?' last':''); r.style.cssText=`top:${5+134*i}px;height:134px`; r.innerHTML=`<p class="ab t18b" style="left:0;top:16px">${n}</p><p class="ab t16r g4" style="left:0;top:42px">${a}</p>`;
       r.appendChild(ob('gr','이름 변경',0,73,88,null));
-      r.appendChild(ob('red','삭제',96,73,57,()=>dialog({kind:'p',top:261,h:271,t:`${josa(n,'을','를')} <br>즐겨찾기에서 삭제할까요?`,d:'나중에 다시 추가하실 수 있어요.',a:'삭제하기',b:'취소',red:true,aTop:139,bTop:199,
+      r.appendChild(ob('gr','삭제',96,73,57, /* 2026-12-14 사용성 점검: 빨간 버튼 4개가 화면을 경고처럼 보이게 함 → 회색, 빨강은 확인 팝업에만 */()=>dialog({kind:'p',top:261,h:271,t:`${josa(n,'을','를')} <br>즐겨찾기에서 삭제할까요?`,d:'나중에 다시 추가하실 수 있어요.',a:'삭제하기',b:'취소',red:true,aTop:139,bTop:199,
         onA:()=>{ const j=snap(); FAV.splice(i,1); renderPlaces(); snack(fitSnack('',n,josa(n,'을','를').slice(n.length)+' 삭제했어요.'),()=>restore(j)); }}))); ec.appendChild(r); });
     ec.style.height=(5+134*FAV.length+4)+'px'; E.style.height=(53+5+134*FAV.length+4+24)+'px';
     // 장소 추가
@@ -2175,7 +2177,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261214160549';
+  const BUILD='20261214161055';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
