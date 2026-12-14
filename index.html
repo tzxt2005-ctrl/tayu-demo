@@ -150,7 +150,7 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 .loc .k{font:400 16px/24px var(--font-body);color:var(--label-neutral)} .loc .v{font:700 20px/28px var(--font-body);color:var(--label-strong)}
 /* 핵심 정보 칸: 2026-12-08 연한 파랑(Select 10) → 2026-12-12 회색(Gray 100) 바탕으로 되돌리고 값은 굵게 그대로. 연한 파랑은 [변경] 버튼과 같은 색이라 누르는 것처럼 보이고, 노안 시뮬레이션에서 베이지로 보여 강조가 사라졌음. 차 번호만 노란 번호판 */
 /* 호출 확인 지도: 목적지 핀 끝까지 보이게 지도를 6 올림(출발 표시는 위 경로 알약에서 2 떨어짐) */
-#s-vconfirm .map>:not(.kmapbox),#s-tconfirm #tMap,#s-tconfirm #tDest{margin-top:-6px}
+#s-tconfirm #tMap,#s-tconfirm #tDest{margin-top:-6px}
 .rows.key .v{font-size:20px;line-height:28px}
 .info .r{font-weight:700!important}
 .helppill{position:absolute;right:16px;top:38px;height:48px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line-normal);box-shadow:0 2px 8px #00000024;font:500 16px/48px var(--font-body);color:var(--primary);z-index:6}
@@ -253,7 +253,7 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 body.kmap .kmapbox{display:block}
 body.kmap #comeBg,body.kmap #routeSvg,body.kmap #comeStart,body.kmap #comePlate,body.kmap #taxi,body.kmap #rideBg,body.kmap #soonSvg,body.kmap #rBoard,body.kmap #rBubImg,body.kmap #rDestImg,body.kmap #rTaxi,body.kmap #rBub,body.kmap #destBg,body.kmap #destTaxi{display:none!important}
 body.kmap #rideMap{top:0!important}
-body.kmap #s-call .drag,body.kmap #s-call svg.ov,body.kmap #taxiStop,body.kmap #stopChip,body.kmap #s-confirm .map>:not(.kmapbox),body.kmap #s-search .map>:not(.kmapbox):not(.wave):not(.dist),body.kmap #s-vconfirm .map>:not(.kmapbox),body.kmap #s-tconfirm .map>:not(.kmapbox){display:none!important}
+body.kmap #s-call .drag,body.kmap #s-call svg.ov,body.kmap #taxiStop,body.kmap #stopChip,body.kmap #s-confirm .map>:not(.kmapbox),body.kmap #s-search .map>:not(.kmapbox):not(.wave):not(.dist),body.kmap #s-tconfirm .map>:not(.kmapbox){display:none!important}
 body.kmap #s-search .map > .wave{display:none}
 .kmapbox{-webkit-user-select:none;user-select:none} /* 지도를 끌 때 표시가 파랗게 선택되지 않게 */
 .kwave .wave{left:-20px;top:-20px}.klab{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:700 14px/1 'Noto Sans KR',sans-serif;letter-spacing:-.01em;color:var(--label-neutral);text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;pointer-events:none}.klab.st::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;border:2.5px solid var(--label-neutral);margin-right:4px;vertical-align:-1px;box-sizing:border-box}.klab.pk{color:var(--positive)}.klab.off{display:none!important}.klab.gu{font-size:16px;color:var(--label-alt)}.kstop{position:absolute;left:-20px;top:-20px;width:40px;height:40px}.kstop img{width:40px;height:40px;display:block;opacity:.8;filter:drop-shadow(0 0 4px #305cde99)}.kstop svg{position:absolute;left:8px;top:-34px}.kchip{position:absolute;left:0;top:26px;transform:translateX(-50%);height:36px;padding:0 14px;border-radius:999px;background:var(--inverse-bg);color:#fff;font:500 16px/36px 'Noto Sans KR',sans-serif;white-space:nowrap;box-shadow:0 2px 6px #00000033;pointer-events:none}.klab.sm{font-weight:500;color:var(--label-alt)}.klab.sm.pk{color:var(--positive)}body.kmap #s-search .dist{z-index:3}
@@ -903,7 +903,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
         <div style="padding:0 18px"><h2 class="h1">가까운 택시를 호출할게요</h2><p class="b1" style="margin-top:6px">목적지는 타신 뒤 기사님께 말씀해 주세요.</p></div>
         <div class="rows key">
           <div class="rw"><img src="assets/ic_clock.png" alt=""><div><div class="k">예상 도착 시간</div><div class="v">3~5분 내 도착</div></div></div>
-          <div class="rw"><img src="assets/ic_card.png" alt=""><div><div class="k">결제 방식</div><div class="v">기사님께 직접 결제</div><div class="n">쿠폰·포인트는 쓸 수 없어요.</div></div></div>
+          <div class="rw"><img src="assets/ic_card.png" alt=""><div><div class="k">결제수단</div><div class="v">기사님께 직접 결제</div><div class="n">쿠폰·포인트는 쓸 수 없어요.</div></div></div>
         </div>
         <div class="rows">
           <div class="rw"><img src="assets/ic_people.png" alt=""><div><div class="k">기사님께 부탁</div><div class="v reqv none">없음</div></div><button type="button" class="chg reqchg">선택</button></div>
@@ -1034,28 +1034,6 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     </div>
 
     <!-- 음성호출: 호출 확인 (목적지 모란시장 · 카드 결제) -->
-    <div class="scr" id="s-vconfirm" data-pos="right">
-      <div class="map" style="height:625px"><img class="bg" src="assets/map_vconfirm.webp" alt="" style="height:625px">
-        <svg class="ov" viewBox="0 0 360 625" style="height:625px;z-index:1" aria-hidden="true"><path id="vRoute" d="M 261.12 162 L 142.4 162 L 102.08 326.08" fill="none" stroke="#305cde" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="mk" id="vDest" style="left:102px;top:326px;width:0;height:0;z-index:3" role="img" aria-label="목적지 모란시장, 약 7분"><div class="destchip" style="left:-83px;bottom:24px"><img src="assets/anim/dest_flag.png" alt=""><span class="nm">도착</span><span class="dt">약 7분</span></div><i class="dstk" style="left:-1.5px;top:-24px;width:3px;height:24px"></i><i class="destpin"></i></div>
-        <div class="startchip" style="left:219px;top:102px">출발</div>
-        <div class="sarr" id="vArr" style="left:135px;top:191px;z-index:3"></div>
-        <div class="mk" style="left:259px;top:142px;width:3px;height:20px;background:var(--label-alt)"></div>
-        <div class="mk" style="left:260px;top:162px"><div class="pulse"></div><div class="halo"></div><div class="pt"></div></div>
-        <div class="kmapbox" id="vconfK" style="height:625px"></div>
-      </div>
-      <div class="route"><button class="iconbtn" data-go="vcands" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span class="from">수정구 수정로 137</span><span class="ar">→</span><span class="to">모란시장</span><button type="button" class="rhit f" data-r="from" aria-label="출발지 바꾸기"></button><button type="button" class="rhit t" data-r="dest" aria-label="목적지 바꾸기"></button></div>
-      <div class="helpbtn">도움말</div>
-      <div class="sheet csheet" style="top:375px;height:405px;bottom:auto">
-        <h2 class="h1" style="position:absolute;left:18px;top:24px">아래 내용으로 호출할게요.</h2>
-        <div class="vbox paybox" style="top:70px;height:107px"><img class="pic" src="assets/ic_pay_card.png" alt="" style="left:16px;top:30px;width:48px;height:48px"><span class="k" style="top:12px">결제수단</span><span class="v" style="top:39px">카드 결제</span><span class="s" style="top:71px">농협카드 6324</span><button type="button" class="chg paychg" style="top:35px">변경</button></div>
-        <div class="vbox reqbox" style="top:187px;height:75px"><img src="assets/ic_req_people.png" alt="" style="left:16px;top:13.5px;width:48px;height:48px"><span class="k" style="top:12px">기사님께 부탁</span><span class="v reqv none" style="top:39px">없음</span><button type="button" class="chg reqchg" style="top:15px">선택</button></div>
-        <p class="feenote farerow" style="position:absolute;left:16px;top:274px;width:328px;margin:0"><span class="k">예상 요금</span><b class="fv">5,000~8,000원</b></p>
-        <button class="cta primary" id="vCallBtn">호출하기</button>
-      </div>
-    </div>
-
-    <!-- 바로가기(집 · 병원 · 쇼핑) 호출 확인: 지도는 원본 Frame 257(경로 · 표시 포함) -->
     <div class="scr" id="s-tconfirm" data-pos="right">
       <div class="map" style="height:625px"><img class="bg" id="tMap" src="assets/trip/home_confirm.webp" alt="" style="height:780px"><div class="sarr" id="tArr" style="left:158px;top:192px;z-index:3"></div><div class="mk" id="tDest" style="left:283.5px;top:172px;width:0;height:0;z-index:3"><div class="destchip" style="bottom:24px"><img src="assets/anim/dest_flag.png" alt=""><span class="nm">도착</span><span class="dt">약 7분</span></div><i class="dstk" style="left:-1.5px;top:-24px;width:3px;height:24px"></i><i class="destpin"></i></div><div class="kmapbox" id="tconfK" style="height:625px"></div></div>
       <div class="route"><button class="iconbtn" id="tBack" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span class="from" id="tFrom">중원구 둔촌대로 68</span><span class="ar">→</span><span class="to" id="tTo">집</span><button type="button" class="rhit f" data-r="from" aria-label="출발지 바꾸기"></button><button type="button" class="rhit t" data-r="dest" aria-label="목적지 바꾸기"></button></div>
@@ -1403,25 +1381,24 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // 흐름: 빠른호출 · 음성호출 (다음: 집 · 병원 · 쇼핑, 검색해서 호출)
   const FLOWS={
     quick:{name:'빠른호출',home:'home',lead:'목적지를 넣지 않고, 지금 계신 곳으로 바로 택시를 불러요. 목적지는 타신 뒤 기사님께 말씀하시면 기사님이 넣어 드려요.',
-      steps:[{id:'home',t:'홈에서 빠른호출'},{id:'call',t:'타실 곳 확인'},{id:'confirm',t:'호출 확인'},{id:'search',t:'택시 찾기'},{id:'come',t:'택시가 오는 중 · 도착'},{id:'ride0',t:'타면 목적지 없이 출발'},{id:'ride1',t:'기사님이 목적지 입력'},{id:'ride2',t:'목적지 곧 도착'},{id:'dest',t:'도착 · 직접결제'},{id:'rate',t:'기사님 평가'}]},
+      steps:[{id:'home',t:'홈에서 빠른호출'},{id:'call',t:'타실 곳 확인'},{id:'confirm',t:'호출 확인'},{id:'search',t:'택시 찾기'},{id:'come',t:'배차 · 곧 도착 · 도착'},{id:'ride0',t:'타면 목적지 없이 출발'},{id:'ride1',t:'기사님이 목적지 입력'},{id:'ride2',t:'목적지 곧 도착'},{id:'dest',t:'도착 · 직접 결제'},{id:'rate',t:'기사님 평가'}]},
     voice:{name:'음성호출',home:'vhome',lead:'목적지를 말로 넣어요. 가운데 원을 누르고 “모란”처럼 이름만 말씀하시면, 후보를 보여 드리고 바로 호출해 드려요.',
-      steps:[{id:'vhome',t:'홈에서 음성호출'},{id:'vstart',t:'눌러서 말하기'},{id:'vwait',t:'말 기다림'},{id:'vlisten',t:'듣는 중'},{id:'vcands',t:'목적지 후보 고르기'},{id:'vconfirm',t:'호출 확인'},{id:'vsearch',t:'택시 찾기'},{id:'vcome',t:'택시가 오는 중 · 도착'},{id:'vride7',t:'목적지로 출발'},{id:'vsoon',t:'목적지 곧 도착'},{id:'vdest',t:'도착 · 자동 결제'},{id:'vrate',t:'기사님 평가'}]},
+      steps:[{id:'vhome',t:'홈에서 음성호출'},{id:'vstart',t:'눌러서 말하기'},{id:'vwait',t:'말 기다림'},{id:'vlisten',t:'듣는 중'},{id:'vcands',t:'목적지 후보 고르기'},{id:'vconfirm',t:'호출 확인'},{id:'vsearch',t:'택시 찾기'},{id:'vcome',t:'배차 · 곧 도착 · 도착'},{id:'vride7',t:'목적지로 출발'},{id:'vsoon',t:'목적지 곧 도착'},{id:'vdest',t:'도착 · 자동 결제'},{id:'vrate',t:'기사님 평가'}]},
     short:{name:'집 · 병원 · 쇼핑',home:'shome',lead:'자주 가는 곳은 홈의 바로가기를 누르기만 하면 돼요. 집은 가족계정(자녀 카드)으로, 병원 · 쇼핑은 등록해 둔 카드로 결제해요.',
-      steps:[{id:'shome',t:'홈에서 바로가기'},{id:'sconfirm',t:'호출 확인'},{id:'ssearch',t:'택시 찾기'},{id:'scome',t:'배차 · 곧 도착 · 도착'},{id:'sride7',t:'목적지로 출발'},{id:'ssoon',t:'목적지 곧 도착'},{id:'sdest',t:'도착 · 결제'},{id:'srate',t:'기사님 평가'}]},
+      steps:[{id:'shome',t:'홈에서 바로가기'},{id:'sconfirm',t:'호출 확인'},{id:'ssearch',t:'택시 찾기'},{id:'scome',t:'배차 · 곧 도착 · 도착'},{id:'sride7',t:'목적지로 출발'},{id:'ssoon',t:'목적지 곧 도착'},{id:'sdest',t:'도착 · 자동 결제'},{id:'srate',t:'기사님 평가'}]},
     my:{name:'예약 · 내 장소 · 내 정보',home:'mhome',lead:'홈 아래 탭의 예약 · 내 장소 · 내 정보예요. 예약은 4단계로 하고, 내 장소에서 홈 바로가기와 즐겨찾기를 관리해요. 내 정보에서 기사님께 부탁 · 알림을 켜고 끌 수 있어요.',
       steps:[{id:'mhome',t:'홈 하단 탭'},{id:'rmain',t:'예약 탭'},{id:'r1',t:'예약 1 출발지'},{id:'r2',t:'예약 2 목적지'},{id:'r3',t:'예약 3 날짜 · 시간'},{id:'r4',t:'예약 4 기사님'},{id:'r5',t:'예약 요청 보냄'},{id:'r6',t:'수락 알림 → 예약 완료'},{id:'rdet',t:'예약 내용 · 취소'},
         {id:'pmain',t:'내 장소'},{id:'pchg',t:'바로가기 바꾸기'},{id:'pedit',t:'즐겨찾기 편집'},{id:'padd',t:'장소 추가'},
         {id:'imain',t:'내 정보'},{id:'ireq',t:'기사님께 부탁'},{id:'ialarm',t:'알림 설정'},{id:'ihist',t:'이용 기록'},{id:'idet',t:'이용 기록 상세'},{id:'idrv',t:'단골 기사님'},{id:'ipoint',t:'포인트'},{id:'icoupon',t:'쿠폰함'},{id:'icadd',t:'쿠폰 추가'},{id:'ievent',t:'이벤트'},{id:'ievdet',t:'이벤트 상세'}]},
     find:{name:'검색해서 호출',home:'fhome',lead:'홈 검색창에서 목적지를 찾아 호출해요. 다녀온 곳은 최근 목적지에서 바로 고르고, 처음 가는 곳은 이름을 쳐서 찾은 뒤 지도로 한 번 더 확인해요.',
-      steps:[{id:'fhome',t:'홈에서 검색창'},{id:'frecent',t:'최근 목적지'},{id:'ftype',t:'목적지 입력'},{id:'flist',t:'결과 목록'},{id:'fresult',t:'검색 결과'},{id:'fmap',t:'목적지 확인'},{id:'fconfirm',t:'호출 확인'},{id:'fsearch',t:'택시 찾기'},{id:'fcome',t:'배차 · 곧 도착 · 도착'},{id:'fride7',t:'목적지로 출발'},{id:'fsoon',t:'목적지 곧 도착'},{id:'fdest',t:'도착 · 결제'},{id:'frate',t:'기사님 평가'}]}
+      steps:[{id:'fhome',t:'홈에서 검색창'},{id:'frecent',t:'최근 목적지'},{id:'ftype',t:'목적지 입력'},{id:'flist',t:'결과 목록'},{id:'fresult',t:'검색 결과'},{id:'fmap',t:'목적지 확인'},{id:'fconfirm',t:'호출 확인'},{id:'fsearch',t:'택시 찾기'},{id:'fcome',t:'배차 · 곧 도착 · 도착'},{id:'fride7',t:'목적지로 출발'},{id:'fsoon',t:'목적지 곧 도착'},{id:'fdest',t:'도착 · 자동 결제'},{id:'frate',t:'기사님 평가'}]}
   };
-  // 목적지가 정해진 호출의 내용 (원본: 음성호출 · 메인화면 = 모란시장, 집 호출 = 가족계정, 병원 호출 = 성남중앙병원)
+  // 목적지가 정해진 호출의 내용 (집 = 가족계정, 병원 = 성남중앙병원, 쇼핑 = 모란시장 — 음성호출 · 검색해서 호출도 모란시장이라 쇼핑과 같은 한 벌을 씀, 2026-12-14 일관성 정리)
   const CARD={pay:'카드 결제',paySub:'농협카드 6324',notice:'요금은 도착하면 <br>자동으로 결제돼요.',rideFoot:'요금은 도착하면 자동으로 결제돼요.',discount:'쿠폰·포인트 할인',destFoot:'등록한 결제수단으로 요금이 결제되었습니다.'};
   const TRIPS={
-    moran:{...CARD,from:'수정구 수정로 137',to:'모란시장',searchSub:'단골 기사님께 먼저 연결해 드려요.',destMap:'assets/anim/end_m.webp'},
-    shop:{...CARD,name:'쇼핑',from:'수정구 수정로 137',to:'모란시장',searchSub:'잠시만 기다려 주세요.',destMap:'assets/anim/end_m.webp'},
-    hosp:{...CARD,name:'병원',from:'수정구 수정로 137',to:'성남중앙병원',searchSub:'잠시만 기다려 주세요.',destMap:'assets/anim/end_p.webp'},
-    home:{name:'집',from:'중원구 둔촌대로 68',to:'집',pay:'가족계정 결제',paySub:'큰 아들 · 농협카드 2374',searchSub:'잠시만 기다려 주세요.',notice:'요금은 도착하면 <br>가족 카드로 결제돼요.',rideFoot:'요금은 도착하면 가족 카드로 결제돼요.',discount:'가족 쿠폰·포인트 할인',destFoot:'가족 카드로 요금이 결제되었습니다.',destMap:'assets/anim/end_h.webp'}
+    shop:{...CARD,name:'쇼핑',from:'수정구 수정로 137',to:'모란시장',destMap:'assets/anim/end_m.webp'},
+    hosp:{...CARD,name:'병원',from:'수정구 수정로 137',to:'성남중앙병원',destMap:'assets/anim/end_p.webp'},
+    home:{name:'집',from:'중원구 둔촌대로 68',to:'집',pay:'가족계정 결제',paySub:'큰 아들 · 농협카드 2374',notice:'요금은 도착하면 <br>가족 카드로 결제돼요.',rideFoot:'요금은 도착하면 가족 카드로 결제돼요.',discount:'가족 쿠폰·포인트 할인',destFoot:'가족 카드로 요금이 결제되었습니다.',destMap:'assets/anim/end_h.webp'}
   };
   let trip='home';
   // 호출 확인에서 고른 결제수단 (원본 변수 결제수단/값 · 결제수단 (집 호출)/값과 같게 두 갈래)
@@ -1429,13 +1406,14 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   const FAMILY=(({pay,paySub,notice,rideFoot,discount,destFoot})=>({pay,paySub,notice,rideFoot,discount,destFoot}))(TRIPS.home);
   const PAY={card:'카드 결제',home:'가족계정 결제'};
   const payKey=()=>(flow==='short'&&trip==='home')?'home':'card';
-  const isTrip=()=>flow==='short'||flow==='find'; // 검색해서 호출은 원본에서 쇼핑 바로가기와 같은 메인화면 호출 확인 · 운행 화면을 씀
-  const ALIAS={fconfirm:'sconfirm',fsearch:'ssearch',fcome:'scome',fride7:'sride7',fsoon:'ssoon',fdest:'sdest',frate:'srate',farrived:'sarrived'}, base=id=>ALIAS[id]||id;
-  const TRIP=()=>{ const b=flow==='voice'?TRIPS.moran:isTrip()?TRIPS[trip]:null; if(!b) return null; const v=PAY[payKey()];
+  const isTrip=()=>flow==='short'||flow==='find'||flow==='voice'; // 목적지 있는 호출(음성 · 바로가기 · 검색)은 호출 확인 · 운행 화면을 같이 씀
+  const SP=()=>({find:'f',voice:'v'}[flow]||'s'); // 단계 이름 앞 글자(같은 화면, 흐름만 다름)
+  const ALIAS={}; ['f','v'].forEach(p=>['confirm','search','come','arrived','ride7','ride3','soon','dest','rate'].forEach(x=>ALIAS[p+x]='s'+x)); const base=id=>ALIAS[id]||id; // 음성 · 검색 단계는 바로가기(s) 단계와 같은 화면 · 설명
+  const TRIP=()=>{ const b=isTrip()?TRIPS[trip]:null; if(!b) return null; const v=PAY[payKey()];
     return {...b,...(v==='직접 결제'?DIRECT:v==='카드 결제'?CARD:FAMILY)}; };
   const FLOW_OF={vheard:'voice'}; Object.entries(FLOWS).forEach(([k,f])=>f.steps.forEach(s=>FLOW_OF[s.id]=k));
   const SCR={home:'home',call:'call',confirm:'confirm',search:'search',come:'come',ride0:'ride',ride1:'ride',ride2:'ride',dest:'dest',rate:'rate',
-    vhome:'home',vstart:'voice',vwait:'voice',vlisten:'voice',vcands:'vcands',vconfirm:'vconfirm',vsearch:'search',vcome:'come',vride7:'ride',vride3:'ride',vsoon:'ride',vdest:'dest',vrate:'rate',vheard:'vheard',
+    vhome:'home',vstart:'voice',vwait:'voice',vlisten:'voice',vcands:'vcands',vconfirm:'tconfirm',vsearch:'search',vcome:'come',vride7:'ride',vride3:'ride',vsoon:'ride',vdest:'dest',vrate:'rate',vheard:'vheard',
     shome:'home',sconfirm:'tconfirm',ssearch:'search',scome:'come',sride7:'ride',sride3:'ride',ssoon:'ride',sdest:'dest',srate:'rate',
     mhome:'home',rmain:'rmain',r1:'r1',r2:'r2',r3:'r3',r4:'r4',r5:'r5',r6:'r6',rdet:'rdet',pmain:'pmain',pchg:'pchg',pedit:'pedit',padd:'padd',imain:'imain',ireq:'ireq',ialarm:'ialarm',ihist:'ihist',idet:'idet',idrv:'idrv',ipoint:'ipoint',icoupon:'icoupon',icadd:'icadd',ievent:'ievent',ievdet:'ievdet',
     fhome:'home',frecent:'find',ftype:'find',flist:'find',fresult:'find',fmap:'fmap',fconfirm:'tconfirm',fsearch:'search',fcome:'come',fride7:'ride',fride3:'ride',fsoon:'ride',fdest:'dest',frate:'rate'};
@@ -1448,12 +1426,12 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     call:{t:'타실 곳 확인',d:'지도를 끌면 가운데에 탑승지가 생기고, 택시가 설 자리도 함께 옮겨 가요. [내 위치로]를 누르면 처음 자리로 돌아와요.',acts:[['@drag','지도 끌어 보기','탑승지를 옮긴 화면으로'],['confirm','위치 확인','',1]]},
     confirm:{t:'호출 확인',d:'목적지 칸이 없어요. 결제는 처음부터 기사님께 직접 결제예요.',acts:[['@call','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@req','기사님께 부탁 바꾸기','부축 · 짐 싣기 · 휠체어 · 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
     search:{t:'택시 찾기',d:'3분 → 4분 → 5분 거리로 넓혀 가며 찾아요. 단골 기사님께 먼저 연결해요.',acts:[['come','택시 잡힘','기다리지 않고 바로 배차로',1],['@nofound','택시를 못 찾았을 때','5분 거리까지 넓혀도 빈 택시가 없는 경우']],auto:['come',5400]},
-    come:{t:'택시가 오는 중',d:'찾는 중에서 넘어오면 진동 대신 \'경로를 설정하고 있어요\' 스피너를 2초 보여 드려요. 배차 완료에서는 택시가 길을 따라 10초 동안 오고, 10초가 지나거나 지도 · 카드를 누르면 곧 도착으로 바뀌어요. 곧 도착은 같은 지도를 크게 보여 주고 택시가 4초 만에 내 위치까지 와요.',acts:[['@soon','곧 도착으로','지도나 아래 카드를 눌러도 돼요',1],['@arrive','바로 도착시키기','곧 도착 4초도 건너뛰어요']]},
+    come:{t:'배차 · 곧 도착 · 도착',d:'찾는 중에서 넘어오면 진동 대신 \'경로를 설정하고 있어요\' 스피너를 2초 보여 드려요. 배차 완료에서는 택시가 길을 따라 10초 동안 오고, 10초가 지나거나 지도 · 카드를 누르면 곧 도착으로 바뀌어요. 곧 도착은 같은 지도를 크게 보여 주고 택시가 4초 만에 내 위치까지 와요.',acts:[['@soon','곧 도착으로','지도나 아래 카드를 눌러도 돼요',1],['@arrive','바로 도착시키기','곧 도착 4초도 건너뛰어요']]},
     arrived:{t:'택시 도착',d:'기사님이 미터기에서 탑승을 누르시면(화면을 누르면) \'탑승이 완료되어 출발합니다.\' 알림 뒤 운행 화면으로 넘어가요. 도착하고 10초가 지나도 타지 않으면 \'택시에 타셨나요?\'를 물어요.',acts:[['ride0','택시에 탐','앱이 탑승을 알아챈 경우',1],['@nopick','10초 동안 타지 않음','탑승 확인 팝업이 떠요']]},
     ride0:{t:'목적지 없이 출발',d:'빠른호출은 목적지 없이 출발해요. 예상 요금은 보이지 않고, 지도에는 탄 곳부터 지나온 길만 그려요. 말풍선은 이동 시간을 세요.',acts:[['ride1','기사님이 목적지 입력','말로 전한 목적지를 기사님이 넣었을 때',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['ride1',4500]},
     ride1:{t:'기사님이 목적지 입력',d:'기사님이 제대로 들었는지 확인할 수 있게 안내 띠로 알려 드려요. 택시가 남은 길을 따라 10초 동안 움직이고, 지도 · 카드를 누르면 바로 곧 도착으로 가요.',acts:[['ride2','목적지 가까이','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['ride2',10000]},
     ride2:{t:'목적지 곧 도착',d:'택시가 4초 만에 목적지까지 와요. 목적지 표시가 택시보다 위에 있어요.',acts:[['dest','목적지 도착','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['dest',4300]},
-    dest:{t:'도착 · 직접결제',d:'최종 요금은 미터기 기준이에요. 카드를 등록하지 않아도 기사님께 바로 내면 돼요.',acts:[['rate','평가로','실제 앱은 잠시 뒤 넘어가요',1]],auto:['rate',6000]},
+    dest:{t:'도착 · 직접 결제',d:'최종 요금은 미터기 기준이에요. 카드를 등록하지 않아도 기사님께 바로 내면 돼요.',acts:[['rate','평가로','실제 앱은 잠시 뒤 넘어가요',1]],auto:['rate',6000]},
     rate:RATE,
     vhome:{t:'홈 첫 화면',d:'빠른호출 아래 음성호출 카드를 누르면, 바로 듣지 않고 누르고 말하는 화면으로 가요.',acts:[['vstart','음성호출 누르기','폰의 남색 카드를 눌러도 돼요',1]]},
     vstart:{t:'눌러서 말하기',d:'가운데 원을 눌러야 듣기 시작해요. 잘못 들어와서 하신 말이 목적지로 잡히지 않게요. 원 안에서는 구슬 빛이 천천히 맴돌아요.',acts:[['vwait','원 누르기','폰의 파란 원을 눌러도 돼요',1]]},
@@ -1461,23 +1439,15 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     vlisten:{t:'듣는 중',d:'들은 말이 제목 자리에 한 글자씩 써지고, 구슬은 말소리에 맞춰 커졌다 작아져요. 말이 끝나면 앱이 알아서 넘어가요.',acts:[['vcands','다 말함','들은 말로 목적지 후보를 찾아요',1],['@sayhome','“집으로”라고 말함','등록된 집 주소로 알아들어요'],['@vfail','알아듣지 못함','다시 말하도록 안내해요']],auto:['vcands',3000]},
     vfail:{t:'잘 알아듣지 못했을 때',d:'실패는 직접 닫는 바텀시트로 알리고, 다시 말하기와 목적지 검색 두 길을 남겨요.',acts:[['vwait','다시 말하기','',1]]},
     vcands:{t:'목적지 후보',d:'주소를 다 말하지 않고 “모란”처럼 이름만 말해도, 후보를 번호로 보여 드려요. 번호를 말씀하시거나 누르시면 돼요.',acts:[['vconfirm','1 모란시장 고르기','',1]]},
-    vconfirm:{t:'호출 확인',d:'출발지에서 모란시장까지 길을 보여 줘요. 등록해 둔 카드가 있으면 그 카드로 결제해요. 예상 요금은 시트에, 걸리는 시간은 도착 표시 옆에 보여 드려요.',acts:[['@vcall','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@rdest','목적지 바꾸기','헤더의 목적지 누르기'],['@rfrom','출발지 바꾸기','헤더의 출발지 누르기'],['@pay','결제수단 바꾸기','카드 결제 · 직접 결제'],['@req','기사님께 부탁 바꾸기','부축 · 짐 싣기 · 휠체어 · 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
-    vsearch:{t:'택시 찾기',d:'3분 → 4분 → 5분 거리로 넓혀 가며 찾아요. 단골 기사님께 먼저 연결해요.',acts:[['vcome','택시 잡힘','기다리지 않고 바로 배차로',1],['@nofound','택시를 못 찾았을 때','5분 거리까지 넓혀도 빈 택시가 없는 경우']],auto:['vcome',5400]},
-    vcome:{t:'택시가 오는 중',d:'배차 완료에서 택시가 길을 따라 10초 동안 오고, 10초가 지나거나 지도 · 카드를 누르면 곧 도착으로 바뀌어요. 목적지가 정해져 있어서 요금은 도착하면 자동으로 결제된다고 알려 드려요.',acts:[['@soon','곧 도착으로','지도나 아래 카드를 눌러도 돼요',1],['@arrive','바로 도착시키기','곧 도착 4초도 건너뛰어요']]},
-    varrived:{t:'택시 도착',d:'기사님이 미터기에서 탑승을 누르시면(화면을 누르면) \'탑승이 완료되어 출발합니다.\' 알림 뒤 운행 화면으로 넘어가요. 도착하고 10초가 지나도 타지 않으면 \'택시에 타셨나요?\'를 물어요.',acts:[['vride7','택시에 탐','앱이 탑승을 알아챈 경우',1],['@nopick','10초 동안 타지 않음','탑승 확인 팝업이 떠요']]},
-    vride7:{t:'목적지로 출발',d:'목적지가 정해져 있어서 처음부터 남은 길 · 도착 예정 시각 · 예상 요금이 보여요. 택시가 10초 동안 길을 따라 움직이고, 지도 · 카드를 누르면 바로 곧 도착으로 가요.',acts:[['vsoon','목적지 가까이','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['vsoon',10000]},
-    vsoon:{t:'목적지 곧 도착',d:'택시가 4초 만에 목적지까지 와요. 목적지 표시가 택시보다 위에 있어요.',acts:[['vdest','목적지 도착','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['vdest',4300]},
-    vdest:{t:'도착 · 자동 결제',d:'쿠폰 · 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.',acts:[['vrate','평가로','실제 앱은 잠시 뒤 넘어가요',1]],auto:['vrate',6000]},
-    vrate:RATE,
     vheard:{t:'알아들음 — 집',d:'“집으로”는 등록해 둔 집 주소로 알아들어요. [호출하기]를 누르면 집 바로가기와 같은 호출 확인으로 이어져요.',acts:[['@homecall','호출하기','집 · 병원 · 쇼핑 흐름의 집 호출로',1]]},
     shome:{t:'홈 바로가기',d:'자주 가는 곳은 바로가기 한 번이면 호출 확인으로 가요. 목적지를 찾거나 말하지 않아도 돼요.',acts:[['@trip:home','집','가족계정 결제 · 큰 아들 카드',1],['@trip:hosp','병원','성남중앙병원 · 등록한 카드'],['@trip:shop','쇼핑','모란시장 · 등록한 카드']]},
     sconfirm:{t:'호출 확인',d:'',acts:[['@tcall','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@rdest','목적지 바꾸기','헤더의 목적지 누르기'],['@rfrom','출발지 바꾸기','헤더의 출발지 누르기'],['@pay','결제수단 바꾸기',''],['@req','기사님께 부탁 바꾸기','부축 · 짐 싣기 · 휠체어 · 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
-    ssearch:{t:'택시 찾기',d:'3분 → 4분 → 5분 거리로 넓혀 가며 찾아요.',acts:[['scome','택시 잡힘','기다리지 않고 바로 배차로',1],['@nofound','택시를 못 찾았을 때','5분 거리까지 넓혀도 빈 택시가 없는 경우']],auto:['scome',5400]},
+    ssearch:{t:'택시 찾기',d:'3분 → 4분 → 5분 거리로 넓혀 가며 찾아요. 단골 기사님께 먼저 연결해요.',acts:[['scome','택시 잡힘','기다리지 않고 바로 배차로',1],['@nofound','택시를 못 찾았을 때','5분 거리까지 넓혀도 빈 택시가 없는 경우']],auto:['scome',5400]},
     scome:{t:'배차 · 곧 도착 · 도착',d:'배차 완료에서 택시가 길을 따라 10초 동안 오고, 10초가 지나거나 지도 · 카드를 누르면 곧 도착으로 바뀌어요. 곧 도착에서는 택시가 4초 만에 내 위치까지 와서 도착으로 넘어가요.',acts:[['@soon','곧 도착으로','지도나 아래 카드를 눌러도 돼요',1],['@arrive','바로 도착시키기','곧 도착 4초도 건너뛰어요']]},
     sarrived:{t:'택시 도착',d:'기사님이 미터기에서 탑승을 누르시면(화면을 누르면) \'탑승이 완료되어 출발합니다.\' 알림 뒤 운행 화면으로 넘어가요. 도착하고 10초가 지나도 타지 않으면 \'택시에 타셨나요?\'를 물어요.',acts:[['sride7','택시에 탐','앱이 탑승을 알아챈 경우',1],['@nopick','10초 동안 타지 않음','탑승 확인 팝업이 떠요']]},
     sride7:{t:'목적지로 출발',d:'처음부터 남은 길 · 도착 예정 시각 · 예상 요금이 보여요. 택시가 10초(병원은 넓은 지도라 15초) 동안 길을 따라 움직이고, 지도 · 카드를 누르면 바로 곧 도착으로 가요.',acts:[['ssoon','목적지 가까이','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['ssoon',10000]},
     ssoon:{t:'목적지 곧 도착',d:'택시가 4초 만에 목적지까지 와요. 목적지 표시가 택시보다 위에 있어요.',acts:[['sdest','목적지 도착','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['sdest',4300]},
-    sdest:{t:'도착 · 결제',d:'',acts:[['srate','평가로','실제 앱은 잠시 뒤 넘어가요',1]],auto:['srate',6000]},
+    sdest:{t:'도착 · 자동 결제',d:'',acts:[['srate','평가로','실제 앱은 잠시 뒤 넘어가요',1]],auto:['srate',6000]},
     srate:RATE,
     mhome:{t:'홈 하단 탭',d:'홈 아래 탭으로 예약 · 내 장소 · 내 정보에 들어가요. 탭끼리는 넘기지 않고 바로 바뀌어요. 예약 요청을 보낸 뒤 홈에 오면 맨 위에 예약 카드가 보이고, 3초 뒤 기사님 수락 알림이 위에 떠요. 알림을 누르면 예약 완료 화면으로 가요.',acts:[['@tab:resv','예약 탭','',1],['@tab:place','내 장소 탭',''],['@tab:info','내 정보 탭','']]},
     rmain:{t:'택시 예약',d:'병원 가는 날처럼 정해진 날에 미리 예약해요. 예약하면 이 탭에 카드로 남아요.',acts:[['r1','예약 추가하기','4단계로 예약해요',1]]},
@@ -1515,14 +1485,14 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     hosp:{sconfirm:'성남중앙병원까지 길과 걸리는 시간을 보여 드려요. 등록해 둔 카드로 결제하고, 예상 요금도 미리 보여 드려요.',sdest:'쿠폰 · 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.'},
     shop:{sconfirm:'모란시장까지 길과 걸리는 시간을 보여 드려요. 등록해 둔 카드로 결제하고, 예상 요금도 미리 보여 드려요.',sdest:'쿠폰 · 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.'}};
   // 검색해서 호출의 호출 확인부터는 바로가기(쇼핑) 단계 설명을 그대로 씀
-  Object.entries(ALIAS).forEach(([f,sid])=>{ const o=SIDE[sid], m=x=>Object.keys(ALIAS).find(k=>ALIAS[k]===x)||x; SIDE[f]={...o,acts:o.acts.map(a=>[m(a[0]),...a.slice(1)]),auto:o.auto?[m(o.auto[0]),o.auto[1]]:undefined}; });
+  Object.entries(ALIAS).forEach(([f,sid])=>{ const o=SIDE[sid]; if(!o) return; const m=x=>(x[0]==='s'&&ALIAS[f[0]+x.slice(1)])?f[0]+x.slice(1):x; SIDE[f]={...o,acts:o.acts.map(a=>[m(a[0]),...a.slice(1)]),auto:o.auto?[m(o.auto[0]),o.auto[1]]:undefined}; });
   let prevStep=null;
   let flow='quick', cur='home', paused=false, tm=null, raf=null, timers=[];
   var hold=false, heldEnd=null; // 시트 · 팝업 · 신고 화면이 떠 있는 동안 자동 진행을 멈춤
   const ol=$('#steps');
   const steps=()=>FLOWS[flow].steps;
   const idx=id=>steps().findIndex(s=>s.id===id);
-  function setFlow(f){ flow=f; if(f==='find') trip='shop'; const F=FLOWS[f]; $('#ttl').textContent=F.name; $('#lead').textContent=F.lead;
+  function setFlow(f){ flow=f; if(f==='find'||f==='voice') trip='shop'; const F=FLOWS[f]; $('#ttl').textContent=F.name; $('#lead').textContent=F.lead;
     document.querySelectorAll('.flows button').forEach(b=>b.setAttribute('aria-selected',b.dataset.flow===f?'true':'false'));
     ol.innerHTML=''; F.steps.forEach(s=>{const li=document.createElement('li');li.dataset.id=s.id;li.innerHTML=`<button type="button">${s.t}</button>`;li.querySelector('button').onclick=()=>go(s.id,true);ol.appendChild(li);}); }
   document.querySelectorAll('.flows button').forEach(b=>b.onclick=()=>go(FLOWS[b.dataset.flow].home,true));
@@ -1554,7 +1524,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // 지도 + 바텀시트 화면끼리(타실 곳 확인 → 호출 확인 → 택시 찾기)는 옆으로 넘기지 않음:
   // 지도는 그 자리에 두고 시트 높이만 새 화면 높이로 바뀌며, 지도도 시트에 맞춰 같이 올라가거나 내려감. 시트 안 내용은 높이가 바뀌는 중간부터 나타남
   // (2026-11-29 데스크탑, 사용자 제안. 지도 그림이 같으면 자리를 옮기고, 다르면(택시 찾기의 넓힌 지도) 겹쳐 바꿈)
-  const SHEETX=['call','confirm','search','vconfirm','tconfirm']; // 빠른호출 → 같은 날 음성호출 · 바로가기 호출 확인 → 택시 찾기도(사용자). 바로가기 호출 확인은 검색해서 호출과 같은 화면이라 함께 바뀜
+  const SHEETX=['call','confirm','search','tconfirm']; // 빠른호출 → 같은 날 음성호출 · 바로가기 호출 확인 → 택시 찾기도(사용자). 바로가기 호출 확인은 검색해서 호출과 같은 화면이라 함께 바뀜
   function sheetSwap(from,to){
     const D=400, E='cubic-bezier(.2,.8,.2,1)', k=$('#phone').getBoundingClientRect().width/360;
     document.querySelectorAll('.scr').forEach(s=>{ s.style.zIndex=''; if(s!==from&&s!==to){ s.classList.add('instant'); s.dataset.pos='right'; } });
@@ -1588,7 +1558,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return hosp?15000:ms; }; // 병원 운행 첫 화면은 넓은 지도라 15초 (Figma와 같게)
   function progress(next,ms){const t0=performance.now();$('#prog').hidden=false;$('#progT').textContent='다음 · '+steps()[idx(next)].t;
     const f=n=>{const p=Math.min(1,(n-t0)/ms);$('#progF').style.width=(p*100)+'%';if(p<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);tm=setTimeout(()=>go(next),ms);}
-  function act(to){ if(to==='@rdest'||to==='@rfrom'){ routeOpen(to.slice(2)); return;} if(to==='@rback'){ routeBack(); return;} if(to==='@drag'){ toMoved(); return;} if(to==='@call'){ $('#callBtn').click(); return;} if(to==='@vcall'){ $('#vCallBtn').click(); return;}
+  function act(to){ if(to==='@rdest'||to==='@rfrom'){ routeOpen(to.slice(2)); return;} if(to==='@rback'){ routeBack(); return;} if(to==='@drag'){ toMoved(); return;} if(to==='@call'){ $('#callBtn').click(); return;} 
     if(to==='@arrive'){ comeScene('arrived'); return;} if(to==='@soon'){ if(comePhase==='dispatch') comeScene('soon'); return;} if(to==='@nopick'){ $('#boardPop').classList.add('on'); return;} if(to==='@vfail'){ showFail(); return;} if(to==='@tcall'){ $('#tCallBtn').click(); return;} if(to==='@homecall'){ $('#vHomeCall').click(); return;}
     if(to==='@sayhome'){ sayHome(); return;} if(to==='@locoff'){ locOff(); return;} if(to==='@cpType'){ cpSet('type'); return;} if(/^@cpErr[123]$/.test(to)){ cpSet('e'+to.slice(-1)); return;} if(to==='@offline'){ offline(); return;} if(to==='@nofound'){ noFound(); return;} if(to==='@netband'){ netBand(); return;}
     if(to.startsWith('@tab:')){ goTab(to.slice(5)); return;} if(to==='@r6ok'){ $('#r6Ok').click(); return;} if(to==='@rcancel'){ $('#rCancel').click(); return;} if(to.startsWith('@pchg:')){ openChg(to.slice(6)); return;}
@@ -1599,9 +1569,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // 흐름마다 다른 공통 화면 내용 (찾는 중 · 배차 · 운행 · 도착)
   function applyTrip(){ const T=TRIP(), D=!!T; $('#phone').classList.toggle('vtrip',D);
     $('#sTo').textContent=D?T.to:'기사님께 직접 말씀해 주세요'; $('#sPay').textContent=D&&!T.direct?T.paySub:'직접 결제'; if(D) $('#sFrom').textContent=T.from;
-    $('#sSub').textContent=D?T.searchSub:'단골 기사님께 먼저 연결해 드려요.';
+    $('#sSub').textContent='단골 기사님께 먼저 연결해 드려요.'; // 모든 호출에서 단골 기사님께 먼저(2026-12-14 사용자)
     $('#cNotice').innerHTML=D?T.notice:'목적지는 기사님께 <br>직접 말씀해 주세요.';
-    document.querySelectorAll('.ride-h .reg').forEach(e=>e.style.display=D?'none':''); // 원본 목적지 흐름에는 단골 표시 없음
     $('#rK2').style.display=$('#rV2').style.display=D?'':'none';
     $('#rFoot').textContent=D?T.rideFoot:'내리실 때 기사님께 직접 결제해 주세요.';
     $('#ridePanel').style.top=D?'438px':'430px';
@@ -1614,15 +1583,13 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       const sd={home:[283.5,172],hosp:[269,187.5],shop:[106.8,307.1]}[trip]||[106.8,307.1], dc=$('#tDest'); dc.querySelector('.nm').textContent='도착'; dc.style.left=sd[0]+'px'; dc.style.top=sd[1]+'px'; staticChip(dc.querySelector('.destchip'),sd[0],sd[0]); /* 그림 지도는 Figma 원본(목적지 표시 · 화살표 숨김)을 2배로 내보낸 것 — 표시는 경로선 끝(원 가운데)에 HTML로 얹음(2026-12-13) */ $('#tFrom').textContent=T.from; $('#tTo').textContent=T.to; } refreshConfirm(); }
 
   function staticChip(c,tipX,rel){ const put=()=>{ const cw=c.offsetWidth||(c.textContent.length*16+60), L=Math.max(8,Math.min(352-cw,tipX-cw/2)); c.style.left=(L-rel)+'px'; }; put(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(put); }
-  { const vd=document.querySelector('#vDest .destchip'); if(vd) staticChip(vd,102,102); }
   let tick=null;
   const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   function enter(id){
     applyTrip();
     if(id==='call'){ resetMap(false); }
-    if(id==='vconfirm'&&!KM) svgFlow($('#vRoute')); // 그림 지도 경로선 흐름
     if(KM) kEnter(id);
-    if(id==='search'||id==='vsearch'||id==='ssearch'||id==='fsearch'){ const bg=$('#searchBg'); bg.style.animation='none'; void bg.offsetWidth; bg.style.animation='';
+    if(id==='search'||base(id)==='ssearch'){ const bg=$('#searchBg'); bg.style.animation='none'; void bg.offsetWidth; bg.style.animation='';
       const d=$('#dist'); d.style.display=''; $('#sTitle').textContent='택시를 찾고 있어요.'; d.textContent='3분 거리 안에서 찾는 중'; later(()=>d.textContent='4분 거리 안에서 찾는 중',1980); later(()=>d.textContent='5분 거리 안에서 찾는 중',3960); }
     if(SCR[id]==='come'){ startCome(); return; }
     if(SCR[id]==='find') findState(id); else fLast=null;
@@ -1630,7 +1597,6 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     if(SCR[id]==='home'){ fillResv(); if(RS.has==='pending') later(showBan,3000); } // 원본: 홈 — 예약 카드 (배정 중) 3초 뒤 수락 알림
     if(id==='fmap'&&SCR[prevStep]==='find') fmFrom=prevStep; if(id==='fconfirm'&&prevStep!=='fconfirm'&&SCR[prevStep]!=='search') tFrom=['fmap','frecent'].includes(prevStep)?prevStep:'fhome';
     if(/^ride\d$/.test(id)) setRide(+id[4]);
-    if(['vride7','vsoon'].includes(id)) setRideV(id);
     if(['sride7','ssoon'].includes(base(id))) setRideT(base(id));
     if(SCR[id]==='dest'&&KM) kDest();
     if(id==='rate'||id==='vrate'||base(id)==='srate') resetRate();
@@ -1645,12 +1611,12 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   document.querySelectorAll('.short .it[data-trip]').forEach(el=>{ el.onclick=()=>startTrip(el.dataset.trip); el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startTrip(el.dataset.trip);}}; });
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   const busy=next=>{ $('#busy').classList.add('on'); later(()=>{ $('#busy').classList.remove('on'); go(next); },1000); };
-  $('#callBtn').onclick=()=>busy('search'); $('#vCallBtn').onclick=()=>busy('vsearch'); $('#tCallBtn').onclick=()=>busy(flow==='find'?'fsearch':'ssearch');
+  $('#callBtn').onclick=()=>busy('search'); $('#tCallBtn').onclick=()=>busy(SP()+'search');
 
   // 호출 확인 — 결제수단 · 기사님께 부탁 (원본: 결제수단 관리 (호출 확인에서) 복사본 · 기사님께 부탁 (바텀시트))
   const PAYIC={'카드 결제':'assets/ic_pay_card.png','직접 결제':'assets/pay/ic_direct.png','가족계정 결제':'assets/pay/ic_family.png'};
   function refreshConfirm(){ const T=TRIP();
-    document.querySelectorAll('.csheet').forEach(sh=>{ const scr=sh.closest('.scr'); const t=scr.id==='s-tconfirm'?(isTrip()?T:null):(scr.id==='s-vconfirm'?(flow==='voice'?T:null):null); if(!t) return;
+    document.querySelectorAll('.csheet').forEach(sh=>{ const scr=sh.closest('.scr'); const t=scr.id==='s-tconfirm'&&isTrip()?T:null; if(!t) return;
       const box=sh.querySelector('.paybox'), dir=!!t.direct, card=t.pay==='카드 결제', up=(dir?32:0); // 보조 줄이 없으면 줄이 32 줄고 시트는 아래에 붙은 채 움직임. 카드 결제는 값 = 카드 이름, 보조 = '쿠폰·포인트 −N원' 한 줄(2026-12-11 사용자 결정 B — 그전엔 카드 결제 아래 세 줄)
       box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=card?t.paySub:t.pay; const s=box.querySelector('.s'); if(card){ s.textContent='쿠폰·포인트 '; const b=document.createElement('b'); b.className='disc'; b.textContent='−'+cpkTotal()+'원'; s.appendChild(b); } else s.textContent=t.paySub; s.style.display=dir?'none':'';
       const bh=107-up; /* 2026-12-08 칸 위아래 여백 12(원본 Sheet/호출 압축) */ box.style.height=bh+'px'; box.querySelector('.pic').style.top=Math.round((bh-48)/2)+'px'; box.querySelector('.chg').style.top=Math.floor((bh-44)/2)+'px';
@@ -1972,7 +1938,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   $('#fRight').onclick=()=>{ if(cur==='rdest'||cur==='rfrom'){ rClear=true; routeBody(); return; } if($('#fRightIc').src.endsWith('mic.png')) go('vstart'); else { fq=0; if(cur!=='ftype') go('ftype'); else { clearAll(); renderTyped(); side('ftype'); } } };
   $('#fBack').onclick=()=>(cur==='rdest'||cur==='rfrom')?routeBack():go({frecent:'fhome',ftype:'frecent',flist:'ftype',fresult:'flist'}[cur]||'fhome');
   $('#fmBack').onclick=()=>go(fmFrom);
-  $('#tBack').onclick=()=>go(flow==='find'?tFrom:'@home');
+  $('#tBack').onclick=()=>go(flow==='find'?tFrom:flow==='voice'?'vcands':'@home');
   $('#homeSearch').onclick=()=>go('frecent'); $('#homeSearch').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('frecent');}};
   $('#homeRecall').onclick=()=>go('fconfirm'); $('#homeRecall').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('fconfirm');}};
 
@@ -2118,10 +2084,10 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       $('#cT').textContent='기사님이 도착했어요!'; $('#cS').textContent='번호판을 확인하고 타 주세요.';
       card.classList.add('hl');
       card.innerHTML=`<div class="top"><span>번호판</span><span>탑승까지</span></div><div class="big"><b><span class="plate">경기 12가 1234</span></b><span class="left">${CLOCK}<span id="waitLeft" data-s="252">4:12</span> 남음</span></div><div class="foot"><img src="assets/ic_phone.png" alt="">택시가 안 보이면 전화해 보세요.</div>`;
-      side(flow==='voice'?'varrived':flow==='short'?'sarrived':flow==='find'?'farrived':'arrived');
+      side(isTrip()?SP()+'arrived':'arrived');
     }
   }
-  $('#boarded').onclick=()=>go(flow==='voice'?'vride7':flow==='short'?'sride7':flow==='find'?'fride7':'ride0'); $('#callDriver').onclick=()=>{ $('#boardPop').classList.remove('on'); $('#callOv').classList.add('on'); if(UT) utEvent('전화'); };
+  $('#boarded').onclick=()=>go(isTrip()?SP()+'ride7':'ride0'); $('#callDriver').onclick=()=>{ $('#boardPop').classList.remove('on'); $('#callOv').classList.add('on'); if(UT) utEvent('전화'); };
 
   // 운행 중 — 빠른호출 (목적지 없음 → 기사님 입력 → 곧 도착)
   function rideParts(){ ['#soonSvg','#rBoard','#rBubImg','#rDestImg','#rBub'].forEach(s=>$(s).style.display='none'); $('#rTaxi').style.display=''; }
@@ -2143,9 +2109,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       const rt=$('#rTaxi'), rb=$('#rBub'); rb.style.display=''; rt.style.left=rb.style.left='191.5px'; rt.style.top=rb.style.top='145px'; rt.firstElementChild.style.transform='rotate(-90deg)';
       if(KM) kRide0(); let s=0; rb.textContent='이동 중 0:00'; tick=setInterval(()=>{s++; rb.textContent='이동 중 '+fmt(s); if(KM&&kB0) kB0.textContent=rb.textContent;},1000); return; }
     if(scene!==false) rideScene('q',n===1?'r1':'r2'); }
-  // 운행 중 — 목적지 있음 (음성호출 = 메인화면 모란시장 지도)
-  function setRideV(id){ setRide(1,false); rideScene('m',id==='vride7'?'r1':'r2'); }
-  // 운행 중 — 바로가기 · 검색 (집 · 병원 · 쇼핑(모란시장))
+  // 운행 중 — 목적지 있는 호출(음성 · 바로가기 · 검색: 집 · 병원 · 쇼핑(모란시장))
   function setRideT(id){ setRide(1,false); $('#rNotice').style.display='none'; rideScene({home:'h',hosp:'p',shop:'m'}[trip]||'m',id==='sride7'?'r1':'r2'); }
   // 운행 첫 화면에서 지도나 아래 카드를 누르면 곧 도착으로
   const RIDE_NEXT={ride1:'ride2',vride7:'vsoon',sride7:'ssoon',fride7:'fsoon'};
@@ -2205,7 +2169,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261214003035';
+  const BUILD='20261214141643';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2482,7 +2446,6 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       const b=el.firstChild, t=el.lastChild; let tm=0; const tog=e=>{ if(e) e.stopPropagation(); clearTimeout(tm); if(!t.hidden){ t.hidden=true; return; } t.hidden=false; const tw=t.offsetWidth, th=t.offsetHeight, X=parseFloat(el.style.left); let sh=0; if(X-tw/2<16) sh=16-(X-tw/2); if(X+tw/2>344) sh=344-(X+tw/2); t.style.left=(-tw/2+sh)+'px'; t.style.top=(-22-th)+'px'; t.style.setProperty('--tx',(-sh)+'px'); tm=setTimeout(()=>t.hidden=true,3000); };
       b.addEventListener('click',tog); b.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tog(); } }); }
     el.querySelector('svg').style.transform='rotate('+(a+90)+'deg)'; }
-  sArr(document.getElementById('vArr'),135,191,103.8);
   // 표시 칸과 점(0,0)을 잇는 막대 — 칸이 위·아래면 세로, 옆이면 가로. stop = 점 쪽에서 남길 길이(출발은 파란 점 둘레 9)
   function kStick(el,c,stop){ if(!el||!c) return; const L=c.offsetLeft, T=c.offsetTop, Wc=c.offsetWidth, Hc=c.offsetHeight; let x,y,w,h;
     if(T+Hc<=0){ x=-1.5; w=3; y=T+Hc; h=-stop-y; } else if(T>=0){ x=-1.5; w=3; y=stop; h=T-stop; } else if(L+Wc<=0){ y=-1.5; h=3; x=L+Wc; w=-stop-x; } else { y=-1.5; h=3; x=stop; w=L-stop; }
@@ -2647,7 +2610,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   }
   function kEnter(id){ const b=base(id);
     if(id==='call') kCall(); if(id==='confirm') kConf(); if(SCR[id]==='search') kSearch();
-    if(id==='vconfirm') kRouteConf('vconf','m'); if(b==='sconfirm') kRouteConf('tconf',{home:'h',hosp:'p',shop:'m'}[trip]||'m'); }
+    if(b==='sconfirm') kRouteConf('tconf',{home:'h',hosp:'p',shop:'m'}[trip]||'m'); }
   // 목적지 도착: 택시가 목적지 표시 아래에 서 있음
   function kDest(){ const set=kRideSet(), [rk,dm,dx]=kTrip(set), R=kPrep(KR[rk]), K=kMap('dest'), end=kLL(R[R.length-1]);
     $('#destK').style.height=(parseInt($('#destPanel').style.top)+4)+'px'; K.map.relayout();
@@ -2667,7 +2630,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // 바깥 조작
   $('#restart').onclick=()=>go('@home',true);
   $('#pause').onclick=e=>{paused=!paused; e.currentTarget.setAttribute('aria-pressed',paused); e.currentTarget.textContent=paused?'자동 진행 다시 켜기':'자동 진행 멈춤'; clearTimeout(tm); cancelAnimationFrame(raf);
-    const key=(SCR[cur]==='come'&&comeState==='arrived')?(flow==='voice'?'varrived':flow==='short'?'sarrived':flow==='find'?'farrived':'arrived'):cur; side(key);};
+    const key=(SCR[cur]==='come'&&comeState==='arrived')?(isTrip()?SP()+'arrived':'arrived'):cur; side(key);};
 
   // 기사님께 전화 (운행 헤더 [전화]) — 실제로는 전화 앱이 열려요. 데모는 거는 중 화면만
   const callOv=document.createElement('div'); callOv.className='callov'; callOv.id='callOv'; callOv.setAttribute('role','dialog'); callOv.setAttribute('aria-label','기사님께 전화');
@@ -2703,13 +2666,13 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // ① 화면 안내 (원본 도움말 세 장: 호출 확인 · 운행 타기 전 · 탄 뒤)
   function helpConfirm(){ const T=TRIP(), quick=!T;
     const payV=quick||T.direct?'내리실 때 기사님께 직접 결제해요.':'선택하신 결제수단으로 요금이 결제돼요.';
-    const list=quick?[['출발','택시를 타고 출발할 장소예요.'],['결제 방식',payV],['호출하기','누르시면 위 조건대로 택시를 찾아 드려요.']]
+    const list=quick?[['출발','택시를 타고 출발할 장소예요.'],['결제수단',payV],['호출하기','누르시면 위 조건대로 택시를 찾아 드려요.']]
       :[['출발','택시를 타고 출발할 장소예요.'],['도착','설정하신 목적지예요.'],['결제수단',payV],['변경','누르시면 결제수단을 바꾸실 수 있어요.'],['호출하기','누르시면 위 조건대로 택시를 찾아 드려요.']];
     gsheet({t:'화면 안내',list,acts:[['확인','p',holdOff]],dim:true}); if(UT) utEvent('도움말'); }
   function helpBefore(){ gsheet({t:'화면 안내',list:[['지도','파란 점은 지금 계신 곳이에요.'],['노란 말풍선','타실 택시의 번호예요. 택시와 같이 움직여요.'],['[전화]','기사님께 안심번호로 전화해요.']],acts:[['확인','p',holdOff]],dim:true}); if(UT) utEvent('도움말'); }
   function helpAfter(){ gsheet({t:'화면 안내',list:[['지도','파란 선은 가는 길, 검은 깃발은 가실 곳이에요.'],['노란 말풍선','도착까지 남은 시간을 알려 드려요.'],['[가족에게 내 위치 보내기]','가족에게 지금 계신 곳을 알려 드려요.'],['SOS','불편하거나 위급한 일을 신고해요.']],acts:[['확인','p',holdOff]],dim:true}); if(UT) utEvent('도움말'); }
   const asBtn=(el,fn)=>{ el.setAttribute('role','button'); el.tabIndex=0; el.onclick=fn; el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fn(); } }; };
-  document.querySelectorAll('#s-confirm .helppill, #s-vconfirm .helpbtn, #s-tconfirm .helpbtn').forEach(el=>asBtn(el,helpConfirm));
+  document.querySelectorAll('#s-confirm .helppill, #s-tconfirm .helpbtn').forEach(el=>asBtn(el,helpConfirm));
   document.querySelectorAll('#s-come .ride-h img[alt="도움말"]').forEach(el=>asBtn(el,helpBefore));
   document.querySelectorAll('#s-ride .ride-h img[alt="도움말"], #s-dest .ride-h img[alt="도움말"]').forEach(el=>asBtn(el,helpAfter));
 
@@ -2773,7 +2736,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function noFound(){ clearAll(); $('#prog').hidden=true; $('#sTitle').textContent='조금 더 넓게 찾고 있어요.'; $('#sSub').textContent='잠시만 기다려 주세요.'; $('#dist').style.display='none';
     const again=cur; gsheet({img:'assets/state/no_taxi.png',t:'택시를 찾지 못했어요',d:'주변에 빈 택시가 없어요. <br>잠시 후 다시 호출해 주세요.',center:true,
       acts:[['다시 호출하기','p',()=>go(again)],['홈으로','o',()=>go('@home')]]}); if(UT) utEvent('배차 실패 시트'); }
-  function offline(){ const btn={confirm:'#callBtn',vconfirm:'#vCallBtn'}[cur]||'#tCallBtn';
+  function offline(){ const btn={confirm:'#callBtn'}[cur]||'#tCallBtn';
     gsheet({img:'assets/state/no_net.png',t:'인터넷 연결이 끊겼어요',d:'와이파이나 데이터를 확인해 주세요.',center:true,
       acts:[['다시 하기','p',closeAndGo(()=>$(btn).click())],['닫기','o',holdOff]]}); }
   function netBand(){ const b=$('#netBand'); b.style.display=''; later(()=>{ b.style.display='none'; },3000); }
