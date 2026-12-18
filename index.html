@@ -339,7 +339,7 @@ body.kmap #s-search .map > .wave{display:none}
 .vrow small{position:absolute;left:64px;top:38px;font:400 16px/19px var(--font-body);color:var(--label-neutral)}
 .route{position:absolute;left:16px;top:38px;width:328px;height:56px;border-radius:28px;background:var(--bg-normal);border:1px solid var(--line-normal);z-index:6;box-sizing:border-box}
 .route .iconbtn{left:4px;top:3px}
-.route .from{position:absolute;left:64px;top:18px;width:102px;overflow:hidden;white-space:nowrap;font:500 16px/19px var(--font-body);-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
+.route .from{position:absolute;left:64px;top:18px;width:102px;overflow:hidden;white-space:nowrap;font:500 16px/19px var(--font-body);-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}.route .from:not(.cut){-webkit-mask:none;mask:none}.route .to{white-space:nowrap;overflow:hidden}
 .route .ar{position:absolute;left:178px;top:16px;font:500 18px/22px var(--font-body);color:var(--primary)} /* 2026-12-12 사용자: 헤더 화살표를 파랑으로(지도 위 '예상 경로' 안내 대신) */
 .route .rhit{all:unset;position:absolute;top:0;height:54px;cursor:pointer;border-radius:27px}.route .rhit.f{left:56px;width:120px}.route .rhit.t{left:196px;width:128px}.route .rhit:active{background:#1f1f1f14}.route .rhit:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
 /* 헤더 출발 칸 · 목적지 칸을 누르면 그 이름이 검색창에 들어간 검색 결과로 (2026-12-12 사용자) */
@@ -1299,7 +1299,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     </div>
     <div class="scr pg" id="s-idet" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="ihist" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>이용 기록 상세</span></div>
-      <p class="ab t16m g4" style="left:18px;top:118px">10월 7일 (화) 오전 9:40</p>
+      <p class="ab t16m g4" style="left:18px;top:118px">10월 7일 (수) 오전 9:40</p>
       <div class="crd" style="top:149px;height:306px;border:2px solid #eaeaea;border-radius:10px" id="idCard"></div>
       <div class="crd" style="top:467px;height:120px" id="idMore"></div>
     </div>
@@ -1582,7 +1582,14 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     if(D){ $('#dDisc').textContent=T.discount; $('#dFoot').textContent=T.destFoot; }
     if(isTrip()){ const ta={home:[158,192,-75.9],hosp:[178,235,-3.5],shop:[138,173,-256.2]}[trip]||[138,173,-256.2]; sArr($('#tArr'),ta[0],ta[1],ta[2]); } // 그림 지도 경로 가운데 화살표(Figma `Map/경로 방향`과 같은 자리, 그림 지도는 6 위로)
     if(isTrip()){ $('#tMap').src='assets/trip/'+trip+'_confirm.webp'; // 그림 지도: 그림에 박힌 목적지 표시 위를 '이름 | 약 7분' 표시로 덮음(핀 끝 x · 표시 위 y는 그림에서 잰 값, 2026-12-11)
-      const sd={home:[283.5,172],hosp:[269,187.5],shop:[106.8,307.1]}[trip]||[106.8,307.1], dc=$('#tDest'); dc.querySelector('.nm').textContent='도착'; dc.style.left=sd[0]+'px'; dc.style.top=sd[1]+'px'; staticChip(dc.querySelector('.destchip'),sd[0],sd[0]); /* 그림 지도는 Figma 원본(목적지 표시 · 화살표 숨김)을 2배로 내보낸 것 — 표시는 경로선 끝(원 가운데)에 HTML로 얹음(2026-12-13) */ $('#tFrom').textContent=pickAddr||T.from; $('#tTo').textContent=T.to; } refreshConfirm(); }
+      const sd={home:[283.5,172],hosp:[269,187.5],shop:[106.8,307.1]}[trip]||[106.8,307.1], dc=$('#tDest'); dc.querySelector('.nm').textContent='도착'; dc.style.left=sd[0]+'px'; dc.style.top=sd[1]+'px'; staticChip(dc.querySelector('.destchip'),sd[0],sd[0]); /* 그림 지도는 Figma 원본(목적지 표시 · 화살표 숨김)을 2배로 내보낸 것 — 표시는 경로선 끝(원 가운데)에 HTML로 얹음(2026-12-13) */ $('#tFrom').textContent=pickAddr||T.from; $('#tTo').textContent=T.to; fitRoute(); } refreshConfirm(); }
+  /* 헤더 출발→도착: 목적지가 짧으면 출발지를 넓혀 끝까지 보이게, 넘칠 때만 흐림(2026-12-18 데모 마지막 점검) */
+  function fitRoute(){ const r=document.querySelector('.route'); if(!r) return; const f=r.querySelector('.from'),a=r.querySelector('.ar'),t=r.querySelector('.to'),hf=r.querySelector('.rhit.f'),ht=r.querySelector('.rhit.t');
+    const cx=fitRoute.c||(fitRoute.c=document.createElement('canvas').getContext('2d')), fam=getComputedStyle(f).fontFamily, m=(txt,w)=>{ cx.font=w+' 16px '+fam; return Math.ceil(cx.measureText(txt).width-txt.length*0.16)+2; };
+    const L=64,R=326,G=8,AW=18, tw=Math.min(m(t.textContent,700),120), room=R-L-tw-2*G-AW, fw0=m(f.textContent,500), fw=Math.min(fw0,room);
+    f.style.width=fw+'px'; f.classList.toggle('cut',fw0>room); a.style.left=(L+fw+G)+'px'; t.style.left=(L+fw+G+AW+G)+'px'; t.style.width=tw+'px'; t.style.textAlign='left';
+    hf.style.left='56px'; hf.style.width=(fw+16)+'px'; ht.style.left=(L+fw+G+AW)+'px'; ht.style.width=(326-(L+fw+G+AW))+'px'; }
+  document.fonts&&document.fonts.ready.then(fitRoute);
 
   function staticChip(c,tipX,rel){ const put=()=>{ const cw=c.offsetWidth||(c.textContent.length*16+60), L=Math.max(8,Math.min(352-cw,tipX-cw/2)); c.style.left=(L-rel)+'px'; }; put(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(put); }
   let tick=null;
@@ -1801,7 +1808,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   swRows($('#irList'),[['타고 내릴 때 부축','기사님이 내려서 도와드려요.'],['짐 실어 주기','트렁크에 짐을 실어 드려요.'],['휠체어·보행기 있음','접어서 실을 수 있어야 해요.'],['도착하면 전화해 주기','택시가 오면 기사님이 먼저 전화를 드려요.',1]],reqOn,()=>{ document.querySelectorAll('#reqRows .sw').forEach((b,i)=>b.setAttribute('aria-checked',!!reqOn[i])); refreshConfirm(); renderInfo(); });
   swRows($('#iaList'),[['배차·도착 알림','택시가 오면 알려 드려요.'],['가족계정 알림','가족 연결·결제 소식을 알려 드려요.'],['이벤트·혜택 알림','광고성 정보 수신 동의 (선택)']],AL,renderInfo);
   // 이용 기록 · 상세 · 단골 기사님 (고정 내용)
-  (()=>{ const L=$('#ihList'); const rows=[[0,'10월 9일 (목) 오후 2:10','모란시장','수정구 수정로 137에서 출발','쿠폰으로 1,000원 할인','6,200원',133,null],[133,'10월 7일 (화) 오전 9:40','분당서울대학교병원','수정구 수정로 137에서 출발','','12,400원',109,'idet'],[242,'10월 3일 (금) 오후 4:25','이마트 성남점','중원구 둔촌대로 68에서 출발','포인트 200P 사용','5,600원',134,null]];
+  (()=>{ const L=$('#ihList'); const rows=[[0,'10월 9일 (금) 오후 2:10','모란시장','수정구 수정로 137에서 출발','쿠폰으로 1,000원 할인','6,200원',133,null],[133,'10월 7일 (수) 오전 9:40','분당서울대학교병원','수정구 수정로 137에서 출발','','12,400원',109,'idet'],[242,'10월 3일 (토) 오후 4:25','이마트 성남점','중원구 둔촌대로 68에서 출발','포인트 200P 사용','5,600원',134,null]];
     rows.forEach(([y,d,n,f,x,p,h,to],i)=>{ if(i) L.insertAdjacentHTML('beforeend',`<i class="ab" style="left:16px;top:${y}px;width:312px;height:1px;background:#eaeaea"></i>`); const b=document.createElement('button'); b.type='button'; b.className='mrow'; b.style.cssText=`top:${y}px;height:${h}px`;
       b.innerHTML=`<span class="ab t16r g4" style="left:16px;top:18px">${d}</span><span class="ab t18b" style="left:16px;top:43px">${n}</span><span class="ab t16r g4" style="left:16px;top:71px">${f}</span>`+(x?`<span class="ab t16r g6" style="left:16px;top:96px">${x}</span>`:'')+`<span class="ab t18b" style="right:31px;top:${x?55.5:44}px">${p}</span><i class="ch" style="top:${x?53.5:42}px">›</i>`;
       if(to) b.onclick=()=>go(to); else b.style.cursor='default'; L.appendChild(b); }); })();
@@ -2177,7 +2184,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261214162025';
+  const BUILD='20261218223054';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
