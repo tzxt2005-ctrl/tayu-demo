@@ -320,12 +320,14 @@ body.kmap #s-search .map > .wave{display:none}
 .vslow{position:absolute;left:16px;top:536px;width:328px;margin:0;text-align:center;font:500 20px/24px var(--font-body);color:var(--label-neutral);display:none;letter-spacing:-.02em}
 .st-listen .vhint{display:none}.st-listen .vslow{display:block}
 /* 2026-12-21 사용자: 음성호출 첫 화면에서 바로 콜센터로 — 말씀이 어려우시면 상담원이 대신 호출(제목 · 구슬을 32 올려 자리 마련) */
-.vccrow{all:unset;box-sizing:border-box;position:absolute;left:16px;top:602px;width:328px;height:66px;border-radius:14px;background:#f0f3fb;cursor:pointer;transition:transform .12s ease,filter .12s ease}
+.vccrow{all:unset;box-sizing:border-box;position:absolute;left:16px;top:602px;width:328px;height:66px;border-radius:20px;background:#305cde1a;cursor:pointer;transition:transform .12s ease,filter .12s ease}
 .vccrow:active{transform:scale(.98);filter:brightness(.95)}.vccrow:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
 .vccrow i{position:absolute;left:16px;top:15px;width:36px;height:36px;border-radius:50%;background:var(--primary);display:grid;place-items:center}
-.vccrow b{position:absolute;left:64px;top:11px;font:700 18px/22px var(--font-body);color:var(--label-strong);letter-spacing:-.01em}
+.vccrow b{position:absolute;left:64px;top:11px;font:700 18px/22px var(--font-body);color:var(--primary);letter-spacing:-.01em}
 .vccrow small{position:absolute;left:64px;top:35px;font:400 16px/20px var(--font-body);color:var(--label-neutral);letter-spacing:-.01em}
-.vccrow em{position:absolute;right:16px;top:19px;font:700 22px/26px var(--font-body);font-style:normal;color:var(--label-neutral)}
+.vccrow em{position:absolute;right:16px;top:18px;font:700 24px/28px var(--font-body);font-style:normal;color:var(--label-alt)}
+#vFail .vccrow{top:192px}#vFail .bs{height:376px}
+.ccpop .pop{gap:8px;padding:32px 16px 28px}.ccpop .spin{margin:0 auto 8px;border-color:#305cde33;border-top-color:var(--primary)}.ccpop .d{font:400 18px/27px var(--font-body);color:var(--label-neutral)}
 .st-listen .vccrow{display:none}
 .vfail{position:absolute;inset:0;z-index:50;display:none}
 .vfail.on{display:block}
@@ -1027,6 +1029,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div class="vfail" id="vFail" role="dialog" aria-modal="true" aria-labelledby="vfT"><div class="dim"></div><div class="bs">
         <div class="t" id="vfT">잘 알아듣지 못했어요</div><div class="d">천천히 다시 말씀해 주세요.</div>
         <button class="lk" type="button" data-go="frecent">목적지 검색하기</button>
+        <button class="vccrow press" type="button" id="goVcc2"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></i><b>콜센터로 호출하기</b><small>상담원이 대신 호출해 드려요</small><em aria-hidden="true">›</em></button>
         <button class="cta primary" type="button" id="vRetry">다시 말하기</button>
       </div></div>
     </div>
@@ -1048,6 +1051,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
         <div class="infobox"><img src="assets/ic_info.png" alt="">다른 곳은 통화에서 말씀해 주세요.</div>
         <button class="cta primary" id="vccCall">콜센터에 전화하기</button>
       </div>
+      <div class="modal ccpop" id="ccPop" role="dialog" aria-modal="true" aria-labelledby="ccT"><div class="pop"><div class="spin"></div><div class="t" id="ccT">상담원에게 연결할게요</div><div class="d">잠시 후 전화 앱이 열려요.</div></div></div>
     </div>
 
     <!-- 음성호출: 후보가 여러 개 -->
@@ -1465,10 +1469,10 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     rate:RATE,
     vhome:{t:'홈 첫 화면',d:'빠른호출 아래 음성호출 카드를 누르면, 바로 듣지 않고 누르고 말하는 화면으로 가요.',acts:[['vstart','음성호출 누르기','폰의 남색 카드를 눌러도 돼요',1]]},
     vstart:{t:'눌러서 말하기',d:'가운데 원을 눌러야 듣기 시작해요. 잘못 들어와서 하신 말이 목적지로 잡히지 않게요. 원 안에서는 구슬 빛이 천천히 맴돌아요. 말씀이 어려우시면 바로 아래 [콜센터로 호출하기]로 상담원에게 맡기실 수 있어요.',acts:[['vwait','원 누르기','폰의 파란 원을 눌러도 돼요',1],['vcc','콜센터로 호출하기','상담원이 대신 호출해 드려요']]},
-    vcc:{t:'상담원 대신 호출',d:'타실 곳을 지도로 보여 드리고 [콜센터에 전화하기]를 누르면 상담원에게 전화가 걸려요. 상담원이 가실 곳을 듣고 대신 호출하면, 배차 화면은 앱 호출과 같아요. 상담은 오전 8시 ~ 오후 7시, 통화료는 무료예요.',acts:[['@vccCall','콜센터에 전화하기','실제 앱은 전화가 걸려요',1],['vstart','뒤로','음성호출로 돌아가요']]},
+    vcc:{t:'상담원 대신 호출',d:'타실 곳을 지도로 보여 드리고, [콜센터에 전화하기]를 누르면 \'상담원에게 연결할게요\'가 잠깐 뜬 뒤 전화 앱이 열려요. 탑승 위치는 콜센터로 함께 보내요. 상담원이 가실 곳을 듣고 대신 호출하고, 통화를 마치고 돌아오면 배차 화면이에요. 결제는 기사님께 직접, 상담은 오전 8시 ~ 오후 7시, 통화료는 무료예요.',acts:[['@vccCall','콜센터에 전화하기','연결 팝업까지 보여 드려요(데모는 전화를 걸지 않아요)',1],['vstart','뒤로','음성호출로 돌아가요']]},
     vwait:{t:'말 기다림',d:'누르면 파란 막이 가운데부터 걷히며 구슬이 나오고, 뒤에서 고리가 피어나 퍼져요. 상태 표시줄에 마이크 사용 표시가 떠요.',acts:[['vlisten','말하기 시작','“모란”이라고 말한 경우',1]],auto:['vlisten',2000]},
     vlisten:{t:'듣는 중',d:'들은 말이 제목 자리에 한 글자씩 써지고, 구슬은 말소리에 맞춰 커졌다 작아져요. 말이 끝나면 앱이 알아서 넘어가요.',acts:[['vcands','다 말함','들은 말로 목적지 후보를 찾아요',1],['@sayhome','“집으로”라고 말함','등록된 집 주소로 알아들어요'],['@vfail','알아듣지 못함','다시 말하도록 안내해요']],auto:['vcands',3000]},
-    vfail:{t:'잘 알아듣지 못했을 때',d:'실패는 직접 닫는 바텀시트로 알리고, 다시 말하기와 목적지 검색 두 길을 남겨요.',acts:[['vwait','다시 말하기','',1]]},
+    vfail:{t:'잘 알아듣지 못했을 때',d:'실패는 직접 닫는 바텀시트로 알리고, 다시 말하기 · 목적지 검색 · 콜센터로 호출 세 길을 남겨요.',acts:[['vwait','다시 말하기','',1],['vcc','콜센터로 호출하기','상담원이 대신 호출해 드려요']]},
     vcands:{t:'목적지 후보',d:'주소를 다 말하지 않고 “모란”처럼 이름만 말해도, 후보를 번호로 보여 드려요. 번호를 말씀하시거나 누르시면 돼요.',acts:[['vcall','1 모란시장 고르기','',1]]},
     vheard:{t:'알아들음 — 집',d:'“집으로”는 등록해 둔 집 주소로 알아들어요. [호출하기]를 누르면 집 바로가기와 같은 호출 확인으로 이어져요.',acts:[['@homecall','호출하기','집 · 병원 · 쇼핑 흐름의 집 호출로',1]]},
     shome:{t:'홈 바로가기',d:'자주 가는 곳은 바로가기 한 번이면 호출 확인으로 가요. 목적지를 찾거나 말하지 않아도 돼요.',acts:[['@trip:home','집','가족계정 결제 · 큰 아들 카드',1],['@trip:hosp','병원','성남중앙병원 · 등록한 카드'],['@trip:shop','쇼핑','모란시장 · 등록한 카드']]},
@@ -1708,7 +1712,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function closeReq(){ if(!$('#reqs').classList.contains('on')) return; $('#reqs').classList.remove('on'); refreshConfirm(); }
   $('#reqDim').onclick=closeReq; $('#reqOk').onclick=closeReq; $('#reqX').onclick=closeReq;
   document.querySelectorAll('.reqchg').forEach(b=>b.onclick=openReq);
-  function closeOverlays(){ closeCpk(true); closeNew(); $('#reqs').classList.remove('on'); closePay(true); $('#phone').classList.remove('kbopen'); $('#guide').classList.remove('on'); $('#aPop').classList.remove('on'); $('#dlg').classList.remove('on'); $('#acceptBan').classList.remove('on'); }
+  function closeOverlays(){ closeCpk(true); closeNew(); $('#reqs').classList.remove('on'); closePay(true); $('#phone').classList.remove('kbopen'); $('#guide').classList.remove('on'); $('#aPop').classList.remove('on'); $('#dlg').classList.remove('on'); $('#acceptBan').classList.remove('on'); $('#vFail').classList.remove('on'); $('#ccPop').classList.remove('on'); }
 
   // ── 예약 · 내 장소 · 내 정보 ──
   const josa=(w,a,b)=>{ const c=w.charCodeAt(w.length-1)-0xAC00; const has=c>=0&&c<11172&&c%28!==0; return w+(has?a:b); };
@@ -1722,7 +1726,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
   // 토스트는 화면 아래 버튼 바로 위(16)에 — 두 줄이면 위로 늘어남 (2026-12-02 사용자 '크기 · 위치가 이상')
   function toastAbove(text,sel){ const a=$('#aToast'), el=document.querySelector(sel); $('#aToastT').textContent=text; a.style.top='0px'; const h=a.offsetHeight, R=prect(el); a.style.top=Math.round(R.t-16-h)+'px'; a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); }
-  $('#goVcc').onclick=()=>go('vcc',0,'f'); $('#vccBack').onclick=()=>go('vstart',0,'b'); $('#vccCall').onclick=()=>toastAbove('콜센터에 전화를 걸고 있어요.','#vccCall'); // 2026-12-21 사용자: 음성호출에서 바로 콜센터로
+  $('#goVcc').onclick=()=>go('vcc',0,'f'); $('#vccBack').onclick=()=>go('vstart',0,'b'); $('#goVcc2').onclick=()=>{ $('#vFail').classList.remove('on'); go('vcc',0,'f'); }; $('#vccCall').onclick=()=>{ $('#ccPop').classList.add('on'); later(()=>$('#ccPop').classList.remove('on'),1500); }; // 연결 팝업 1초 남짓 → 실제 앱은 전화 앱(규칙_흐름별 '상담원 대신 호출') // 2026-12-21 사용자: 음성호출에서 바로 콜센터로
   $('#vCancel').onclick=()=>{ go('@home'); later(()=>toastAt('음성호출을 취소했어요.',610),350); }; // 음성호출 [취소] → 홈 + 토스트 2초(2026-12-14 사용자)
   function toastAt(text,top){ const a=$('#aToast'); $('#aToastT').textContent=text; a.style.top=top+'px'; a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); }
   let snackTm=null, undoFn=null;
