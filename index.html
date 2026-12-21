@@ -326,8 +326,7 @@ body.kmap #s-search .map > .wave{display:none}
 .vccrow b{position:absolute;left:64px;top:11px;font:700 18px/22px var(--font-body);color:var(--primary);letter-spacing:-.01em}
 .vccrow small{position:absolute;left:64px;top:35px;font:400 16px/20px var(--font-body);color:var(--label-neutral);letter-spacing:-.01em}
 .vccrow em{position:absolute;right:16px;top:18px;font:700 24px/28px var(--font-body);font-style:normal;color:var(--label-alt)}
-#vFail .bs{height:404px}#vFail .vccrow{top:216px} /* 2026-12-21 사용자: 시트를 늘리고 목적지 검색하기도 버튼으로 */
-#vFail .lk{top:144px;height:56px;box-sizing:border-box;background:var(--bg-alt);border:1px solid var(--label-neutral);color:var(--label-strong);font:700 20px/28px var(--font-body);border-radius:var(--r-control);transition:transform .12s ease,filter .12s ease}#vFail .lk:active{transform:scale(.98);filter:brightness(.95)}#vFail .lk:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+#vFail .bs{height:404px}#vFail #vSearch{top:144px}#vFail #goVcc2{top:222px} /* 2026-12-21 사용자: 시트를 늘리고, 다른 길 둘(목적지 검색 · 콜센터)을 같은 카드로 — 같은 급으로 보이게, 파랑 꽉 찬 버튼은 [다시 말하기] 하나 */
 .ccpop .pop{gap:8px;padding:32px 16px 28px}.ccpop .spin{margin:0 auto 8px;border-color:#305cde33;border-top-color:var(--primary)}.ccpop .d{font:400 18px/27px var(--font-body);color:var(--label-neutral)}
 .st-listen .vccrow{display:none}
 .vfail{position:absolute;inset:0;z-index:50;display:none}
@@ -1029,7 +1028,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <button class="cta outline" id="vCancel">취소</button>
       <div class="vfail" id="vFail" role="dialog" aria-modal="true" aria-labelledby="vfT"><div class="dim"></div><div class="bs">
         <div class="t" id="vfT">잘 알아듣지 못했어요</div><div class="d">천천히 다시 말씀해 주세요.</div>
-        <button class="lk" type="button" data-go="frecent">목적지 검색하기</button>
+        <button class="vccrow press" type="button" id="vSearch" data-go="frecent"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></i><b>목적지 검색하기</b><small>글자로 찾아 호출해요</small><em aria-hidden="true">›</em></button>
         <button class="vccrow press" type="button" id="goVcc2"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></i><b>콜센터로 호출하기</b><small>상담원이 대신 호출해 드려요</small><em aria-hidden="true">›</em></button>
         <button class="cta primary" type="button" id="vRetry">다시 말하기</button>
       </div></div>
