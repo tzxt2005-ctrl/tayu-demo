@@ -305,20 +305,28 @@ body.kmap #s-search .map > .wave{display:none}
 .voice .vtop{position:absolute;left:0;top:30px;width:360px;height:64px}
 .voice .vtop img{position:absolute;left:16px;top:22px}
 
-.vtitle{position:absolute;left:16px;top:114px;width:328px;text-align:center;letter-spacing:-.02em}
+.vtitle{position:absolute;left:16px;top:100px;width:328px;text-align:center;letter-spacing:-.02em}
 #vT1{font:700 26px/36px var(--font-body);color:var(--label-strong);height:40px}
 #vT2{font:700 26px/36px var(--font-body);color:var(--label-strong)}
 .st-wait #vT1,.st-listen #vT1{color:var(--label-neutral)}
 .st-wait #vT2,.st-listen #vT2{font-size:32px;line-height:39px;letter-spacing:-.03em}
 /* 구슬은 원본 Figma 키프레임을 영상으로 뽑아 넣음(누르기 전 6.4초 반복 · 누른 뒤 · 듣는 중) */
-.orbv{position:absolute;left:0;top:192px;width:360px;height:358px;pointer-events:none;user-select:none;-webkit-mask:radial-gradient(circle at 50% 50%,#000 158px,transparent 178px);mask:radial-gradient(circle at 50% 50%,#000 158px,transparent 178px)}
-.orbbtn{all:unset;position:absolute;left:75px;top:265px;width:210px;height:210px;border-radius:50%;cursor:pointer;z-index:2}
+.orbv{position:absolute;left:0;top:160px;width:360px;height:358px;pointer-events:none;user-select:none;-webkit-mask:radial-gradient(circle at 50% 50%,#000 158px,transparent 178px);mask:radial-gradient(circle at 50% 50%,#000 158px,transparent 178px)}
+.orbbtn{all:unset;position:absolute;left:75px;top:233px;width:210px;height:210px;border-radius:50%;cursor:pointer;z-index:2}
 .orbbtn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
 .st-wait .orbbtn,.st-listen .orbbtn{display:none}
-.vhint{position:absolute;left:40px;top:550px;width:280px;height:102px;border-radius:20px;background:var(--disable);display:grid;place-content:center;text-align:center;font:400 20px/30px var(--font-body);color:var(--label-neutral);letter-spacing:-.02em}
+.vhint{position:absolute;left:16px;top:506px;width:328px;height:84px;border-radius:20px;background:var(--disable);display:grid;place-content:center;text-align:center;font:400 20px/30px var(--font-body);color:var(--label-neutral);letter-spacing:-.02em}
 .vhint b{color:var(--primary);font-weight:500}
-.vslow{position:absolute;left:16px;top:592px;width:328px;margin:0;text-align:center;font:500 20px/24px var(--font-body);color:var(--label-neutral);display:none;letter-spacing:-.02em}
+.vslow{position:absolute;left:16px;top:536px;width:328px;margin:0;text-align:center;font:500 20px/24px var(--font-body);color:var(--label-neutral);display:none;letter-spacing:-.02em}
 .st-listen .vhint{display:none}.st-listen .vslow{display:block}
+/* 2026-12-21 사용자: 음성호출 첫 화면에서 바로 콜센터로 — 말씀이 어려우시면 상담원이 대신 호출(제목 · 구슬을 32 올려 자리 마련) */
+.vccrow{all:unset;box-sizing:border-box;position:absolute;left:16px;top:602px;width:328px;height:66px;border-radius:14px;background:#f0f3fb;cursor:pointer;transition:transform .12s ease,filter .12s ease}
+.vccrow:active{transform:scale(.98);filter:brightness(.95)}.vccrow:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.vccrow i{position:absolute;left:16px;top:15px;width:36px;height:36px;border-radius:50%;background:var(--primary);display:grid;place-items:center}
+.vccrow b{position:absolute;left:64px;top:11px;font:700 18px/22px var(--font-body);color:var(--label-strong);letter-spacing:-.01em}
+.vccrow small{position:absolute;left:64px;top:35px;font:400 16px/20px var(--font-body);color:var(--label-neutral);letter-spacing:-.01em}
+.vccrow em{position:absolute;right:16px;top:19px;font:700 22px/26px var(--font-body);font-style:normal;color:var(--label-neutral)}
+.st-listen .vccrow{display:none}
 .vfail{position:absolute;inset:0;z-index:50;display:none}
 .vfail.on{display:block}
 .vfail .dim{position:absolute;inset:0;background:var(--dimmer);animation:fade .3s}
@@ -1014,12 +1022,32 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <button class="orbbtn" id="orbBtn" type="button" aria-label="눌러서 말하기"></button>
       <div class="vhint">집으로 가시나요?<b>“집으로”라고 말씀해 보세요.</b></div>
       <p class="vslow">천천히 말씀하셔도 돼요.</p>
+      <button class="vccrow press" type="button" id="goVcc"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></i><b>콜센터로 호출하기</b><small>상담원이 대신 호출해 드려요</small><em aria-hidden="true">›</em></button>
       <button class="cta outline" id="vCancel">취소</button>
       <div class="vfail" id="vFail" role="dialog" aria-modal="true" aria-labelledby="vfT"><div class="dim"></div><div class="bs">
         <div class="t" id="vfT">잘 알아듣지 못했어요</div><div class="d">천천히 다시 말씀해 주세요.</div>
         <button class="lk" type="button" data-go="frecent">목적지 검색하기</button>
         <button class="cta primary" type="button" id="vRetry">다시 말하기</button>
       </div></div>
+    </div>
+
+    <!-- 음성호출 → 콜센터로 호출: 상담원 대신 호출 (2026-12-21 사용자) -->
+    <div class="scr" id="s-vcc" data-pos="right">
+      <div class="map" style="height:420px"><img class="bg" src="assets/map_confirm.webp" alt="" style="left:-54px;top:-317px;width:468px;height:936px">
+        <div class="mk" style="left:180px;top:152px"><div class="pulse"></div><div class="halo"></div></div>
+        <img class="mk" src="assets/pin_start.png" alt="" style="left:128px;top:92px;width:103.5px;height:76px">
+      </div>
+      <button class="iconbtn floatbtn" id="vccBack" aria-label="뒤로" style="left:16px;top:38px;z-index:6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+      <div class="sheet" style="height:520px;padding-top:24px">
+        <div style="padding:0 18px"><h2 class="h1">여기서 타실 건가요?</h2><p class="b1" style="margin-top:6px">누르시면 상담원에게 전화가 걸려요.<br>가실 곳을 말씀해 주세요.</p></div>
+        <div class="rows key">
+          <div class="rw"><img src="assets/ic_pin_fill.svg" alt=""><div><div class="k">탑승 위치</div><div class="v">수정구 수정로 137</div></div></div>
+          <div class="rw"><img src="assets/pay/ic_direct.png" alt=""><div><div class="k">결제수단</div><div class="v">기사님께 직접 결제</div></div></div>
+          <div class="rw"><img src="assets/ic_clock_fill.svg" alt=""><div><div class="k">상담 시간 · 통화료 무료</div><div class="v">오전 8시 ~ 오후 7시</div></div></div>
+        </div>
+        <div class="infobox"><img src="assets/ic_info.png" alt="">다른 곳은 통화에서 말씀해 주세요.</div>
+        <button class="cta primary" id="vccCall">콜센터에 전화하기</button>
+      </div>
     </div>
 
     <!-- 음성호출: 후보가 여러 개 -->
@@ -1413,9 +1441,9 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   const ALIAS={}; ['f','v'].forEach(p=>['call','confirm','search','come','arrived','ride7','ride3','soon','dest','rate'].forEach(x=>ALIAS[p+x]='s'+x)); const base=id=>ALIAS[id]||id; // 음성 · 검색 단계는 바로가기(s) 단계와 같은 화면 · 설명
   const TRIP=()=>{ const b=isTrip()?TRIPS[trip]:null; if(!b) return null; const v=PAY[payKey()];
     return {...b,...(v==='직접 결제'?DIRECT:v==='카드 결제'?CARD:FAMILY)}; };
-  const FLOW_OF={vheard:'voice'}; Object.entries(FLOWS).forEach(([k,f])=>f.steps.forEach(s=>FLOW_OF[s.id]=k));
+  const FLOW_OF={vheard:'voice',vcc:'voice'}; Object.entries(FLOWS).forEach(([k,f])=>f.steps.forEach(s=>FLOW_OF[s.id]=k));
   const SCR={home:'home',call:'call',confirm:'confirm',search:'search',come:'come',ride0:'ride',ride1:'ride',ride2:'ride',dest:'dest',rate:'rate',
-    vhome:'home',vstart:'voice',vwait:'voice',vlisten:'voice',vcands:'vcands',vcall:'call',vconfirm:'tconfirm',vsearch:'search',vcome:'come',vride7:'ride',vride3:'ride',vsoon:'ride',vdest:'dest',vrate:'rate',vheard:'vheard',
+    vhome:'home',vstart:'voice',vwait:'voice',vlisten:'voice',vcands:'vcands',vcall:'call',vconfirm:'tconfirm',vsearch:'search',vcome:'come',vride7:'ride',vride3:'ride',vsoon:'ride',vdest:'dest',vrate:'rate',vheard:'vheard',vcc:'vcc',
     shome:'home',scall:'call',sconfirm:'tconfirm',ssearch:'search',scome:'come',sride7:'ride',sride3:'ride',ssoon:'ride',sdest:'dest',srate:'rate',
     mhome:'home',rmain:'rmain',r1:'r1',r2:'r2',r3:'r3',r4:'r4',r5:'r5',r6:'r6',rdet:'rdet',pmain:'pmain',pchg:'pchg',pedit:'pedit',padd:'padd',imain:'imain',ireq:'ireq',ialarm:'ialarm',ihist:'ihist',idet:'idet',idrv:'idrv',ipoint:'ipoint',icoupon:'icoupon',icadd:'icadd',ievent:'ievent',ievdet:'ievdet',
     fhome:'home',frecent:'find',ftype:'find',flist:'find',fresult:'find',fmap:'fmap',fcall:'call',fconfirm:'tconfirm',fsearch:'search',fcome:'come',fride7:'ride',fride3:'ride',fsoon:'ride',fdest:'dest',frate:'rate'};
@@ -1436,7 +1464,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     dest:{t:'도착 · 직접 결제',d:'최종 요금은 미터기 기준이에요. 카드를 등록하지 않아도 기사님께 바로 내면 돼요.',acts:[['rate','평가로','실제 앱은 잠시 뒤 넘어가요',1]],auto:['rate',6000]},
     rate:RATE,
     vhome:{t:'홈 첫 화면',d:'빠른호출 아래 음성호출 카드를 누르면, 바로 듣지 않고 누르고 말하는 화면으로 가요.',acts:[['vstart','음성호출 누르기','폰의 남색 카드를 눌러도 돼요',1]]},
-    vstart:{t:'눌러서 말하기',d:'가운데 원을 눌러야 듣기 시작해요. 잘못 들어와서 하신 말이 목적지로 잡히지 않게요. 원 안에서는 구슬 빛이 천천히 맴돌아요.',acts:[['vwait','원 누르기','폰의 파란 원을 눌러도 돼요',1]]},
+    vstart:{t:'눌러서 말하기',d:'가운데 원을 눌러야 듣기 시작해요. 잘못 들어와서 하신 말이 목적지로 잡히지 않게요. 원 안에서는 구슬 빛이 천천히 맴돌아요. 말씀이 어려우시면 바로 아래 [콜센터로 호출하기]로 상담원에게 맡기실 수 있어요.',acts:[['vwait','원 누르기','폰의 파란 원을 눌러도 돼요',1],['vcc','콜센터로 호출하기','상담원이 대신 호출해 드려요']]},
+    vcc:{t:'상담원 대신 호출',d:'타실 곳을 지도로 보여 드리고 [콜센터에 전화하기]를 누르면 상담원에게 전화가 걸려요. 상담원이 가실 곳을 듣고 대신 호출하면, 배차 화면은 앱 호출과 같아요. 상담은 오전 8시 ~ 오후 7시, 통화료는 무료예요.',acts:[['@vccCall','콜센터에 전화하기','실제 앱은 전화가 걸려요',1],['vstart','뒤로','음성호출로 돌아가요']]},
     vwait:{t:'말 기다림',d:'누르면 파란 막이 가운데부터 걷히며 구슬이 나오고, 뒤에서 고리가 피어나 퍼져요. 상태 표시줄에 마이크 사용 표시가 떠요.',acts:[['vlisten','말하기 시작','“모란”이라고 말한 경우',1]],auto:['vlisten',2000]},
     vlisten:{t:'듣는 중',d:'들은 말이 제목 자리에 한 글자씩 써지고, 구슬은 말소리에 맞춰 커졌다 작아져요. 말이 끝나면 앱이 알아서 넘어가요.',acts:[['vcands','다 말함','들은 말로 목적지 후보를 찾아요',1],['@sayhome','“집으로”라고 말함','등록된 집 주소로 알아들어요'],['@vfail','알아듣지 못함','다시 말하도록 안내해요']],auto:['vcands',3000]},
     vfail:{t:'잘 알아듣지 못했을 때',d:'실패는 직접 닫는 바텀시트로 알리고, 다시 말하기와 목적지 검색 두 길을 남겨요.',acts:[['vwait','다시 말하기','',1]]},
@@ -1502,7 +1531,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t;};
   function clearAll(){timers.forEach(clearTimeout);timers=[];clearTimeout(tm);cancelAnimationFrame(raf);cancelAnimationFrame(comeRaf);clearInterval(tick);}
 
-  const BLUE=['come','ride0','ride1','ride2','dest','vcome','vride7','vride3','vsoon','vdest','scome','sride7','sride3','ssoon','sdest','fcome','fride7','fride3','fsoon','fdest'], MAP=['call','scall','vcall','fcall','confirm','search','vconfirm','vsearch','sconfirm','ssearch','fmap','fconfirm','fsearch'];
+  const BLUE=['come','ride0','ride1','ride2','dest','vcome','vride7','vride3','vsoon','vdest','scome','sride7','sride3','ssoon','sdest','fcome','fride7','fride3','fsoon','fdest'], MAP=['call','scall','vcall','vcc','fcall','confirm','search','vconfirm','vsearch','sconfirm','ssearch','fmap','fconfirm','fsearch'];
   function go(id,jump,dir){
     if(id==='@home') id=FLOWS[flow].home;
     closeOverlays();
@@ -1562,7 +1591,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function progress(next,ms){const t0=performance.now();$('#prog').hidden=false;$('#progT').textContent='다음 · '+steps()[idx(next)].t;
     const f=n=>{const p=Math.min(1,(n-t0)/ms);$('#progF').style.width=(p*100)+'%';if(p<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);tm=setTimeout(()=>go(next),ms);}
   function act(to){ if(to==='@rdest'||to==='@rfrom'){ routeOpen(to.slice(2)); return;} if(to==='@rback'){ routeBack(); return;} if(to==='@drag'){ toMoved(); return;} if(to==='@call'){ $('#callBtn').click(); return;} 
-    if(to==='@arrive'){ comeScene('arrived'); return;} if(to==='@soon'){ if(comePhase==='dispatch') comeScene('soon'); return;} if(to==='@nopick'){ $('#boardPop').classList.add('on'); return;} if(to==='@vfail'){ showFail(); return;} if(to==='@tcall'){ $('#tCallBtn').click(); return;} if(to==='@homecall'){ $('#vHomeCall').click(); return;}
+    if(to==='@arrive'){ comeScene('arrived'); return;} if(to==='@soon'){ if(comePhase==='dispatch') comeScene('soon'); return;} if(to==='@nopick'){ $('#boardPop').classList.add('on'); return;} if(to==='@vfail'){ showFail(); return;} if(to==='@tcall'){ $('#tCallBtn').click(); return;} if(to==='@homecall'){ $('#vHomeCall').click(); return;} if(to==='@vccCall'){ $('#vccCall').click(); return;} if(to==='vcc'){ $('#goVcc').click(); return;} if(to==='vstart'&&cur==='vcc'){ $('#vccBack').click(); return;}
     if(to==='@sayhome'){ sayHome(); return;} if(to==='@locoff'){ locOff(); return;} if(to==='@cpType'){ cpSet('type'); return;} if(/^@cpErr[123]$/.test(to)){ cpSet('e'+to.slice(-1)); return;} if(to==='@offline'){ offline(); return;} if(to==='@nofound'){ noFound(); return;} if(to==='@payfail'){ payFail(); return;} if(to==='@netband'){ netBand(); return;}
     if(to.startsWith('@tab:')){ goTab(to.slice(5)); return;} if(to==='@r6ok'){ $('#r6Ok').click(); return;} if(to==='@rcancel'){ $('#rCancel').click(); return;} if(to.startsWith('@pchg:')){ openChg(to.slice(6)); return;}
     if(to==='@type'){ typeNext(); return;} if(to==='@frecall'){ $('#homeRecall').click(); return;}
@@ -1693,6 +1722,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
   // 토스트는 화면 아래 버튼 바로 위(16)에 — 두 줄이면 위로 늘어남 (2026-12-02 사용자 '크기 · 위치가 이상')
   function toastAbove(text,sel){ const a=$('#aToast'), el=document.querySelector(sel); $('#aToastT').textContent=text; a.style.top='0px'; const h=a.offsetHeight, R=prect(el); a.style.top=Math.round(R.t-16-h)+'px'; a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); }
+  $('#goVcc').onclick=()=>go('vcc',0,'f'); $('#vccBack').onclick=()=>go('vstart',0,'b'); $('#vccCall').onclick=()=>toastAbove('콜센터에 전화를 걸고 있어요.','#vccCall'); // 2026-12-21 사용자: 음성호출에서 바로 콜센터로
   $('#vCancel').onclick=()=>{ go('@home'); later(()=>toastAt('음성호출을 취소했어요.',610),350); }; // 음성호출 [취소] → 홈 + 토스트 2초(2026-12-14 사용자)
   function toastAt(text,top){ const a=$('#aToast'); $('#aToastT').textContent=text; a.style.top=top+'px'; a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); }
   let snackTm=null, undoFn=null;
@@ -2185,7 +2215,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261218232410';
+  const BUILD='dev';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
