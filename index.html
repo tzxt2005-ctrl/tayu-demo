@@ -1464,7 +1464,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     arrived:{t:'택시 도착',d:'기사님이 미터기에서 탑승을 누르시면(화면을 누르면) \'탑승이 완료되어 출발합니다.\' 알림 뒤 운행 화면으로 넘어가요. 도착하고 10초가 지나도 타지 않으면 \'택시에 타셨나요?\'를 물어요.',acts:[['ride0','택시에 탐','앱이 탑승을 알아챈 경우',1],['@nopick','10초 동안 타지 않음','탑승 확인 팝업이 떠요']]},
     ride0:{t:'목적지 없이 출발',d:'빠른호출은 목적지 없이 출발해요. 예상 요금은 보이지 않고, 지도에는 탄 곳부터 지나온 길만 그려요. 말풍선은 이동 시간을 세요.',acts:[['ride1','기사님이 목적지 입력','말로 전한 목적지를 기사님이 넣었을 때',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['ride1',4500]},
     ride1:{t:'기사님이 목적지 입력',d:'기사님이 제대로 들었는지 확인할 수 있게 안내 띠로 알려 드려요. 택시가 남은 길을 따라 10초 동안 움직이고, 지도 · 카드를 누르면 바로 곧 도착으로 가요.',acts:[['ride2','목적지 가까이','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['ride2',10000]},
-    ride2:{t:'목적지 곧 도착',d:'택시가 4초 만에 목적지까지 와요. 목적지 표시가 택시보다 위에 있어요.',acts:[['dest','목적지 도착','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['dest',4300]},
+    ride2:{t:'목적지 곧 도착',d:'택시가 4초 만에 목적지까지 와요. 택시가 목적지 표시보다 위에 있어요.',acts:[['dest','목적지 도착','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['dest',4300]},
     dest:{t:'도착 · 직접 결제',d:'최종 요금은 미터기 기준이에요. 카드를 등록하지 않아도 기사님께 바로 내면 돼요.',acts:[['rate','평가로','실제 앱은 잠시 뒤 넘어가요',1]],auto:['rate',6000]},
     rate:RATE,
     vhome:{t:'홈 첫 화면',d:'빠른호출 아래 음성호출 카드를 누르면, 바로 듣지 않고 누르고 말하는 화면으로 가요.',acts:[['vstart','음성호출 누르기','폰의 남색 카드를 눌러도 돼요',1]]},
@@ -1481,7 +1481,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     scome:{t:'배차 · 곧 도착 · 도착',d:'배차 완료에서 택시가 길을 따라 10초 동안 오고, 10초가 지나거나 지도 · 카드를 누르면 곧 도착으로 바뀌어요. 곧 도착에서는 택시가 4초 만에 내 위치까지 와서 도착으로 넘어가요.',acts:[['@soon','곧 도착으로','지도나 아래 카드를 눌러도 돼요',1],['@arrive','바로 도착시키기','곧 도착 4초도 건너뛰어요']]},
     sarrived:{t:'택시 도착',d:'기사님이 미터기에서 탑승을 누르시면(화면을 누르면) \'탑승이 완료되어 출발합니다.\' 알림 뒤 운행 화면으로 넘어가요. 도착하고 10초가 지나도 타지 않으면 \'택시에 타셨나요?\'를 물어요.',acts:[['sride7','택시에 탐','앱이 탑승을 알아챈 경우',1],['@nopick','10초 동안 타지 않음','탑승 확인 팝업이 떠요']]},
     sride7:{t:'목적지로 출발',d:'처음부터 남은 길 · 도착 예정 시각 · 예상 요금이 보여요. 택시가 10초(병원은 넓은 지도라 15초) 동안 길을 따라 움직이고, 지도 · 카드를 누르면 바로 곧 도착으로 가요.',acts:[['ssoon','목적지 가까이','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['ssoon',10000]},
-    ssoon:{t:'목적지 곧 도착',d:'택시가 4초 만에 목적지까지 와요. 목적지 표시가 택시보다 위에 있어요.',acts:[['sdest','목적지 도착','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['sdest',4300]},
+    ssoon:{t:'목적지 곧 도착',d:'택시가 4초 만에 목적지까지 와요. 택시가 목적지 표시보다 위에 있어요.',acts:[['sdest','목적지 도착','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['sdest',4300]},
     sdest:{t:'도착 · 자동 결제',d:'',acts:[['srate','평가로','실제 앱은 잠시 뒤 넘어가요',1],['@payfail','결제가 안 될 때','카드 결제 실패 시트']],auto:['srate',6000]},
     srate:RATE,
     mhome:{t:'홈 하단 탭',d:'홈 아래 탭으로 예약 · 내 장소 · 내 정보에 들어가요. 탭끼리는 넘기지 않고 바로 바뀌어요. 예약 요청을 보낸 뒤 홈에 오면 맨 위에 예약 카드가 보이고, 3초 뒤 기사님 수락 알림이 위에 떠요. 알림을 누르면 예약 완료 화면으로 가요.',acts:[['@tab:resv','예약 탭','',1],['@tab:place','내 장소 탭',''],['@tab:info','내 정보 탭','']]},
@@ -2219,7 +2219,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='dev';
+  const BUILD='20261221190939';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2701,7 +2701,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // 목적지 도착: 택시가 목적지 표시 아래에 서 있음
   function kDest(){ const set=kRideSet(), [rk,dm,dx]=kTrip(set), R=kAdj(rk), K=kMap('dest'), end=kLL(R[R.length-1]);
     $('#destK').style.height=(parseInt($('#destPanel').style.top)+4)+'px'; K.map.relayout();
-    const a=kAt(R,1), car=kCarO(K,4); car.setPosition(end); car.el.firstChild.style.transform=`rotate(${a.rot}deg)`; kImg(K,dm,end,dx,.893,6); // 목적지 표시 그림 = 이름 칸 + 막대 + 원, 원 가운데가 끝 점(2026-12-13)
+    const a=kAt(R,1), car=kCarO(K,4); car.setPosition(end); car.el.firstChild.style.transform=`rotate(${a.rot}deg)`; kImg(K,dm,end,dx,.893,3); // 목적지 표시 그림 = 이름 칸 + 막대 + 원, 원 가운데가 끝 점(2026-12-13). 겹침은 택시(4)가 위 — 도착해서 택시가 핀 위에 섬(2026-12-21 사용자 '택시 맨 위', 예전엔 6이라 핀 · 막대가 택시를 덮었음)
     const H=$('#destK').offsetHeight; K.map.setLevel(3); K.map.setCenter(end); K.map.relayout(); K.map.setCenter(end); K.map.panBy(0,-Math.round((190+H)/2+30-H/2)); }
 
   // 평가
