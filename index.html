@@ -93,7 +93,7 @@ h1{font-family:var(--font-display);font-weight:900;font-size:clamp(40px,5vw,56px
 /* 홈 */
 .home .top{position:absolute;left:0;top:30px;width:360px;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--bg-normal);z-index:5}
 .assist{height:36px;padding:0 14px;border:1px solid var(--label-neutral);color:var(--label-neutral);border-radius:999px;font:700 16px/1 var(--font-body);display:grid;place-items:center}
-.home .scroll{position:absolute;left:0;top:90px;width:360px;height:592px;overflow-y:auto;background:var(--bg-alt);padding:20px 16px 24px;display:flex;flex-direction:column;scrollbar-width:none}
+.home .scroll{position:absolute;left:0;top:90px;width:360px;height:592px;overflow-y:auto;background:var(--bg-normal);padding:20px 16px 24px;display:flex;flex-direction:column;scrollbar-width:none}
 .home .scroll::-webkit-scrollbar{display:none}
 .card-img{display:block;width:328px;height:130px;flex:none;border-radius:12px;box-shadow:0 2px 10px #0000001a,0 4px 8px #00000026}
 #s-home .card-img+.card-img{height:132px;margin-top:16px}
@@ -103,10 +103,10 @@ h1{font-family:var(--font-display);font-weight:900;font-size:clamp(40px,5vw,56px
 #s-home .recent{margin-top:12px}
 .sec-t{font:700 22px/31px var(--font-body);letter-spacing:-.02em;margin:8px 2px 0}
 .search{flex:none;height:56px;border:1px solid var(--label-neutral);border-radius:var(--r-control);background:var(--bg-normal);display:flex;align-items:center;gap:6px;padding-left:9px;color:var(--label-alt);font:400 18px/27px var(--font-body)}
-.short{flex:none;height:126px;background:var(--bg-alt);border:1px solid var(--line-normal);border-radius:var(--r-control);box-shadow:0 2px 8px #00000026;padding:19px 21px 0;display:flex;justify-content:space-between}
+.short{flex:none;height:126px;background:var(--bg-alt);border:0;border-radius:12px;box-shadow:none;padding:19px 21px 0;display:flex;justify-content:space-between}
 .short .it{width:76px;height:86px;display:grid;justify-items:center;align-content:start;gap:2px;font:700 18px/27px var(--font-body)}
 .short img{width:60px;height:60px}
-.recent{background:var(--bg-normal);border-radius:12px;padding:4px 16px}
+.recent{background:var(--bg-alt);border-radius:12px;padding:4px 16px} /* 2026-12-21 사용자(홈 색 B): 바탕은 헤더 · 탭과 같은 흰색, 카드 둘(집·병원·쇼핑 · 최근 목적지)은 연회색 면 — 테두리 · 그림자 없음 */
 .recent .row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-neutral)}
 .recent .row:last-child{border:0}
 .recent .n{font:700 18px/27px var(--font-body)} .recent .a{font:400 16px/24px var(--font-body);color:var(--label-alt)}
