@@ -2219,7 +2219,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261221191536';
+  const BUILD='20261221191718';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2957,6 +2957,6 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   if(new URLSearchParams(location.search).get('assist')==='1') setAssist(true,false);
   if(SHOT){ document.body.classList.add('shot'); paused=true; const s=SHOT.split(':'); if(s[1]) trip=s[1]; if(s[3]){ const v={card:'카드 결제',direct:'직접 결제',family:'가족계정 결제'}[s[3]]; PAY[(s[1]==='home')?'home':'card']=v; } go(s[0]==='vfail'?'vlisten':s[0],true); if(s[0]==='vfail') showFail(); if(s[0]==='ftype'&&s[1]) for(let i=0;i<+s[1];i++) typeNext(); if(s[2]==='req') openReq(); if(s[2]==='pay') openPay(); }
   else if(UT) utBoot();
-  else go('home',true);
+  else { setFlow(flow); go('home',true); } // 처음 열 때 옆 판 설명 · 단계 목록이 비어 있던 것(2026-12-21 점검 — 흐름이 같으면 go가 setFlow를 안 부름)
 })();
 </script>
