@@ -678,7 +678,7 @@ body.ut .phone{border-radius:0}
 .gs .dim{position:absolute;inset:0;background:var(--dimmer);animation:fade .3s}
 .gs .bs{position:absolute;left:0;bottom:0;width:360px;box-sizing:border-box;padding:36px 16px 32px;background:var(--bg-normal);border-radius:24px 24px 0 0;animation:sheetUp .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 .gs .bs.c{text-align:center;align-items:center}
-.gs .gimg{width:96px;height:96px;margin:0 0 16px}
+.gs .gimg{width:96px;height:96px;margin:0 0 16px;mix-blend-mode:darken} /* 그림의 거의 흰 바탕(253)이 시트 바탕(#FAFAF8)보다 밝아 흰 네모로 비쳤음 → 어둡게 섞기로 바탕만 시트 색이 됨(곱하기는 살짝 어두운 네모가 남음), 2026-12-21 */
 .gs .gt{margin:0;font:700 24px/29px var(--font-body);letter-spacing:-.02em;color:var(--label-strong)}
 .gs .gd{margin:16px 0 0;font:400 18px/27px var(--font-body);color:var(--label-neutral)}
 .gs .gb{margin:8px 0 0;font:700 18px/27px var(--font-body);color:var(--label-strong)}
@@ -693,7 +693,7 @@ body.ut .phone{border-radius:0}
 .gs .ga .o{background:var(--bg-alt);border:1px solid var(--label-neutral);color:var(--label-neutral);line-height:58px}
 .gs .ga .g{background:var(--bg-alt);color:var(--label-strong);font-size:20px}
 .gs .ga .g.r{color:var(--warning)}
-.gs .ga .lk{height:52px;background:none;color:var(--primary);font-size:24px;line-height:52px;margin-bottom:12px}
+.gs .ga .lk{height:48px;background:none;color:var(--primary);font-size:16px;line-height:48px;letter-spacing:-.01em;margin-bottom:4px} /* 글자형 버튼 = 파랑 굵게 16 + ' ›'(CLAUDE.md), 터치 48 */
 .gs .hb{position:absolute;left:0;bottom:0;width:360px;height:20px;display:grid;place-items:center}
 .gs .hb i{width:108px;height:4px;border-radius:4px;background:var(--inverse-bg)}
 /* 헤더 [도움말] · [SOS] · 도움말 알약도 누를 수 있게 */
@@ -1469,7 +1469,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     dest:{t:'도착 · 직접 결제',d:'최종 요금은 미터기 기준이에요. 카드를 등록하지 않아도 기사님께 바로 내면 돼요.',acts:[['rate','평가로','실제 앱은 잠시 뒤 넘어가요',1]],auto:['rate',6000]},
     rate:RATE,
     vhome:{t:'홈 첫 화면',d:'빠른호출 아래 음성호출 카드를 누르면, 바로 듣지 않고 누르고 말하는 화면으로 가요.',acts:[['vstart','음성호출 누르기','폰의 남색 카드를 눌러도 돼요',1]]},
-    vstart:{t:'눌러서 말하기',d:'가운데 원을 눌러야 듣기 시작해요. 잘못 들어와서 하신 말이 목적지로 잡히지 않게요. 원 안에서는 구슬 빛이 천천히 맴돌아요. 말씀이 어려우시면 바로 아래 [콜센터로 호출하기]로 상담원에게 맡기실 수 있어요.',acts:[['vwait','원 누르기','폰의 파란 원을 눌러도 돼요',1],['vcc','콜센터로 호출하기','상담원이 대신 호출해 드려요']]},
+    vstart:{t:'눌러서 말하기',d:'가운데 원을 눌러야 듣기 시작해요. 잘못 들어와서 하신 말이 목적지로 잡히지 않게요. 원 안에서는 구슬 빛이 천천히 맴돌아요. 말씀이 어려우시면 바로 아래 [콜센터로 호출하기]로 상담원에게 맡기실 수 있어요.',acts:[['vwait','원 누르기','폰의 파란 원을 눌러도 돼요',1],['vcc','콜센터로 호출하기','상담원이 대신 호출해 드려요'],['@micoff','마이크를 허용하지 않았을 때','시스템 창에서 [허용 안 함]을 누른 뒤']]},
     vcc:{t:'상담원 대신 호출',d:'타실 곳을 지도로 보여 드리고, [콜센터에 전화하기]를 누르면 \'상담원에게 연결할게요\'가 잠깐 뜬 뒤 전화 앱이 열려요. 탑승 위치는 콜센터로 함께 보내요. 상담원이 가실 곳을 듣고 대신 호출하고, 통화를 마치고 돌아오면 배차 화면이에요. 결제는 기사님께 직접, 상담은 오전 8시 ~ 오후 7시, 통화료는 무료예요.',acts:[['@vccCall','콜센터에 전화하기','연결 팝업까지 보여 드려요(데모는 전화를 걸지 않아요)',1],['vstart','뒤로','음성호출로 돌아가요']]},
     vwait:{t:'말 기다림',d:'누르면 파란 막이 가운데부터 걷히며 구슬이 나오고, 뒤에서 고리가 피어나 퍼져요. 상태 표시줄에 마이크 사용 표시가 떠요.',acts:[['vlisten','말하기 시작','“모란”이라고 말한 경우',1]],auto:['vlisten',2000]},
     vlisten:{t:'듣는 중',d:'들은 말이 제목 자리에 한 글자씩 써지고, 구슬은 말소리에 맞춰 커졌다 작아져요. 말이 끝나면 앱이 알아서 넘어가요.',acts:[['vcands','다 말함','들은 말로 목적지 후보를 찾아요',1],['@sayhome','“집으로”라고 말함','등록된 집 주소로 알아들어요'],['@vfail','알아듣지 못함','다시 말하도록 안내해요']],auto:['vcands',3000]},
@@ -1597,7 +1597,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const f=n=>{const p=Math.min(1,(n-t0)/ms);$('#progF').style.width=(p*100)+'%';if(p<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);tm=setTimeout(()=>go(next),ms);}
   function act(to){ if(to==='@rdest'||to==='@rfrom'){ routeOpen(to.slice(2)); return;} if(to==='@rback'){ routeBack(); return;} if(to==='@drag'){ toMoved(); return;} if(to==='@call'){ $('#callBtn').click(); return;} 
     if(to==='@arrive'){ comeScene('arrived'); return;} if(to==='@soon'){ if(comePhase==='dispatch') comeScene('soon'); return;} if(to==='@nopick'){ $('#boardPop').classList.add('on'); return;} if(to==='@vfail'){ showFail(); return;} if(to==='@tcall'){ $('#tCallBtn').click(); return;} if(to==='@homecall'){ $('#vHomeCall').click(); return;} if(to==='@vccCall'){ $('#vccCall').click(); return;} if(to==='vcc'){ $('#goVcc').click(); return;} if(to==='vstart'&&cur==='vcc'){ $('#vccBack').click(); return;}
-    if(to==='@sayhome'){ sayHome(); return;} if(to==='@locoff'){ locOff(); return;} if(to==='@cpType'){ cpSet('type'); return;} if(/^@cpErr[123]$/.test(to)){ cpSet('e'+to.slice(-1)); return;} if(to==='@offline'){ offline(); return;} if(to==='@nofound'){ noFound(); return;} if(to==='@payfail'){ payFail(); return;} if(to==='@netband'){ netBand(); return;}
+    if(to==='@sayhome'){ sayHome(); return;} if(to==='@locoff'){ locOff(); return;} if(to==='@micoff'){ micOff(); return;} if(to==='@cpType'){ cpSet('type'); return;} if(/^@cpErr[123]$/.test(to)){ cpSet('e'+to.slice(-1)); return;} if(to==='@offline'){ offline(); return;} if(to==='@nofound'){ noFound(); return;} if(to==='@payfail'){ payFail(); return;} if(to==='@netband'){ netBand(); return;}
     if(to.startsWith('@tab:')){ goTab(to.slice(5)); return;} if(to==='@r6ok'){ $('#r6Ok').click(); return;} if(to==='@rcancel'){ $('#rCancel').click(); return;} if(to.startsWith('@pchg:')){ openChg(to.slice(6)); return;}
     if(to==='@type'){ typeNext(); return;} if(to==='@frecall'){ $('#homeRecall').click(); return;}
     if(to==='@pay'){ openPay(); return;} if(to==='@req'){ openReq(); return;}
@@ -2220,7 +2220,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261221193410';
+  const BUILD='20261221202113';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2849,6 +2849,9 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const g=$('#gs'), x=g.querySelector('.sx'); if(x) x.onclick=()=>{ g.classList.remove('on'); payFail(); }; $('#gsDim').onclick=null; // 닫으면 결제 실패 시트로 돌아감(아직 결제 안 됨)
     const wire=()=>$('#pcSR').querySelectorAll('.srow').forEach(b=>b.onclick=()=>{ pick=+b.dataset.i; $('#pcSR').innerHTML=rows(); wire(); }); wire(); }
   function netBand(){ const b=$('#netBand'); b.style.display=''; later(()=>{ b.style.display='none'; },3000); }
+  // 마이크 권한 거절(2026-12-21 사용자 '마이크 권한 거절 시트도 만들어줘' — 규칙_디자인_컴포넌트 '권한': 거절하면 바텀시트 + 다른 길). 위치 꺼짐 시트와 같은 틀, 그림은 같은 클레이 3D 세트(Figma AI)
+  function micOff(){ gsheet({img:'assets/state/mic_off.png',t:'마이크가 꺼져 있어요',d:'말씀으로 호출하려면 마이크가 필요해요.',center:true,dim:true,
+      acts:[['목적지 검색하기 ›','lk',closeAndGo(()=>go('frecent'))],['마이크 켜기','p',closeAndGo(()=>go('vwait'))],['닫기','o',holdOff]]}); if(UT) utEvent('마이크 꺼짐 시트'); }
   function locOff(){ gsheet({img:'assets/state/loc_off.png',t:'위치 기능이 꺼져 있어요',d:'출발지를 찾으려면 위치가 필요해요.',center:true,dim:true,
       acts:[['위치 켜기','p',closeAndGo(()=>go('call'))],['닫기','o',holdOff]]}); }
 
