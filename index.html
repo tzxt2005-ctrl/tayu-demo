@@ -265,6 +265,7 @@ body.kmap #s-search .map > .wave{display:none}
 .kmapbox{background:var(--bg-normal)}
 /* 지도 색: 길 · 철도 · 건물은 회색, 강 · 공원만 옅은 색 (2026-12-22 사용자 C안 — 어르신께 핵심만. 핀란드 국토청 Plain map · 우버 내비 참고). 경로 · 택시 · 표시는 그대로. 지도 조각(그림)마다 걸어 사파리에서도 자리가 안 어긋나게 */
 .kmapbox img[src*="nrbe.pstatic.net"]{filter:url(#mapCalm)}
+.kmapbox div:has(>div>a>img[src*="naver-logo"]){bottom:var(--lb,0px)!important} /* 네이버 로고는 가리면 안 돼서 아래 시트 바로 위로(kLogo가 높이를 잼), 버튼이 있는 오른쪽 대신 왼쪽(2026-12-23) */
 .kmapbox .kimg,.kmapbox .kcar img{opacity:1;filter:none}
 .kcar{width:40px;height:40px}.kcar img{width:40px;height:40px;display:block}
 .kimg{display:block;pointer-events:none}
@@ -2321,7 +2322,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function naverAdapter(){ const n=naver.maps, P=n.LatLng.prototype; P.getLat=function(){return this.lat();}; P.getLng=function(){return this.lng();};
     const Z=l=>20-l; // 카카오 레벨 → 네이버 줌
     class Map{ constructor(el,o){ this.el=el; this.m=new n.Map(el,{center:o.center,zoom:Z(o.level||4),mapTypes:new n.MapTypeRegistry({base:n.NaverStyleMapTypeOptions.getVectorMap()}),mapTypeId:'base',
-        draggable:!!o.draggable,pinchZoom:false,scrollWheel:false,keyboardShortcuts:false,disableDoubleClickZoom:true,disableDoubleTapZoom:true,disableTwoFingerTapZoom:true,logoControl:true,mapDataControl:false,scaleControl:false,zoomControl:false}); }
+        draggable:!!o.draggable,pinchZoom:false,scrollWheel:false,keyboardShortcuts:false,disableDoubleClickZoom:true,disableDoubleTapZoom:true,disableTwoFingerTapZoom:true,logoControl:true,logoControlOptions:{position:n.Position.BOTTOM_LEFT},mapDataControl:false,scaleControl:false,zoomControl:false}); }
       setZoomable(b){ this.m.setOptions({pinchZoom:!!b,scrollWheel:!!b,disableDoubleTapZoom:!b,disableDoubleClickZoom:!b,minZoom:b?15:0,maxZoom:b?20:21}); } setDraggable(b){ this.m.setOptions({draggable:!!b}); }
       relayout(){ if(this.el.offsetWidth&&this.el.offsetHeight) this.m.setSize(new n.Size(this.el.offsetWidth,this.el.offsetHeight)); }
       getLevel(){ return 20-this.m.getZoom(); }
@@ -2361,7 +2362,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223000231';
+  const BUILD='20261223003600';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2842,7 +2843,11 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
           if(t<1) requestAnimationFrame(fr); else if(arr){ void arr.offsetWidth; arr.style.transition='opacity .2s ease-out, scale .2s ease-out'; arr.style.opacity='1'; arr.style.scale='1'; } };
         requestAnimationFrame(fr); },400); },350);
   }
-  function kEnter(id){ const b=base(id);
+  // 네이버 로고: 시트가 지도를 덮은 만큼 올림. 시트 높이가 바뀌면 다시 잼
+  let kLogoR=null, kLogoS=null; window.addEventListener('resize',()=>setTimeout(kLogo,300)); function kLogo(){ const S=document.querySelector('.scr[data-pos="here"]'), m=S&&S.querySelector('.kmapbox'), sh=S&&S.querySelector('.sheet'); if(!m||!sh||!m.offsetWidth) return;
+    const a=m.getBoundingClientRect(), b=sh.getBoundingClientRect(), z=a.width/m.offsetWidth; m.style.setProperty('--lb',Math.max(0,Math.round((a.bottom-b.top)/z))+'px');
+    if(window.ResizeObserver&&kLogoS!==sh){ kLogoS=sh; if(!kLogoR) kLogoR=new ResizeObserver(()=>kLogo()); kLogoR.disconnect(); kLogoR.observe(sh); kLogoR.observe(m); } }
+  function kEnter(id){ const b=base(id); setTimeout(kLogo,0); setTimeout(kLogo,450);
     if(SCR[id]==='call') kCall(); if(id==='confirm') kConf(); if(id==='vcc') kConf('vcc'); if(SCR[id]==='search') kSearch();
     if(b==='sconfirm') kRouteConf('tconf',{home:'h',hosp:'p',shop:'m',any:'a'}[trip]||'m'); if(id==='fmap') kFmap(); }
   // 목적지 도착: 택시가 목적지 표시 아래에 서 있음
