@@ -30,8 +30,10 @@ body{background:var(--page);color:var(--ink);font-family:var(--font-body);font-s
   body:not(.ut):not(.shot){margin:0}
   body:not(.ut):not(.shot) .stage{margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
   /* 실제 휴대폰엔 상태줄이 이미 있어서 그림 상태줄(위 30px)은 잘라 냄. 폭은 폰에 꽉 채우고, 주소 막대에 가리는 만큼(--cut) 앱 화면 높이를 줄임(2026-12-22 사용자 "폰 크기만큼 키워야겠는데") */
-  body:not(.ut):not(.shot) .device{width:360px;height:calc(750px - var(--cut,0px));padding:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
+  body:not(.ut):not(.shot) .device{width:360px;height:calc(726px - var(--cut,0px));padding:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
   body:not(.ut):not(.shot) .phone{border-radius:0;margin-top:-30px}
+  body:not(.ut):not(.shot) .fkb{top:calc(512px - var(--cut,0px))} body:not(.ut):not(.shot) .rin .kb{bottom:-24px} body:not(.ut):not(.shot) .ckb{translate:0 24px} /* 그림 키보드의 아래 막대 칸도 잘라 냄 */
+  body:not(.ut):not(.shot) .homebar{display:none} /* 아래 막대도 휴대폰에 이미 있어서 그림 막대 칸(24px)을 잘라 냄(2026-12-23 안드로이드 확인) */
   body.fitw:not(.ut):not(.shot) .device{border-radius:20px}}
 .intro{min-width:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px)}
 .eyebrow{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.03em}
@@ -864,6 +866,9 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 .bdg.pend{line-height:26px}.bdg b,.fbody .badge span{top:3.5px}
 .evc .bdg{line-height:26px}
 .dist{padding-bottom:2px}
+/* 낮은 화면의 홈: 위아래 간격을 조금씩 줄여 집 · 병원 · 쇼핑 글자가 탭에 가리지 않게(2026-12-23) */
+.phone.cutd{--hc:min(var(--cut,0px),90px)} .phone.cutd #s-home .scroll{padding-top:calc(20px - var(--hc)*.1)} .phone.cutd #s-home .card-img+.card-img{margin-top:calc(16px - var(--hc)*.07)} .phone.cutd #s-home .sec-t{margin-top:calc(31px - var(--hc)*.2)} .phone.cutd #s-home .search{margin-top:calc(16px - var(--hc)*.09)} .phone.cutd #s-home .short{padding-top:calc(19px - var(--hc)*.1)}
+#s-search>.map{translate:0 calc(var(--cut,0px)*-.4)} #s-search .dist{top:calc(317px - var(--cut,0px)*.6)} /* 낮은 화면에서 '찾는 중' 알약이 시트에 가리지 않게(2026-12-23) */
 /* 지도와 아래 정보 영역 구분 — 위쪽 연한 회색 선 + 약한 그림자 (사용자 '지도랑 정보영역 사이 약한 쉐도우나 연한 그레이 외곽선') */
 .sheet,.panel{box-shadow:0 -1px 0 var(--line-neutral),0 -4px 12px #00000012}
 .panel{z-index:4}
@@ -1448,6 +1453,10 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 <script>
 (function(){
   const $=s=>document.querySelector(s);
+  // 인터넷이 잠깐 끊겨 못 받은 그림은 세 번까지 다시 받음(2026-12-23 안드로이드 확인에서 안내 아이콘이 깨져 보였음)
+  const imgAgain=i=>{ const n=+(i.dataset.re||0); if(n>2||!/(^|\/)assets\//.test(i.getAttribute('src')||'')) return; i.dataset.re=n+1; setTimeout(()=>{ if(!i.naturalWidth) i.src=i.getAttribute('src'); },700*(n+1)); };
+  document.addEventListener('error',e=>{ if(e.target&&e.target.tagName==='IMG') imgAgain(e.target); },true);
+  window.addEventListener('load',()=>[...document.images].forEach(i=>{ if(i.complete&&!i.naturalWidth) imgAgain(i); }));
   // 낮은 휴대폰 화면: 앱 화면 높이 780에서 줄인 만큼(CUT). PT = 아래에 붙는 판의 위치(원래 값에서 CUT만큼 위로), PD = 지도 위쪽 여백
   let CUT=0; const CUTMAX=130, PTB=new Map(), ptop=(e,n)=>e.id==='ridePanel'?Math.min(n,780-CUT-RIDEH):n-CUT+(CUT&&e.closest('#s-tconfirm')?26:0), RIDEH=246;
   const PT=(q,n)=>{ const e=typeof q==='string'?document.querySelector(q):q; PTB.set(e,n); e.style.top=ptop(e,n)+'px'; if(e.id==='ridePanel') e.style.height=(CUT?780-CUT-ptop(e,n):350)+'px'; }, PD=n=>n-Math.round(CUT*.5);
@@ -2362,7 +2371,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223003600';
+  const BUILD='20261223005006';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3100,7 +3109,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function fit(){ if(SHOT) return;
     if(UT){ scale=Math.min(window.innerWidth/360,window.innerHeight/780); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(780*scale)+'px'; const hs=$('#utHot'); if(hs) hs.style.height=Math.max(28,24*scale)+'px'; return; }
     if(window.innerWidth<=760){ const sw=document.querySelector('.stage').clientWidth||window.innerWidth; const pv=document.createElement('div'); pv.style.cssText='position:fixed;top:0;width:0;height:100svh;visibility:hidden'; document.body.appendChild(pv); const vh=pv.offsetHeight||window.innerHeight; pv.remove(); // 주소 막대가 펼쳐졌을 때의 높이(키보드가 떠도 안 바뀜)
-      const w=Math.min(sw/360,1.2); setCut(Math.min(CUTMAX,Math.max(0,Math.round(750-vh/w)))); const H=750-CUT; scale=Math.min(w,Math.max(.8,vh/H)); document.body.classList.toggle('fitw',scale<w-.01); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(H*scale)+'px'; return; } // 휴대폰: 베젤 없이 폭을 꽉 채우고, 넘치는 높이만큼 앱 화면을 낮춤(아주 작은 폰은 그래도 넘치면 조금 줄임)
+      const w=Math.min(sw/360,1.2); setCut(Math.min(CUTMAX,Math.max(0,Math.round(726-vh/w)))); const H=726-CUT; scale=Math.min(w,Math.max(.8,vh/H)); document.body.classList.toggle('fitw',scale<w-.01); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(H*scale)+'px'; return; } // 휴대폰: 베젤 없이 폭을 꽉 채우고, 넘치는 높이만큼 앱 화면을 낮춤(아주 작은 폰은 그래도 넘치면 조금 줄임)
     setCut(0);
     const h=window.innerHeight-24; scale=Math.min(1,Math.max(.6,h/800));
     dev.style.transform=`scale(${scale})`; sc.style.width=(380*scale)+'px'; sc.style.height=(800*scale)+'px'; }
