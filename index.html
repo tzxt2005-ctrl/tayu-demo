@@ -29,8 +29,10 @@ body{background:var(--page);color:var(--ink);font-family:var(--font-body);font-s
   /* 휴대폰: 테두리(베젤) 없이 앱 화면만 화면 폭에 맞춰 보여 줌(2026-12-08 점검) */
   body:not(.ut):not(.shot){margin:0}
   body:not(.ut):not(.shot) .stage{margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
-  body:not(.ut):not(.shot) .device{width:360px;height:780px;padding:0;border-radius:0;box-shadow:none;background:none}
-  body:not(.ut):not(.shot) .phone{border-radius:0}}
+  /* 실제 휴대폰엔 상태줄이 이미 있어서 그림 상태줄(위 30px)은 잘라 냄. 주소 막대에 하단 버튼이 가리지 않게 높이에 맞추면 옆이 남아 모서리를 둥글게(2026-12-22 사용자) */
+  body:not(.ut):not(.shot) .device{width:360px;height:750px;padding:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
+  body:not(.ut):not(.shot) .phone{border-radius:0;margin-top:-30px}
+  body.fitw:not(.ut):not(.shot) .device{border-radius:20px}}
 .intro{min-width:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px)}
 .eyebrow{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.03em}
 h1{font-family:var(--font-display);font-weight:900;font-size:clamp(40px,5vw,56px);line-height:1.1;letter-spacing:-.03em;margin:6px 0 12px}
@@ -1415,12 +1417,12 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <h2 id="apT">보조모드를 켤까요?</h2><p id="apD">누를 곳을 하나씩 알려 드려요.</p>
       <button type="button" class="b1" id="apOk">켜기</button><button type="button" class="b2" id="apNo">취소</button>
     </div></div>
-    <div class="atoast" id="aToast" role="status"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="7.6" fill="#fafaf8"/><path d="M10.6 14.2l2.3 2.2 4.4-4.5" fill="none" stroke="#305cde" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="aToastT">보조모드를 켰어요.</span></div>
+    <div class="atoast" id="aToast" role="status"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="7.6" fill="#fafaf8"/><path d="M10.6 14.2l2.3 2.2 4.4-4.5" fill="none" stroke="#305cde" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="aToastT"></span></div>
     <div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="spot" id="gSpot"></div><div class="coach" id="gCoach"><p id="gT"></p><button type="button" id="gOk">알겠어요</button></div></div>
 
     <img class="status" id="status" src="assets/sb_dark.png" alt="">
     <div class="busy" id="busy"><div class="spin"></div><span>호출하고 있어요</span></div>
-    <div class="toast" id="toast">평가를 보냈어요</div>
+    <div class="toast" id="toast" role="status">평가를 보냈어요</div>
     <div class="homebar"><i></i></div>
   </div></div></div></div>
 
@@ -2346,7 +2348,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261222225740';
+  const BUILD='20261222230807';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2385,8 +2387,9 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // 겹치면 숨김: 지도 표시(말풍선 · 핀)와 앞 순서(큰 장소 먼저) 이름을 피하고, 작은 장소는 가까이 볼 때(줌 16 이상)만
   function kDeclutter(K){ if(!K.labs||!K.map.el) return; const z=K.map.m&&K.map.m.getZoom?K.map.m.getZoom():17;
     const B=K.map.el.getBoundingClientRect(), shown=[...K.map.el.querySelectorAll('img')].filter(im=>{ const s=im.dataset.k||im.src; return /mk_/.test(s)&&!/mk_(eta|soon|plate)/.test(s); }).concat([...K.map.el.querySelectorAll('.kchip,.kstop')]).map(im=>im.getBoundingClientRect()).filter(r=>r.width>0); // 움직이는 택시 말풍선은 피하지 않음
+    const rt=[]; K.map.el.querySelectorAll('svg path,svg polyline').forEach(p=>{ const c=getComputedStyle(p); if(!/48, ?92, ?222/.test(c.stroke)||c.fill!=='none'||!p.getTotalLength) return; try{ const m=p.getScreenCTM(), L=p.getTotalLength(); if(L<30) return; for(let d=0;d<=L;d+=6){ const q=p.getPointAtLength(d).matrixTransform(m); rt.push([q.x,q.y]); } }catch(e){} }); // 파란 경로가 이름을 가로지르면 그 이름은 숨김(2026-12-22)
     K.labs.forEach(l=>{ l.style.visibility='visible'; if(l.classList.contains('sm')&&z<16){ l.style.visibility='hidden'; return; } const r=l.getBoundingClientRect(); if(r.left<B.left+4||r.right>B.right-4||r.top<B.top+4||r.bottom>B.bottom-4){ l.style.visibility='hidden'; return; }
-      if(shown.some(o=>!(r.right+6<o.left||o.right+6<r.left||r.bottom+3<o.top||o.bottom+3<r.top))) l.style.visibility='hidden'; else shown.push(r); }); if(K.dodge) K.dodge(); }
+      if(rt.some(q=>q[0]>r.left-4&&q[0]<r.right+4&&q[1]>r.top-3&&q[1]<r.bottom+3)||shown.some(o=>!(r.right+6<o.left||o.right+6<r.left||r.bottom+3<o.top||o.bottom+3<r.top))) l.style.visibility='hidden'; else shown.push(r); }); if(K.dodge) K.dodge(); }
   function kLabels(K){ K.labs=[]; if(!K.dcl){ K.dcl=1; KM.event.addListener(K.map,'idle',()=>kDeclutter(K)); } clearTimeout(K.dclT); K.dclT=setTimeout(()=>kDeclutter(K),120); setTimeout(()=>kDeclutter(K),900);
     KLAB.forEach(([a,b,t,c])=>{ const w=document.createElement('div'); w.style.cssText='position:relative;width:0;height:0'; w.innerHTML='<div class="klab '+c+'">'+t+'</div>'; K.labs.push(w.firstChild); const o=KM.Label?new KM.Label({position:new KM.LatLng(a,b),content:w}):new KM.CustomOverlay({position:new KM.LatLng(a,b),content:w,xAnchor:0,yAnchor:0,zIndex:0}); o.setMap(K.map); K.ov.push(o); }); }
   function kMap(key){ const el=$('#'+key+'K'); let K=KK[key];
@@ -3078,7 +3081,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   let scale=1; const dev=$('#device'), sc=$('#scaler');
   function fit(){ if(SHOT) return;
     if(UT){ scale=Math.min(window.innerWidth/360,window.innerHeight/780); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(780*scale)+'px'; const hs=$('#utHot'); if(hs) hs.style.height=Math.max(28,24*scale)+'px'; return; }
-    if(window.innerWidth<=760){ const sw=document.querySelector('.stage').clientWidth||window.innerWidth; scale=Math.min(sw/360,1.2); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(780*scale)+'px'; return; } // 휴대폰: 베젤 없이 폭에 맞춤
+    if(window.innerWidth<=760){ const sw=document.querySelector('.stage').clientWidth||window.innerWidth; const pv=document.createElement('div'); pv.style.cssText='position:fixed;top:0;width:0;height:100svh;visibility:hidden'; document.body.appendChild(pv); const vh=pv.offsetHeight||window.innerHeight; pv.remove(); // 주소 막대가 펼쳐졌을 때의 높이(키보드가 떠도 안 바뀜)
+      const w=Math.min(sw/360,1.2); scale=Math.min(w,Math.max(.8,(vh-4)/750)); document.body.classList.toggle('fitw',scale<w-.01); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(750*scale)+'px'; return; } // 휴대폰: 베젤 없이, 앱 화면 전체가 한눈에 들어오게
     const h=window.innerHeight-24; scale=Math.min(1,Math.max(.6,h/800));
     dev.style.transform=`scale(${scale})`; sc.style.width=(380*scale)+'px'; sc.style.height=(800*scale)+'px'; }
   addEventListener('resize',fit); fit();
