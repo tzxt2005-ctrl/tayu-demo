@@ -34,6 +34,7 @@ body{background:var(--page);color:var(--ink);font-family:var(--font-body);font-s
   body:not(.ut):not(.shot) .phone{border-radius:0;margin-top:-30px}
   body:not(.ut):not(.shot) .fkb{top:calc(512px - var(--cut,0px))} body:not(.ut):not(.shot) .rin .kb{bottom:-24px} body:not(.ut):not(.shot) .ckb{translate:0 24px} /* 그림 키보드의 아래 막대 칸도 잘라 냄 */
   html,body{overscroll-behavior-y:none} /* 아래로 당기면 새로고침돼 처음으로 돌아가던 것(2026-12-23 안드로이드 확인) — body에 넣어야 크롬에서 막힘 */
+  body:not(.ut):not(.shot) .phone,body:not(.ut):not(.shot) .phone *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation} body:not(.ut):not(.shot) .phone{-webkit-user-select:none;user-select:none} body:not(.ut):not(.shot) .phone :is(input,textarea){-webkit-user-select:text;user-select:text} body:not(.ut):not(.shot) .phone .drag{touch-action:none} /* 누를 때 회색 네모가 번쩍이던 것 · 두 번 누르면 확대 · 길게 누르면 글자 선택되던 것(2026-12-23 아이폰 확인) */
   body:not(.ut):not(.shot) .homebar{display:none} /* 아래 막대도 휴대폰에 이미 있어서 그림 막대 칸(24px)을 잘라 냄(2026-12-23 안드로이드 확인) */
   body.fitw:not(.ut):not(.shot) .device{border-radius:20px}}
 .intro{min-width:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px)}
@@ -655,6 +656,7 @@ button.crd:active{transform:scale(.98);filter:brightness(.96)}
 .guide .spot.none{border:0;left:0;top:0;width:0;height:0}
 .guide .coach{position:absolute;left:16px;width:328px;box-sizing:border-box;padding:20px;border-radius:12px;background:var(--bg-normal)}
 .guide .coach p{margin:0;font:700 20px/30px var(--font-body);letter-spacing:-.01em;color:var(--label-strong);white-space:nowrap} /* 원본은 문장을 <br>로만 나눔 */
+.guide .coach p small{display:block;margin-top:8px;font:400 18px/27px var(--font-body);color:var(--label-neutral)}
 .guide .coach button{all:unset;display:block;margin:12px 0 0 auto;width:114px;height:48px;border-radius:10px;background:var(--primary);color:var(--inverse-label);text-align:center;font:700 18px/48px var(--font-body);letter-spacing:-.01em;cursor:pointer;transition:transform .12s ease,filter .12s ease}
 .guide .coach button:active{transform:scale(.97);filter:brightness(.92)}
 body.shot .guide.on,body.shot .apop .dim,body.shot .apop .box{animation:none}
@@ -1973,7 +1975,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     vstart:{sel:()=>['#orbBtn'],text:'가운데를 누르시고 <br>가실 곳을 말씀해 주세요.',pos:'below',round:true},
     vheard:{sel:()=>['#vHomeCall'],text:'말씀하신 곳이 맞으면 <br>[호출하기]를 눌러 주세요.',pos:'above'},
     vconfirm:PAYG, sconfirm:PAYG, fconfirm:PAYG,
-    frecent:{sel:()=>['#fBack','#fInput'],text:'가실 곳을 여기에 써 주세요.',pos:'below',r:0},
+    frecent:{sel:()=>['#s-find .fhdr'],text:'가실 곳을 여기에 입력해 주세요.<small>마이크를 누르고 말씀하셔도 돼요.</small>',pos:'below',r:0,pad:0}, // 헤더 전체를 짚고 마이크도 알려 드림(2026-12-23 사용자)
     ftyped:{sel:()=>['#fBody .rr.pn'],text:'가실 곳을 눌러 주세요.',pos:'above',r:4}};
   function prect(el){ const p=$('#phone').getBoundingClientRect(), r=el.getBoundingClientRect(), k=p.width/360; return {l:(r.left-p.left)/k,t:(r.top-p.top)/k,r:(r.right-p.left)/k,b:(r.bottom-p.top)/k}; }
   // 화면이 아직 넘어가는 중이어도 제자리를 짚도록, 그 화면(.scr) 안에서의 위치로 잰다(2026-12-22 아이폰에서 오른쪽으로 밀렸음)
@@ -1987,9 +1989,9 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     if(!g.sel){ spot.className='spot none'; spot.style.cssText='box-shadow:0 0 0 2000px #00000099'; coach.style.top=((780-CUT-ch)/2)+'px'; return; }
     const els=g.sel().map(s=>document.querySelector(s)).filter(e=>e&&e.getClientRects().length&&e.getBoundingClientRect().width>0); if(!els.length){ closeGuide(); return; }
     const R=els.map(grect).reduce((a,b)=>({l:Math.min(a.l,b.l),t:Math.min(a.t,b.t),r:Math.max(a.r,b.r),b:Math.max(a.b,b.b)}));
-    const rad=g.round?'50%':((g.r!=null?g.r:parseFloat(getComputedStyle(els[0]).borderTopLeftRadius)||0)+4)+'px';
-    spot.className='spot'; spot.style.cssText=`left:${R.l-4}px;top:${R.t-4}px;width:${R.r-R.l+8}px;height:${R.b-R.t+8}px;border-radius:${rad}`;
-    coach.style.top=(g.pos==='below'?R.b+4+12:R.t-4-12-ch)+'px'; $('#gOk').focus({preventScroll:true}); }
+    const pd=g.pad!=null?g.pad:4, rad=g.round?'50%':((g.r!=null?g.r:parseFloat(getComputedStyle(els[0]).borderTopLeftRadius)||0)+pd)+'px';
+    spot.className='spot'; spot.style.cssText=`left:${R.l-pd}px;top:${R.t-pd}px;width:${R.r-R.l+pd*2}px;height:${R.b-R.t+pd*2}px;border-radius:${rad}`;
+    coach.style.top=(g.pos==='below'?R.b+pd+12:R.t-pd-12-ch)+'px'; $('#gOk').focus({preventScroll:true}); }
   function closeGuide(){ if(!$('#guide').classList.contains('on')) return; $('#guide').classList.remove('on'); const s=SIDE[sideKey]; if(s&&s.auto&&!paused) progress(s.auto[0],autoMs(sideKey,s.auto[1])); }
   $('#gOk').onclick=closeGuide;
   $('#gSpot').onclick=e=>{ closeGuide(); const el=document.elementFromPoint(e.clientX,e.clientY), b=el&&el.closest('button,[role=button]'); if(b) b.click(); }; // 짚어 드린 버튼을 바로 누르셔도 됨(2026-12-22)
@@ -2372,7 +2374,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223010420';
+  const BUILD='20261223013434';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3126,8 +3128,11 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       const S=document.querySelector('.scr[data-pos="here"]'); if(!S||S.id==='s-home') return false; if(on('#vFail')) $('#vFail').classList.remove('on');
       if(S.id==='s-voice') return hit('#vCancel'); const b=[...S.querySelectorAll('[aria-label="뒤로"],[aria-label="닫기"]')].find(vis); if(b){ b.click(); return true; }
       if(S.querySelector('.tabbar')){ const h=[...S.querySelectorAll('.tabbar button,.tabbar [role=button],.tabbar a')].find(e=>e.textContent.trim()==='홈'); if(h){ h.click(); return true; } } return false; };
-    document.addEventListener('click',e=>{ if(!e.isTrusted) return; while(d<8) history.pushState({tayu:++d},''); },true);
-    window.addEventListener('popstate',e=>{ const n=(e.state&&e.state.tayu)||0, was=d; d=n; if(skip){ skip=false; return; } if(n>=was) return; if(back()) return;
+    // 아이폰 사파리는 밀어서 뒤로 갈 때 '그 칸을 떠날 때 찍어 둔 화면'을 먼저 보여 줘서, 미리 쌓지 않고 화면이 바뀔 때마다 한 칸씩 쌓음(2026-12-23 아이폰 확인)
+    const IOS=/iP(hone|ad|od)/.test(navigator.userAgent), hereId=()=>{ const h=[...document.querySelectorAll('.scr[data-pos="here"]')]; return h.length===1?h[0].id:null; }; let at=hereId(), quiet=0;
+    if(IOS) new MutationObserver(()=>{ const h=hereId(); if(!h||h===at) return; at=h; if(performance.now()<quiet||h==='s-home') return; history.pushState({tayu:++d},''); }).observe($('#phone'),{subtree:true,attributes:true,attributeFilter:['data-pos']});
+    else document.addEventListener('click',e=>{ if(!e.isTrusted) return; while(d<8) history.pushState({tayu:++d},''); },true);
+    window.addEventListener('popstate',e=>{ const n=(e.state&&e.state.tayu)||0, was=d; d=n; if(skip){ skip=false; return; } if(n>=was) return; quiet=performance.now()+900; const was0=hereId(); if(back()){ if(IOS) setTimeout(()=>{ if(hereId()===was0&&was0!=='s-home') history.pushState({tayu:++d},''); },600); return; } // 시트만 닫혔으면 쓴 칸을 다시 채움
       const S=document.querySelector('.scr[data-pos="here"]'), at=[...S.querySelectorAll('.tabbar,.cta')].find(vis)||S.querySelector('#ridePanel,#destPanel,.sheet'); if(at) toastAbove('한 번 더 누르면 데모가 닫혀요.',at); if(n){ skip=true; history.go(-n); } }); }
   // 보이지 않는 화면은 inert(점검: 화면 밖 버튼이 Tab·스크린리더에 잡히던 것)
   const syncInert=()=>document.querySelectorAll('#phone .scr').forEach(s=>{ s.inert=s.dataset.pos!=='here'; });
