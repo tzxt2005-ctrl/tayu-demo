@@ -490,10 +490,28 @@ body.shot .payscr{transition:none!important}
 .fkb{position:absolute;left:0;top:488px;z-index:45;cursor:pointer;display:none}
 #s-find.kb .fkb{display:block}
 .phone.kbopen .homebar{display:none}
+/* 목적지 직접 입력(2026-12-22 사용자) — 진짜 입력칸, 결과는 한 줄에서 말줄임 */
+.fhdr form{position:absolute;left:72px;top:8px;width:216px;height:48px;margin:0;display:none}
+#s-find.real .fhdr form{display:block}#s-find.real .finput,#s-find.real .fcur{display:none!important}
+.fhdr form input{all:unset;box-sizing:border-box;width:100%;height:48px;padding:0 8px;font:700 18px/24px var(--font-body);letter-spacing:-.01em;color:var(--label-strong);caret-color:var(--label-strong)}
+.fhdr form input::placeholder{color:var(--label-alt);opacity:1}
+#s-find.real .rr b,#s-find.real .rr small{max-width:328px;overflow:hidden;text-overflow:ellipsis}
+#s-find.real .rr.pn b,#s-find.real .rr.pn small{max-width:286px}
+#s-find.real .rr small{line-height:22px;margin-top:-2px}
+.fbody .fmsg{position:absolute;left:16px;width:328px;margin:0;font:700 18px/27px var(--font-body);letter-spacing:-.01em;overflow-wrap:anywhere}
+.fbody .fmsg small{display:block;margin-top:4px;font:400 16px/24px var(--font-body);color:var(--label-neutral)}
+.fbody .fmore{all:unset;position:absolute;left:8px;box-sizing:border-box;max-width:344px;height:48px;padding:0 8px;font:700 16px/48px var(--font-body);color:var(--primary);cursor:pointer;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbody .fmore:active{background:#1f1f1f0f}.fbody .fmore:focus-visible{outline:3px solid var(--focus-ring);outline-offset:-3px}
+.fbody .fgo{all:unset;position:absolute;left:16px;box-sizing:border-box;width:328px;height:56px;border-radius:12px;background:var(--primary);color:#fff;text-align:center;font:700 18px/56px var(--font-body);cursor:pointer}
+.fbody .fgo:active{filter:brightness(.9)}.fbody .fgo:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.fbody .fosm{position:absolute;left:16px;margin:0;font:400 16px/24px var(--font-body);color:var(--label-alt)}
+.osmnote{margin:16px 0 0;font:400 14px/1.6 var(--font-body);color:var(--label-alt)}.osmnote a{color:inherit}
+#s-fmap .kmapbox{display:none}body.kmap #s-fmap.live .kmapbox{display:block}body.kmap #s-fmap.live .map>.bg{display:none}
 /* 목적지 확인 */
 .fmcard{position:absolute;left:16px;top:106px;width:328px;height:68px;box-sizing:border-box;border:1px solid var(--disable);border-radius:10px;background:var(--bg-alt)}
 .fmcard img{position:absolute;left:11px;top:9px}
-.fmcard b{position:absolute;left:63px;top:10px;font:700 16px/19px var(--font-body)}
+.fmcard b,.fmcard span{max-width:253px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmcard b{position:absolute;left:63px;top:8px;font:700 16px/23px var(--font-body)}
 .fmcard span{position:absolute;left:63px;top:32px;font:500 16px/24px var(--font-body);color:var(--label-neutral)}
 /* 예약 · 내 장소 · 내 정보 */
 .scr .vhdr::before{content:"";position:absolute;left:0;top:-30px;width:360px;height:30px;background:var(--bg-normal)}
@@ -1129,6 +1147,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div class="fhdr">
         <button class="iconbtn" type="button" id="fBack" aria-label="뒤로" style="left:8px;top:8px"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button>
         <button class="finput" type="button" id="fInput" aria-label="목적지 입력"><span id="fText">목적지를 입력해 주세요.</span></button>
+        <form id="fForm" autocomplete="off"><input id="fIn" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="40" aria-label="목적지 입력" placeholder="목적지를 입력해 주세요."></form>
         <img class="fcur" id="fCur" src="assets/find/cursor.png" alt="" width="22" height="55">
         <i class="fline"></i>
         <button class="iconbtn" type="button" id="fRight" aria-label="음성호출" style="left:308px;top:8px"><img id="fRightIc" src="assets/find/mic.png" alt="" width="48" height="48"></button>
@@ -1139,13 +1158,13 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 검색해서 호출: 목적지 확인 (지도) -->
     <div class="scr" id="s-fmap" data-pos="right">
-      <div class="map" style="height:780px"><img class="bg" src="assets/find/map_dest.webp" alt="" style="height:780px"></div>
+      <div class="map" style="height:780px"><img class="bg" src="assets/find/map_dest.webp" alt="" style="height:780px"><div class="kmapbox" id="fmapK" style="height:490px"></div></div>
       <button class="iconbtn floatbtn" type="button" id="fmBack" aria-label="뒤로" style="left:16px;top:38px;z-index:6"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button>
       <div class="sheet" style="height:294px">
         <h2 class="h1" style="position:absolute;left:18px;top:24px;margin:0;line-height:30px">목적지를 확인해 주세요</h2>
         <p style="position:absolute;left:18px;top:60px;margin:0;font:400 18px/30px var(--font-body);color:#4a4a4a">택시가 이곳으로 가요.</p>
-        <div class="fmcard"><img src="assets/find/dpin.png" alt="" width="48" height="48"><b>모란시장</b><span>경기 성남시 중원구 둔촌대로 68</span></div>
-        <button class="cta primary" type="button" data-go="fcall">목적지로 정하기</button>
+        <div class="fmcard"><img src="assets/find/dpin.png" alt="" width="48" height="48"><b id="fmN">모란시장</b><span id="fmA">경기 성남시 중원구 둔촌대로 68</span></div>
+        <button class="cta primary" type="button" id="fmOk">목적지로 정하기</button>
       </div>
     </div>
 
@@ -1403,6 +1422,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <div><div class="lbl">이 화면에서</div><h2 id="sideT"></h2></div>
     <p id="sideD"></p>
     <div class="acts" id="acts"></div>
+      <p class="osmnote">장소 · 길 정보 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</p>
     <div class="prog" id="prog" hidden><span id="progT"></span><div class="bar"><i id="progF"></i></div></div>
     <div class="tools"><button type="button" id="restart">처음부터</button><button type="button" id="pause" aria-pressed="false">자동 진행 멈춤</button><button type="button" id="assistTool" aria-pressed="false">보조모드 켜기</button><button type="button" id="utTool">사용성 테스트 모드</button></div>
     <p class="note">색 · 글자 · 간격 · 모서리는 TAYU Design System v1.2 토큰을 CSS 변수로 옮겼어요. 지도 · 3D 그림 · 아이콘은 Figma 원본에서 내보낸 이미지예요.</p>
@@ -1437,6 +1457,17 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     home:{name:'집',from:'중원구 둔촌대로 68',to:'집',pay:'가족계정 결제',paySub:'큰 아들 · 농협카드 2374',notice:'요금은 도착하면 <br>가족 카드로 결제돼요.',rideFoot:'요금은 도착하면 가족 카드로 결제돼요.',discount:'가족 쿠폰·포인트 할인',destFoot:'가족 카드로 요금이 결제되었습니다.',destMap:'assets/anim/end_h.webp'}
   };
   let trip='home';
+  // 직접 입력해서 고른 목적지(2026-12-22 사용자 '목적지 직접 입력, 나오는 곳으로 경로도') = TRIPS.any. H = 모란시장에서 출발(집 호출에서 목적지를 바꾼 경우)
+  const isH=()=>isTrip()&&(trip==='home'||(trip==='any'&&!!TRIPS.any.H));
+  const won=n=>n.toLocaleString('en-US')+'원', hm=m=>m<60?m+'분':Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':'');
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const EST0={min:7,range:'5,000~8,000원',fare:7200,tm:'6분 50초',arr:'오전 9:37'};
+  const EST=()=>(isTrip()&&trip==='any'&&TRIPS.any&&TRIPS.any.est)||EST0;
+  // 걸리는 시간 = 길찾기 시간(안 막힐 때) × 1.5 + 3분(모란시장 7분에 맞춤), 요금 = 경기 중형택시 기본 4,800원(1.6km) + 131m마다 100원 + 신호 · 정체 몫
+  function estOf(dist,dur){ const s=Math.max(180,dur*1.5+180), min=Math.max(3,Math.round(s/60)), b=4800+Math.max(0,dist-1600)/131*100+min*70, lo=Math.max(4000,Math.floor(b*.9/1000)*1000), hi=lo+Math.max(3000,Math.ceil(b*.3/1000)*1000), a=9*60+30+min, h=Math.floor(a/60);
+    return {min,range:lo.toLocaleString('en-US')+'~'+won(hi),fare:Math.round((lo+hi)/200)*100+200,tm:hm(min-1)+' 50초',arr:(h<12?'오전 ':'오후 ')+(h>12?h-12:h)+':'+String(a%60).padStart(2,'0')}; }
+  function fillEst(){ const E=EST(), q=(s,v)=>{ const e=$(s); if(e) e.textContent=v; }; q('#s-tconfirm .feenote .fv',E.range); q('#rV2',E.range);
+    q('#dVoice .big b',won(E.fare-3200)); q('#dVoice .big .fare',E.tm); q('#dVoice .ln span:nth-child(2)',won(E.fare)); q('#dQuick .big b',won(E.fare)); q('#dQuick .big span',E.tm); }
   // 호출 확인에서 고른 결제수단 (원본 변수 결제수단/값 · 결제수단 (집 호출)/값과 같게 두 갈래)
   const DIRECT={pay:'직접 결제',paySub:'',direct:true,notice:'내리실 때 기사님께 <br>직접 결제해 주세요.',rideFoot:'내리실 때 기사님께 직접 결제해 주세요.'};
   const FAMILY=(({pay,paySub,notice,rideFoot,discount,destFoot})=>({pay,paySub,notice,rideFoot,discount,destFoot}))(TRIPS.home);
@@ -1511,14 +1542,15 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     ievdet:{t:'이벤트 상세',d:'[호출하러 가기]를 누르시면 홈으로 가요.',acts:[['ievent','이벤트로','',1]]},
     idrv:{t:'단골 기사님',d:'평가할 때 \'이 기사님 또 만나기\'를 고르신 기사님이에요. 예약하실 때 먼저 여쭤봐요.',acts:[['imain','내 정보로','',1]]},
     fhome:{t:'홈에서 검색창',d:'홈의 검색창을 누르면 목적지 검색으로 가요. 최근 목적지의 [호출]을 누르면 검색 없이 바로 호출 확인으로 가요.',acts:[['frecent','검색창 누르기','최근 목적지가 먼저 보여요',1],['@frecall','모란시장 [호출]','바로 호출 확인으로']]},
-    frecent:{t:'최근 목적지',d:'키보드를 열기 전에 다녀온 곳부터 보여 드려요. 줄을 누르면 바로 호출 확인으로 가요.',acts:[['ftype','검색창 누르기','키보드가 열려요',1],['fcall','모란시장 고르기','타실 곳 확인으로']]},
-    ftype:{t:'목적지 입력',d:'한 글자 칠 때마다 결과가 바뀌어요. 친 글자와 같은 부분은 파랗게 보여 줘요. 데모에서는 키보드를 누르면 한 글자씩 쳐져요.',acts:[['@type','한 글자 치기','모 → 모란 → 모란시 → 모란시장',1]]},
+    frecent:{t:'최근 목적지',d:'키보드를 열기 전에 다녀온 곳부터 보여 드려요. 줄을 누르면 바로 호출 확인으로 가요.',acts:[['@real','직접 입력하기','가고 싶은 곳을 직접 써 보세요',1],['ftype','예시로 입력 보기','‘모란시장’이 한 글자씩 쳐져요'],['fcall','모란시장 고르기','타실 곳 확인으로']]},
+    ftype:{t:'목적지 입력',d:'한 글자 칠 때마다 결과가 바뀌어요. 친 글자와 같은 부분은 파랗게 보여 줘요. 폰의 검색창을 누르시면 가고 싶은 곳을 직접 쓰실 수 있어요. 고르신 곳까지 실제 길도 찾아 드려요.',acts:[['@real','직접 입력하기','서현역 · 분당서울대병원처럼 가고 싶은 곳',1],['@type','예시로 한 글자씩 치기','모 → 모란 → 모란시 → 모란시장']]},
     ftyped:{t:'목적지 입력',d:'돋보기 줄은 검색어, 핀 줄은 장소예요. 장소를 누르면 지도로 한 번 더 확인해요.',acts:[['flist','키보드 검색 누르기','키보드를 내리고 결과를 다 보여 줘요',1],['fmap','‘모란시장’ 장소 고르기','목적지 확인 지도로']]},
     flist:{t:'결과 목록',d:'키보드를 내려서 결과를 끝까지 볼 수 있어요.',acts:[['fresult','‘모란시장’ 검색어 누르기','검색 결과로',1],['fmap','‘모란시장’ 장소 고르기','목적지 확인 지도로']]},
     fresult:{t:'검색 결과',d:'이름이 딱 맞는 곳은 ‘정확한 장소’로 맨 위에, 이름이 비슷한 곳은 아래에 따로 보여 줘요. 불러오는 동안은 스켈레톤을 보여 줘요.',acts:[['fmap','모란시장 고르기','목적지 확인 지도로',1]]},
     fmap:{t:'목적지 확인',d:'고른 곳을 지도로 한 번 더 보여 드려요. 이름이 같은 다른 곳으로 잘못 부르지 않게요.',acts:[['fcall','목적지로 정하기','타실 곳 확인으로',1]]},
   };
-  const TRIP_SIDE={home:{sconfirm:'집은 가족계정으로 결제해요. 자녀가 연결해 둔 카드로 결제되니 시니어 본인 카드가 없어도 돼요.',sdest:'가족 쿠폰 · 포인트가 먼저 빠지고, 남은 금액은 가족 카드로 결제돼요.'},
+  const TRIP_SIDE={any:{sconfirm:'고르신 곳까지 실제 길을 찾아 경로와 걸리는 시간, 예상 요금을 보여 드려요. 등록해 둔 카드로 결제해요.',sdest:'쿠폰 · 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.'},
+    home:{sconfirm:'집은 가족계정으로 결제해요. 자녀가 연결해 둔 카드로 결제되니 시니어 본인 카드가 없어도 돼요.',sdest:'가족 쿠폰 · 포인트가 먼저 빠지고, 남은 금액은 가족 카드로 결제돼요.'},
     hosp:{sconfirm:'성남중앙병원까지 길과 걸리는 시간을 보여 드려요. 등록해 둔 카드로 결제하고, 예상 요금도 미리 보여 드려요.',sdest:'쿠폰 · 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.'},
     shop:{sconfirm:'모란시장까지 길과 걸리는 시간을 보여 드려요. 등록해 둔 카드로 결제하고, 예상 요금도 미리 보여 드려요.',sdest:'쿠폰 · 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.'}};
   // 검색해서 호출의 호출 확인부터는 바로가기(쇼핑) 단계 설명을 그대로 씀
@@ -1600,7 +1632,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     if(to==='@arrive'){ comeScene('arrived'); return;} if(to==='@soon'){ if(comePhase==='dispatch') comeScene('soon'); return;} if(to==='@nopick'){ $('#boardPop').classList.add('on'); return;} if(to==='@vfail'){ showFail(); return;} if(to==='@tcall'){ $('#tCallBtn').click(); return;} if(to==='@homecall'){ $('#vHomeCall').click(); return;} if(to==='@vccCall'){ $('#vccCall').click(); return;} if(to==='vcc'){ $('#goVcc').click(); return;} if(to==='vstart'&&cur==='vcc'){ $('#vccBack').click(); return;}
     if(to==='@sayhome'){ sayHome(); return;} if(to==='@locoff'){ locOff(); return;} if(to==='@micoff'){ micOff(); return;} if(to==='@cpType'){ cpSet('type'); return;} if(/^@cpErr[123]$/.test(to)){ cpSet('e'+to.slice(-1)); return;} if(to==='@offline'){ offline(); return;} if(to==='@nofound'){ noFound(); return;} if(to==='@payfail'){ payFail(); return;} if(to==='@netband'){ netBand(); return;}
     if(to.startsWith('@tab:')){ goTab(to.slice(5)); return;} if(to==='@r6ok'){ $('#r6Ok').click(); return;} if(to==='@rcancel'){ $('#rCancel').click(); return;} if(to.startsWith('@pchg:')){ openChg(to.slice(6)); return;}
-    if(to==='@type'){ typeNext(); return;} if(to==='@frecall'){ $('#homeRecall').click(); return;}
+    if(to==='@type'){ typeNext(); return;} if(to==='@real'){ if(!realOpen()) go('ftype'); return;} if(to==='@frecall'){ $('#homeRecall').click(); return;}
     if(to==='@pay'){ openPay(); return;} if(to==='@req'){ openReq(); return;}
     if(to.startsWith('@trip:')){ startTrip(to.slice(6)); return;} go(to); }
 
@@ -1631,9 +1663,10 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   let tick=null;
   const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   function enter(id){
-    applyTrip(); if(SCR[id]==='dest'&&typeof payReset==='function') payReset();
+    if(trip==='any'&&['fhome','frecent','ftype','flist','fresult','vhome','vstart','vwait','vlisten','vcands'].includes(id)) trip='shop'; // 처음부터 다시 고르면 직접 고른 목적지를 비움
+    applyTrip(); if(SCR[id]==='dest'&&typeof payReset==='function') payReset(); fillEst();
     if(SCR[id]==='call'&&SCR[prevStep]!=='tconfirm'&&SCR[prevStep]!=='confirm'){ resetMap(false); } // 호출 확인에서 뒤로 왔으면 맞춘 자리 그대로
-    if(KM) kEnter(id);
+    if(id==='fmap') fmFill(); if(KM) kEnter(id);
     if((id==='search'||base(id)==='ssearch')&&aAuto) aCalls++;
     if(id==='search'||base(id)==='ssearch'){ const bg=$('#searchBg'); bg.style.animation='none'; void bg.offsetWidth; bg.style.animation='';
       const d=$('#dist'); d.style.display=''; $('#sTitle').textContent='택시를 찾고 있어요.'; d.textContent='3분 거리 안에서 찾는 중'; later(()=>d.textContent='4분 거리 안에서 찾는 중',1980); later(()=>d.textContent='5분 거리 안에서 찾는 중',3960); }
@@ -1951,7 +1984,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function hdr(text,cursor,right){ const t=$('#fText'); t.textContent=text||'목적지를 입력해 주세요.'; t.classList.toggle('ph',!text);
     const c=$('#fCur'); c.style.display=cursor?'block':'none'; if(cursor) c.style.left=(80+(text?t.offsetWidth:0)-11)+'px'; // 원본 커서: 글 끝에 세로선 + 아래 물방울 손잡이
     $('#fRightIc').src='assets/find/'+right+'.png'; $('#fRight').setAttribute('aria-label',right==='mic'?'음성호출':'지우기'); }
-  function recentBody(){ body(560,['<h2 class="t" style="top:26px">최근 목적지</h2>',...RECENT.map(([n,a],i)=>row('',68+88*i,a?72:48,'<b'+(a?'':' style="line-height:22px"')+'>'+n+'</b>'+(a?'<small>'+a+'</small>':''),i===0?'fconfirm':null))]); }
+  function recentBody(){ body(560,['<h2 class="t" style="top:26px">최근 목적지</h2>',...RECENT.map(([n,a],i)=>{ const p=PLACES.find(x=>x[0]===n), b=row('',68+88*i,a?72:48,'<b'+(a?'':' style="line-height:22px"')+'>'+n+'</b>'+(a?'<small>'+a+'</small>':''),i===0?'fconfirm':null); if(p&&canReal()&&(i||cur==='rdest')){ b.removeAttribute('aria-disabled'); b.onclick=()=>pickPlace(p,'fconfirm'); } return b; })]); }
   function typedBody(q,all){ const kw=KW[q], n=all?5:(q.length<=2?2:3), parts=['<h2 class="t" style="top:26px">검색 결과</h2>']; let y=74;
     kw.forEach(k=>{ parts.push(row('kw',y,52,'<img src="assets/find/kw.png" alt="" style="top:10px"><b>'+hl(k,q)+'</b>',k===q&&q==='모란시장'?'@fres':null)); y+=68; });
     PL.slice(0,n).forEach(([nm,ad],i)=>{ parts.push(row('pn',y,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b>'+hl(nm,q)+'</b><small>'+ad+'</small>',i===0?'fmap':null)); y+=93; });
@@ -1965,14 +1998,15 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     parts.push(row('pn',148,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b><em>모란시장</em></b><small>경기 성남시 중원구 둔촌대로 68</small>','fmap'));
     PL.slice(1).forEach(([nm,ad],i)=>parts.push(row('pn',306+85*i,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b>'+hl(nm,'모란시장')+'</b><small>'+ad+'</small>',null)));
     body(660,parts); }
-  function findState(id){ const from=fLast; fLast=id; const kb=id==='ftype'; fs.classList.toggle('kb',kb); $('#phone').classList.toggle('kbopen',kb);
+  function findState(id){ const from=fLast; fLast=id; const real=fWant&&canReal(); fWant=false; fs.classList.toggle('real',real); const kb=id==='ftype'&&!real; fs.classList.toggle('kb',kb); $('#phone').classList.toggle('kbopen',kb);
+    if(real){ renderReal(); return; }
     if(id==='rdest'||id==='rfrom'){ routeBody(); return; }
     if(id==='frecent'){ fq=0; hdr('',false,'mic'); recentBody(); }
     if(id==='ftype'){ if(from!=='flist') fq=0; renderTyped(); if(!paused&&fq<4) [900,1700,2500,3300].slice(0,4-fq).forEach(ms=>later(typeNext,ms)); }
     if(id==='flist'){ fq=4; hdr('모란시장',true,'clear'); typedBody('모란시장',true); fb.scrollTop=57; }
     if(id==='fresult'){ hdr('모란시장',false,'mic'); resultBody(true); later(()=>resultBody(false),900); } }
   function renderTyped(){ const q=FQ[fq]; hdr(q,true,q?'clear':'mic'); if(q) typedBody(q,false); else recentBody(); if(fq===4) side('ftyped'); }
-  function typeNext(){ if(cur!=='ftype') return; if(fq<4){ fq++; renderTyped(); } else go('flist'); }
+  function typeNext(){ if(cur!=='ftype') return; if(fs.classList.contains('real')){ fs.classList.remove('real'); fs.classList.add('kb'); $('#phone').classList.add('kbopen'); fIn.blur(); fq=0; } if(fq<4){ fq++; renderTyped(); } else go('flist'); }
   $('#fKb').onclick=typeNext;
   // 호출 확인 헤더에서 온 검색: 지금 이름이 검색창에 들어 있고 결과가 바로 보임 (Figma '목적지 변경 · 출발지 변경 (검색창에 지금 …)')
   let rRet=null, rName='', rClear=false;
@@ -1984,16 +2018,82 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     $('#fInput').setAttribute('aria-label',dest?'목적지 입력':'출발지 입력');
     if(rClear){ hdr('',true,'mic'); $('#fText').textContent=ph; $('#fRightIc').src='assets/find/clear.png'; $('#fRight').setAttribute('aria-label','지우기'); $('#fRight').style.visibility='hidden'; recentBody(); if(!dest) fb.querySelectorAll('.rr').forEach(b=>{ b.onclick=null; b.setAttribute('aria-disabled','true'); }); return; } // 출발지는 Figma '출발지 검색'처럼 최근 목적지를 보여 주되 데모에선 고르지 않음
     $('#fRight').style.visibility=''; hdr(rName,false,'clear');
-    const addr=dest?(RADDR[rName]||''):'경기 성남시 '+rName;
+    const addr=esc(dest?(trip==='any'?TRIPS.any.addr:RADDR[rName]||''):'경기 성남시 '+rName);
     const parts=['<h2 class="t" style="top:26px">검색 결과</h2>','<div class="badge" style="top:74px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1b7c50"/><path d="M4.8 8.2l2.1 2 4.3-4.4" fill="none" stroke="#fafaf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>정확한 장소</span></div>'];
-    const ex=row('pn',108,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b><em>'+rName+'</em></b><small>'+addr+'</small>',null); ex.removeAttribute('aria-disabled'); ex.onclick=routeBack; parts.push(ex);
+    const ex=row('pn',108,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b><em>'+esc(rName)+'</em></b><small>'+addr+'</small>',null); ex.removeAttribute('aria-disabled'); ex.onclick=routeBack; parts.push(ex);
     if(dest&&rName==='모란시장'){ parts.push('<i class="hr" style="top:197px"></i>','<p class="sub" style="top:225px">비슷한 이름의 장소</p>'); PL.slice(1).forEach(([nm,ad],i)=>parts.push(row('pn',266+85*i,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b>'+hl(nm,'모란시장')+'</b><small>'+ad+'</small>',null))); }
     body(dest&&rName==='모란시장'?640:220,parts); }
+  // 목적지 직접 입력(2026-12-22 사용자 '목적지 직접 입력 가능하게, 나오는 곳으로 경로도') ————————————————
+  // 치는 동안은 미리 넣은 장소(PLACES)에서만 찾고, [검색] · [더 찾아보기]를 누를 때만 장소 검색(OpenStreetMap Nominatim)에 한 번 물음 —
+  // 이 서비스는 글자마다 묻는 자동 완성을 금지하고 1초에 한 번만 받음. 길은 OSRM(안 되면 예비 서버). 실제 지도가 없을 때(내 컴퓨터에서 파일로 열기) · 시험 모드 · 화면 찍기에서는 예시 입력 그대로
+  // [이름, 주소, 위도, 경도, 다른 이름] — 좌표 OpenStreetMap, 주소는 네이버 지도로 확인
+  const PLACES=[["모란시장","경기 성남시 중원구 둔촌대로 68",37.429338,127.1266585],["모란역","경기 성남시 중원구 성남동",37.433739,127.129155],["태평역","경기 성남시 수정구 수진동",37.439709,127.127745],["수진역","경기 성남시 중원구 성남동",37.437443,127.140686],["신흥역","경기 성남시 수정구 신흥동",37.441003,127.147664],["단대오거리역","경기 성남시 수정구 신흥동",37.445085,127.156778],["남한산성입구역","경기 성남시 중원구 금광동",37.451553,127.159813],["산성역","경기 성남시 수정구 창곡동",37.456868,127.149933],["가천대역","경기 성남시 수정구 태평동",37.448699,127.126725],["야탑역","경기 성남시 분당구 야탑동",37.411298,127.128714],["이매역","경기 성남시 분당구 이매동",37.39464,127.1284],["서현역","경기 성남시 분당구 서현동",37.38491,127.123333],["판교역","경기 성남시 분당구 백현동",37.39473,127.111189],["복정역","서울 송파구 장지동",37.470577,127.126713],["남위례역","경기 성남시 수정구 복정동",37.462772,127.139216],["장지역","서울 송파구 장지동",37.478888,127.126067],["성남역","경기 성남시 분당구 이매동",37.393689,127.120584],["정자역","경기 성남시 분당구 정자동",37.366234,127.108114],["미금역","경기 성남시 분당구 구미동",37.350023,127.108998],["서울역","서울 용산구 동자동",37.552853,126.972572],["수서역","서울 강남구 수서동",37.487658,127.101152],["잠실역","서울 송파구 잠실동",37.513217,127.100137],["오리역","경기 성남시 분당구 구미동",37.33994,127.10891],["강남역","서울 강남구 역삼동",37.498042,127.027985],["성남중앙병원","경기 성남시 중원구 산성대로476번길 12",37.452783,127.162091],["분당서울대학교병원","경기 성남시 분당구 구미로173번길 82",37.349269,127.124135,"분당서울대병원 서울대병원"],["분당차병원","경기 성남시 분당구 야탑로 59",37.410278,127.125441],["분당제생병원","경기 성남시 분당구 서현로180번길 20",37.388086,127.121516],["성남시의료원","경기 성남시 수정구 수정로171번길 10",37.444855,127.138934,"시의료원"],["정병원","경기 성남시 수정구 성남대로1226번길 9",37.439783,127.129132],["서울아산병원","서울 송파구 올림픽로43길 88",37.526304,127.109601],["삼성서울병원","서울 강남구 일원로 81",37.488452,127.085341],["서울성모병원","서울 서초구 반포대로 222",37.500444,127.005521,"강남성모병원"],["강남세브란스병원","서울 강남구 언주로 211",37.492343,127.04661],["성남시청","경기 성남시 중원구 성남대로 997",37.420094,127.12661],["수정구청","경기 성남시 수정구 수정로 283",37.45041,127.145608],["중원구청","경기 성남시 중원구 제일로 36",37.430412,127.137292],["분당구청","경기 성남시 분당구 분당로 50",37.382697,127.118814],["신구대학교","경기 성남시 중원구 광명로 377",37.448536,127.168329,"신구대"],["가천대학교","경기 성남시 수정구 성남대로 1342",37.452798,127.133777,"가천대"],["이마트 성남점","경기 성남시 수정구 수정로 201",37.444189,127.141601],["이마트 분당점","경기 성남시 분당구 불정로 134",37.358763,127.119709],["롯데월드","서울 송파구 올림픽로 240",37.511499,127.098239],["서울대공원","경기 과천시 대공원광장로 80",37.433935,127.011384],["탄천종합운동장","경기 성남시 분당구 탄천로 215",37.410105,127.121215],["현대시장","경기 성남시 수정구 수정북로 18",37.44171,127.131966],["수정구 보건소","경기 성남시 수정구 수정로 218",37.44431,127.14417,"수정보건소"],["판교 노인복지관","경기 성남시 분당구 판교역로 99",37.39025,127.10868,"판교노인종합복지관"],["성남종합버스터미널","경기 성남시 분당구 성남대로925번길 16",37.4131,127.12711,"야탑터미널 고속버스 시외버스"],["홈플러스 야탑점","경기 성남시 분당구 성남대로925번길 16",37.413161,127.127354],["AK플라자 분당","경기 성남시 분당구 황새울로360번길 42",37.385093,127.123102],["현대백화점 판교점","경기 성남시 분당구 판교역로146번길 20",37.3928,127.111991],["세이브존 신흥점","경기 성남시 수정구 산성대로 337",37.443875,127.153459],["스타필드시티 위례","경기 하남시 위례대로 200",37.480069,127.148463],["희망대공원","경기 성남시 수정구 신흥동",37.447376,127.151],["율동공원","경기 성남시 분당구 율동",37.378517,127.15036],["황송공원","경기 성남시 중원구 상대원동",37.443935,127.17408],["단대공원","경기 성남시 수정구 단대동",37.454389,127.155887],["양지공원","경기 성남시 수정구 양지동",37.464146,127.16351],["은행근린공원","경기 성남시 중원구 은행동",37.454054,127.169317]];
+  const fIn=$('#fIn'), canReal=()=>!!KM&&!UT&&!SHOT, onl={}; let fWant=false, onT=0, onBusy='', onAsk=0;
+  // 한글을 자모로 풀어 '서혀'까지 쳐도 '서현역'이 보이게. 글자 첫머리에서만 맞춤
+  const JC='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JV='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', JT=['','ㄱ','ㄲ','ㄱㅅ','ㄴ','ㄴㅈ','ㄴㅎ','ㄷ','ㄹ','ㄹㄱ','ㄹㅁ','ㄹㅂ','ㄹㅅ','ㄹㅌ','ㄹㅍ','ㄹㅎ','ㅁ','ㅂ','ㅂㅅ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'], JW={'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜㅓ','ㅞ':'ㅜㅔ','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'};
+  const jamo=s=>[...s.toLowerCase().replace(/[\s·.,()\-]/g,'')].map(c=>{ const k=c.charCodeAt(0)-44032; if(k<0||k>11171) return JW[c]||c; const v=JV[Math.floor(k%588/28)]; return JC[Math.floor(k/588)]+(JW[v]||v)+JT[k%28]; });
+  const jHit=(s,q)=>{ const a=jamo(s); for(let i=0;i<a.length;i++) if(a.slice(i).join('').startsWith(q)) return i; return -1; };
+  function localFind(q){ const j=jamo(q).join(''); if(!j) return []; return PLACES.map((p,i)=>{ const n=jHit(p[0],j), al=(p[4]||'').split(' ').some(x=>x&&jHit(x,j)===0), ad=q.length>1&&p[1].replace(/\s/g,'').includes(q.replace(/\s/g,'')); return {p,i,s:n===0?0:n>0?1:al?1:ad?2:9}; }).filter(x=>x.s<9).sort((a,b)=>a.s-b.s||a.i-b.i).slice(0,8).map(x=>x.p); }
+  const hlE=(n,q)=>{ const i=q?n.toLowerCase().indexOf(q.toLowerCase()):-1; return i<0?esc(n):esc(n.slice(0,i))+'<em>'+esc(n.slice(i,i+q.length))+'</em>'+esc(n.slice(i+q.length)); };
+  function realOpen(){ if(!canReal()) return false; fIn.value=''; if(cur==='rdest'||cur==='ftype'){ clearAll(); fs.classList.add('real'); fs.classList.remove('kb'); $('#phone').classList.remove('kbopen'); renderReal(); } else { fWant=true; go('ftype'); } fIn.focus({preventScroll:true}); return true; }
+  function renderReal(){ const q=fIn.value.trim(), R=$('#fRight'); $('#fRightIc').src='assets/find/'+(q?'clear':'mic')+'.png'; R.setAttribute('aria-label',q?'지우기':'음성호출'); R.style.visibility=!q&&cur==='rdest'?'hidden':'';
+    if(!q){ recentBody(); return; }
+    const o=onl[q], L=localFind(q), parts=['<h2 class="t" style="top:26px">검색 결과</h2>']; let y=74;
+    if(o&&o.list) o.list.forEach(p=>{ if(!L.some(x=>x[0]===p[0]||(Math.hypot((x[2]-p[2])*111320,(x[3]-p[3])*88200)<150&&(x[0].includes(p[0])||p[0].includes(x[0]))))) L.push(p); });
+    L.forEach(p=>{ const b=row('pn',y,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b>'+hlE(p[0],q)+'</b><small>'+esc(p[1])+'</small>',null); b.removeAttribute('aria-disabled'); b.onclick=()=>pickPlace(p,'fmap'); parts.push(b); y+=93; });
+    const bt=(cls,txt,h)=>{ const b=document.createElement('button'); b.type='button'; b.className=cls; b.style.top=y+'px'; b.textContent=txt; b.onclick=()=>askOnline(); parts.push(b); y+=h; };
+    const msg=(a,b,h)=>{ parts.push('<p class="fmsg" role="status" style="top:'+y+'px">'+a+(b?'<small>'+b+'</small>':'')+'</p>'); y+=h; };
+    if(onBusy===q){ const sk=(x,t,w,h,r)=>'<i class="sk" style="left:'+x+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px'+(r?';border-radius:50%':'')+'"></i>'; [0,1,2].forEach(i=>{ parts.push(sk(16,y+22,32,32,1),sk(58,y+18,[150,120,154][i],14),sk(58,y+51,[224,271,208][i],12)); y+=93; }); }
+    else if(!o){ if(L.length) bt('fmore','더 찾아보기 ›',56); else { msg('이 이름으로 더 찾아볼까요?','이름을 다 쓰고 [찾아보기]를 눌러 주세요.',75); bt('fgo','찾아보기',72); } }
+    else if(o.err){ msg('지금은 더 찾을 수 없어요.','인터넷 연결을 확인하고 다시 찾아 주세요.',75); bt('fgo','다시 찾기',72); }
+    else if(!L.length) msg('찾는 곳이 없어요.','주소보다 장소 이름으로 찾아보세요. <br>가까운 서울 · 경기 안에서 찾아요.',103);
+    parts.push('<p class="fosm" style="top:'+(y+8)+'px">장소 정보 © OpenStreetMap</p>'); const st=fb.scrollTop; body(y+56,parts); if(o) fb.scrollTop=st; }
+  const getJ=(u,ms)=>{ const c=new AbortController(), t=setTimeout(()=>c.abort(),ms); return fetch(u,{signal:c.signal}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).finally(()=>clearTimeout(t)); };
+  function addrOf(a){ const s=v=>(v||'').replace(/^(서울|인천)(특별시|광역시)$/,'$1').replace(/^경기도$/,'경기'), top=/^(서울|인천)/.test(a.city||'')?s(a.city):[s(a.province||a.state)||'경기',a.city||a.county||a.town].filter(Boolean).join(' ');
+    return [top,a.borough||a.city_district,a.road?a.road+(a.house_number?' '+a.house_number:''):(a.suburb||a.quarter||a.village)].filter(Boolean).join(' '); }
+  function askOnline(){ const q=fIn.value.trim(); if(!q||onBusy===q||(onl[q]&&onl[q].list)) return; const my=++onAsk; onBusy=q; renderReal(); fIn.blur(); fb.scrollTop=0;
+    setTimeout(()=>{ if(my!==onAsk) return; onT=Date.now();
+      getJ('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q,format:'jsonv2',limit:'12',countrycodes:'kr',viewbox:'126.7,37.75,127.5,37.2',bounded:'1',addressdetails:'1','accept-language':'ko'}),8000).then(d=>{ const A=d.filter(x=>x.name&&!['highway','boundary','place','landuse'].includes(x.category)&&x.type!=='parking'), B=d.filter(x=>x.name&&x.type==='bus_stop');
+        const seen={}; onl[q]={list:(A.length?A:B).map(x=>[x.type==='station'&&!/역$/.test(x.name)?x.name+'역':x.name,addrOf(x.address||{}),+x.lat,+x.lon]).filter(p=>{ const k=p[0]+p[1]; return seen[k]?false:(seen[k]=1); }).slice(0,8)}; }).catch(()=>{ onl[q]={err:1}; })
+      .finally(()=>{ if(my===onAsk) onBusy=''; if(fs.classList.contains('real')&&fIn.value.trim()===q) renderReal(); }); },Math.max(0,onT+1100-Date.now())); }
+  fIn.oninput=()=>{ if(onBusy&&onBusy!==fIn.value.trim()){ onAsk++; onBusy=''; } renderReal(); fb.scrollTop=0; };
+  $('#fForm').onsubmit=e=>{ e.preventDefault(); askOnline(); };
+  // 고른 곳 → 길 찾기. 목적지 확인 지도를 보시는 동안 미리 받아 둠
+  function pickPlace(p,next){ fIn.blur(); const re=cur==='rdest', H=re&&isH(); if(p[0]==='모란시장'&&!H){ trip='shop'; go(re?rRet:next,false,re?'b':undefined); return; }
+    TRIPS.any={...CARD,name:'직접 고른 곳',from:H?TRIPS.home.from:TRIPS.shop.from,to:p[0],addr:p[1],ll:[p[2],p[3]],H,destMap:TRIPS.shop.destMap}; delete KR.ride_any; delete kRc.ride_any; const T=TRIPS.any; destImg(p[0]);
+    T.job=findWay(T); if(next==='fmap'&&!re){ setAny('fmap'); return; } needRoute(()=>re?setAny(rRet,'b'):setAny(next),T); }
+  const setAny=(id,d)=>{ trip='any'; go(id,false,d); };
+  const RURL=['https://router.project-osrm.org/route/v1/driving/','https://routing.openstreetmap.de/routed-car/route/v1/driving/'];
+  async function findWay(T){ const s=(T.H?KR.ride_home:KR.ride_moran)[0], q=s[1].toFixed(6)+','+s[0].toFixed(6)+';'+T.ll[1].toFixed(6)+','+T.ll[0].toFixed(6)+'?overview=full&geometries=geojson'; T.err=null;
+    for(const u of RURL){ try{ const r=(await getJ(u+q,7000)).routes[0]; if(TRIPS.any!==T) return; if(r.distance<250){ T.err='near'; return; }
+        KR.ride_any=slim(r.geometry.coordinates.map(c=>[c[1],c[0]]),Math.min(20,Math.max(2,r.distance/4000))); delete kRc.ride_any; T.est=estOf(r.distance,r.duration); return; }catch(e){} }
+    T.err='net'; }
+  // 먼 길은 점이 수천 개라 택시가 움직일 때 무거움 → 눈에 안 띄는 점(m 미터 안)을 뺌
+  function slim(R,m){ const keep=new Uint8Array(R.length); keep[0]=keep[R.length-1]=1; const S=[[0,R.length-1]]; while(S.length){ const [a,b]=S.pop(); let k=-1, w=m; const ax=R[a][1]*88200, ay=R[a][0]*111320, vx=R[b][1]*88200-ax, vy=R[b][0]*111320-ay, vv=vx*vx+vy*vy||1;
+      for(let i=a+1;i<b;i++){ const x=R[i][1]*88200-ax, y=R[i][0]*111320-ay, t=Math.max(0,Math.min(1,(x*vx+y*vy)/vv)), d=Math.hypot(x-vx*t,y-vy*t); if(d>w){ w=d; k=i; } } if(k>0){ keep[k]=1; S.push([a,k],[k,b]); } } return R.filter((_,i)=>keep[i]); }
+  function needRoute(next,T0){ const T=T0||TRIPS.any, at=cur; if(T.est){ next(); return; } const B=$('#busy'), bt=B.querySelector('span'), bt0='호출하고 있어요'; bt.textContent='길을 찾고 있어요'; B.classList.add('on');
+    if(T.err==='net') T.job=findWay(T);
+    T.job.then(()=>{ B.classList.remove('on'); setTimeout(()=>bt.textContent=bt0,300); if(cur!==at||TRIPS.any!==T) return; if(T.est){ next(); return; }
+      const again=closeAndGo(()=>{ if(!realOpen()) go('frecent'); });
+      if(T.err==='near') gsheet({t:'지금 계신 곳과 아주 가까워요',d:'다른 목적지를 골라 주세요.',center:true,acts:[['다른 곳 찾기','p',again]]});
+      else gsheet({img:'assets/state/no_net.png',t:'길을 찾지 못했어요',d:'인터넷 연결을 확인해 주세요.',center:true,acts:[['다시 하기','p',closeAndGo(()=>needRoute(next,T))],['다른 곳 찾기','o',again]]}); }); }
+  // 목적지 이름표 그림 — 모란시장 · 성남중앙병원 그림(mk_dest_*)과 같은 모양을 이름만 바꿔 그림. 이름은 150에서 말줄임
+  const flagIm=new Image(); flagIm.src='assets/anim/dest_flag.png';
+  function destImg(name){ const S=3, F='700 18px "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif', cv=document.createElement('canvas'), c=cv.getContext('2d'), set=()=>{ c.font=F; if('letterSpacing' in c) c.letterSpacing='-0.18px'; }; set(); let s=name; if(c.measureText(s).width>150){ while(s&&c.measureText(s+'…').width>150) s=s.slice(0,-1); s=s.trimEnd()+'…'; }
+    const W=Math.ceil(c.measureText(s).width+67.5), H=74.5, x0=8.75, bw=W-17.5; KSZ.mk_dest_any=KSZ.mk_dest_any_dn=[W,H]; const a=8/W, z=1-a; KOBS.mk_dest_any=[[a,0,z,.57],[.44,.57,.56,1]]; KOBS.mk_dest_any_dn=[[a,.416,z,1],[.44,0,.56,.416]];
+    for(const dn of [0,1]){ cv.width=W*S; cv.height=H*S; c.scale(S,S); set(); const y=dn?31.5:.75, cy=dn?7:66.5; c.fillStyle='#1f1f1f'; c.fillRect(W/2-1.5,dn?cy:y+38,3,dn?y-cy+1:cy-y-38);
+      c.save(); c.shadowColor='rgba(0,0,0,.18)'; c.shadowBlur=6*S/2; c.shadowOffsetY=2*S/2; c.beginPath(); if(c.roundRect) c.roundRect(x0,y,bw,38.5,6); else c.rect(x0,y,bw,38.5); c.fill(); c.restore(); c.strokeStyle='#949494'; c.lineWidth=1.5; c.stroke();
+      if(flagIm.complete&&flagIm.naturalWidth) c.drawImage(flagIm,23,y+9.8,13,19); c.fillStyle='#fff'; c.textBaseline='middle'; c.fillText(s,44,y+20);
+      c.beginPath(); c.arc(W/2,cy,6,0,7); c.fillStyle='#1f1f1f'; c.fill(); c.beginPath(); c.arc(W/2,cy,3,0,7); c.fillStyle='#fff'; c.fill(); KDYN['mk_dest_any'+(dn?'_dn':'')]=cv.toDataURL(); } }
+  // 목적지 확인: 직접 고른 곳은 실제 지도에 이름표로, 모란시장은 원본 그림 그대로
+  function fmFill(){ const A=trip==='any'; $('#s-fmap').classList.toggle('live',A); $('#fmN').textContent=A?TRIPS.any.to:'모란시장'; const e=$('#fmA'); e.textContent=A?TRIPS.any.addr:'경기 성남시 중원구 둔촌대로 68'; if(e.scrollWidth>e.clientWidth) e.textContent=e.textContent.replace(/^경기 /,''); } // 길면 번지수가 잘리지 않게 '경기'를 뺌
+  function kFmap(){ if(trip!=='any') return; const K=kMap('fmap'), ll=kLL(TRIPS.any.ll); K.map.setLevel(4); K.map.setCenter(ll); kImg(K,'mk_dest_any',ll,.5,.893,3); K.map.panBy(0,-24); }
   document.querySelectorAll('.route .rhit').forEach(b=>b.onclick=()=>routeOpen(b.dataset.r));
-  $('#fInput').onclick=()=>{ if(cur==='rdest'||cur==='rfrom'){ if(!rClear){ rClear=true; routeBody(); } return; } if(cur==='frecent') go('ftype'); else if(cur==='flist') go('ftype'); else if(cur==='fresult') go('flist'); };
-  $('#fRight').onclick=()=>{ if(cur==='rdest'||cur==='rfrom'){ rClear=true; routeBody(); return; } if($('#fRightIc').src.endsWith('mic.png')) go('vstart'); else { fq=0; if(cur!=='ftype') go('ftype'); else { clearAll(); renderTyped(); side('ftype'); } } };
+  $('#fInput').onclick=()=>{ if(cur!=='rfrom'&&realOpen()) return; if(cur==='rdest'||cur==='rfrom'){ if(!rClear){ rClear=true; routeBody(); } return; } if(cur==='frecent') go('ftype'); else if(cur==='flist') go('ftype'); else if(cur==='fresult') go('flist'); };
+  $('#fRight').onclick=()=>{ if(fs.classList.contains('real')&&fIn.value){ fIn.value=''; renderReal(); fIn.focus({preventScroll:true}); return; } if(cur==='rdest'||cur==='rfrom'){ rClear=true; routeBody(); return; } if($('#fRightIc').src.endsWith('mic.png')) go('vstart'); else { fq=0; if(cur!=='ftype') go('ftype'); else { clearAll(); renderTyped(); side('ftype'); } } };
   $('#fBack').onclick=()=>(cur==='rdest'||cur==='rfrom')?routeBack():go({frecent:'fhome',ftype:'frecent',flist:'ftype',fresult:'flist'}[cur]||'fhome');
-  $('#fmBack').onclick=()=>go(fmFrom);
+  $('#fmBack').onclick=()=>{ fWant=trip==='any'&&fmFrom==='ftype'; go(fmFrom); };
+  $('#fmOk').onclick=()=>{ if(trip==='any') needRoute(()=>go('fcall')); else go('fcall'); };
   $('#callBack').onclick=()=>go(flow==='quick'?'home':flow==='voice'?'vcands':flow==='find'?tFrom:'@home');
   $('#callOk').onclick=()=>{ kMvSet(); go(isTrip()?SP()+'confirm':'confirm'); };
   $('#tBack').onclick=()=>go(SP()+'call'); // 호출 확인 뒤로 = 타실 곳 확인
@@ -2098,7 +2198,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     comeState=ph; comeView(ph); $('#eta').textContent=ph==='dispatch'?'약 2분':'약 1분';
     runRoute({path:r,mode:'E',from:1,to:ph==='dispatch'?.5:0,dur:ph==='dispatch'?10000:4000,delay,car:$('#taxi'),bub:{el:pl,x:D.plate[0]+MKB.plate[0],y:D.plate[1]+MKB.plate[1]},
       onEnd:()=>{ if(paused) return; const nx=()=>{ if(ph==='dispatch') comeScene('soon'); else later(()=>{ if(comePhase==='soon') comeScene('arrived'); },300); }; if(hold){ heldEnd=nx; return; } nx(); }}); }
-  function startCome(){ boarding=false; if(typeof shareReset==='function') shareReset(); comeSet=(isTrip()&&trip==='home')?'H':'M'; $('#boardPop').classList.remove('on'); side(cur);
+  function startCome(){ boarding=false; if(typeof shareReset==='function') shareReset(); comeSet=isH()?'H':'M'; $('#boardPop').classList.remove('on'); side(cur);
     // 찾는 중에서 넘어오면: 진동 대신 스피너 2초 + '경로를 설정하고 있어요', 0.3초 동안 사라진 뒤 택시가 움직임(Figma 2.3초)
     const sp=SCR[prevStep]==='search', bz=$('#routeBusy'); bz.classList.remove('out'); bz.classList.toggle('on',sp);
     if(sp){ const t0=performance.now(), ready=()=>{ const K=KK.come, el=$('#comeK'); if(!KM||!K) return true; const pn=K.map.m.getPanes&&K.map.m.getPanes().overlayImage;
@@ -2162,14 +2262,14 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function setRide(n,scene){
     rideParts(); $('#rNotice').style.display='none'; // 기사님 목적지 입력은 한 번만 토스트로 (사용자 '지도에 계속 떠 있음')
     if(n===1&&!V()&&flow==='quick'&&scene!==false) later(()=>toastAbove('기사님이 목적지를 모란시장으로 입력했어요.','#ridePanel .share'),300);
-    $('#rK').textContent=n===0?'탄 시각':'도착 예정 시각'; $('#rV').textContent=n===0?'오전 9:30':'오전 9:37';
+    $('#rK').textContent=n===0?'탄 시각':'도착 예정 시각'; $('#rV').textContent=n===0?'오전 9:30':EST().arr;
     if(n===0){ // 목적지 없이 출발: 지나온 길만, 말풍선은 이동 시간 (원본 그대로 내보낸 지도)
       $('#rideBg').src='assets/map_ride0.webp'; $('#rideBg').style.height='558px'; $('#rideMap').style.top='71px';
       const rt=$('#rTaxi'), rb=$('#rBub'); rb.style.display=''; rt.style.left=rb.style.left='191.5px'; rt.style.top=rb.style.top='145px'; rt.firstElementChild.style.transform='rotate(-90deg)';
       if(KM) kRide0(); let s=0; rb.textContent='이동 중 0:00'; tick=setInterval(()=>{s++; rb.textContent='이동 중 '+fmt(s); if(KM&&kB0) kB0.textContent=rb.textContent;},1000); return; }
     if(scene!==false) rideScene('q',n===1?'r1':'r2'); }
   // 운행 중 — 목적지 있는 호출(음성 · 바로가기 · 검색: 집 · 병원 · 쇼핑(모란시장))
-  function setRideT(id){ setRide(1,false); $('#rNotice').style.display='none'; rideScene({home:'h',hosp:'p',shop:'m'}[trip]||'m',id==='sride7'?'r1':'r2'); }
+  function setRideT(id){ setRide(1,false); $('#rNotice').style.display='none'; rideScene({home:'h',hosp:'p',shop:'m',any:'a'}[trip]||'m',id==='sride7'?'r1':'r2'); }
   // 운행 첫 화면에서 지도나 아래 카드를 누르면 곧 도착으로
   const RIDE_NEXT={ride1:'ride2',vride7:'vsoon',sride7:'ssoon',fride7:'fsoon'};
   const toRideSoon=()=>{ if(RIDE_NEXT[cur]) go(RIDE_NEXT[cur]); };
@@ -2228,7 +2328,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261222141752';
+  const BUILD='20261222155936';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2266,7 +2366,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     [37.454009,127.162705,'상원초등학교','sm'],[37.45128,127.164822,'중부초등학교','sm'],[37.452895,127.165632,'노루목공원','sm pk']];
   // 겹치면 숨김: 지도 표시(말풍선 · 핀)와 앞 순서(큰 장소 먼저) 이름을 피하고, 작은 장소는 가까이 볼 때(줌 16 이상)만
   function kDeclutter(K){ if(!K.labs||!K.map.el) return; const z=K.map.m&&K.map.m.getZoom?K.map.m.getZoom():17;
-    const B=K.map.el.getBoundingClientRect(), shown=[...K.map.el.querySelectorAll('img')].filter(im=>/mk_/.test(im.src)&&!/mk_(eta|soon|plate)/.test(im.src)).concat([...K.map.el.querySelectorAll('.kchip,.kstop')]).map(im=>im.getBoundingClientRect()).filter(r=>r.width>0); // 움직이는 택시 말풍선은 피하지 않음
+    const B=K.map.el.getBoundingClientRect(), shown=[...K.map.el.querySelectorAll('img')].filter(im=>{ const s=im.dataset.k||im.src; return /mk_/.test(s)&&!/mk_(eta|soon|plate)/.test(s); }).concat([...K.map.el.querySelectorAll('.kchip,.kstop')]).map(im=>im.getBoundingClientRect()).filter(r=>r.width>0); // 움직이는 택시 말풍선은 피하지 않음
     K.labs.forEach(l=>{ l.style.visibility='visible'; if(l.classList.contains('sm')&&z<16){ l.style.visibility='hidden'; return; } const r=l.getBoundingClientRect(); if(r.left<B.left+4||r.right>B.right-4||r.top<B.top+4||r.bottom>B.bottom-4){ l.style.visibility='hidden'; return; }
       if(shown.some(o=>!(r.right+6<o.left||o.right+6<r.left||r.bottom+3<o.top||o.bottom+3<r.top))) l.style.visibility='hidden'; else shown.push(r); }); if(K.dodge) K.dodge(); }
   function kLabels(K){ K.labs=[]; if(!K.dcl){ K.dcl=1; KM.event.addListener(K.map,'idle',()=>kDeclutter(K)); } clearTimeout(K.dclT); K.dclT=setTimeout(()=>kDeclutter(K),120); setTimeout(()=>kDeclutter(K),900);
@@ -2279,7 +2379,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   const KSZ={mk_pick:[99,76],mk_pick_dn:[99,76],mk_me:[36,36],mk_arrived:[179,97],mk_start:[120,82],mk_start_dn:[120,80],mk_dest_shop_dn:[132,74.5],mk_dest_home_dn:[83,74.5],mk_dest_hosp_dn:[165,74.5],mk_plate:[163,97],mk_eta6:[148,101],mk_eta7:[148,97],mk_soon:[98,101],mk_soon_up:[98,97],mk_dest_shop:[132,74.5],mk_dest_home:[83,74.5],mk_dest_hosp:[165,74.5],mk_board:[32,32]};
   // 지도 표시 그림은 처음 쓰일 때 받으면 휴대폰에서 하나씩 늦게 떠서, 실제 지도가 켜질 때 미리 받아 둠(2026-12-13 사용자 '지도만 보이다가 하나하나 나타남')
   const kPreload=()=>{ Object.keys(KSZ).forEach(k=>{ const i=new Image(); i.src=ANIM+k+'.png'; }); ['assets/taxi_top.png',ANIM+'dest_flag.png'].forEach(u=>{ const i=new Image(); i.src=u; }); };
-  const kImg=(K,src,pos,ax,ay,z)=>{ const im=new Image(); im.src=ANIM+src+'.png'; im.className='kimg'; im.style.width=KSZ[src][0]+'px'; im.style.height=KSZ[src][1]+'px';
+  const KDYN={}; // 직접 고른 목적지 이름표(그림을 그 자리에서 그림)
+  const kImg=(K,src,pos,ax,ay,z)=>{ const im=new Image(); im.src=KDYN[src]||ANIM+src+'.png'; im.dataset.k=src; im.className='kimg'; im.style.width=KSZ[src][0]+'px'; im.style.height=KSZ[src][1]+'px';
     const o=new KM.CustomOverlay({position:pos,content:im,xAnchor:ax,yAnchor:ay,zIndex:z}); o.setMap(K.map); K.ov.push(o); o.im=im; o.src=src; o.ax=ax; o.ay=ay; return o; };
   const kLine=(K,color,w,z)=>{ const l=new KM.Polyline({path:[],strokeWeight:w,strokeColor:color,strokeOpacity:1,strokeStyle:'solid',zIndex:z}); l.setMap(K.map); K.lines.push(l); return l; };
   const kCarO=(K,z)=>{ const d=document.createElement('div'); d.className='kcar'; d.style.width=d.style.height='40px'; d.innerHTML='<img src="assets/taxi_top.png" alt="">'; const o=new KM.CustomOverlay({position:kLL(KR.pick_M[0]),content:d,xAnchor:.5,yAnchor:.5,zIndex:z}); o.setMap(K.map); K.ov.push(o); o.el=d; return o; };
@@ -2293,7 +2394,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function kBubFit(o){ const b=o.el, K=o.K, car=K.ov.find(x=>x.el&&x.el.classList&&x.el.classList.contains('kcar')); if(!car||!b.isConnected) return;
     const c=car.el.getBoundingClientRect(); if(!c.width) return; const cx=c.left+c.width/2, cy=c.top+c.height/2, w=b.offsetWidth, hb=b.offsetHeight, m=K.map.el.getBoundingClientRect(), P=8, F=o.flex; // P: 표시끼리 띄울 여유(택시가 움직이는 사이에도 닿지 않게)
     const box=(r,f)=>(f||[[0,0,1,1]]).map(q=>[r.left+r.width*q[0]-P,r.top+r.height*q[1]-P,r.left+r.width*q[2]+P,r.top+r.height*q[3]+P]);
-    const obs=[], bars=[]; K.map.el.querySelectorAll('img.kimg,.destchip,.destpin,.startchip').forEach(e=>{ if(F&&(e===F.u.im||e===F.d.im)) return; const r=e.getBoundingClientRect(); if(r.width) obs.push(...box(r,KOBS[(e.src||'').split('/').pop().replace('.png','')])); });
+    const obs=[], bars=[]; K.map.el.querySelectorAll('img.kimg,.destchip,.destpin,.startchip').forEach(e=>{ if(F&&(e===F.u.im||e===F.d.im)) return; const r=e.getBoundingClientRect(); if(r.width) obs.push(...box(r,KOBS[(e.dataset&&e.dataset.k)||(e.src||'').split('/').pop().replace('.png','')])); });
     const scr=K.map.el.closest('.scr'); if(scr) scr.querySelectorAll('.ride-h,.notice,.panel').forEach(e=>{ if(e.offsetParent&&getComputedStyle(e).visibility!=='hidden'){ const r=e.getBoundingClientRect(); if(r.width) bars.push([r.left,r.top-P,r.right,r.bottom+P]); } });
     // 출발(내 위치)·목적지 표시: 보이는 쪽 그림에서 점 자리를 구해, 위·아래 두 모양의 칸을 계산
     let fb=null; if(F){ const v=F.down?F.d:F.u, r=v.im.getBoundingClientRect(); if(r.width){ const px=r.left+r.width*v.ax, py=r.top+r.height*v.ay;
@@ -2348,13 +2449,13 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     kRun({R,blue,car,bub,from:T[0],to:T[1],dur:T[2],delay,
       onEnd:()=>{ if(paused) return; const nx=()=>{ if(ph==='dispatch') comeScene('soon'); else later(()=>{ if(comePhase==='soon') comeScene('arrived'); },300); }; if(hold){ heldEnd=nx; return; } nx(); }}); }
   // 목적지 쪽 경로 · 목적지 표시
-  const kTrip=set=>({q:['ride_moran','mk_dest_shop',.504],m:['ride_moran','mk_dest_shop',.504],h:['ride_home','mk_dest_home',.494],p:['ride_hosp','mk_dest_hosp',.503]}[set]);
-  function kRideSet(){ return flow==='quick'?'q':flow==='voice'?'m':({home:'h',hosp:'p',shop:'m'}[trip]||'m'); }
+  const kTrip=set=>({q:['ride_moran','mk_dest_shop',.504],m:['ride_moran','mk_dest_shop',.504],h:['ride_home','mk_dest_home',.494],p:['ride_hosp','mk_dest_hosp',.503],a:KR.ride_any?['ride_any','mk_dest_any',.5]:['ride_moran','mk_dest_shop',.504]}[set]);
+  function kRideSet(){ return flow==='quick'?'q':flow==='voice'&&trip!=='any'?'m':({home:'h',hosp:'p',shop:'m',any:'a'}[trip]||'m'); }
   function kRide(set,k){ const [rk,dm,dx]=kTrip(set), R=kAdj(rk), K=kMap('ride'), end=kLL(R[R.length-1]), q=set==='q';
     $('#rideK').style.height=(parseInt($('#ridePanel').style.top)+4)+'px'; K.map.relayout();
     const past=null, blue=kLine(K,'#305CDE',k==='r1'?6:8,1); // 빠른호출도 탄 곳에서 바로 출발(회색 지나온 길 없앰, 사용자 '출발지에서 떨어진 검은 경로')
     const r1=k==='r1', T=r1?(q?KT.r1q:set==='p'?KT.r1p:KT.r1):KT.r2, from=T[0], to=T[1];
-    const bub=kBub(K,r1?(q?'약 6분 뒤 도착':'약 7분 뒤 도착'):'곧 도착',q);
+    const bub=kBub(K,r1?(q?'약 6분 뒤 도착':'약 '+hm(EST().min)+' 뒤 도착'):'곧 도착',q);
     const car=kCarO(K,4), dU=kImg(K,dm,end,dx,.893,3), dD=kImg(K,dm+'_dn',end,dx,.094,3); dD.im.style.display='none'; bub.flex={u:dU,d:dD,down:false}; kFlexHide(bub.flex); // 목적지 표시도 겹치면 이름 칸을 핀 아래로(2026-12-11 사용자 '목적지 말풍선도 방향 바꿔줘') // 겹침 순서(위부터): 택시 말풍선 5 > 택시 4 > 출발·도착 표시 3 > 내 위치 2 > 경로선 1 (2026-12-11 사용자 '지도 위 구성요소 위계')
     const view=()=>{ if(r1) kFit(K,kCut(R,from,1),q?200:170,60,40,60); else kCenterFit(K,kCut(R,from,1),end,q?170:130,40,70); };
     if(SCR[prevStep]==='ride'&&K.map.smooth) K.map.smooth(view); else view(); // 같은 지도에서 넘어올 때(목적지 없이 → 기사님 입력, 첫 화면 → 곧 도착)는 부드럽게
@@ -2368,7 +2469,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
   // 타실 곳 확인 · 호출 확인 · 찾는 중도 카카오 지도 (2026-12-02 사용자 '지도 변경 — 내 위치부터 찾는 중까지')
   const KP={home:[37.4421894,127.1353541],moran:[37.429338,127.1266585],hosp:[37.4527829,127.1620911]};
-  const kPick=()=>kLL(kMv?kMv.pin:(isTrip()&&trip==='home')?KP.moran:KP.home);
+  const kPick=()=>kLL(kMv?kMv.pin:isH()?KP.moran:KP.home);
   // 옮긴 탑승지를 뒤 화면 지도에도(2026-12-14 사용자 '남은 거' — 호출 확인 · 찾는 중 · 배차 · 운행 지도의 출발 표시 · 경로가 옮긴 자리를 따라가게)
   // kMv = {pin: 가운데 핀, stop: 택시 서는 곳}. 경로는 미리 받아 둔 실제 경로(KR)를 살리고, 옮긴 자리와 잇는 부분만 길 자료(KROAD)로 가장 짧은 길을 찾아 붙임(일방통행 지킴)
   let kMv=null, kGr=null; const kRc={};
@@ -2437,7 +2538,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     // ref: 지도 그림(도로 = 흰색)으로 길가를 다시 맞출 때 쓰는 값(화면 px, 탑승지 기준)
     return {p:G([T.x,T.y]),rot:Math.atan2(hx0*dir,hy0*dir)*180/Math.PI,path:path.map(G),back:G([bk.x,bk.y]),chip,
       ref:{ow,cl,c0:[q0.cx/S,-q0.cy/S],u:[hx0,-hy0],n:[-side*hy0,-side*hx0],h:[hx0*dir,-hy0*dir],S,obs,pin:(ax,ay,aw,ah)=>box(ax,ay,aw,ah,-52,52,-68,-20)||box(ax,ay,aw,ah,-12,12,-20,12)||box(ax,ay,aw,ah,48,168,126,186)||box(ax,ay,aw,ah,-150,150,-200,-146),G:([x,y])=>G([x*S,-y*S])}}; }
-  function kStop(K){ const H=isTrip()&&trip==='home', P0=kPickP(), R=kPrep(H?KR.pick_H:KR.pick_M), a=kAt(R,1-20/R.L), off=[a.p[0]-P0[0],a.p[1]-P0[1]];
+  function kStop(K){ const H=isH(), P0=kPickP(), R=kPrep(H?KR.pick_H:KR.pick_M), a=kAt(R,1-20/R.L), off=[a.p[0]-P0[0],a.p[1]-P0[1]];
     const w=document.createElement('div'); w.style.cssText='position:relative;width:0;height:0';
     w.innerHTML='<div class="kstop" style="transform:rotate('+a.rot+'deg)"><svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true"><defs><linearGradient id="kchev" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#305CDE" stop-opacity=".3"/><stop offset="1" stop-color="#305CDE"/></linearGradient></defs><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 27l9-8 9 8M3 15l9-8 9 8" fill="none" stroke="url(#kchev)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="assets/taxi_top.png" alt=""></div><div class="kchip">택시가 여기쯤 서요</div>';
     const o=new KM.CustomOverlay({position:kLL(a.p),content:w,xAnchor:0,yAnchor:0,zIndex:1}); o.setMap(K.map); K.ov.push(o);
@@ -2522,7 +2623,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     // 처음: 규칙대로 바로 놓고, 지도 조각이 다 뜨면 길가를 지도 그림에 맞춰 조용히 다시 놓음
     const h0=kLL(P0), q0=kSnap(h0,K.map.getLevel(),K.pp)||{p:a.p,rot:a.rot,back:bk0,ref:kRef(h0,K.map.getLevel())}; put(q0,h0);
     setTimeout(async()=>{ if(!q0.ref||!near(h0,2)||scr.classList.contains('moved')) return; const my=seq; try{ const r=refine(q0,await mask()); if(my===seq&&near(h0,2)){ put(r,h0); fitChip(); kDeclutter(K); } }catch(e){} },900); }
-  const kPickP=()=>(isTrip()&&trip==='home')?KP.moran:KP.home; // 타실 곳: 집 호출은 모란시장 앞, 나머지는 내 위치
+  const kPickP=()=>isH()?KP.moran:KP.home; // 타실 곳: 집 호출은 모란시장 앞, 나머지는 내 위치
   function kCall(){ kMv=null; for(const k in kRc) delete kRc[k]; const K=kMap('call'), home=kLL(kPickP()); K.pp=kPickP(); K.map.setDraggable(true); K.map.setZoomable(true); K.map.setLevel(2); K.map.setCenter(home); kStop(K); kImg(K,'mk_start',home,.5,.803,2); kCallMoved(false);
     if(!K.drag){ K.drag=true; const moved=()=>{ const c=K.map.getCenter(), d=Math.hypot((c.getLat()-K.pp[0])*111320,(c.getLng()-K.pp[1])*88200), m=d>12; kCallMoved(m); if(m) kAddr(c); else if(d>1) K.map.panTo(kLL(K.pp)); /* 조금만 끌었으면 내 위치로 되돌림 */ if(K.stopAt) K.stopAt(m?c:kLL(K.pp)); };
       KM.event.addListener(K.map,'dragstart',()=>scr.classList.add('kdrag')); KM.event.addListener(K.map,'dragend',()=>{ scr.classList.remove('kdrag'); moved(); });
@@ -2575,7 +2676,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     // 이름은 같은 화면 위 경로 막대의 목적지 글을 그대로 씀 — 막대와 지도 표시가 늘 같게(2026-12-11 사용자 '헤더 목적지랑 지도 위 목적지가 다른데')
     const hd=K.map.el.closest('.scr'), hdTo=hd&&hd.querySelector('.route .to'), nm=(hdTo&&hdTo.textContent.trim())||{mk_dest_home:'집',mk_dest_hosp:'성남중앙병원',mk_dest_shop:'모란시장'}[dm]||'목적지';
     const dw=document.createElement('div'); dw.style.cssText='position:relative;width:0;height:0';
-    dw.innerHTML=`<div class="destchip"><img src="${ANIM}dest_flag.png" alt=""><span class="nm"></span><span class="dt">약 7분</span></div><i class="dstk"></i><i class="destpin"></i>`;
+    dw.innerHTML=`<div class="destchip"><img src="${ANIM}dest_flag.png" alt=""><span class="nm"></span><span class="dt">약 ${hm(EST().min)}</span></div><i class="dstk"></i><i class="destpin"></i>`;
     dw.querySelector('.nm').textContent='도착'; // 경로 지도는 역할 이름 '도착' 고정(2026-12-12 사용자) — 장소 이름(nm)은 경로 막대에만
     const dO=new KM.CustomOverlay({position:end,content:dw,xAnchor:0,yAnchor:0,zIndex:4}); dO.setMap(K.map); K.ov.push(dO);
     // 표시 자리 고르기(2026-12-11 사용자 '경로가 잘 안 보여 말풍선 위치 변경', '지도가 너무 넓게 보여 적당히 조절')
@@ -2709,7 +2810,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   }
   function kEnter(id){ const b=base(id);
     if(SCR[id]==='call') kCall(); if(id==='confirm') kConf(); if(SCR[id]==='search') kSearch();
-    if(b==='sconfirm') kRouteConf('tconf',{home:'h',hosp:'p',shop:'m'}[trip]||'m'); }
+    if(b==='sconfirm') kRouteConf('tconf',{home:'h',hosp:'p',shop:'m',any:'a'}[trip]||'m'); if(id==='fmap') kFmap(); }
   // 목적지 도착: 택시가 목적지 표시 아래에 서 있음
   function kDest(){ const set=kRideSet(), [rk,dm,dx]=kTrip(set), R=kAdj(rk), K=kMap('dest'), end=kLL(R[R.length-1]);
     $('#destK').style.height=(parseInt($('#destPanel').style.top)+4)+'px'; K.map.relayout();
@@ -2842,18 +2943,18 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // 현장에서 기사님께 직접 결제를 먼저 권하고, 등록한 다른 카드가 있으면(카드 결제만) 회색 [다른 카드로 결제]. 실패 중엔 운행 종료 띠를 숨기고 넘어가지 않음
   const DV0=$('#dVoice').innerHTML, OCARD=['신한카드 1234','우리카드 5678'];
   function payPanel(top){ const P=$('#destPanel'), old=parseInt(P.style.top)||top; P.style.top=top+'px'; const K=KM&&KK.dest; if(K&&old!==top){ $('#destK').style.height=(top+4)+'px'; K.map.relayout(); K.map.panBy(0,Math.round((top-old)/2)); } } // 카드가 짧아지면 지도를 그만큼 늘림
-  function payReset(){ $('#dVoice').innerHTML=DV0; const T=TRIP(); if(T&&!T.direct){ $('#dDisc').textContent=T.discount; $('#dFoot').textContent=T.destFoot; } $('#s-dest .notice').style.visibility=''; if(T&&!T.direct) payPanel(502); }
+  function payReset(){ $('#dVoice').innerHTML=DV0; const T=TRIP(); if(T&&!T.direct){ $('#dDisc').textContent=T.discount; $('#dFoot').textContent=T.destFoot; } $('#s-dest .notice').style.visibility=''; if(T&&!T.direct) payPanel(502); fillEst(); }
   function payDone(){ $('#s-dest .notice').style.visibility=''; holdOff(); } // 운행 종료 띠 다시 → 잠시 뒤 평가로
   function payFail(){ const T=TRIP(); if(!T||T.direct||SCR[cur]!=='dest') return; payReset(); $('#s-dest .notice').style.visibility='hidden'; const fam=T.pay==='가족계정 결제', nm=fam?'가족 카드':T.paySub.split(' ')[0];
     gsheet({img:'assets/state/pay_fail.png',t:'결제가 되지 않았어요',d:josa(nm,'으로','로')+' 결제되지 않았어요. <br>기사님께 직접 결제해 주세요.',center:true,
       acts:[['기사님께 직접 결제','p',payDirect]].concat(fam?[]:[['다른 카드로 결제','o',payOther]])}); if(UT) utEvent('결제 실패 시트'); }
   function payDirect(){ const T=TRIP(), fam=T&&T.pay==='가족계정 결제', c=$('#dVoice');
-    c.querySelector('.big b').textContent='7,200원'; c.querySelectorAll('.ln').forEach(e=>e.style.display='none');
+    c.querySelector('.big b').textContent=won(EST().fare); c.querySelectorAll('.ln').forEach(e=>e.style.display='none');
     $('#dFoot').innerHTML='요금은 기사님께 직접 결제해 주세요.'+(fam?'':'<span style="display:block;color:var(--label-neutral);font-weight:400">쓰려던 쿠폰·포인트는 돌려드렸어요.</span>'); $('#dFoot').style.cssText+=';display:block;margin-top:12px;font-weight:400';
     payPanel(fam?550:526); payDone(); }
   function payOther(){ let pick=0; const rows=()=>OCARD.map((t,i)=>`<button type="button" class="srow" role="radio" aria-checked="${i===pick}" data-i="${i}"><img src="assets/tabs/radio_${i===pick?'on':'off'}.png" alt="">${t}</button>`).join('');
     gsheet({t:'다른 카드로 결제',html:'<div class="srows" id="pcSR">'+rows()+'</div>',close:true,gap:24,
-      acts:[['4,000원 결제하기','p',()=>{ $('#dFoot').textContent=OCARD[pick]+'로 요금이 결제되었습니다.'; payDone(); }]]});
+      acts:[[won(EST().fare-3200)+' 결제하기','p',()=>{ $('#dFoot').textContent=OCARD[pick]+'로 요금이 결제되었습니다.'; payDone(); }]]});
     const g=$('#gs'), x=g.querySelector('.sx'); if(x) x.onclick=()=>{ g.classList.remove('on'); payFail(); }; $('#gsDim').onclick=null; // 닫으면 결제 실패 시트로 돌아감(아직 결제 안 됨)
     const wire=()=>$('#pcSR').querySelectorAll('.srow').forEach(b=>b.onclick=()=>{ pick=+b.dataset.i; $('#pcSR').innerHTML=rows(); wire(); }); wire(); }
   function netBand(){ const b=$('#netBand'); b.style.display=''; later(()=>{ b.style.display='none'; },3000); }
@@ -2896,7 +2997,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const pn=document.createElement('div'); pn.id='utPanel'; pn.className='utp'; pn.hidden=true;
     pn.innerHTML=`<div class="utbox" role="dialog" aria-label="진행자 판">
       <div class="uthd"><b>진행자 판</b><button type="button" id="utClose">닫기</button></div>
-      <label class="utrow">참가자 <input id="utP" value="${uP}" autocomplete="off"></label>
+      <label class="utrow">참가자 <input id="utP" value="${esc(uP)}" autocomplete="off"></label>
       <div id="utNow" class="utnow"></div>
       <div class="utlbl">과제 시작 (누르면 시작 화면으로 가고 시간을 재요)</div>
       <div class="uttasks">${Object.entries(UT_TASKS).map(([n,o])=>`<button type="button" data-task="${n}"><b>${n}</b> ${o.t}</button>`).join('')}</div>
