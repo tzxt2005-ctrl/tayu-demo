@@ -319,7 +319,7 @@ body.kmap #s-search .map > .wave{display:none}
 .voice .vtop{position:absolute;left:0;top:30px;width:360px;height:64px}
 .voice .vtop img{position:absolute;left:16px;top:22px}
 
-.vtitle{position:absolute;left:16px;top:100px;width:328px;text-align:center;letter-spacing:-.02em}
+.vtitle{position:absolute;left:16px;top:100px;width:328px;z-index:1;text-align:center;letter-spacing:-.02em}
 #vT1{font:700 26px/36px var(--font-body);color:var(--label-strong);height:40px}
 #vT2{font:700 26px/36px var(--font-body);color:var(--label-strong)}
 .st-wait #vT1,.st-listen #vT1{color:var(--label-neutral)}
@@ -913,7 +913,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <div class="scroll">
         <button type="button" class="hcard" id="homeResv" hidden><span class="bdg pend" style="left:16px;top:16px">배정 중</span><span class="bdg ok" style="left:16px;top:16px" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1b7c50"/><path d="M4.8 8.2l2.1 2 4.3-4.4" fill="none" stroke="#fafaf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>예약됨</b></span><span class="ab t18b rWhen" style="left:16px;top:52px">10월 26일 (월) 오전 11:30</span><span class="ab t16r g4 rTo" style="left:16px;top:78px">성남중앙병원</span><span class="ab t16b bl" style="left:239px;top:47px">예약 보기 ›</span></button>
         <img class="card-img press" id="goQuick" tabindex="0" role="button" src="assets/card_quick.webp" alt="빠른호출 — 목적지를 정하지 않아도 바로 택시를 호출해요" width="328" height="132">
-        <img class="card-img press" id="goVoice" tabindex="0" role="button" src="assets/card_voice.webp" alt="음성호출 — 목적지를 말씀하시면 택시를 호출해 드려요" width="328" height="138">
+        <img class="card-img press" id="goVoice" tabindex="0" role="button" src="assets/card_voice.webp?v=2" alt="음성호출 — 가실 곳을 말씀하시면 택시가 와요" width="328" height="138">
         <h2 class="sec-t">어디로 갈까요?</h2>
         <div class="search press" id="homeSearch" role="button" tabindex="0"><img src="assets/ic_search.png" width="48" height="48" alt="">목적지를 입력해 주세요.</div>
         <div class="short"><div class="it press" role="button" tabindex="0" data-trip="home"><img src="assets/sc_home_t.png" alt="">집</div><div class="it press" role="button" tabindex="0" data-trip="hosp"><img src="assets/sc_hosp_t.png" alt="">병원</div><div class="it press" role="button" tabindex="0" data-trip="shop"><img src="assets/sc_shop_t.png" alt="">쇼핑</div></div>
@@ -1070,7 +1070,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <!-- 음성호출: 눌러서 말하기 → 말 기다림 → 듣는 중 (한 화면 상태 변화) -->
     <div class="scr voice st-start" id="s-voice" data-pos="right">
       <div class="vtop"><img src="assets/logo.png" alt="TAYU" width="84" height="20"><img src="assets/ic_volume.png" alt="소리로 듣기" width="48" height="48" style="left:308px;top:8px"></div>
-      <div class="vtitle" aria-live="polite"><div id="vT1">어디로 가시나요?</div><div id="vT2">누르신 뒤 말씀해 주세요.</div></div>
+      <div class="vtitle" aria-live="polite"><div id="vT1">어디로 가시나요?</div><div id="vT2">누르고 말씀하세요.</div></div>
       <img class="orbv" id="orbV" src="assets/orb_start.webp" alt="" width="360" height="358">
       <button class="orbbtn" id="orbBtn" type="button" aria-label="눌러서 말하기"></button>
       <div class="vhint">집으로 가시나요?<b>“집으로”라고 말씀해 보세요.</b></div>
@@ -2172,7 +2172,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function voice(st){ ['start','wait','listen','stop'].forEach(s=>vs.classList.remove('st-'+s)); vs.classList.add('st-'+st); vs.classList.remove('bloom','talk'); playOrb(st);
     $('#vFail').classList.remove('on');
     const t1=$('#vT1'), t2=$('#vT2');
-    if(st==='start'){ t1.textContent='어디로 가시나요?'; t2.textContent='누르신 뒤 말씀해 주세요.'; }
+    if(st==='start'){ t1.textContent='어디로 가시나요?'; t2.textContent='누르고 말씀하세요.'; }
     if(st==='stop'){ t1.textContent='말씀이 안 들려서'; t2.textContent='잠시 멈췄어요.'; }
     if(st==='wait'||st==='listen'){ t1.textContent='듣고 있어요'; t2.textContent='어디로 가시나요?'; }
     if(st==='listen'){ later(()=>t2.textContent='“모”',400); later(()=>t2.textContent='“모란”',800); } }
@@ -2385,7 +2385,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223024653';
+  const BUILD='20261223025217';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
