@@ -29,8 +29,8 @@ body{background:var(--page);color:var(--ink);font-family:var(--font-body);font-s
   /* 휴대폰: 테두리(베젤) 없이 앱 화면만 화면 폭에 맞춰 보여 줌(2026-12-08 점검) */
   body:not(.ut):not(.shot){margin:0}
   body:not(.ut):not(.shot) .stage{margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
-  /* 실제 휴대폰엔 상태줄이 이미 있어서 그림 상태줄(위 30px)은 잘라 냄. 주소 막대에 하단 버튼이 가리지 않게 높이에 맞추면 옆이 남아 모서리를 둥글게(2026-12-22 사용자) */
-  body:not(.ut):not(.shot) .device{width:360px;height:750px;padding:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
+  /* 실제 휴대폰엔 상태줄이 이미 있어서 그림 상태줄(위 30px)은 잘라 냄. 폭은 폰에 꽉 채우고, 주소 막대에 가리는 만큼(--cut) 앱 화면 높이를 줄임(2026-12-22 사용자 "폰 크기만큼 키워야겠는데") */
+  body:not(.ut):not(.shot) .device{width:360px;height:calc(750px - var(--cut,0px));padding:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
   body:not(.ut):not(.shot) .phone{border-radius:0;margin-top:-30px}
   body.fitw:not(.ut):not(.shot) .device{border-radius:20px}}
 .intro{min-width:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px)}
@@ -69,7 +69,7 @@ h1{font-family:var(--font-display);font-weight:900;font-size:clamp(40px,5vw,56px
 .note{font-size:12.5px;color:var(--ink-3);margin:0}
 
 /* ───── 폰 안 (앱) ───── */
-.phone{position:relative;width:360px;height:780px;border-radius:34px;overflow:hidden;background:var(--bg-normal);color:var(--label-strong);font-family:var(--font-body);letter-spacing:-.01em;isolation:isolate}
+.phone{position:relative;width:360px;height:calc(780px - var(--cut,0px));border-radius:34px;overflow:hidden;background:var(--bg-normal);color:var(--label-strong);font-family:var(--font-body);letter-spacing:-.01em;isolation:isolate}
 .phone *{box-sizing:border-box}
 .scr{position:absolute;inset:0;background:var(--bg-normal);overflow:hidden;overflow:clip;transition:transform .3s cubic-bezier(.2,.8,.2,1)} /* clip: 옆에 대기 중인 화면의 시트 그림자가 가장자리로 새지 않게(2026-12-22 아이폰 점검) */
 .scr[data-pos="right"]{transform:translateX(100%)} .scr[data-pos="left"]{transform:translateX(-30%)} .scr[data-pos="here"]{transform:none}
@@ -97,7 +97,7 @@ h1{font-family:var(--font-display);font-weight:900;font-size:clamp(40px,5vw,56px
 /* 홈 */
 .home .top{position:absolute;left:0;top:30px;width:360px;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--bg-normal);z-index:5}
 .assist{height:36px;padding:0 14px;border:1px solid var(--label-neutral);color:var(--label-neutral);border-radius:999px;font:700 16px/1 var(--font-body);display:grid;place-items:center}
-.home .scroll{position:absolute;left:0;top:90px;width:360px;height:592px;overflow-y:auto;background:var(--bg-alt);padding:20px 16px 24px;display:flex;flex-direction:column;scrollbar-width:none}
+.home .scroll{position:absolute;left:0;top:90px;width:360px;height:calc(592px - var(--cut,0px));overflow-y:auto;background:var(--bg-alt);padding:20px 16px 24px;display:flex;flex-direction:column;scrollbar-width:none}
 .home .scroll::-webkit-scrollbar{display:none}
 .card-img{display:block;width:328px;height:130px;flex:none;border-radius:12px;box-shadow:0 2px 10px #0000001a,0 4px 8px #00000026}
 #s-home .card-img+.card-img{height:132px;margin-top:16px}
@@ -265,7 +265,7 @@ body.kmap #s-search .map > .wave{display:none}
 .kmapbox{background:var(--bg-normal)}
 /* 지도 색: 길 · 철도 · 건물은 회색, 강 · 공원만 옅은 색 (2026-12-22 사용자 C안 — 어르신께 핵심만. 핀란드 국토청 Plain map · 우버 내비 참고). 경로 · 택시 · 표시는 그대로. 지도 조각(그림)마다 걸어 사파리에서도 자리가 안 어긋나게 */
 .kmapbox img[src*="nrbe.pstatic.net"]{filter:url(#mapCalm)}
-body.kmap #s-fmap .map>.bg{filter:grayscale(1)} /* 예시(모란시장) 목적지 확인은 그림 지도라 색만 맞춤 */
+body.kmap #s-fmap .map>.bg,body.kmap #s-vcc .map>.bg{filter:grayscale(1)} /* 예시(모란시장) 목적지 확인은 그림 지도라 색만 맞춤 */
 .kmapbox .kimg,.kmapbox .kcar img{opacity:1;filter:none}
 .kcar{width:40px;height:40px}.kcar img{width:40px;height:40px;display:block}
 .kimg{display:block;pointer-events:none}
@@ -291,12 +291,12 @@ body.kmap #s-fmap .map>.bg{filter:grayscale(1)} /* 예시(모란시장) 목적�
 
 /* 평가 */
 .topbar{position:absolute;left:0;top:30px;width:360px;height:64px}
-.avbig{position:absolute;left:105px;top:148px;width:150px;height:150px;border-radius:50%}
-.stars{position:absolute;left:47px;top:455px;display:flex;gap:4px}
+.avbig{position:absolute;left:105px;top:calc(148px - var(--cut,0px)*.42);width:150px;height:150px;border-radius:50%}
+.stars{position:absolute;left:47px;top:calc(455px - var(--cut,0px)*.72);display:flex;gap:4px}
 .star{all:unset;width:50px;height:50px;display:grid;place-items:center;cursor:pointer;border-radius:10px}
 .star svg path{fill:var(--bg-alt);stroke:var(--line-normal);stroke-width:1.5;transition:fill .15s,stroke .15s}
 .star.on svg path{fill:var(--score);stroke:var(--score-line)}
-.check{position:absolute;left:22px;top:618px;height:44px;display:flex;align-items:center;gap:0;cursor:pointer;font:400 16px/24px var(--font-body);color:var(--label-strong)}
+.check{position:absolute;left:22px;top:calc(618px - var(--cut,0px));height:44px;display:flex;align-items:center;gap:0;cursor:pointer;font:400 16px/24px var(--font-body);color:var(--label-strong)}
 .box{width:24px;height:24px;margin:10px;border:2px solid var(--label-neutral);border-radius:4px;display:grid;place-items:center}
 .check.on .box{background:var(--primary);border-color:var(--primary)}
 .toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,12px);background:var(--inverse-bg);color:#fff;padding:12px 20px;border-radius:12px;font:500 18px/27px var(--font-body);opacity:0;transition:.25s;z-index:70;white-space:nowrap;pointer-events:none}
@@ -321,14 +321,15 @@ body.kmap #s-fmap .map>.bg{filter:grayscale(1)} /* 예시(모란시장) 목적�
 /* 구슬은 원본 Figma 키프레임을 영상으로 뽑아 넣음(누르기 전 6.4초 반복 · 누른 뒤 · 듣는 중) */
 .orbv{position:absolute;left:0;top:160px;width:360px;height:358px;pointer-events:none;user-select:none;-webkit-mask:radial-gradient(circle at 50% 50%,#000 158px,transparent 178px);mask:radial-gradient(circle at 50% 50%,#000 158px,transparent 178px)}
 .orbbtn{all:unset;position:absolute;left:75px;top:233px;width:210px;height:210px;border-radius:50%;cursor:pointer;z-index:2}
+.orbv,.orbbtn{translate:0 calc(var(--cut,0px)*-.45);scale:calc(1 - var(--cutn,0)/740)} /* 짧은 폰에서는 공을 조금 작게 */
 .orbbtn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
 .st-wait .orbbtn,.st-listen .orbbtn{display:none}
-.vhint{position:absolute;left:16px;top:506px;width:328px;height:84px;border-radius:20px;background:var(--disable);display:grid;place-content:center;text-align:center;font:400 20px/30px var(--font-body);color:var(--label-neutral);letter-spacing:-.02em}
+.vhint{position:absolute;left:16px;top:calc(506px - var(--cut,0px));width:328px;height:84px;border-radius:20px;background:var(--disable);display:grid;place-content:center;text-align:center;font:400 20px/30px var(--font-body);color:var(--label-neutral);letter-spacing:-.02em}
 .vhint b{color:var(--primary);font-weight:500}
-.vslow{position:absolute;left:16px;top:536px;width:328px;margin:0;text-align:center;font:500 20px/24px var(--font-body);color:var(--label-neutral);display:none;letter-spacing:-.02em}
+.vslow{position:absolute;left:16px;top:calc(536px - var(--cut,0px));width:328px;margin:0;text-align:center;font:500 20px/24px var(--font-body);color:var(--label-neutral);display:none;letter-spacing:-.02em}
 .st-listen .vhint{display:none}.st-listen .vslow{display:block}
 /* 2026-12-21 사용자: 음성호출 첫 화면에서 바로 콜센터로 — 말씀이 어려우시면 상담원이 대신 호출(제목 · 구슬을 32 올려 자리 마련) */
-.vccrow{all:unset;box-sizing:border-box;position:absolute;left:16px;top:602px;width:328px;height:66px;border-radius:20px;background:#305cde1a;cursor:pointer;transition:transform .12s ease,filter .12s ease}
+.vccrow{all:unset;box-sizing:border-box;position:absolute;left:16px;top:calc(602px - var(--cut,0px));width:328px;height:66px;border-radius:20px;background:#305cde1a;cursor:pointer;transition:transform .12s ease,filter .12s ease}
 .vccrow:active{transform:scale(.98);filter:brightness(.95)}.vccrow:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
 .vccrow i{position:absolute;left:16px;top:15px;width:36px;height:36px;border-radius:50%;background:var(--primary);display:grid;place-items:center}
 .vccrow b{position:absolute;left:64px;top:11px;font:700 18px/22px var(--font-body);color:var(--primary);letter-spacing:-.01em}
@@ -408,7 +409,7 @@ body.kmap #s-fmap .map>.bg{filter:grayscale(1)} /* 예시(모란시장) 목적�
 .payscr::after{content:"";position:absolute;left:0;bottom:0;width:360px;height:20px;background:var(--bg-normal)}
 .payscr .phdr{position:absolute;left:0;top:30px;width:360px;height:64px}
 .payscr .phdr img{display:block}
-.payscr .pbody{position:absolute;left:0;top:94px;width:360px;height:666px;overflow-y:auto;scrollbar-width:none}
+.payscr .pbody{position:absolute;left:0;top:94px;width:360px;height:calc(666px - var(--cut,0px));overflow-y:auto;scrollbar-width:none}
 .payscr .pbody::-webkit-scrollbar{display:none}
 .payscr .pin{position:relative}
 .payscr .pin img{display:block}
@@ -494,7 +495,7 @@ body.shot .payscr{transition:none!important}
 .fbody .sub{position:absolute;left:16px;top:265px;margin:0;font:500 16px/19px var(--font-body);color:var(--label-neutral)}
 .fbody .sk,#comePanel .sk{position:absolute;background:var(--disable);border-radius:6px;animation:skp 1.2s ease-in-out infinite}
 @keyframes skp{50%{opacity:.55}}
-.fkb{position:absolute;left:0;top:488px;z-index:45;cursor:pointer;display:none}
+.fkb{position:absolute;left:0;top:calc(488px - var(--cut,0px));z-index:45;cursor:pointer;display:none}
 #s-find.kb .fkb{display:block}
 .phone.kbopen .homebar{display:none}
 /* 목적지 직접 입력(2026-12-22 사용자) — 진짜 입력칸, 결과는 한 줄에서 말줄임 */
@@ -570,14 +571,14 @@ button.crd:active{transform:scale(.98);filter:brightness(.96)}
 .chip2.tm{font:400 18px/44px var(--font-body)}.chip2.tm[aria-checked="true"]{font-weight:700;line-height:40px}
 .ring2{position:absolute;left:132px;top:174px;width:96px;height:96px;box-sizing:border-box;border-radius:50%;border:4px solid #305cde26;border-top-color:var(--primary);animation:rspin .9s linear infinite}
 @keyframes rspin{to{transform:rotate(360deg)}}
-.tabimg{position:absolute;left:0;top:682px;width:360px;height:98px;z-index:5}
+.tabimg{position:absolute;left:0;top:calc(682px - var(--cut,0px));width:360px;height:98px;z-index:5}
 .tabimg img{display:block}
 .tabimg button{all:unset;position:absolute;top:8px;width:76px;height:60px;border-radius:12px;cursor:pointer}
 .tabimg button:active{background:#1f1f1f0d}
 .pscroll{position:absolute;left:0;top:94px;width:360px;bottom:104px;overflow-y:auto;scrollbar-width:none}
 .pscroll::-webkit-scrollbar{display:none}
 .pscroll>.in{position:relative}
-.pbar{position:absolute;left:0;top:676px;width:360px;height:104px;background:var(--bg-normal)}
+.pbar{position:absolute;left:0;top:calc(676px - var(--cut,0px));width:360px;height:104px;background:var(--bg-normal)}
 .obtn{all:unset;position:absolute;box-sizing:border-box;display:grid;place-items:center;cursor:pointer;border-radius:6px;font:700 16px/19px var(--font-body);background:var(--bg-normal);letter-spacing:-.01em;transition:transform .12s,filter .12s}
 .obtn:active{transform:scale(.95);filter:brightness(.93)}
 .obtn.gr{border:1px solid var(--line-strong);color:var(--label-strong)}
@@ -621,7 +622,7 @@ button.crd:active{transform:scale(.98);filter:brightness(.96)}
 .dlg.p #dlgA{background:var(--primary);color:var(--inverse-label)}.dlg.p #dlgA.red{background:var(--warning)}
 .dlg.p #dlgB{background:var(--bg-normal);border:1px solid var(--line-strong);color:var(--label-strong);line-height:50px}
 .snack,.callov,.toast,.atoast{--focus-ring:#9db5ff} /* 어두운 바탕 위 포커스 링은 밝은 파랑 */
-.snack{position:absolute;left:16px;top:616px;width:328px;height:60px;border-radius:10px;background:var(--inverse-bg);z-index:70;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.snack{position:absolute;left:16px;top:calc(616px - var(--cut,0px));width:328px;height:60px;border-radius:10px;background:var(--inverse-bg);z-index:70;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
 .snack.on{opacity:1;transform:none;pointer-events:auto}
 .snack span{position:absolute;left:16px;top:17.5px;font:500 18px/25px var(--font-body);color:var(--inverse-label);letter-spacing:-.01em}
 .snack button{all:unset;position:absolute;left:236px;top:6px;width:86px;height:48px;border-radius:8px;text-align:center;font:700 18px/48px var(--font-body);color:#9db5ff;cursor:pointer}
@@ -641,7 +642,7 @@ button.crd:active{transform:scale(.98);filter:brightness(.96)}
 .apop button:active{transform:scale(.98);filter:brightness(.92)}
 .apop .b1{top:132px;background:var(--primary);color:var(--inverse-label)}
 .apop .b2{top:192px;background:var(--bg-alt);color:var(--label-neutral);border:1px solid var(--label-neutral);line-height:50px}
-.atoast{position:absolute;left:16px;top:610px;width:328px;min-height:60px;padding:16.5px 16px 16.5px 56px;box-sizing:border-box;border-radius:10px;background:var(--inverse-bg);z-index:70;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.atoast{position:absolute;left:16px;top:calc(610px - var(--cut,0px));width:328px;min-height:60px;padding:16.5px 16px 16.5px 56px;box-sizing:border-box;border-radius:10px;background:var(--inverse-bg);z-index:70;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
 .atoast.on{opacity:1;transform:none}
 .atoast svg{position:absolute;left:16px;top:16px}
 .atoast span{display:block;font:500 18px/27px var(--font-body);color:var(--inverse-label);letter-spacing:-.01em}
@@ -747,7 +748,7 @@ body.ut .phone{border-radius:0}
 .repscr .rinq{all:unset;position:absolute;left:16px;top:446px;width:328px;height:78px;box-sizing:border-box;border:1px solid var(--line-neutral);border-radius:12px;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;gap:10px;font:700 20px/1 var(--font-body);color:var(--label-strong);cursor:pointer;transition:transform .12s,filter .12s}
 .repscr .rinq:active{transform:scale(.98);filter:brightness(.95)}
 .repscr .rinq:focus-visible{outline:3px solid var(--focus-ring)}
-.repscr .rq2{all:unset;position:absolute;left:302px;top:616px;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.repscr .rq2{all:unset;position:absolute;left:302px;top:calc(616px - var(--cut,0px));width:48px;height:48px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
 .repscr .rtip{position:absolute;right:16px;bottom:166px;padding:12px 14px;box-sizing:border-box;border-radius:10px;background:var(--inverse-bg);color:var(--inverse-label);font:500 16px/24px var(--font-body);display:none;z-index:3}
 .repscr .rtip.on{display:block;animation:fade .2s}
 .repscr .rtip::after{content:"";position:absolute;right:20px;bottom:-7px;border:8px solid transparent;border-bottom:0;border-top-color:var(--label-strong)}
@@ -844,7 +845,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 .cevs.up{top:247px}
 .cevs .all{all:unset;position:absolute;left:263px;top:-11px;width:81px;height:48px;font:700 16px/48px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral);text-align:right;cursor:pointer;border-radius:8px}
 .cevs .all:active{background:#1f1f1f0d}
-.ckb{position:absolute;left:0;top:488px;width:360px;height:292px;z-index:3;display:none}
+.ckb{position:absolute;left:0;top:calc(488px - var(--cut,0px));width:360px;height:292px;z-index:3;display:none}
 .ckb.on{display:block}
 .hul{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .cadd-btn{all:unset;position:absolute;left:232px;top:38px;width:124px;height:48px;border-radius:8px;cursor:pointer}
@@ -866,6 +867,12 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 /* 지도와 아래 정보 영역 구분 — 위쪽 연한 회색 선 + 약한 그림자 (사용자 '지도랑 정보영역 사이 약한 쉐도우나 연한 그레이 외곽선') */
 .sheet,.panel{box-shadow:0 -1px 0 var(--line-neutral),0 -4px 12px #00000012}
 .panel{z-index:4}
+#s-call>.map,#s-fmap>.map{translate:0 calc(var(--cut,0px)*-.5)} #s-confirm>.map{translate:0 calc(var(--cut,0px)*-.75)} #s-vcc>.map{translate:0 calc(var(--cut,0px)*-.5)} /* 낮은 화면: 시트가 올라온 만큼 지도 표시도 위로 */
+.phone.cutd .csheet{height:auto!important;bottom:0!important} .phone.cutd .csheet>.h1{translate:0 -6px} .phone.cutd .csheet .paybox{translate:0 -12px} .phone.cutd .csheet .reqbox{translate:0 -14px;height:67px!important} .phone.cutd .csheet .reqbox>*{translate:0 -4px} .phone.cutd .csheet .feenote{translate:0 -26px} /* 낮은 화면: 큰 호출 확인 시트를 26 줄여 경로가 보일 자리를 냄 */
+.phone.cutd{height:calc(781px - var(--cut,0px))} /* 시트 아래 끝에 1px 틈이 비치지 않게 */
+.phone.cutd .vtitle{top:90px;z-index:1}
+.phone.cutd #s-r3 #r3Date{translate:0 calc(var(--cut,0px)*-.04)} .phone.cutd #s-r3 #r3Date~.t16b{translate:0 calc(var(--cut,0px)*-.1)} .phone.cutd #r3TL{translate:0 calc(var(--cut,0px)*-.17)} .phone.cutd #r3Time,.phone.cutd #r3Pm{translate:0 calc(var(--cut,0px)*-.2)} .phone.cutd #r3Note{translate:0 calc(var(--cut,0px)*-.2)}
+.phone.cutd #ridePanel{overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column} .phone.cutd #ridePanel .share{order:1;flex:none} .phone.cutd #ridePanel .ad{order:2;margin-bottom:28px} /* 낮은 화면: [가족에게 내 위치 보내기]가 먼저, 광고는 아래로 밀어서 봄 */
 /* 한글 줄바꿈은 Figma처럼 낱말 단위로 ('알 수 없어\n요' 방지) */
 .phone{word-break:keep-all;overflow-wrap:break-word}
 /* 택시 찾는 중 시트 간격 — Figma 택시 찾는 중(2327:22083)에 맞춤 */
@@ -1036,11 +1043,11 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <div class="scr" id="s-rate" data-pos="right">
       <div class="topbar"><button class="iconbtn" data-go="@home" aria-label="닫기" style="left:8px;top:8px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
       <img class="avbig" src="assets/avatar_big.png" alt="김O호 기사님">
-      <div class="abs center" style="left:0;top:335px;width:360px"><div style="font:700 30px/39px var(--font-body);letter-spacing:-.03em;color:var(--primary)">김O호 기사님</div><div style="font:700 22px/33px var(--font-body);margin-top:8px">어떠셨나요?</div></div>
+      <div class="abs center" style="left:0;top:calc(335px - var(--cut,0px)*.55);width:360px"><div style="font:700 30px/39px var(--font-body);letter-spacing:-.03em;color:var(--primary)">김O호 기사님</div><div style="font:700 22px/33px var(--font-body);margin-top:8px">어떠셨나요?</div></div>
       <div class="stars" id="stars" role="radiogroup" aria-label="별점"></div>
-      <p class="b2 abs center" style="left:0;top:541px;width:360px;margin:0">남겨 주신 평가는 기사님께 알려지지 않아요.</p>
+      <p class="b2 abs center" style="left:0;top:calc(541px - var(--cut,0px)*.85);width:360px;margin:0">남겨 주신 평가는 기사님께 알려지지 않아요.</p>
       <div class="check" id="again" role="checkbox" aria-checked="false" tabindex="0"><span class="box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>이 기사님 또 만나기</div>
-      <img src="assets/ic_question.png" width="28" height="28" alt="" class="abs" style="left:306px;top:626px">
+      <img src="assets/ic_question.png" width="28" height="28" alt="" class="abs" style="left:306px;top:calc(626px - var(--cut,0px))">
       <button class="cta disabled" id="sendRate" aria-disabled="true">별점을 골라 주세요</button>
     </div>
 
@@ -1085,13 +1092,13 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <!-- 음성호출: 후보가 여러 개 -->
     <div class="scr" id="s-vcands" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="@home" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>음성호출</span></div>
-      <p class="vheard" style="top:114px;font:700 22px/33px var(--font-body);color:var(--primary);letter-spacing:-.02em">이렇게 들었어요</p>
-      <p class="vheard" style="top:157px;font:700 36px/45px var(--font-body);letter-spacing:-.03em">“모란”</p>
-      <p class="vheard" style="top:242px;font:700 26px/39px var(--font-body);letter-spacing:-.02em">어디로 가실까요?</p>
-      <p class="vheard b1" style="top:301px;font-size:18px;line-height:26px">번호를 말씀하시거나 눌러 주세요.</p>
-      <button class="vrow" type="button" style="top:413px" data-go="vcall"><i>1</i><b>모란시장</b><small>중원구 둔촌대로 68</small></button>
-      <button class="vrow" type="button" style="top:498px" data-go="vcall"><i>2</i><b>모란역</b><small>중원구 성남대로 지하</small></button>
-      <button class="vrow" type="button" style="top:583px" data-go="vcall"><i>3</i><b>모란민속5일장</b><small>중원구 성남동</small></button>
+      <p class="vheard" style="top:calc(114px - var(--cut,0px)*0.1);font:700 22px/33px var(--font-body);color:var(--primary);letter-spacing:-.02em">이렇게 들었어요</p>
+      <p class="vheard" style="top:calc(157px - var(--cut,0px)*0.2);font:700 36px/45px var(--font-body);letter-spacing:-.03em">“모란”</p>
+      <p class="vheard" style="top:calc(242px - var(--cut,0px)*0.45);font:700 26px/39px var(--font-body);letter-spacing:-.02em">어디로 가실까요?</p>
+      <p class="vheard b1" style="top:calc(301px - var(--cut,0px)*0.6);font-size:18px;line-height:26px">번호를 말씀하시거나 눌러 주세요.</p>
+      <button class="vrow" type="button" style="top:calc(413px - var(--cut,0px)*1)" data-go="vcall"><i>1</i><b>모란시장</b><small>중원구 둔촌대로 68</small></button>
+      <button class="vrow" type="button" style="top:calc(498px - var(--cut,0px)*1)" data-go="vcall"><i>2</i><b>모란역</b><small>중원구 성남대로 지하</small></button>
+      <button class="vrow" type="button" style="top:calc(583px - var(--cut,0px)*1)" data-go="vcall"><i>3</i><b>모란민속5일장</b><small>중원구 성남동</small></button>
       <button class="cta outline" style="bottom:30px" data-go="vwait">다시 말하기</button>
     </div>
 
@@ -1228,7 +1235,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <p class="ab t16m g4" id="r3TL" style="left:18px;top:337px">시간 (오전)</p>
       <div id="r3Time" role="radiogroup" aria-label="시간"></div>
       <button type="button" class="r3pm press" id="r3Pm" style="left:240px;top:480px">오후 ›</button>
-      <p class="ab t16r g4" id="r3Note" style="left:18px;top:540px;line-height:24px">고르신 시간에 택시가 도착해요.</p>
+      <p class="ab t16r g4" id="r3Note" style="left:18px;top:calc(540px - var(--cut,0px)*.1);line-height:24px">고르신 시간에 택시가 도착해요.</p>
       <button type="button" class="cta primary" data-go="r4">다음</button>
     </div>
 
@@ -1284,7 +1291,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <div class="scr" id="s-pedit" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="pmain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>즐겨찾기 편집</span></div>
       <div class="pscroll" id="peBody" style="bottom:102px"></div>
-      <div class="pbar" style="top:678px"></div><button type="button" class="cta primary" style="bottom:30px" data-go="pmain">완료</button>
+      <div class="pbar" style="top:calc(678px - var(--cut,0px))"></div><button type="button" class="cta primary" style="bottom:30px" data-go="pmain">완료</button>
     </div>
     <div class="scr" id="s-padd" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="pmain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>장소 추가</span></div>
@@ -1440,6 +1447,12 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 <script>
 (function(){
   const $=s=>document.querySelector(s);
+  // 낮은 휴대폰 화면: 앱 화면 높이 780에서 줄인 만큼(CUT). PT = 아래에 붙는 판의 위치(원래 값에서 CUT만큼 위로), PD = 지도 위쪽 여백
+  let CUT=0; const CUTMAX=130, PTB=new Map(), ptop=(e,n)=>e.id==='ridePanel'?Math.min(n,780-CUT-RIDEH):n-CUT+(CUT&&e.closest('#s-tconfirm')?26:0), RIDEH=246;
+  const PT=(q,n)=>{ const e=typeof q==='string'?document.querySelector(q):q; PTB.set(e,n); e.style.top=ptop(e,n)+'px'; if(e.id==='ridePanel') e.style.height=(CUT?780-CUT-ptop(e,n):350)+'px'; }, PD=n=>n-Math.round(CUT*.5);
+  function setCut(c){ const P=document.querySelector('#phone'); if(!PTB.size){ PTB.set(document.querySelector('#comePanel'),453); PTB.set(document.querySelector('#ridePanel'),430); PTB.set(document.querySelector('#destPanel'),555); PTB.set(document.querySelector('#s-tconfirm .csheet'),375); PTB.set(document.querySelector('#s-tconfirm .helpbtn'),293); }
+    if(c===CUT) return; CUT=c; document.documentElement.style.setProperty('--cut',c+'px'); document.documentElement.style.setProperty('--cutn',c); P.classList.toggle('cutd',c>0); [...PTB].forEach(([e,n])=>PT(e,n));
+    const t=document.querySelector('#s-come').classList.contains('mapfull'); ['#comeMap','#comeK'].forEach(q=>document.querySelector(q).style.height=(t?780:453)-c+'px'); }
   const SHOT=new URLSearchParams(location.search).get('shot');
   let UT=!SHOT&&(new URLSearchParams(location.search).get('ut')==='1'||/(^|[#&])ut\b/.test(location.hash)); // 사용성 테스트 모드 (?ut=1 또는 #ut, 옆 판 [사용성 테스트 모드] 버튼)
   // 흐름: 빠른호출 · 음성호출 (다음: 집 · 병원 · 쇼핑, 검색해서 호출)
@@ -1651,9 +1664,9 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     $('#cNotice').innerHTML=D?T.notice:'목적지는 기사님께 <br>직접 말씀해 주세요.';
     $('#rK2').style.display=$('#rV2').style.display=D?'':'none';
     $('#rFoot').textContent=D?T.rideFoot:'내리실 때 기사님께 직접 결제해 주세요.';
-    $('#ridePanel').style.top=D?'438px':'430px';
+    PT('#ridePanel',D?438:430);
     // 직접 결제를 고르면 도착은 빠른호출 도착(미터기 요금 · 직접 결제) 모양
-    const DD=D&&!T.direct; $('#dQuick').style.display=DD?'none':''; $('#dVoice').style.display=DD?'':'none'; $('#destPanel').style.top=DD?'502px':'555px'; $('#destBg').src=D?T.destMap:'assets/anim/end_q.webp'; const homeTaxi=flow==='short'&&trip==='home'; // 원본 집 도착은 택시가 지도 밖 층(Group 326, −75°)이라 그림 대신 택시 아이콘을 올림
+    const DD=D&&!T.direct; $('#dQuick').style.display=DD?'none':''; $('#dVoice').style.display=DD?'':'none'; PT('#destPanel',DD?502:555); $('#destBg').src=D?T.destMap:'assets/anim/end_q.webp'; const homeTaxi=flow==='short'&&trip==='home'; // 원본 집 도착은 택시가 지도 밖 층(Group 326, −75°)이라 그림 대신 택시 아이콘을 올림
     const dt=$('#destTaxi'); dt.style.display='none'; // 목적지 도착 지도는 택시까지 Figma 원본 그대로 내보낸 그림(2026-12-01) dt.style.left=homeTaxi?'179.6px':'179.4px'; dt.style.top=homeTaxi?'261.6px':'305.5px'; dt.firstElementChild.style.transform=homeTaxi?'rotate(-75deg)':'rotate(-76deg)';
     if(D){ $('#dDisc').textContent=T.discount; $('#dFoot').textContent=T.destFoot; }
     if(isTrip()){ const ta={home:[158,192,-75.9],hosp:[178,235,-3.5],shop:[138,173,-256.2]}[trip]||[138,173,-256.2]; sArr($('#tArr'),ta[0],ta[1],ta[2]); } // 그림 지도 경로 가운데 화살표(Figma `Map/경로 방향`과 같은 자리, 그림 지도는 6 위로)
@@ -1708,7 +1721,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=card?t.paySub:t.pay; const s=box.querySelector('.s'); if(card){ s.textContent='쿠폰·포인트 '; const b=document.createElement('b'); b.className='disc'; b.textContent='−'+cpkTotal()+'원'; s.appendChild(b); } else s.textContent=t.paySub; s.style.display=dir?'none':'';
       const bh=107-up; /* 2026-12-08 칸 위아래 여백 12(원본 Sheet/호출 압축) */ box.style.height=bh+'px'; box.querySelector('.pic').style.top=((bh-44)/2)+'px'; box.querySelector('.chg').style.top=Math.floor((bh-44)/2)+'px';
       sh.querySelector('.reqbox').style.top=(187-up)+'px'; sh.querySelector('.feenote').style.top=(274-up)+'px';
-      sh.style.top=(357+up+18)+'px'; sh.style.height=(423-up-18)+'px'; const hb=scr.querySelector('.helpbtn'); if(hb) hb.style.top=(293+up+18)+'px'; /* 예상 요금 ↔ 호출하기 16 */ });
+      PT(sh,357+up+18); sh.style.height=(423-up-18)+'px'; const hb=scr.querySelector('.helpbtn'); if(hb) PT(hb,293+up+18); /* 예상 요금 ↔ 호출하기 16 */ });
     const r=reqText(); document.querySelectorAll('.reqv').forEach(e=>{ e.textContent=r; e.classList.toggle('none',r==='없음'); }); }
 
   // 결제수단 관리: 고른 값마다 한 장, 줄을 누르면 그 값으로 바꾸고 호출 확인으로 돌아감
@@ -1772,13 +1785,13 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function toastAbove(text,sel){ const a=$('#aToast'), el=document.querySelector(sel); $('#aToastT').textContent=text; a.style.top='0px'; const h=a.offsetHeight, R=prect(el); a.style.top=Math.round(R.t-16-h)+'px'; a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); }
   $('#goVcc').onclick=()=>go('vcc',0,'f'); $('#vccBack').onclick=()=>go('vstart',0,'b'); $('#goVcc2').onclick=()=>{ $('#vFail').classList.remove('on'); go('vcc',0,'f'); }; $('#vccCall').onclick=()=>{ $('#ccPop').classList.add('on'); later(()=>$('#ccPop').classList.remove('on'),1500); }; // 연결 팝업 1초 남짓 → 실제 앱은 전화 앱(규칙_흐름별 '상담원 대신 호출') // 2026-12-21 사용자: 음성호출에서 바로 콜센터로
   $('#vCancel').onclick=()=>{ go('@home'); later(()=>toastAt('음성호출을 취소했어요.',610),350); }; // 음성호출 [취소] → 홈 + 토스트 2초(2026-12-14 사용자)
-  function toastAt(text,top){ const a=$('#aToast'); $('#aToastT').textContent=text; a.style.top=top+'px'; a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); }
+  function toastAt(text,top){ const a=$('#aToast'); $('#aToastT').textContent=text; a.style.top=top-CUT+'px'; a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); }
   let snackTm=null, undoFn=null;
   // 스낵바 글이 [되돌리기]와 겹치지 않게 이름만 줄임(점검 2026-12-08): pre + 이름 + tail이 212px 안에 들게
   function fitSnack(pre,nm,tail){ const c=fitSnack.c||(fitSnack.c=document.createElement('canvas').getContext('2d')); c.font='500 18px '+getComputedStyle(document.documentElement).getPropertyValue('--font-body'); let n=nm; while(n.length>1&&c.measureText(pre+n+(n===nm?'':'…')+tail).width>212) n=n.slice(0,-1); return pre+(n===nm?nm:n.trimEnd()+'…')+tail; }
   function snack(text,undo){ $('#snackT').textContent=text; undoFn=undo; const n=$('#snack'); n.classList.add('on'); clearTimeout(snackTm); snackTm=setTimeout(()=>n.classList.remove('on'),5000); }
   $('#snackU').onclick=()=>{ $('#snack').classList.remove('on'); clearTimeout(snackTm); if(undoFn) undoFn(); undoFn=null; };
-  function dialog(o){ const d=$('#dlg'); d.className='dlg on '+o.kind; const b=$('#dlgBox'); b.style.top=o.top+'px'; b.style.height=o.h+'px';
+  function dialog(o){ const d=$('#dlg'); d.className='dlg on '+o.kind; const b=$('#dlgBox'); b.style.top=o.top-CUT/2+'px'; b.style.height=o.h+'px';
     $('#dlgT').innerHTML=o.t; $('#dlgD').innerHTML=o.d||''; $('#dlgD2').innerHTML=o.d2||''; const A=$('#dlgA'), B=$('#dlgB'); A.textContent=o.a; B.textContent=o.b; A.className=o.red?'red':''; A.style.top=o.aTop+'px'; B.style.top=o.bTop+'px';
     const close=()=>d.classList.remove('on'); A.onclick=()=>{ close(); o.onA&&o.onA(); }; B.onclick=()=>{ close(); o.onB&&o.onB(); }; $('#dlgDim').onclick=close; A.focus({preventScroll:true}); }
 
@@ -1924,7 +1937,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   $('#cAll').onclick=$('#cEv2').onclick=()=>go('ievent');
   $('#cReg').onclick=()=>{ if(!$('#cReg').classList.contains('on')) return; $('#busy span').textContent='쿠폰을 등록하고 있어요'; $('#busy').classList.add('on');
     setTimeout(()=>{ $('#busy').classList.remove('on'); $('#busy span').textContent='호출하고 있어요'; cpAdded=true; go('icoupon',false,'b'); cpRender(); if(typeof renderInfo==='function') renderInfo();
-      const a=$('#aToast'); $('#aToastT').textContent='쿠폰을 등록했어요.'; a.style.top='627px'; a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); },1000); };
+      const a=$('#aToast'); $('#aToastT').textContent='쿠폰을 등록했어요.'; a.style.top=627-CUT+'px'; a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); },1000); };
   $('#ev1Go').onclick=()=>go('ievdet'); $('#evCall').onclick=()=>go('mhome',false,'i');
   document.querySelectorAll('#s-ipoint .swc').forEach(b=>b.onclick=()=>b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true'));
   function showBan(){ if(RS.has!=='pending'||SCR[cur]!=='home') return; $('#acceptBan').classList.add('on'); }
@@ -1960,7 +1973,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function showGuide(key){ const g=GUIDE[key]; if(!g||!assist||sideKey!==key) return; clearTimeout(tm); cancelAnimationFrame(raf); $('#prog').hidden=true;
     const spot=$('#gSpot'), coach=$('#gCoach'); $('#gT').innerHTML=typeof g.text==='function'?g.text():g.text;
     $('#guide').classList.add('on'); const ch=coach.offsetHeight;
-    if(!g.sel){ spot.className='spot none'; spot.style.cssText='box-shadow:0 0 0 2000px #00000099'; coach.style.top=((780-ch)/2)+'px'; return; }
+    if(!g.sel){ spot.className='spot none'; spot.style.cssText='box-shadow:0 0 0 2000px #00000099'; coach.style.top=((780-CUT-ch)/2)+'px'; return; }
     const els=g.sel().map(s=>document.querySelector(s)).filter(e=>e&&e.getClientRects().length&&e.getBoundingClientRect().width>0); if(!els.length){ closeGuide(); return; }
     const R=els.map(grect).reduce((a,b)=>({l:Math.min(a.l,b.l),t:Math.min(a.t,b.t),r:Math.max(a.r,b.r),b:Math.max(a.b,b.b)}));
     const rad=g.round?'50%':((g.r!=null?g.r:parseFloat(getComputedStyle(els[0]).borderTopLeftRadius)||0)+4)+'px';
@@ -2348,7 +2361,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261222230807';
+  const BUILD='20261222235032';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2451,20 +2464,20 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     comeRaf=requestAnimationFrame(step); }
   // 배차 쪽: 배차 완료(택시 0 → 50%) → 곧 도착(남은 길만 크게, 50 → 100%) → 도착
   // 배차 지도 높이: 전체 화면(780) ↔ 보통(453). 전체 화면이면 카드 · [호출 취소]는 아래로 내려가 있음
-  function comeTall(on){ $('#s-come').classList.toggle('mapfull',on); ['#comeMap','#comeK'].forEach(q=>$(q).style.height=(on?780:453)+'px'); }
+  function comeTall(on){ $('#s-come').classList.toggle('mapfull',on); ['#comeMap','#comeK'].forEach(q=>$(q).style.height=(on?780:453)-CUT+'px'); }
   function kCome(ph,delay){ const tall=$('#comeK').offsetHeight>500&&!(ph==='dispatch'&&delay), c0=tall&&KK.come?KK.come.map.getCenter():null;
     if(tall) comeTall(false); // 다음 단계로 넘어가면 보통 높이로 — 위쪽에 보이던 모습 그대로 줄임
     const R=kAdj(comeSet==='H'?'pick_H':'pick_M'), K=kMap('come'), end=kLL(R[R.length-1]);
     if(c0){ const pr=K.map.m.getProjection(), q=pr.fromCoordToOffset(c0); K.map.setCenter(pr.fromOffsetToCoord(new naver.maps.Point(q.x,q.y-163.5))); }
     const kV=(fn)=>K.map.smooth?K.map.smooth(fn):fn();
-    if(ph==='arrived'){ kImg(K,'mk_me',end,.5,.5,2); kImg(K,'mk_arrived',end,.497,.794,5); kV(()=>kCenterFit(K,kCut(R,KT.s[0],1),end,200,40,70)); comeState='arrived'; comeView('arrived'); return; }
+    if(ph==='arrived'){ kImg(K,'mk_me',end,.5,.5,2); kImg(K,'mk_arrived',end,.497,.794,5); kV(()=>kCenterFit(K,kCut(R,KT.s[0],1),end,PD(200),40,70)); comeState='arrived'; comeView('arrived'); return; }
     const blue=kLine(K,'#305CDE',ph==='dispatch'?5:8,1), stU=kMv?kImg(K,'mk_pick',end,.5,.789,3):kImg(K,'mk_start',end,.5,.803,3), stD=kMv?kImg(K,'mk_pick_dn',end,.5,.204,3):kImg(K,'mk_start_dn',end,.5,.196,3); /* 옮긴 탑승지면 '탑승지' 표시(타실 곳 확인의 핀과 같은 그림) */ stD.im.style.display='none';
     const bub=kBub(K,'경기 12가 1234',false), car=kCarO(K,4); bub.el.classList.add('pst'); bub.flex={u:stU,d:stD,down:false}; kFlexHide(bub.flex); // 내 위치 표시도 택시 말풍선과 겹치면 아래로 뒤집음(점 아래 '내 위치') — 2026-12-11 사용자 '내 위치 말풍선도 방향 바꾸면'
-    const T=ph==='dispatch'?KT.d:KT.s, view=()=>{ if(ph==='dispatch') kFit(K,kCut(R,T[0],1),260,90,50,90); else kCenterFit(K,kCut(R,T[0],1),end,200,40,70); };
-    const fullView=()=>{ const pts=kCut(R,T[0],1); kFit(K,pts,260,90,50+327,90); const b=pts.reduce((a,p)=>[Math.min(a[0],p.getLat()),Math.max(a[1],p.getLat()),Math.min(a[2],p.getLng()),Math.max(a[3],p.getLng())],[90,-90,180,-180]); K.map.centerAt(new KM.LatLng((b[0]+b[1])/2,(b[2]+b[3])/2),260,90,50,90); };
+    const T=ph==='dispatch'?KT.d:KT.s, view=()=>{ if(ph==='dispatch') kFit(K,kCut(R,T[0],1),PD(260),90,50,90); else kCenterFit(K,kCut(R,T[0],1),end,PD(200),40,70); };
+    const fullView=()=>{ const pts=kCut(R,T[0],1); kFit(K,pts,PD(260),90,50+327,90); const b=pts.reduce((a,p)=>[Math.min(a[0],p.getLat()),Math.max(a[1],p.getLat()),Math.min(a[2],p.getLng()),Math.max(a[3],p.getLng())],[90,-90,180,-180]); K.map.centerAt(new KM.LatLng((b[0]+b[1])/2,(b[2]+b[3])/2),PD(260),90,50,90); };
     if(ph==='dispatch'&&delay){ K.map.setLevel(3); K.map.setCenter(end); later(()=>kV($('#s-come').classList.contains('mapfull')?fullView:view),100); // 찾는 중처럼 내 위치에서 시작해 경로까지 부드럽게 넓어짐 — 스피너(2초) 뒤에서 미리 넓혀, 스피너가 걷힐 때 경로 · 택시 · 표시가 한꺼번에 보이게(2026-12-13 사용자 '지도만 보이다가 하나하나 나타나는데 렉이야')
       if($('#s-come').classList.contains('mapfull')) later(()=>{ if(SCR[cur]!=='come'||!$('#s-come').classList.contains('mapfull')) return; $('#s-come').classList.remove('mapfull'); // 카드가 올라오며 경로를 위쪽 칸에 다시 맞춤
-        kV(()=>kFit(K,kCut(R,T[0],1),260,90,50+327,90)); later(()=>{ if(!$('#s-come').classList.contains('mapfull')&&$('#comeK').offsetHeight>500){ const c=K.map.getCenter(); ['#comeMap','#comeK'].forEach(q=>$(q).style.height='453px'); K.map.relayout(); const pr=K.map.m.getProjection(), q=pr.fromCoordToOffset(c); K.map.setCenter(pr.fromOffsetToCoord(new naver.maps.Point(q.x,q.y-163.5))); } },1300); },5000); } // 넓어지는 줌(약 2초)이 끝나고 경로가 전체 화면에 1초 남짓 보인 뒤
+        kV(()=>kFit(K,kCut(R,T[0],1),PD(260),90,50+327,90)); later(()=>{ if(!$('#s-come').classList.contains('mapfull')&&$('#comeK').offsetHeight>500){ const c=K.map.getCenter(); ['#comeMap','#comeK'].forEach(q=>$(q).style.height=453-CUT+'px'); K.map.relayout(); const pr=K.map.m.getProjection(), q=pr.fromCoordToOffset(c); K.map.setCenter(pr.fromOffsetToCoord(new naver.maps.Point(q.x,q.y-163.5))); } },1300); },5000); } // 넓어지는 줌(약 2초)이 끝나고 경로가 전체 화면에 1초 남짓 보인 뒤
     else if(ph==='dispatch') view(); else kV(view);
     comeState=ph; comeView(ph); $('#eta').textContent=ph==='dispatch'?'약 2분':'약 1분';
     kRun({R,blue,car,bub,from:T[0],to:T[1],dur:T[2],delay,
@@ -2963,7 +2976,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // 결제 실패(도착 후, 카드 · 가족 결제만 — 규칙_흐름별 '결제 실패', Figma 메인화면/목적지 도착 — 결제 실패 · 다른 카드 고르기 · 다른 카드로 결제됨 · 기사님께 직접 결제)
   // 현장에서 기사님께 직접 결제를 먼저 권하고, 등록한 다른 카드가 있으면(카드 결제만) 회색 [다른 카드로 결제]. 실패 중엔 운행 종료 띠를 숨기고 넘어가지 않음
   const DV0=$('#dVoice').innerHTML, OCARD=['신한카드 1234','우리카드 5678'];
-  function payPanel(top){ const P=$('#destPanel'), old=parseInt(P.style.top)||top; P.style.top=top+'px'; const K=KM&&KK.dest; if(K&&old!==top){ $('#destK').style.height=(top+4)+'px'; K.map.relayout(); K.map.panBy(0,Math.round((top-old)/2)); } } // 카드가 짧아지면 지도를 그만큼 늘림
+  function payPanel(top){ const P=$('#destPanel'), old=parseInt(P.style.top)||top; PT(P,top); top-=CUT; const K=KM&&KK.dest; if(K&&old!==top){ $('#destK').style.height=(top+4)+'px'; K.map.relayout(); K.map.panBy(0,Math.round((top-old)/2)); } } // 카드가 짧아지면 지도를 그만큼 늘림
   function payReset(){ $('#dVoice').innerHTML=DV0; const T=TRIP(); if(T&&!T.direct){ $('#dDisc').textContent=T.discount; $('#dFoot').textContent=T.destFoot; } $('#s-dest .notice').style.visibility=''; if(T&&!T.direct) payPanel(502); fillEst(); }
   function payDone(){ $('#s-dest .notice').style.visibility=''; holdOff(); } // 운행 종료 띠 다시 → 잠시 뒤 평가로
   function payFail(){ const T=TRIP(); if(!T||T.direct||SCR[cur]!=='dest') return; payReset(); $('#s-dest .notice').style.visibility='hidden'; const fam=T.pay==='가족계정 결제', nm=fam?'가족 카드':T.paySub.split(' ')[0];
@@ -3082,7 +3095,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function fit(){ if(SHOT) return;
     if(UT){ scale=Math.min(window.innerWidth/360,window.innerHeight/780); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(780*scale)+'px'; const hs=$('#utHot'); if(hs) hs.style.height=Math.max(28,24*scale)+'px'; return; }
     if(window.innerWidth<=760){ const sw=document.querySelector('.stage').clientWidth||window.innerWidth; const pv=document.createElement('div'); pv.style.cssText='position:fixed;top:0;width:0;height:100svh;visibility:hidden'; document.body.appendChild(pv); const vh=pv.offsetHeight||window.innerHeight; pv.remove(); // 주소 막대가 펼쳐졌을 때의 높이(키보드가 떠도 안 바뀜)
-      const w=Math.min(sw/360,1.2); scale=Math.min(w,Math.max(.8,(vh-4)/750)); document.body.classList.toggle('fitw',scale<w-.01); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(750*scale)+'px'; return; } // 휴대폰: 베젤 없이, 앱 화면 전체가 한눈에 들어오게
+      const w=Math.min(sw/360,1.2); setCut(Math.min(CUTMAX,Math.max(0,Math.round(750-vh/w)))); const H=750-CUT; scale=Math.min(w,Math.max(.8,vh/H)); document.body.classList.toggle('fitw',scale<w-.01); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(H*scale)+'px'; return; } // 휴대폰: 베젤 없이 폭을 꽉 채우고, 넘치는 높이만큼 앱 화면을 낮춤(아주 작은 폰은 그래도 넘치면 조금 줄임)
+    setCut(0);
     const h=window.innerHeight-24; scale=Math.min(1,Math.max(.6,h/800));
     dev.style.transform=`scale(${scale})`; sc.style.width=(380*scale)+'px'; sc.style.height=(800*scale)+'px'; }
   addEventListener('resize',fit); fit();
