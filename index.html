@@ -677,7 +677,7 @@ button.crd:active{transform:scale(.98);filter:brightness(.96)}
 .guide.help .coach .hx{width:auto;height:48px;margin:0 -8px 0 0;padding:0 8px;display:flex;align-items:center;gap:4px;background:none;color:var(--label-neutral);font:700 16px/48px var(--font-body)}
 .guide.help .hb2{display:flex;gap:8px;margin-top:20px} .guide.help .hb2 button{margin:0;height:56px;border-radius:var(--r-control);font:700 22px/54px var(--font-body);box-sizing:border-box}
 .guide.help .hb2 .hp{flex:0 0 104px;width:104px;background:var(--bg-alt);border:1px solid var(--label-neutral);color:var(--label-neutral)} .guide.help .hb2 .hn{flex:1;width:auto} .guide.help .hb2 .hp[hidden]{display:none}
-.guide.help .spot.ex{overflow:hidden;background:var(--bg-alt)} .guide.help .spot.ex svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block} .guide.help .spot.ex b{position:absolute;left:8px;top:8px;height:32px;padding:0 12px;border-radius:8px;background:var(--label-strong);color:#fff;font:700 16px/32px var(--font-body);letter-spacing:-.01em} /* 지도 설명은 예시 그림으로(2026-12-23 사용자) */
+.guide.help .spot.ex{overflow:hidden;background:var(--bg-alt)} .guide.help .spot.ex svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block} .guide.help .spot.ex img{position:absolute;left:10px;bottom:8px;display:block} .guide.help .spot.ex b{position:absolute;left:8px;top:8px;height:32px;padding:0 12px;border-radius:8px;background:var(--label-strong);color:#fff;font:700 16px/32px var(--font-body);letter-spacing:-.01em} /* 지도 설명은 예시 그림으로(2026-12-23 사용자) */
 .guide.help .hl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px} .guide.help .hl li{display:flex;align-items:center;gap:12px;font:500 18px/27px var(--font-body);letter-spacing:-.01em;color:var(--label-strong)} .guide.help .hl+p.n{margin-top:12px} .guide.help .hl svg{flex:none;width:44px;height:28px;display:block}
 .guide.help button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
 body.shot .guide.on,body.shot .apop .dim,body.shot .apop .box{animation:none}
@@ -2403,7 +2403,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223124143';
+  const BUILD='20261223124646';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2454,7 +2454,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     K.ov.forEach(o=>o.setMap(null)); K.lines.forEach(o=>o.setMap(null)); K.ov=[]; K.lines=[]; K.map.relayout(); if(K.map.ov){ clearTimeout(K.map.st); K.map.ov(true); } kLabels(K); return K; }
   const KSZ={mk_pick:[99,76],mk_pick_dn:[99,76],mk_me:[36,36],mk_arrived:[179,97],mk_start:[120,82],mk_start_dn:[120,80],mk_dest_shop_dn:[132,74.5],mk_dest_home_dn:[83,74.5],mk_dest_hosp_dn:[165,74.5],mk_plate:[163,97],mk_eta6:[148,101],mk_eta7:[148,97],mk_soon:[98,101],mk_soon_up:[98,97],mk_dest_shop:[132,74.5],mk_dest_home:[83,74.5],mk_dest_hosp:[165,74.5],mk_board:[32,32]};
   // 지도 표시 그림은 처음 쓰일 때 받으면 휴대폰에서 하나씩 늦게 떠서, 실제 지도가 켜질 때 미리 받아 둠(2026-12-13 사용자 '지도만 보이다가 하나하나 나타남')
-  const kPreload=()=>{ Object.keys(KSZ).forEach(k=>{ const i=new Image(); i.src=ANIM+k+'.png'; }); ['assets/taxi_top.png',ANIM+'dest_flag.png'].forEach(u=>{ const i=new Image(); i.src=u; }); };
+  const kPreload=()=>{ Object.keys(KSZ).forEach(k=>{ const i=new Image(); i.src=ANIM+k+'.png'; }); ['assets/taxi_top.png','assets/help_map.webp',ANIM+'dest_flag.png'].forEach(u=>{ const i=new Image(); i.src=u; }); };
   const KDYN={}; // 직접 고른 목적지 이름표(그림을 그 자리에서 그림)
   const kImg=(K,src,pos,ax,ay,z)=>{ const im=new Image(); im.src=KDYN[src]||ANIM+src+'.png'; im.dataset.k=src; im.className='kimg'; im.style.width=KSZ[src][0]+'px'; im.style.height=KSZ[src][1]+'px';
     const o=new KM.CustomOverlay({position:pos,content:im,xAnchor:ax,yAnchor:ay,zIndex:z}); o.setMap(K.map); K.ov.push(o); o.im=im; o.src=src; o.ax=ax; o.ay=ay; return o; };
@@ -2954,7 +2954,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   const hEls=q=>q.map(x=>document.querySelector('.scr[data-pos="here"] '+x)).filter(e=>e&&e.getClientRects().length&&e.getBoundingClientRect().width>0);
   const hRect=q=>{ if(typeof q==='function') return q(); const e=hEls(q); return e.length?e.map(grect).reduce((a,b)=>({l:Math.min(a.l,b.l),t:Math.min(a.t,b.t),r:Math.max(a.r,b.r),b:Math.max(a.b,b.b)})):null; };
   const hMap=(top,bot)=>()=>{ const a=top.map(q=>hRect([q])).filter(Boolean), b=hRect([bot]); return a.length&&b?{l:10,r:350,t:Math.max(...a.map(x=>x.b))+6,b:b.t-6}:null; }; // 위 요소와 아래 판 사이의 지도
-  // 지도 설명용 예시 지도(2026-12-23 사용자 '지도 부분 설명은 예시화면으로, 번호도 경기 00가 1234로') — 실제 지도는 택시 자리에 따라 매번 달라서, 비추는 칸 안에 늘 같은 그림을 그림. 표시 모양 · 색은 실제 지도와 같게
+  // 지도 설명용 예시 지도(2026-12-23 사용자 '지도 부분 설명은 예시화면으로, 번호도 경기 00가 1234로') — 실제 지도는 택시 자리에 따라 매번 달라서, 비추는 칸 안에 늘 같은 화면을 보여 줌. 바탕은 실제 네이버 지도 캡처(assets/help_map.webp, 위례 · 데모와 같은 색, 2026-12-23 사용자 '실제 지도 중에 캡쳐해서'), 로고는 왼쪽 아래에 그대로. 표시 모양 · 색은 실제 지도와 같게
   const hPin=`<path d="M1 0V15" stroke="#fff" stroke-width="2.2"/><path d="M1 0H12L9 4.5L12 9H1z" fill="#fff"/>`, hFlagKey='<svg viewBox="0 0 44 28" aria-hidden="true"><rect x="6" y="1" width="32" height="26" rx="6" style="fill:var(--label-strong)"/><path d="M17 7v14" stroke="#fff" stroke-width="2.4"/><path d="M17 7h12l-3 4 3 4H17z" fill="#fff"/></svg>';
   const hY=t=>'<svg viewBox="0 0 44 28" aria-hidden="true"><rect x=".5" y="1" width="43" height="26" rx="6" style="fill:var(--score);stroke:var(--score-line)"/><text x="22" y="19.8" text-anchor="middle" style="fill:var(--label-strong);font:700 16px var(--font-body);letter-spacing:-.03em">'+t+'</text></svg>';
   const hKey={ y1:hY('1234'), y2:hY('6분'), y3:hY('0:04'),
@@ -2962,22 +2962,21 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     line:'<svg viewBox="0 0 44 28" aria-hidden="true"><path d="M4 14H40" style="stroke:var(--primary)" stroke-width="6" stroke-linecap="round"/></svg>',
     past:'<svg viewBox="0 0 44 28" aria-hidden="true"><path d="M4 14H40" stroke="#949494" stroke-width="6" stroke-linecap="round"/></svg>',
     car:'<svg viewBox="0 0 44 28" aria-hidden="true"><image href="assets/taxi_top.png" x="2" y="-6" width="40" height="40" transform="rotate(90 22 14)"/></svg>', flag:hFlagKey };
-  function hEx(kind,w,h){ const k=Math.max(1,196/h), A=[60,187.2], C=[284.7,162.3], D=[278.2,104]; // 가운데 핵심 자리(세로 22~218)는 칸이 낮아도 다 보이게
-    const road=(d,sw)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="${sw}"/>`, line=(ps,c)=>`<path d="M${ps.map(p=>p.join(' ')).join('L')}" fill="none" style="stroke:${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  function hEx(kind,w,h){ const k=Math.max(1,196/h), A=[64,163.2], B=[101,165.7], M=[170,170], C=[250.5,175.5], D=[253.5,98], GO=93.5, NM='스타필드시티 위례'; // 캡처한 지도의 실제 도로 위 자리. 도착지 = 스타필드시티 위례(37.480069, 127.148463) 앞길 // 가운데 핵심 자리(세로 22~218)는 칸이 낮아도 다 보이게
+    const line=(ps,c)=>`<path d="M${ps.map(p=>p.join(' ')).join('L')}" fill="none" style="stroke:${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
     const car=(x,y,a)=>`<image href="assets/taxi_top.png" x="${x-20}" y="${y-20}" width="40" height="40" transform="rotate(${a} ${x} ${y})"/>`, me=(x,y)=>`<circle cx="${x}" cy="${y}" r="17" style="fill:var(--primary)" opacity=".35"/><circle cx="${x}" cy="${y}" r="8" style="fill:var(--primary)"/>`;
     const tx=(x,y,t,c)=>`<text x="${x}" y="${y}" text-anchor="middle" style="fill:${c};font:700 18px var(--font-body);letter-spacing:-.01em">${t}</text>`;
     const yel=(x,y,t,tw,dx=0)=>`<path d="M${x} ${y-34}V${y}" style="stroke:var(--score)" stroke-width="3"/><rect x="${x+dx-tw/2}" y="${y-72}" width="${tw}" height="40" rx="6" style="fill:var(--score);stroke:var(--score-line)"/>`+tx(x+dx,y-45.5,t,'var(--label-strong)');
     const wht=(x,y,t,tw)=>`<path d="M${x} ${y-36}V${y-8}" stroke="#6B6B6B" stroke-width="3"/><rect x="${x-tw/2}" y="${y-74}" width="${tw}" height="38" rx="19" fill="#fff" stroke="#6B6B6B" stroke-width="3"/><circle cx="${x-tw/2+20}" cy="${y-55}" r="5" style="fill:var(--primary)"/>`+tx(x+9,y-48.5,t,'var(--label-strong)');
-    const blk=(x,y,t,tw,pin=1)=>`<path d="M${x} ${y-32}V${y-5}" style="stroke:var(--label-strong)" stroke-width="3"/><rect x="${x-tw/2}" y="${y-70}" width="${tw}" height="38" rx="6" style="fill:var(--label-strong)"/><g transform="translate(${x-tw/2+13} ${y-58})">${hPin}</g>`+tx(x+10,y-44.5,t,'#fff')+(pin?`<circle cx="${x}" cy="${y}" r="5.5" fill="#fff" style="stroke:var(--label-strong)" stroke-width="3"/>`:'');
-    const P='var(--primary)', G='#949494', way=[D,C,A], body={
-      go:()=>line(way,P)+me(...A)+wht(A[0]+0,A[1],'출발',84)+blk(...D,'도착',84),
-      come:()=>line(way,P)+me(...A)+wht(A[0]+4,A[1],'내 위치',106)+yel(...D,'경기 00가 1234',142,-14)+car(...D,174),
-      here:()=>me(170,175)+yel(170,175,'택시가 도착했어요',164)+car(170,175,84),
-      ride:()=>line([D,C,[118,180.8]],P)+blk(...D,'모란시장',112)+yel(118,180.8,'약 6분 뒤 도착',134)+car(118,180.8,84),
-      free:()=>line([A,[200,171.7]],G)+yel(200,171.7,'이동 중 0:04',124)+car(200,171.7,84),
-      end:()=>blk(170,175,'모란시장',112,0)+car(170,175,84) }[kind]();
-    const roads=road('M-300 227.2L640 122.8M-300 127.2L640 22.8',16)+road('M66.7 -450L177.8 550M216.7 -450L327.8 550',16)+road('M-300 327.2L640 222.8M-300 27.2L640 -77.2M-83.3 -450L27.8 550M366.7 -450L477.8 550',16)+road('M-300 177.2L640 72.8M-300 277.2L640 172.8M-300 77.2L640 -27.2M141.7 -450L252.8 550M-8.3 -450L102.8 550M291.7 -450L402.8 550',6);
-    return `<svg viewBox="${170-w*k/2} ${120-h*k/2} ${w*k} ${h*k}" aria-hidden="true"><rect x="-300" y="-450" width="940" height="1000" fill="#E9EAEC"/><path d="M150.2 87L211.2 80.2L219.5 155L158.5 161.8Z" fill="#DCEBDC"/>${roads}${body}</svg><b>예시 화면</b>`; }
+    const blk=(x,y,t,tw,pin=1,dx=0)=>`<path d="M${x} ${y-32}V${y-5}" style="stroke:var(--label-strong)" stroke-width="3"/><rect x="${x+dx-tw/2}" y="${y-70}" width="${tw}" height="38" rx="6" style="fill:var(--label-strong)"/><g transform="translate(${x+dx-tw/2+13} ${y-58})">${hPin}</g>`+tx(x+dx+10,y-44.5,t,'#fff')+(pin?`<circle cx="${x}" cy="${y}" r="5.5" fill="#fff" style="stroke:var(--label-strong)" stroke-width="3"/>`:'');
+    const P='var(--primary)', G='#949494', way=[D,C,M,B,A], body={
+      go:()=>line(way,P)+me(...A)+wht(...A,'출발',84)+blk(...D,'도착',84),
+      come:()=>line(way,P)+me(...A)+wht(...A,'내 위치',106)+yel(...D,'경기 00가 1234',142)+car(...D,182),
+      here:()=>me(...M)+yel(...M,'택시가 도착했어요',164)+car(...M,GO),
+      ride:()=>line([D,C,M,[122,167]],P)+blk(...D,NM,188,1,-13)+yel(122,167,'약 6분 뒤 도착',134)+car(122,167,GO),
+      free:()=>line([A,B,M,[200,172]],G)+yel(200,172,'이동 중 0:04',124)+car(200,172,GO),
+      end:()=>blk(...D,NM,188,0,-13)+car(...D,2) }[kind]();
+    return `<svg viewBox="${170-w*k/2} ${120-h*k/2} ${w*k} ${h*k}" aria-hidden="true"><image href="assets/help_map.webp" x="-50" y="-70" width="440" height="380"/>${body}</svg><b>예시 화면</b><img src="${(document.querySelector('.kmapbox img[src*="naver-logo"]')||{}).src||'https://ssl.pstatic.net/static/maps/mantle/1x/new-naver-logo-normal.png'}" width="45" height="10" alt="네이버 지도">`; }
   function helpShow(){ const [t,d,n,q,o={}]=hSteps[hI], R={...hRect(q)}, last=hI===hSteps.length-1, pd=o.pad!=null?o.pad:4, P=$('#phone').getBoundingClientRect(), pk=P.width/360, ph=window.innerWidth<=760, H=ph?Math.min(780-CUT,(window.innerHeight-P.top)/pk):780-CUT, T0=(ph?Math.max(0,-P.top/pk):0)+12; if(o.wide){ R.l=16; R.r=344; } if(o.low) R.b+=o.low;
     $('#hN').textContent=hSteps.length+'개 중 '+(hI+1)+'번째'; $('#hT').textContent=t; $('#hD').innerHTML=d; $('#hD').hidden=!d; $('#hL').hidden=!o.key; $('#hL').innerHTML=(o.key||[]).map(([k,x])=>'<li>'+hKey[k]+x+'</li>').join(''); $('#hD2').innerHTML=n||''; $('#hD2').hidden=!n; $('#hPrev').hidden=!hI; $('#hNext').textContent=last?'확인':'다음';
     const el=typeof q==='function'?null:hEls(q)[0], c=$('#hCoach'), ch=c.offsetHeight, rad=(o.r!=null?o.r:el?parseFloat(getComputedStyle(el).borderTopLeftRadius)||8:12)+pd;
