@@ -31,15 +31,16 @@ body{background:var(--page);color:var(--ink);font-family:var(--font-body);font-s
   body:not(.ut):not(.shot){margin:0}
   body:not(.ut):not(.shot) .stage{margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
   /* 실제 휴대폰엔 상태줄이 이미 있어서 그림 상태줄(위 30px)은 잘라 냄. 폭은 폰에 꽉 채우고, 주소 막대에 가리는 만큼(--cut) 앱 화면 높이를 줄임(2026-12-22 사용자 "폰 크기만큼 키워야겠는데") */
-  body:not(.ut):not(.shot) .device{width:360px;height:calc(726px - var(--cut,0px));padding:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
-  body:not(.ut):not(.shot) .phone{border-radius:0;margin-top:-30px}
-  body:not(.ut):not(.shot) .fkb{top:calc(512px - var(--cut,0px))} body:not(.ut):not(.shot) .rin .kb{bottom:-24px} body:not(.ut):not(.shot) .ckb{translate:0 24px} /* 그림 키보드의 아래 막대 칸도 잘라 냄 */
+  body:not(.ut):not(.shot):not(.desk) .device{width:360px;height:calc(726px - var(--cut,0px));padding:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
+  body:not(.ut):not(.shot):not(.desk) .phone{border-radius:0;margin-top:-30px}
+  body:not(.ut):not(.shot):not(.desk) .fkb{top:calc(512px - var(--cut,0px))} body:not(.ut):not(.shot):not(.desk) .rin .kb{bottom:-24px} body:not(.ut):not(.shot):not(.desk) .ckb{translate:0 24px} /* 그림 키보드의 아래 막대 칸도 잘라 냄 */
   /* 휴대폰에서는 앱만 보임. 설명 카드 · 단계 목록 · 버튼은 평가용 판(?review=1, 주소 /review/)에서만(2026-12-23 사용자) */
   body:not(.review):not(.ut):not(.shot) :is(.side,.intro){display:none} body:not(.review):not(.ut):not(.shot) .osmfoot{display:block} body:not(.review):not(.ut):not(.shot) .wrap{gap:0;padding-block:0}
   html,body{overscroll-behavior-y:none} /* 아래로 당기면 새로고침돼 처음으로 돌아가던 것(2026-12-23 안드로이드 확인) — body에 넣어야 크롬에서 막힘 */
-  body:not(.ut):not(.shot) .phone,body:not(.ut):not(.shot) .phone *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation} body:not(.ut):not(.shot) .phone{-webkit-user-select:none;user-select:none} body:not(.ut):not(.shot) .phone :is(input,textarea){-webkit-user-select:text;user-select:text} body:not(.ut):not(.shot) .phone .drag{touch-action:none} /* 누를 때 회색 네모가 번쩍이던 것 · 두 번 누르면 확대 · 길게 누르면 글자 선택되던 것(2026-12-23 아이폰 확인) */
-  body:not(.ut):not(.shot) .homebar{display:none} /* 아래 막대도 휴대폰에 이미 있어서 그림 막대 칸(24px)을 잘라 냄(2026-12-23 안드로이드 확인) */
-  body.fitw:not(.ut):not(.shot) .device{border-radius:20px}}
+  body:not(.ut):not(.shot):not(.desk) .phone,body:not(.ut):not(.shot):not(.desk) .phone *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation} body:not(.ut):not(.shot):not(.desk) .phone{-webkit-user-select:none;user-select:none} body:not(.ut):not(.shot):not(.desk) .phone :is(input,textarea){-webkit-user-select:text;user-select:text} body:not(.ut):not(.shot):not(.desk) .phone .drag{touch-action:none} /* 누를 때 회색 네모가 번쩍이던 것 · 두 번 누르면 확대 · 길게 누르면 글자 선택되던 것(2026-12-23 아이폰 확인) */
+  body:not(.ut):not(.shot):not(.desk) .homebar{display:none} /* 아래 막대도 휴대폰에 이미 있어서 그림 막대 칸(24px)을 잘라 냄(2026-12-23 안드로이드 확인) */
+  body.fitw:not(.ut):not(.shot):not(.desk) .device{border-radius:20px}
+  body.desk:not(.review):not(.ut):not(.shot) .wrap{padding-block:12px 0} /* 컴퓨터에서 창만 좁을 때: 앱만 보이되 테두리 · 상태줄 · 아래 막대는 그대로(2026-12-23 사용자) */}
 .intro{min-width:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px)}
 .eyebrow{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.03em}
 h1{font-family:var(--font-display);font-weight:900;font-size:clamp(40px,5vw,56px);line-height:1.1;letter-spacing:-.03em;margin:6px 0 12px}
@@ -937,7 +938,7 @@ body.ob1 #s-home{visibility:hidden}
 .obseg i.f::after{transform:none}.obseg i.on::after{animation:obfill 6s linear forwards}@keyframes obfill{to{transform:none}}
 .obpg{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .4s ease-out,visibility 0s .4s}.obpg.on{opacity:1;visibility:visible;transition:opacity .4s ease-out}
 .obart{position:absolute;left:0;top:calc(140px - var(--cut,0px)*.5);width:360px;height:250px}.obart img{position:absolute}.obart .cl{position:absolute;inset:0;overflow:hidden}.obart .cl img{left:0;top:0;width:360px;height:250px}
-#s-ointro .t36{top:calc(446px - var(--cut,0px)*.62)}#s-ointro .d18{top:calc(507px - var(--cut,0px)*.65)}#s-ointro .oblink{left:130px;width:100px;top:calc(694px - var(--cut,0px));z-index:3}#s-ointro [hidden]{display:none}
+#s-ointro .t36{top:calc(446px - var(--cut,0px)*.62)}#s-ointro .d18{top:calc(507px - var(--cut,0px)*.65)}#s-ointro .oblink{right:6px;top:36px;z-index:5}#s-ointro [hidden]{display:none}
 .obart .cl.sc{overflow:visible;scale:.78;translate:-6px 0;transform-origin:50% 60%}.obart .cl.sc img:first-child{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
 .obnav{all:unset;position:absolute;top:calc(205px - var(--cut,0px)*.5);width:56px;height:120px;display:grid;place-items:center;cursor:pointer;z-index:4}.obnav.l{left:0}.obnav.r{right:0}.obnav[hidden]{display:none}
 .obnav i{width:44px;height:44px;border-radius:50%;background:#dfe6fae6;display:grid;place-items:center;transition:transform .12s,background .12s}.obnav:active i{transform:scale(.94);background:#c6d2f6}
@@ -983,7 +984,7 @@ body.ob1 #s-home{visibility:hidden}
 .obnote{position:absolute;left:0;width:360px;margin:0;bottom:104px;text-align:center;font:500 16px/22px var(--font-body);color:var(--label-neutral);letter-spacing:-.03em}
 #s-oterm .obrow,#s-oterm .obgo{top:calc(297px + (64px - var(--cut,0px)*.09)*var(--i))}
 .cutd .obst{left:auto;right:18px;top:50px;z-index:2}.cutd .obh{top:122px}.cutd .obfld{top:200px;height:72px}.cutd .obmsg,.cutd .obre{top:282px}.cutd .obexp{top:334px}.cutd .oball{top:172px}.cutd #s-oterm .obrow,.cutd #s-oterm .obgo{top:calc(248px + (62px - var(--cut,0px)*.08)*var(--i))}
-@media (max-width:760px){body:not(.ut):not(.shot) .obkb{bottom:-24px}}
+@media (max-width:760px){body:not(.ut):not(.shot):not(.desk) .obkb{bottom:-24px}}
 /* 인사 */
 .obcar{position:absolute;left:0;top:calc(141px - var(--cut,0px)*.5);width:360px;height:290px}.obcar .x{position:absolute;left:28px;top:80px;width:304px;height:196px}.obcar img{position:absolute}
 #s-ohi .t36{top:calc(471px - var(--cut,0px)*.6)}
@@ -997,6 +998,7 @@ body.shot .ob *{animation-duration:.001s!important;animation-delay:0s!important}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="mapCalm" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><!-- 1 파랑 · 초록 끼와 밝기를 나눔 → 2 초록만 남김 → 3 색이 진한 것(지하철 노선)은 빼고 어두운 선은 밝게 → 4 밝기에 두 색만 옅게 더함 --><feColorMatrix values="-1 0 1 0 0  -1 1 0 0 0  .6 .2 .2 0 0  0 0 0 1 0"/><feColorMatrix values="1 0 0 0 0  -1 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .1 .2 .3 .4 0 0 0 0 0 0"/><feFuncG type="table" tableValues="0 .1 .2 0 0 0 0 0 0 0 0"/><feFuncB type="table" tableValues=".6 .62 .64 .66 .68 .7 .73 .77 .82 .9 1"/></feComponentTransfer><feColorMatrix values="-.36 -.45 .85 0 .13  -.02 .12 .85 0 .13  .16 -.5 .85 0 .13  0 0 0 1 0"/></filter></svg>
 
+<script>if(!navigator.maxTouchPoints)document.body.classList.add('desk')</script>
 <script>{const q=new URLSearchParams(location.search);let n=q.get('ob')!=='0'&&q.get('review')!=='1'&&!q.get('shot')&&q.get('ut')!=='1'&&!/(^|[#&])ut\b/.test(location.hash);try{n=n&&localStorage.getItem('tayu-ob')!=='1'}catch(e){}if(n||q.get('ob')==='1')document.body.classList.add('ob1')} // 온보딩부터 열 때 홈이 먼저 비치지 않게
 if(new URLSearchParams(location.search).get('review')==='1'){document.body.classList.add('review');document.title='TAYU 호출 데모 · 평가용'}</script>
 <div class="wrap">
@@ -1050,7 +1052,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <div class="obpg"><div class="obart"><div class="sc"><img data-src="assets/ob/v_sh.svg" alt="" style="left:95px;top:200px"><img data-src="assets/ob/v_man.webp" alt="" style="left:56px;top:2px;width:247px;height:247px"><img class="say" data-src="assets/ob/v_say.webp" alt="" style="left:56px;top:2px;width:247px;height:247px"></div><div class="obph" aria-hidden="true"><div class="c"><img data-src="assets/ob/v_card.webp" alt=""></div><u style="top:106px;height:40px"></u><u style="top:154px;height:18px"></u><u style="top:180px;height:18px"></u><i class="tp"></i><i class="rp"></i></div></div><h2 class="t36">말씀만 하세요.</h2><p class="d18">음성호출을 누르고 <br>“집으로” 하고 말씀하세요.</p></div>
       <div class="obpg"><div class="obart fam"><img data-src="assets/ob/fam.webp" alt="" style="left:62px;top:21px;width:236px;height:236px"><div class="obbub a" style="left:51px;top:-21px;color:var(--navy)">가족결제<svg width="28" height="14" style="left:63px"><path d="M0 0C6 2 9 8 20 14C20 8 22 2 28 0" fill="#fff" stroke="#eaeaea"/><path d="M1-2H27V1H1z" fill="#fff"/></svg></div><div class="obbub b" style="left:192px;top:-10px;color:var(--navy)">대신호출<svg width="28" height="14" style="left:34px"><path d="M0 0C6 2 9 8 10 14C14 8 22 2 28 0" fill="#fff" stroke="#eaeaea"/><path d="M1-2H27V1H1z" fill="#fff"/></svg></div></div><h2 class="t36">가족이 도와드려요.</h2><p class="d18">멀리 사는 가족이 택시를 호출하고 <br>요금도 내 드릴 수 있어요.</p></div>
       <button type="button" class="obnav l" id="oiPrev" aria-label="이전 소개"><i><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#305cde" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg></i></button><button type="button" class="obnav r" id="oiNext" aria-label="다음 소개"><i><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#305cde" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></i></button>
-      <button type="button" class="oblink" id="oiSkip">건너뛰기</button><button type="button" class="cta primary" id="oiGo" hidden>시작하기</button>
+      <button type="button" class="oblink" id="oiSkip">건너뛰기</button><button type="button" class="cta primary" id="oiGo">다음</button>
     </div>
     <div class="scr ob" id="s-ostart" data-pos="right"><img class="oblogo" data-src="assets/ob/logo.webp" alt="TAYU"><p class="obsub">마음이 편한 이동. 타유</p>
       <button type="button" class="cta primary" id="osGo" style="bottom:328px">휴대폰 번호로 시작하기</button>
@@ -1618,6 +1620,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   document.addEventListener('error',e=>{ if(e.target&&e.target.tagName==='IMG') imgAgain(e.target); },true);
   window.addEventListener('load',()=>[...document.images].forEach(i=>{ if(i.complete&&!i.naturalWidth) imgAgain(i); }));
   // 낮은 휴대폰 화면: 앱 화면 높이 780에서 줄인 만큼(CUT). PT = 아래에 붙는 판의 위치(원래 값에서 CUT만큼 위로), PD = 지도 위쪽 여백
+  var PHONE=()=>window.innerWidth<=760&&!document.body.classList.contains('desk'); // 창만 좁은 컴퓨터는 휴대폰이 아님
   let CUT=0; const CUTMAX=130, PTB=new Map(), ptop=(e,n)=>e.id==='ridePanel'?Math.min(n,780-CUT-RIDEH):n-CUT+(CUT&&e.closest('#s-tconfirm')?26:0), RIDEH=246;
   const PT=(q,n)=>{ const e=typeof q==='string'?document.querySelector(q):q; PTB.set(e,n); e.style.top=ptop(e,n)+'px'; const hm=e.previousElementSibling; const ms=e.id==='ridePanel'; if(hm&&hm.classList.contains('hmap')) [hm,ms&&hm.previousElementSibling].forEach(b=>{ if(b) b.style.top=(ptop(e,n)-(ms?68:60))+'px'; }); /* 운행 중은 왼쪽 아래 네이버 로고를 안 가리게 20 위 */ if(ms) e.style.height=(780-CUT-ptop(e,n))+'px'; }, PD=n=>n-Math.round(CUT*.5);
   function setCut(c){ const P=document.querySelector('#phone'); if(!PTB.size){ PTB.set(document.querySelector('#comePanel'),453); PTB.set(document.querySelector('#ridePanel'),498); PTB.set(document.querySelector('#destPanel'),555); PTB.set(document.querySelector('#s-tconfirm .csheet'),375); PTB.set(document.querySelector('#s-tconfirm .helpbtn'),293); }
@@ -1682,7 +1685,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const SIDE={
     osplash:{t:'앱 열기',d:'로고가 2초 보이고 권한 안내로 넘어가요.',acts:[['operm','다음으로','',1]],auto:['operm',2000]},
     operm:{t:'권한 안내',d:'시스템 창이 뜨기 전에 왜 필요한지 먼저 알려 드려요. 처음에는 위치와 알림만 묻고, 마이크 · 카메라 · 연락처는 그 기능을 처음 쓰실 때 물어요.',acts:[['@obperm','확인 누르기','위치 → 알림 순서로 물어요',1],['@obdeny','위치를 허용하지 않았을 때','위치가 필요한 이유를 다시 알려 드려요']]},
-    oi1:{t:'소개 1 · 빠른호출',d:'한 장에 하나씩 소개해요. 6초마다 넘어가고, 화살표를 누르면 그때부터는 저절로 넘어가지 않아요.',acts:[['oi2','다음 장','',1],['ostart','건너뛰기','']],auto:['oi2',6000]},
+    oi1:{t:'소개 1 · 빠른호출',d:'한 장에 하나씩 소개해요. 6초마다 넘어가고, [다음]이나 화살표를 누르면 그때부터는 저절로 넘어가지 않아요.',acts:[['oi2','다음 장','',1],['ostart','건너뛰기','']],auto:['oi2',6000]},
     oi2:{t:'소개 2 · 음성호출',d:'글자를 치기 어려우면 말로 호출하면 된다고 알려 줘요.',acts:[['oi3','다음 장','',1],['ostart','건너뛰기','']],auto:['oi3',6000]},
     oi3:{t:'소개 3 · 가족',d:'마지막 장은 [시작하기]를 누를 때까지 그대로 있어요.',acts:[['ostart','시작하기','',1]]},
     ostart:{t:'시작하기',d:'버튼마다 이름을 적었어요. 카카오 · 네이버 · 구글 버튼은 각 회사의 로그인 버튼 규정을 따랐어요. 카드 등록은 여기서 묻지 않아요.',acts:[['ophone','휴대폰 번호로 시작하기','',1],['@obsoc','카카오 로그인','번호 인증 없이 약관으로 가요']]},
@@ -1908,7 +1911,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   function obAsk(){ obOff(); $('#opLoc').classList.add('on'); $('#opLoc .bt').focus({preventScroll:true}); }
   function obDeny(){ obOff(); gsheet({img:'assets/state/loc_off.png',t:'위치가 꺼져 있어요',d:'계신 곳을 알아야 택시가 갈 수 있어요.',b:'위치를 켜 주세요.',center:true,dim:false,hold:false,acts:[['위치 켜기','p',obAsk]]}); }
   function obEnter(id){ obOff(); const n={oi1:0,oi2:1,oi3:2}[id]; if(SCR[prevStep]!=='ointro') obMan=false;
-    if(n!=null){ document.querySelectorAll('#s-ointro .obpg').forEach((p,i)=>{ p.classList.toggle('on',i===n); p.inert=i!==n; }); document.querySelectorAll('#s-ointro .obseg i').forEach((b,i)=>{ b.className=i<n?'f':''; if(i===n){ void b.offsetWidth; b.className=paused||obMan||n===2?'f':'on'; } }); $('#oiPrev').hidden=n===0; $('#oiNext').hidden=$('#oiSkip').hidden=n===2; $('#oiGo').hidden=n!==2; }
+    if(n!=null){ document.querySelectorAll('#s-ointro .obpg').forEach((p,i)=>{ p.classList.toggle('on',i===n); p.inert=i!==n; }); document.querySelectorAll('#s-ointro .obseg i').forEach((b,i)=>{ b.className=i<n?'f':''; if(i===n){ void b.offsetWidth; b.className=paused||obMan||n===2?'f':'on'; } }); $('#oiPrev').hidden=n===0; $('#oiNext').hidden=$('#oiSkip').hidden=n===2; $('#oiGo').textContent=n===2?'시작하기':'다음'; }
     if(id==='ophone'){ obKb('#onK',OB.num.length<11); obNum(); }
     if(id==='ocode'){ if(prevStep!=='oterm'||!OB.code) obSend(false); else obCode(); }
     if(id==='oterm'){ $('#s-oterm .obst').hidden=$('#s-oterm .obbar').hidden=OB.soc; if(prevStep!=='oterm') document.querySelectorAll('#s-oterm .obrow').forEach(b=>b.setAttribute('aria-checked',false)); obTerms(); }
@@ -1919,7 +1922,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   document.querySelectorAll('#opLoc .bt').forEach(b=>b.onclick=()=>{ if(b.dataset.r==='n'){ obDeny(); return; } obOff(); $('#opNoti').classList.add('on'); $('#opNoti .bt').focus({preventScroll:true}); });
   document.querySelectorAll('#opNoti .bt').forEach(b=>b.onclick=()=>go('oi1'));
   document.querySelectorAll('#opLoc [role=radio]').forEach((b,i,l)=>b.onclick=()=>l.forEach(x=>x.setAttribute('aria-checked',x===b)));
-  $('#oiPrev').onclick=()=>obStep(-1); $('#oiNext').onclick=()=>obStep(1); $('#oiSkip').onclick=$('#oiGo').onclick=()=>go('ostart');
+  $('#oiPrev').onclick=()=>obStep(-1); $('#oiNext').onclick=()=>obStep(1); $('#oiSkip').onclick=()=>go('ostart'); $('#oiGo').onclick=()=>cur==='oi3'?go('ostart'):obStep(1);
   { let x0=null,y0=0; const I=$('#s-ointro'); I.addEventListener('pointerdown',e=>{ x0=e.clientX; y0=e.clientY; }); I.addEventListener('pointerup',e=>{ if(x0===null) return; const dx=e.clientX-x0, dy=e.clientY-y0; x0=null; if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5) obStep(dx<0?1:-1); }); I.addEventListener('pointercancel',()=>{ x0=null; }); I.style.touchAction='pan-y'; } // 옆으로 밀어도 넘어감
   $('#osGo').onclick=$('#osChg').onclick=()=>{ OB.soc=false; OB.num=''; go('ophone'); }; document.querySelectorAll('.obsoc').forEach(b=>b.onclick=()=>{ OB.soc=true; go('oterm'); });
   document.querySelectorAll('#s-ophone .obBack,#s-ocode .obBack,#s-oterm .obBack').forEach(b=>b.onclick=()=>go(cur==='ophone'||OB.soc?'ostart':cur==='ocode'?'ophone':'ocode',0,'b'));
@@ -2599,7 +2602,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223152900';
+  const BUILD='20261223154904';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3173,7 +3176,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       free:()=>line([A,B,M,[200,172]],G)+yel(200,172,'이동 중 0:04',124)+car(200,172,GO),
       end:()=>blk(...D,NM,188,0,-13)+car(...D,2) }[kind]();
     return `<svg viewBox="${170-w*k/2} ${120-h*k/2} ${w*k} ${h*k}" aria-hidden="true"><image href="assets/help_map.webp" x="-50" y="-70" width="440" height="380"/>${body}</svg><b>예시 화면</b><img src="${(document.querySelector('.kmapbox img[src*="naver-logo"]')||{}).src||'https://ssl.pstatic.net/static/maps/mantle/1x/new-naver-logo-normal.png'}" width="45" height="10" alt="네이버 지도">`; }
-  function helpShow(){ const [t,d,n,q,o={}]=hSteps[hI], R={...hRect(q)}, last=hI===hSteps.length-1, pd=o.pad!=null?o.pad:4, P=$('#phone').getBoundingClientRect(), pk=P.width/360, ph=window.innerWidth<=760, H=ph?Math.min(780-CUT,(window.innerHeight-P.top)/pk):780-CUT, T0=(ph?Math.max(0,-P.top/pk):0)+12; if(o.wide){ R.l=16; R.r=344; } if(o.low) R.b+=o.low;
+  function helpShow(){ const [t,d,n,q,o={}]=hSteps[hI], R={...hRect(q)}, last=hI===hSteps.length-1, pd=o.pad!=null?o.pad:4, P=$('#phone').getBoundingClientRect(), pk=P.width/360, ph=PHONE(), H=ph?Math.min(780-CUT,(window.innerHeight-P.top)/pk):780-CUT, T0=(ph?Math.max(0,-P.top/pk):0)+12; if(o.wide){ R.l=16; R.r=344; } if(o.low) R.b+=o.low;
     $('#hN').textContent=hSteps.length+'개 중 '+(hI+1)+'번째'; $('#hT').textContent=t; $('#hD').innerHTML=d; $('#hD').hidden=!d; $('#hL').hidden=!o.key; $('#hL').innerHTML=(o.key||[]).map(([k,x])=>'<li>'+hKey[k]+x+'</li>').join(''); $('#hD2').innerHTML=n||''; $('#hD2').hidden=!n; $('#hPrev').hidden=!hI; $('#hNext').textContent=last?'확인':'다음';
     const el=typeof q==='function'?null:hEls(q)[0], c=$('#hCoach'), ch=c.offsetHeight, rad=(o.r!=null?o.r:el?parseFloat(getComputedStyle(el).borderTopLeftRadius)||8:12)+pd;
     if(R.b+pd+22+ch>H-12&&R.t-pd-22-ch<T0) R.b=H-12-ch-22-pd; // 위아래 어디에도 자리가 없으면(지도처럼 큰 칸) 비추는 칸을 줄여 설명이 가리지 않게
@@ -3404,15 +3407,15 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   let scale=1; const dev=$('#device'), sc=$('#scaler');
   function fit(){ if(SHOT) return;
     if(UT){ scale=Math.min(window.innerWidth/360,window.innerHeight/780); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(780*scale)+'px'; const hs=$('#utHot'); if(hs) hs.style.height=Math.max(28,24*scale)+'px'; return; }
-    if(window.innerWidth<=760){ const sw=document.querySelector('.stage').clientWidth||window.innerWidth; const pv=document.createElement('div'); pv.style.cssText='position:fixed;top:0;width:0;height:100svh;visibility:hidden'; document.body.appendChild(pv); const vh=pv.offsetHeight||window.innerHeight; pv.remove(); // 주소 막대가 펼쳐졌을 때의 높이(키보드가 떠도 안 바뀜)
+    if(PHONE()){ const sw=document.querySelector('.stage').clientWidth||window.innerWidth; const pv=document.createElement('div'); pv.style.cssText='position:fixed;top:0;width:0;height:100svh;visibility:hidden'; document.body.appendChild(pv); const vh=pv.offsetHeight||window.innerHeight; pv.remove(); // 주소 막대가 펼쳐졌을 때의 높이(키보드가 떠도 안 바뀜)
       const w=Math.min(sw/360,1.2); setCut(Math.min(CUTMAX,Math.max(0,Math.round(726-vh/w)))); const H=726-CUT; scale=Math.min(w,Math.max(.8,vh/H)); document.body.classList.toggle('fitw',scale<w-.01); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(H*scale)+'px'; return; } // 휴대폰: 베젤 없이 폭을 꽉 채우고, 넘치는 높이만큼 앱 화면을 낮춤(아주 작은 폰은 그래도 넘치면 조금 줄임)
     setCut(0);
-    const h=window.innerHeight-24; scale=Math.min(1,Math.max(.6,h/800));
+    const nar=window.innerWidth<=760, h=window.innerHeight-(nar&&!document.body.classList.contains('review')?76:24); scale=Math.min(1,Math.max(.6,h/800),nar?(window.innerWidth-16)/380:1);
     dev.style.transform=`scale(${scale})`; sc.style.width=(380*scale)+'px'; sc.style.height=(800*scale)+'px'; }
   addEventListener('resize',fit); fit();
   // 휴대폰의 '뒤로'(안드로이드 뒤로 · 아이폰 밀기): 데모가 통째로 닫히지 않고 앱 안에서 한 단계 뒤로(2026-12-23 안드로이드 확인)
   // 누를 때마다 방문 기록을 몇 칸 쌓아 두고, 뒤로 한 번에 한 칸씩 쓴다. 더 갈 곳이 없으면(홈 · 운행 중) 한 번 알리고, 다시 누르면 닫힘
-  if(!SHOT&&window.innerWidth<=760){ let d=(history.state&&history.state.tayu)||0, skip=false; const vis=e=>e&&e.getClientRects().length>0;
+  if(!SHOT&&PHONE()){ let d=(history.state&&history.state.tayu)||0, skip=false; const vis=e=>e&&e.getClientRects().length>0;
     const back=()=>{ const on=q=>{ const e=$(q); return e&&e.classList.contains('on')&&vis(e); }, hit=q=>{ const e=$(q); if(vis(e)) e.click(); return true; };
       if(on('#busy')||on('#ccPop')||on('#boardPop')||on('#opLoc')||on('#opNoti')) return true; // 처리 중 · 꼭 골라야 하는 창은 그대로
       if(on('#helpT')) return hit('#hX'); if(on('#guide')) return hit('#gOk'); if(on('#dlg')) return hit('#dlgDim'); if(on('#aPop')) return hit('#apDim'); if(on('#repIn')) return hit('#repInDim'); if(on('#reqs')) return hit('#reqDim');
@@ -3425,7 +3428,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     if(IOS) new MutationObserver(()=>{ const h=hereId(); if(!h||h===at) return; at=h; if(performance.now()<quiet||h==='s-home') return; history.pushState({tayu:++d},''); }).observe($('#phone'),{subtree:true,attributes:true,attributeFilter:['data-pos']});
     else document.addEventListener('click',e=>{ if(!e.isTrusted) return; while(d<8) history.pushState({tayu:++d},''); },true);
     window.addEventListener('popstate',e=>{ const n=(e.state&&e.state.tayu)||0, was=d; d=n; if(skip){ skip=false; return; } if(n>=was) return; quiet=performance.now()+900; const was0=hereId(); if(back()){ if(IOS) setTimeout(()=>{ if(hereId()===was0&&was0!=='s-home') history.pushState({tayu:++d},''); },600); return; } // 시트만 닫혔으면 쓴 칸을 다시 채움
-      const S=document.querySelector('.scr[data-pos="here"]'), at=[...S.querySelectorAll('.tabbar,.cta,.oblink')].find(vis)||S.querySelector('#ridePanel,#destPanel,.sheet'); if(at) toastAbove('한 번 더 누르면 데모가 닫혀요.',at); if(n){ skip=true; history.go(-n); } }); }
+      const S=document.querySelector('.scr[data-pos="here"]'), at=[...S.querySelectorAll('.tabbar,.cta')].find(vis)||S.querySelector('#ridePanel,#destPanel,.sheet'); if(at) toastAbove('한 번 더 누르면 데모가 닫혀요.',at); if(n){ skip=true; history.go(-n); } }); }
   // 보이지 않는 화면은 inert(점검: 화면 밖 버튼이 Tab·스크린리더에 잡히던 것)
   const syncInert=()=>document.querySelectorAll('#phone .scr').forEach(s=>{ s.inert=s.dataset.pos!=='here'; });
   new MutationObserver(syncInert).observe($('#phone'),{subtree:true,attributes:true,attributeFilter:['data-pos']}); syncInert();
