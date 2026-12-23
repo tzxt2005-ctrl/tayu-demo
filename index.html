@@ -958,7 +958,13 @@ body.ob1 #s-home{visibility:hidden}
 .obpg.on .obbub{animation:obrise .3s ease-out both,obfl 1.6s ease-in-out infinite alternate,obrot 2.2s ease-in-out infinite alternate}@keyframes obfl{to{translate:0 -4px}}@keyframes obrot{from{rotate:-1.2deg}to{rotate:1.2deg}}
 .obpg.on .obbub.a{animation-delay:.5s,.8s,.8s}.obpg.on .obbub.b{animation-delay:1.2s,1.5s,1.5s}
 /* 시작 */
-#s-ostart .oblogo{top:calc(180px - var(--cut,0px)*.65)}#s-ostart .obsub{top:calc(241px - var(--cut,0px)*.65)}#s-osplash .oblogo{top:calc(350px - var(--cut,0px)*.5)}#s-osplash .obsub{top:calc(411px - var(--cut,0px)*.5)}
+#s-ostart .oblogo{top:calc(180px - var(--cut,0px)*.65)}#s-ostart .obsub{top:calc(241px - var(--cut,0px)*.65)}#s-osplash .oblogo{top:calc(262px - var(--cut,0px)*.5);overflow:visible}#s-osplash .obsub{top:calc(325px - var(--cut,0px)*.5)}
+/* 앱 열기(2026-12-23 사용자, 시안 C): 로고 → 파란 점에서 내 위치처럼 파장 → 문구가 나오면서 택시가 와서 멈춤. 바퀴는 차와 같은 빠르기로 굴러감 */
+#s-osplash .oblogo path{fill:none;stroke:#000;stroke-width:26;stroke-linecap:round;stroke-linejoin:round}#s-osplash .oblogo circle{fill:var(--primary);transform-box:fill-box;transform-origin:center}#s-osplash .wv{opacity:0}
+#s-osplash .obcar{top:calc(322px - var(--cut,0px)*.5);scale:.86;transform-origin:50% 0}#s-osplash:not(.run)>*{visibility:hidden}
+#s-osplash.run .oblogo{animation:obrise .45s ease-out both}#s-osplash.run .wv{animation:obwv 1.5s .5s ease-out 2}#s-osplash.run .wv.b{animation-delay:.95s}@keyframes obwv{0%{transform:none;opacity:0}12%{opacity:.34}100%{transform:scale(5);opacity:0}}#s-osplash.run .dt{animation:obdt .45s .45s ease-in-out}@keyframes obdt{45%{transform:scale(1.18)}}
+#s-osplash.run .obsub{animation:obrise .4s 1.25s ease-out both}#s-osplash.run .x{animation:obin2 1.4s 1.25s both,obnod .45s 2.2s ease-in-out}@keyframes obin2{0%{transform:translate(370px,-175px);animation-timing-function:cubic-bezier(.3,.55,.4,1)}78%{transform:translate(-5.4px,2.6px);animation-timing-function:ease-in-out}100%{transform:none}}
+#s-osplash.run .obwh img{animation:obwh2 1.4s 1.25s both}@keyframes obwh2{0%{transform:rotate(800deg);animation-timing-function:cubic-bezier(.3,.55,.4,1)}78%{transform:rotate(-12deg);animation-timing-function:ease-in-out}100%{transform:none}}
 /* 간편 로그인 — 각 회사 공식 버튼 규정(2026-12-23 확인): 카카오 #FEE500 · 심볼 #000 · 글 #000 85% · 모서리 12 · 글 높이는 버튼의 1/3 안쪽 / 네이버 #03A94D · 흰 N 16 이상 · 글은 N보다 작게 · 로고 왼쪽 여백 20 / 구글 흰 바탕 · 테두리 #747775 1 · 글 #1F1F1F Roboto Medium · 표준색 G(글 14 : 로고 20 비율). 회사 규정 색이라 색 스타일을 쓰지 않음 */
 .obsoc{all:unset;position:absolute;left:16px;top:calc(464px + 70px*var(--i) - var(--cut,0px));width:328px;height:60px;box-sizing:border-box;border-radius:12px;font:500 19px/60px var(--font-body);text-align:center;cursor:pointer;transition:filter .12s}.obsoc img{position:absolute;top:50%;left:30px;transform:translate(-50%,-50%)}.obsoc:active{filter:brightness(.94)}
 .obsoc.k{background:#FEE500;color:#000000d9}.obsoc.k img{width:24px;height:auto}.obsoc.n{background:#03A94D;color:#fff;font-weight:700}.obsoc.n img{width:20px;height:20px}.obsoc.g{background:#fff;color:#1F1F1F;box-shadow:inset 0 0 0 1px #747775;font-family:Roboto,var(--font-body)}.obsoc.g img{width:27px;height:auto}
@@ -1032,7 +1038,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     </div>
 
     <!-- 온보딩 (Figma onboarding 섹션: 시작 → 권한 안내 → 소개 3장 → 휴대폰 번호 · 인증번호 · 약관 → 인사) -->
-    <div class="scr ob" id="s-osplash" data-pos="right"><img class="oblogo" src="assets/ob/logo.webp" alt="TAYU"><p class="obsub">마음이 편한 이동. 타유</p></div>
+    <div class="scr ob" id="s-osplash" data-pos="right"><svg class="oblogo" viewBox="0 0 642 153" role="img" aria-label="TAYU"><circle class="wv" cx="234.5" cy="76" r="25"/><circle class="wv b" cx="234.5" cy="76" r="25"/><path d="M13 13H139.5M76 13V139M172 139V75.75A62.75 62.75 0 0 1 297.5 75.75V139M331 13L394.5 75V139M458 13L394.5 75M502 13V76A62.5 62.5 0 0 0 627 76V13"/><circle class="dt" cx="234.5" cy="76" r="25"/></svg><p class="obsub">마음이 편한 이동. 타유</p><div class="obcar"><div class="x"><img data-src="assets/ob/taxi_sh.svg" alt="" style="left:2px;top:89px"><img data-src="assets/ob/taxi.webp" alt="" width="304" height="196" style="left:0;top:0"><div class="obwh" style="left:116px;top:152px;width:36px;height:36px;transform:rotate(-20deg) scaleX(.61)"><img data-src="assets/ob/wf.webp" alt=""></div><div class="obwh" style="left:258px;top:88px;width:34px;height:34px;transform:rotate(-17deg) scaleX(.56)"><img data-src="assets/ob/wb.webp" alt=""></div></div></div></div>
     <div class="scr ob" id="s-operm" data-pos="right">
       <div class="obperm"><h2>앱 접근 권한 안내</h2><p class="s">꼭 필요한 권한은 위치 하나예요.</p>
         <h3>필수 권한</h3><ul><li><img data-src="assets/ob/p_loc.webp" alt=""><div><b>위치</b><span>계신 곳으로 택시를 호출할 때 써요.</span></div></li></ul>
@@ -1683,7 +1689,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const RATE={t:'기사님 평가',d:'별점은 기사님께 알려지지 않아요. 별을 고르면 버튼이 켜져요.',acts:[]};
   SCR.rfrom='find'; SCR.rdest='find';
   const SIDE={
-    osplash:{t:'앱 열기',d:'로고가 2초 보이고 권한 안내로 넘어가요.',acts:[['operm','다음으로','',1]],auto:['operm',2000]},
+    osplash:{t:'앱 열기',d:'로고의 파란 점에서 내 위치처럼 파장이 퍼지고, 택시가 와서 멈춰요. 3초쯤 뒤 권한 안내로 넘어가요.',acts:[['operm','다음으로','',1]],auto:['operm',3500]},
     operm:{t:'권한 안내',d:'시스템 창이 뜨기 전에 왜 필요한지 먼저 알려 드려요. 처음에는 위치와 알림만 묻고, 마이크 · 카메라 · 연락처는 그 기능을 처음 쓰실 때 물어요.',acts:[['@obperm','확인 누르기','위치 → 알림 순서로 물어요',1],['@obdeny','위치를 허용하지 않았을 때','위치가 필요한 이유를 다시 알려 드려요']]},
     oi1:{t:'소개 1 · 빠른호출',d:'한 장에 하나씩 소개해요. 6초마다 넘어가고, [다음]이나 화살표를 누르면 그때부터는 저절로 넘어가지 않아요.',acts:[['oi2','다음 장','',1],['ostart','건너뛰기','']],auto:['oi2',6000]},
     oi2:{t:'소개 2 · 음성호출',d:'글자를 치기 어려우면 말로 호출하면 된다고 알려 줘요.',acts:[['oi3','다음 장','',1],['ostart','건너뛰기','']],auto:['oi3',6000]},
@@ -1912,6 +1918,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   function obDeny(){ obOff(); gsheet({img:'assets/state/loc_off.png',t:'위치가 꺼져 있어요',d:'계신 곳을 알아야 택시가 갈 수 있어요.',b:'위치를 켜 주세요.',center:true,dim:false,hold:false,acts:[['위치 켜기','p',obAsk]]}); }
   function obEnter(id){ obOff(); const n={oi1:0,oi2:1,oi3:2}[id]; if(SCR[prevStep]!=='ointro') obMan=false;
     if(n!=null){ document.querySelectorAll('#s-ointro .obpg').forEach((p,i)=>{ p.classList.toggle('on',i===n); p.inert=i!==n; }); document.querySelectorAll('#s-ointro .obseg i').forEach((b,i)=>{ b.className=i<n?'f':''; if(i===n){ void b.offsetWidth; b.className=paused||obMan||n===2?'f':'on'; } }); $('#oiPrev').hidden=n===0; $('#oiNext').hidden=$('#oiSkip').hidden=n===2; $('#oiGo').textContent=n===2?'시작하기':'다음'; }
+    if(id==='osplash'){ const P=$('#s-osplash'), T=P.querySelector('.x>img[width]'); P.classList.remove('run'); const st=()=>{ if(cur==='osplash'&&!P.classList.contains('run')){ void P.offsetWidth; P.classList.add('run'); } }; if(T.complete&&T.naturalWidth) st(); else { T.decode().then(st,st); setTimeout(st,700); } } // 택시 그림을 받은 뒤 시작(늦으면 0.7초까지만 기다림)
     if(id==='ophone'){ obKb('#onK',OB.num.length<11); obNum(); }
     if(id==='ocode'){ if(prevStep!=='oterm'||!OB.code) obSend(false); else obCode(); }
     if(id==='oterm'){ $('#s-oterm .obst').hidden=$('#s-oterm .obbar').hidden=OB.soc; if(prevStep!=='oterm') document.querySelectorAll('#s-oterm .obrow').forEach(b=>b.setAttribute('aria-checked',false)); obTerms(); }
@@ -2602,7 +2609,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223160238';
+  const BUILD='20261223161241';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
