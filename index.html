@@ -205,7 +205,8 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 .ride-h .sub{position:absolute;left:76px;top:72px;font:500 18px/27px var(--font-body);white-space:nowrap}
 .ride-h .sc{color:var(--score)}
 .ride-h .reg{position:absolute;left:20px;top:84px;height:20px;padding:0 8px;border-radius:999px;background:var(--positive);box-shadow:0 0 0 1.5px var(--bg-normal);color:var(--inverse-label);font:700 14px/20px var(--font-body);letter-spacing:-.02em;white-space:nowrap}
-.ride-h .bt{position:absolute;top:47px;width:48px;height:48px}
+.ride-h .hb{position:absolute;right:16px;top:50px;width:86px;height:44px;box-sizing:border-box;padding:0;border:1.5px solid #ffffff99;border-radius:22px;background:#00000033;color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;font:700 18px/1 var(--font-body);letter-spacing:-.01em;cursor:pointer}
+.ride-h .hb::after{content:"";position:absolute;inset:-4px} .ride-h .hb svg{width:22px;height:22px;fill:currentColor;flex:none} .ride-h .hb span{position:relative;top:-1px} .ride-h .hsos{background:var(--warning)} /* 헤더 [전화] · [SOS] 알약: 위아래를 기사님 글 두 줄(50~94)에 맞춤, 흰 바탕 대신 어두운 파랑 · SOS 빨강 — 2026-12-23 사용자 */
 .notice{position:absolute;left:16px;width:328px;background:var(--bg-normal);border:1px solid var(--line-normal);border-radius:var(--r-card);box-shadow:0 2px 8px #0000001f;display:flex;gap:10px;align-items:center;padding:10px 14px 10px 12px;z-index:9;font:500 16px/24px var(--font-body)} /* 2026-12-14 사용자 '텍스트 조금만 더 줄여' — 18 → 16(보조 최소) */
 .notice>img{width:36px;height:36px;flex:none}
 .notice>span{white-space:nowrap} /* 안내 문구는 두 줄까지 — 줄은 <br>로만 나눔(2026-12-14 사용자 '문구가 두 줄을 넘지 않았으면') */
@@ -751,8 +752,8 @@ body.ut .phone{border-radius:0}
 .gs .hb{position:absolute;left:0;bottom:0;width:360px;height:20px;display:grid;place-items:center}
 .gs .hb i{width:108px;height:4px;border-radius:4px;background:var(--inverse-bg)}
 /* 헤더 [도움말] · [SOS] · 도움말 알약도 누를 수 있게 */
-.ride-h .bt[role="button"],.helppill,.helpbtn{cursor:pointer}
-.ride-h .bt[role="button"]:active{filter:brightness(1.2)}
+.helppill,.helpbtn{cursor:pointer}
+.ride-h .hb:active{filter:brightness(1.2)}
 .helppill:active,.helpbtn:active{filter:brightness(.95)}
 /* 가족에게 내 위치 보내기: 누르면 버튼 자리에 결과(원본 Button/가족에게 위치 보내기 상태=보냄) */
 .share{cursor:pointer;width:100%;box-sizing:border-box;padding:0;background:transparent;font-family:var(--font-body);transition:transform .12s,filter .12s}
@@ -1021,7 +1022,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
         <div class="kmapbox" id="comeK" style="height:453px"></div>
       </div>
       <div class="busy" id="routeBusy"><div class="spin"></div><span>경로를 설정하고 있어요</span></div>
-      <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님</div><div class="sub">흰색 쏘나타 <span class="sc">★</span> 4.9</div><img class="bt" src="assets/btn_call.png?v=3" alt="전화" style="left:304px"><div class="hskel" aria-hidden="true"><i class="sk" style="left:16px;top:44px;width:50px;height:50px;border-radius:50%"></i><i class="sk" style="left:76px;top:47px;width:104px;height:22px"></i><i class="sk" style="left:76px;top:76px;width:132px;height:20px"></i><i class="sk" style="left:304px;top:47px;width:48px;height:48px;border-radius:50%"></i></div></header>
+      <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님</div><div class="sub">흰색 쏘나타 <span class="sc">★</span> 4.9</div><button type="button" class="hb hcall"><svg viewBox="3 3 18 18" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg><span>전화</span></button><div class="hskel" aria-hidden="true"><i class="sk" style="left:16px;top:44px;width:50px;height:50px;border-radius:50%"></i><i class="sk" style="left:76px;top:47px;width:104px;height:22px"></i><i class="sk" style="left:76px;top:76px;width:132px;height:20px"></i><i class="sk" style="left:258px;top:50px;width:86px;height:44px;border-radius:22px"></i></div></header>
       <div class="notice" id="cNoticeBox" style="top:122px"><img src="assets/ic_mega.png" alt=""><span id="cNotice">목적지는 기사님께 <br>직접 말씀해 주세요.</span><button type="button" class="fold" id="cFold" aria-expanded="true">접기<img src="assets/ic_chev.png" alt=""></button></div>
       <div class="helpbtn hmap" style="top:393px">도움말</div>
       <div class="panel" id="comePanel" style="top:453px;padding-top:13px">
@@ -1047,7 +1048,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
         <div class="tbub down" id="rBub" style="left:191.5px;top:145px">이동 중 0:00</div>
         <div class="kmapbox" id="rideK" style="height:434px"></div>
       </div>
-      <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님<span class="rt"><span class="sc">★</span> 4.9</span></div><div class="sub">목적지로 가고 있어요</div><img class="bt" src="assets/btn_sos.png?v=3" alt="SOS" style="left:304px"></header>
+      <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님<span class="rt"><span class="sc">★</span> 4.9</span></div><div class="sub">목적지로 가고 있어요</div><button type="button" class="hb hsos"><svg viewBox="2 2.25 20 20" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6zM11 8.2h2v4.3h-2zM11 13.8h2v2h-2z"/></svg><span>SOS</span></button></header>
       <div class="notice" id="netBand" style="display:none"><img src="assets/ic_mega.png" alt=""><span>인터넷이 잠시 끊겼어요. <br>택시는 그대로 가고 있어요.</span></div>
       <div class="notice" id="rNotice" style="top:122px;display:none"><img src="assets/ic_mega.png" alt=""><span>기사님이 모란시장을 입력했어요. <br>다르면 기사님께 말씀해 주세요.</span></div>
       <div class="helpbtn hmap" style="top:370px">도움말</div>
@@ -1062,7 +1063,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     <div class="scr" id="s-dest" data-pos="right">
       <div class="map" style="height:558px"><img class="bg" id="destBg" src="assets/map_end.webp" alt="" style="height:558px">
         <div class="taxi" id="destTaxi" style="left:179.4px;top:305.5px"><img src="assets/taxi_top.png" alt="" style="transform:rotate(-76deg)"></div><div class="kmapbox" id="destK" style="height:506px"></div></div>
-      <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님<span class="rt"><span class="sc">★</span> 4.9</span></div><div class="sub">목적지에 도착했어요</div><img class="bt" src="assets/btn_sos.png?v=3" alt="SOS" style="left:304px"></header>
+      <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님<span class="rt"><span class="sc">★</span> 4.9</span></div><div class="sub">목적지에 도착했어요</div><button type="button" class="hb hsos"><svg viewBox="2 2.25 20 20" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6zM11 8.2h2v4.3h-2zM11 13.8h2v2h-2z"/></svg><span>SOS</span></button></header>
       <div class="notice" style="top:122px"><img src="assets/ic_mega.png" alt=""><span>잠시 후 운행을 종료합니다.</span></div>
       <div class="helpbtn hmap" style="top:495px">도움말</div>
       <div class="panel" id="destPanel" style="top:555px;padding-top:10px;height:225px">
@@ -2408,7 +2409,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223131447';
+  const BUILD='20261223132137';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2926,7 +2927,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   const callOv=document.createElement('div'); callOv.className='callov'; callOv.id='callOv'; callOv.setAttribute('role','dialog'); callOv.setAttribute('aria-label','기사님께 전화');
   callOv.innerHTML='<div class="cv-who"><img src="assets/avatar_big.png" alt=""><b>김O호 기사님</b><span>전화를 걸고 있어요…</span></div><div class="cv-bot"><button type="button" class="cv-end" id="cvEnd" aria-label="전화 끊기"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 14.6c4.9-4 12.5-4 17.4 0l-1.9 2.6-3.4-1.2-.4-2.6c-2-.7-4-.7-6 0l-.4 2.6-3.4 1.2z" fill="#fff"/></svg></button><div class="cv-lbl">끊기</div></div>';
   $('#phone').appendChild(callOv);
-  document.querySelectorAll('#phone .ride-h img[alt="전화"]').forEach(b=>{ b.setAttribute('role','button'); b.tabIndex=0; b.style.cursor='pointer'; b.onclick=()=>{ callOv.classList.add('on'); if(UT) utEvent('전화'); }; });
+  document.querySelectorAll('#phone .ride-h .hcall').forEach(b=>{ b.setAttribute('role','button'); b.tabIndex=0; b.style.cursor='pointer'; b.onclick=()=>{ callOv.classList.add('on'); if(UT) utEvent('전화'); }; });
   $('#cvEnd').onclick=()=>callOv.classList.remove('on');
 
   // ── 2026-12-03 노트북: 남은 기능 (사용자 '남은 기능들도 구현' — 작은 버튼 3가지 · SOS → 신고하기 · 오류 · 상태) ──
@@ -3012,13 +3013,13 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function helpBefore(){ const at=comeState==='arrived', L='#cCard .top span:first-child', R='#cCard .top span:last-child';
     helpOpen([
       ['기사님과 택시','오시는 기사님의 이름과 <br>택시 색, 종류예요.','',['.ride-h .av','.ride-h .nm','.ride-h .sub'],{r:12,pad:6}],
-      ['전화','기사님께 전화를 걸어요.','내 번호는 기사님께 보이지 않아요.',['.ride-h img[alt="전화"]'],{r:12}],
+      ['전화','기사님께 전화를 걸어요.','내 번호는 기사님께 보이지 않아요.',['.ride-h .hcall'],{r:26}],
       ['지도','',at?'택시가 계신 곳에 와 있어요.':'',hMap(['.ride-h','#cNoticeBox'],'#comePanel'),at?{ex:'here',key:[['car','타실 택시'],['dot','지금 계신 곳']]}:{ex:'come',key:[['y1','타실 택시의 번호'],['line','택시가 오는 길'],['dot','지금 계신 곳']]}],
       at?['번호판','타실 택시의 번호예요.','같은 번호인지 보고 타 주세요.',[L,'#cCard .big b'],{r:8,pad:6}]:['예상 도착 시간','택시가 계신 곳까지 <br>오는 데 걸리는 시간이에요.','지금 계신 곳에서 기다려 주세요.',[L,'#cCard .big b'],{r:8,pad:6}],
       at?['탑승까지','기사님이 기다려 주시는 시간이에요.','시간이 지나면 <br>호출이 취소될 수 있습니다.',[R,'#cCard .big .left'],{r:8,pad:6}]:['무료 취소','이 시간 안에는 <br>그냥 취소하셔도 돼요.','시간이 지나서 취소하면 <br>'+(!TRIP()||TRIP().direct?'5분간 호출할 수 없습니다.':'수수료 2,000원이 결제됩니다.'),[R,'#cancelBox'],{r:8,pad:6}],
       ['호출 취소','택시를 안 타실 때 누르세요.','취소하기 전에 한 번 더 여쭤봐요.',['.callcancel']]]); }
   function helpAfter(){ const dest=SCR[cur]==='dest', noDest=!dest&&$('#rK').textContent==='탄 시각', T=TRIP(), direct=!T||T.direct;
-    const sos=['SOS','불편하거나 위급할 때 누르세요.','신고하기와 112 문자가 있어요.',['.ride-h img[alt="SOS"]'],{r:12}];
+    const sos=['SOS','불편하거나 위급할 때 누르세요.','신고하기와 112 문자가 있어요.',['.ride-h .hsos'],{r:26}];
     if(dest) return helpOpen([direct?['최종 요금','미터기에 나온 요금이에요.','기사님께 직접 내 주세요.',['#dQuick','#dVoice']]:['결제 금액','할인을 빼고 결제된 금액이에요.','따로 내실 돈은 없어요.',['#dVoice','#dQuick']],
       ['지도','','',hMap(['.ride-h','.notice'],'#destPanel'),{ex:'end',key:[['flag','도착하신 곳'],['car','지금 타고 계신 택시']]}],sos]);
     helpOpen([
@@ -3049,7 +3050,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
   // ④ SOS → 불편사항 신고하기 (원본 신고하기 섹션 1줄: SOS 시트 → 고르기 → 문의 방법 → 직접 입력 → 신고 접수)
   function sos(){ gsheet({t:'SOS',center:true,gap:40,acts:[['불편사항 신고하기','g',openRep],['112 긴급문자 신고','g r',sms112]],dim:true}); if(UT) utEvent('SOS'); }
-  document.querySelectorAll('#s-ride .ride-h img[alt="SOS"], #s-dest .ride-h img[alt="SOS"]').forEach(el=>asBtn(el,sos));
+  document.querySelectorAll('#s-ride .ride-h .hsos, #s-dest .ride-h .hsos').forEach(el=>asBtn(el,sos));
   function openCall(name,sub,ic,lbl){ const w=callOv.querySelector('.cv-who'); w.innerHTML=(ic?'<div class="cv-ic">'+ic+'</div>':'<img src="assets/avatar_big.png" alt="">')+'<b>'+name+'</b><span>'+sub+'</span>';
     callOv.querySelector('.cv-lbl').textContent=lbl||'끊기'; callOv.classList.add('on'); }
   const IC_PHONE='<svg width="44" height="44" viewBox="0 0 28 28" aria-hidden="true"><path d="M10.2 7.6c.5-.4 1.2-.3 1.6.2l1.4 2c.3.5.3 1.1-.1 1.5l-.9.9c.6 1.4 1.7 2.6 3.1 3.3l.9-.9c.4-.4 1-.5 1.5-.1l2 1.4c.5.4.6 1.1.2 1.6l-.9 1.1c-.6.7-1.6 1-2.5.7-3.6-1.2-6.4-4-7.6-7.6-.3-.9 0-1.9.7-2.5z" fill="#fafaf8"/></svg>';
@@ -3057,7 +3058,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function sms112(){ openCall('112 긴급문자','문자 신고 화면을 열고 있어요…',IC_SMS,'닫기'); if(UT) utEvent('112 문자'); }
   $('#cvEnd').onclick=()=>{ callOv.classList.remove('on'); if(callOv.dataset.back==='sos'){ callOv.dataset.back=''; } if(!$('#repScr').classList.contains('on')&&!$('#gs').classList.contains('on')) holdOff(); };
   // 기사님께 전화 화면은 늘 기사님으로 되돌림
-  document.querySelectorAll('#phone .ride-h img[alt="전화"]').forEach(b=>{ const f=b.onclick; b.onclick=()=>{ openCall('김O호 기사님','전화를 걸고 있어요…'); if(UT) utEvent('전화'); }; });
+  document.querySelectorAll('#phone .ride-h .hcall').forEach(b=>{ const f=b.onclick; b.onclick=()=>{ openCall('김O호 기사님','전화를 걸고 있어요…'); if(UT) utEvent('전화'); }; });
   $('#callDriver').onclick=()=>{ $('#boardPop').classList.remove('on'); openCall('김O호 기사님','전화를 걸고 있어요…'); };
 
   const REPS=['난폭운전','비위생','불친절','고의적 <br>경로 이탈'], repOn=[0,0,0,0]; let repPrevSb=null;
