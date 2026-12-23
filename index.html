@@ -1598,7 +1598,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     <div class="atoast" id="aToast" role="status"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="7.6" fill="#fafaf8"/><path d="M10.6 14.2l2.3 2.2 4.4-4.5" fill="none" stroke="#305cde" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="aToastT"></span></div>
     <div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="spot" id="gSpot"></div><div class="coach" id="gCoach"><p id="gT"></p><button type="button" id="gOk">알겠어요</button></div></div>
     <div class="guide help" id="helpT" role="dialog" aria-modal="true" aria-labelledby="hT"><div class="spot" id="hSpot"></div><div class="coach" id="hCoach">
-      <div class="hh"><span id="hN"></span><button type="button" class="hx" id="hX"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>닫기</button></div>
+      <div class="hh"><span id="hN"></span><button type="button" class="hx" id="hX"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg><span id="hXt">닫기</span></button></div>
       <div aria-live="polite"><h2 id="hT"></h2><p id="hD"></p><ul class="hl" id="hL" hidden></ul><p class="n" id="hD2"></p></div>
       <div class="hb2"><button type="button" class="hp" id="hPrev">이전</button><button type="button" class="hn" id="hNext">다음</button></div></div></div>
 
@@ -1700,10 +1700,10 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     ophone:{t:'가입 1/3 · 휴대폰 번호',d:'번호를 다 넣으시면 키보드가 내려가고 버튼이 보여요. 데모라서 번호는 어디에도 보내거나 저장하지 않아요. 키보드 위 예시 번호를 누르셔도 돼요.',acts:[['@obnum','예시 번호 넣기','',1]]},
     ocode:{t:'가입 2/3 · 인증번호',d:'인증번호 대신 “문자로 받은 번호”라고 불러요. 데모라서 문자는 오지 않아요. 키보드 위에 뜬 번호를 누르시면 돼요.',acts:[['@obcode','문자로 받은 번호 넣기','',1],['@obbad','번호가 틀렸을 때',''],['@obexp','시간이 지났을 때','']]},
     oterm:{t:'가입 3/3 · 약관',d:'버튼이 꺼져 있는 이유를 바로 위에 적어 두었어요.',acts:[['@oball','전체 동의','',1]]},
-    ohi:{t:'인사 → 홈',d:'택시가 와서 문이 열리고, 3.5초 뒤 홈으로 가요. 홈에서는 보조모드가 누를 곳을 짚어 드려요.',acts:[['home','홈으로','',1]]},
+    ohi:{t:'인사 → 홈',d:'택시가 와서 문이 열리고, 3.5초 뒤 홈으로 가요. 홈에 처음 오시면 호출 방법 세 가지를 하나씩 비춰 드리고, 보조모드를 켜 둘지 한 번 여쭤 봐요.',acts:[['home','홈으로','',1]]},
     rdest:{t:'목적지 바꾸기',d:'헤더의 목적지를 누르면 지금 목적지로 검색한 결과가 바로 나와요. 같은 곳을 다시 누르면 원래 화면으로 돌아가요.',acts:[['@rback','지금 목적지 누르기','호출 확인으로 돌아가요',1]]},
     rfrom:{t:'출발지 바꾸기',d:'헤더의 출발지를 누르면 지금 출발지로 검색한 결과가 바로 나와요. 같은 곳을 다시 누르면 원래 화면으로 돌아가요.',acts:[['@rback','지금 출발지 누르기','호출 확인으로 돌아가요',1]]},
-    home:{t:'홈 첫 화면',d:'가장 큰 카드가 빠른호출이에요. 목적지를 고르지 않아도 돼요. 처음 세 번 호출하실 때까지는 보조모드가 켜져 있어, 누를 곳을 하나씩 짚어 드려요.',acts:[['call','빠른호출 누르기','폰의 파란 카드를 눌러도 돼요',1],['@locoff','위치 기능이 꺼져 있을 때','처음 실행 때 위치를 허용하지 않은 경우']]},
+    home:{t:'홈 첫 화면',d:'가장 큰 카드가 빠른호출이에요. 목적지를 고르지 않아도 돼요. 보조모드는 오른쪽 위에서 켜고 끌 수 있어요.',acts:[['call','빠른호출 누르기','폰의 파란 카드를 눌러도 돼요',1],['@tour','첫 실행 가이드 보기','온보딩을 마치고 홈에 처음 오면 한 번 나와요'],['@locoff','위치 기능이 꺼져 있을 때','처음 실행 때 위치를 허용하지 않은 경우']]},
     call:{t:'타실 곳 확인',d:'지도를 끌면 가운데에 탑승지가 생기고, 택시가 설 자리도 함께 옮겨 가요. [내 위치로]를 누르면 처음 자리로 돌아와요.',acts:[['@drag','지도 끌어 보기','탑승지를 옮긴 화면으로'],['confirm','위치 확인','',1]]},
     confirm:{t:'호출 확인',d:'빠른호출은 목적지를 묻지 않아요. 요금은 내리실 때 기사님께 직접 내시면 돼요.',acts:[['@call','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@req','기사님께 부탁 바꾸기','부축 · 짐 싣기 · 휠체어 · 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
     search:{t:'택시 찾기',d:'3분 거리부터 4분, 5분까지 넓혀 가며 찾아요. 단골 기사님께 먼저 연결해요.',acts:[['come','택시 잡힘','기다리지 않고 바로 배차로',1],['@nofound','택시를 못 찾았을 때','5분 거리까지 넓혀도 빈 택시가 없는 경우']],auto:['come',5400]},
@@ -1833,7 +1833,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     if(kid) kid.addEventListener('transitionend',fin,{once:true}); setTimeout(fin,D*6);
   }
   let sideKey=null;
-  function side(key){const s=SIDE[key]; sideKey=key; const g=assist&&GUIDE[key]&&!(SCR[key]==='home'&&askKeep())?key:null; if(g) later(()=>showGuide(g),450); $('#sideT').textContent=s.t+(flow==='short'&&key!=='shome'?' · '+TRIPS[trip].name:''); $('#sideD').textContent=(isTrip()&&TRIP_SIDE[trip][base(key)])||s.d; const a=$('#acts'); a.innerHTML='';
+  function side(key){const s=SIDE[key]; sideKey=key; const g=assist&&GUIDE[key]?key:null; if(g) later(()=>showGuide(g),450); if(key==='home'&&tourDue){ tourDue=false; later(homeTour,700); } $('#sideT').textContent=s.t+(flow==='short'&&key!=='shome'?' · '+TRIPS[trip].name:''); $('#sideD').textContent=(isTrip()&&TRIP_SIDE[trip][base(key)])||s.d; const a=$('#acts'); a.innerHTML='';
     s.acts.filter(([to])=>to!=='@payfail'||(TRIP()&&!TRIP().direct)).forEach(([to,label,sub,main])=>{const b=document.createElement('button');b.type='button';if(main)b.className='main';b.innerHTML=label+(sub?`<small>${sub}</small>`:'');b.onclick=()=>act(to);a.appendChild(b);});
     $('#prog').hidden=true;
     if(s.auto&&!paused&&!g&&!(SCR[key]==='ointro'&&obMan)) progress(s.auto[0],autoMs(key,s.auto[1])); }
@@ -1844,7 +1844,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     const f=n=>{const p=Math.min(1,(n-t0)/ms);$('#progF').style.width=(p*100)+'%';if(p<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);tm=setTimeout(()=>go(next),ms);}
   function act(to){ if(/^@ob/.test(to)){ obAct(to); return; } if(to==='@rdest'||to==='@rfrom'){ routeOpen(to.slice(2)); return;} if(to==='@rback'){ routeBack(); return;} if(to==='@drag'){ toMoved(); return;} if(to==='@call'){ $('#callBtn').click(); return;} 
     if(to==='@arrive'){ comeScene('arrived'); return;} if(to==='@soon'){ if(comePhase==='dispatch') comeScene('soon'); return;} if(to==='@nopick'){ $('#boardPop').classList.add('on'); return;} if(to==='@vfail'){ showFail(); return;} if(to==='@tcall'){ $('#tCallBtn').click(); return;} if(to==='@homecall'){ $('#vHomeCall').click(); return;} if(to==='@vccCall'){ $('#vccCall').click(); return;} if(to==='vcc'){ $('#goVcc').click(); return;} if(to==='vstart'&&cur==='vcc'){ $('#vccBack').click(); return;}
-    if(to==='@sayhome'){ sayHome(); return;} if(to==='@locoff'){ locOff(); return;} if(to==='@micoff'){ micOff(); return;} if(to==='@cpType'){ cpSet('type'); return;} if(/^@cpErr[123]$/.test(to)){ cpSet('e'+to.slice(-1)); return;} if(to==='@offline'){ offline(); return;} if(to==='@nofound'){ noFound(); return;} if(to==='@payfail'){ payFail(); return;} if(to==='@netband'){ netBand(); return;}
+    if(to==='@sayhome'){ sayHome(); return;} if(to==='@locoff'){ locOff(); return;} if(to==='@tour'){ homeTour(); return;} if(to==='@micoff'){ micOff(); return;} if(to==='@cpType'){ cpSet('type'); return;} if(/^@cpErr[123]$/.test(to)){ cpSet('e'+to.slice(-1)); return;} if(to==='@offline'){ offline(); return;} if(to==='@nofound'){ noFound(); return;} if(to==='@payfail'){ payFail(); return;} if(to==='@netband'){ netBand(); return;}
     if(to.startsWith('@tab:')){ goTab(to.slice(5)); return;} if(to==='@r6ok'){ $('#r6Ok').click(); return;} if(to==='@rcancel'){ $('#rCancel').click(); return;} if(to.startsWith('@pchg:')){ openChg(to.slice(6)); return;}
     if(to==='@type'){ typeNext(); return;} if(to==='@real'){ if(!realOpen()) go('ftype'); return;} if(to==='@frecall'){ $('#homeRecall').click(); return;}
     if(to==='@pay'){ openPay(); return;} if(to==='@req'){ openReq(); return;}
@@ -1881,7 +1881,6 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     applyTrip(); if(SCR[id]==='dest'&&typeof payReset==='function') payReset(); fillEst();
     if(SCR[id]==='call'&&SCR[prevStep]!=='tconfirm'&&SCR[prevStep]!=='confirm'){ resetMap(false); } // 호출 확인에서 뒤로 왔으면 맞춘 자리 그대로
     if(id==='fmap') fmFill(); if(KM) kEnter(id);
-    if((id==='search'||base(id)==='ssearch')&&aAuto) aCalls++;
     if(id==='search'||base(id)==='ssearch'){ const bg=$('#searchBg'); bg.style.animation='none'; void bg.offsetWidth; bg.style.animation='';
       const d=$('#dist'); d.style.display=''; $('#sTitle').textContent='택시를 찾고 있어요.'; d.textContent='3분 거리 안에서 찾는 중'; later(()=>d.textContent='4분 거리 안에서 찾는 중',1980); later(()=>d.textContent='5분 거리 안에서 찾는 중',3960); }
     if(SCR[id]==='come'){ startCome(); return; }
@@ -1924,7 +1923,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     if(id==='ophone'){ obKb('#onK',OB.num.length<11); obNum(); }
     if(id==='ocode'){ if(prevStep!=='oterm'||!OB.code) obSend(false); else obCode(); }
     if(id==='oterm'){ $('#s-oterm .obst').hidden=$('#s-oterm .obbar').hidden=OB.soc; if(prevStep!=='oterm') document.querySelectorAll('#s-oterm .obrow').forEach(b=>b.setAttribute('aria-checked',false)); obTerms(); }
-    const H=$('#s-ohi'); H.classList.remove('run'); if(id==='ohi'){ void H.offsetWidth; H.classList.add('run'); if(!paused) later(()=>go('home',0,'f'),3800); } }
+    const H=$('#s-ohi'); H.classList.remove('run'); if(id==='ohi'){ void H.offsetWidth; H.classList.add('run'); tourDue=true; if(!paused) later(()=>go('home',0,'f'),3800); } }
   function obAct(a){ if(a==='@obperm') obAsk(); else if(a==='@obdeny') obDeny(); else if(a==='@obsoc') document.querySelector('.obsoc').click(); else if(a==='@obnum') $('#onK .sg button').click(); else if(a==='@obcode') $('#ocK .sg button').click();
     else if(a==='@obbad'){ Object.assign(OB,{code:'',bad:true,exp:false,left:OB.left||150}); obKb('#ocK',true); obCode(); } else if(a==='@obexp') obExpire(); else if(a==='@oball') $('#otAll').click(); }
   $('#s-osplash').onclick=()=>go('operm'); $('#opOk').onclick=obAsk;
@@ -2190,13 +2189,11 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     ireq:()=>document.querySelectorAll('#irList .swc').forEach((b,i)=>b.setAttribute('aria-checked',!!reqOn[i])) };
   renderPlaces(); fillResv();
   // 보조모드 (원본: 보조모드/켤까요 · 끌까요 팝업 → 토스트 / ON이면 흐름마다 정한 곳에서만 딤드 가이드: 어둡게 + 한 곳 강조 + 한 문장 + [알겠어요])
-  let assist=false, aAuto=false, aCalls=0; // aAuto: 처음 세 번 호출까지 저절로 켜 둠(2026-12-22). 직접 켜거나 끄시면 그대로 따름
+  let assist=false; // 처음에는 꺼 둠. 첫 홈에서 호출 방법 세 가지를 짚어 드린 뒤 켜 둘지 한 번 여쭤 봄(2026-12-23 사용자 — 12-22의 '처음 세 번 저절로 켜 둠'을 되돌림)
   const PAYG={sel:()=>['#s-'+SCR[cur]+' .paybox'],text:'결제수단은 <br>[변경]에서 바꾸세요.',pos:'above'};
   const PLATE={sel:()=>['#cCard .top span:first-child','#cCard .big b'],text:'이 번호의 택시를 타 주세요.',pos:'above'};
   const DESTG={sel:()=>[$('#dVoice').style.display==='none'?'#dQuick':'#dVoice'],pos:'above',text:()=>{ const T=TRIP(); return (!T||T.direct)?'이 요금을 기사님께 내시면 돼요.':T.pay==='가족계정 결제'?'요금은 가족 카드로 <br>결제됐어요.':'요금은 등록하신 결제수단으로 <br>결제됐어요.'; }};
   const GUIDE={
-    home:{sel:()=>['#goQuick'],text:'누르면 지금 계신 곳으로 <br>택시가 와요.',pos:'below'}, // 홈도 짚어 드림(2026-12-22: UT에서 시니어 5명이 호출 시작에서 도움이 필요했음)
-    vhome:{sel:()=>['#goVoice'],text:'여기를 누르고 <br>가실 곳을 말씀하세요.',pos:'below'},
     call:{sel:()=>['#s-call .pinimg','#s-call .drag .mk:not(.pinimg)','#s-call img.kimg[src*="mk_start"]'],text:'지금 계신 곳이에요. <br>다르면 지도를 움직여 맞춰 주세요.',pos:'below'},
     confirm:{sel:()=>['#callBtn'],text:'누르면 이곳으로 <br>택시가 와요.',pos:'above'},
     arrived:PLATE, varrived:PLATE, sarrived:PLATE, farrived:PLATE,
@@ -2233,12 +2230,16 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     if(!on) $('#guide').classList.remove('on'); }
   function askAssist(){ const on=assist; aKeep=false; $('#apNo').textContent='취소'; $('#apT').textContent=on?'보조모드를 끌까요?':'보조모드를 켤까요?'; $('#apD').textContent=on?'끄면 누를 곳이 표시되지 않아요.':'누를 곳을 하나씩 알려 드려요.'; $('#apOk').textContent=on?'끄기':'켜기'; $('#aPop').classList.add('on'); $('#apOk').focus({preventScroll:true}); }
   const closeAsk=()=>{ $('#aPop').classList.remove('on'); aKeep=false; };
-  $('#assistBtn').onclick=askAssist; $('#apNo').onclick=()=>{ const k=aKeep; closeAsk(); if(k) setAssist(false,true); }; $('#apDim').onclick=closeAsk;
-  $('#apOk').onclick=()=>{ const k=aKeep; closeAsk(); aAuto=false; if(!k) setAssist(!assist,true); };
-  // 세 번 호출하신 뒤 홈에 오시면 한 번만 여쭤 봄: 계속 켜 둘지
-  let aKeep=false;
-  function askKeep(){ if(!aAuto||aCalls<3||SCR[cur]!=='home') return false; aAuto=false; aKeep=true; $('#apT').textContent='보조모드를 계속 켜 둘까요?'; $('#apD').textContent='누를 곳을 하나씩 알려 드려요.'; $('#apOk').textContent='계속 켜 두기'; $('#apNo').textContent='끄기'; $('#aPop').classList.add('on'); $('#apOk').focus({preventScroll:true}); return true; }
-  $('#assistTool').onclick=()=>{ aAuto=false; setAssist(!assist,SCR[cur]==='home'); if(assist&&GUIDE[sideKey]) showGuide(sideKey); };
+  $('#assistBtn').onclick=askAssist; $('#apNo').onclick=()=>{ const k=aKeep; closeAsk(); if(k) helpOpen([['보조모드','필요하시면 언제든 <br>여기를 눌러 켜 주세요.','',['#assistBtn']]]); }; $('#apDim').onclick=closeAsk;
+  $('#apOk').onclick=()=>{ const k=aKeep; closeAsk(); setAssist(k||!assist,true); };
+  // 첫 홈 가이드(원본 `배우기/처음 홈 1~5`): 빠른호출 → 음성호출 → 목적지 찾기를 하나씩 비추고, 끝내거나 건너뛰면 보조모드를 켤지 한 번 여쭤 봄. 온보딩을 마치고 홈에 처음 올 때만
+  let aKeep=false, tourDue=false;
+  function homeTour(){ if(SCR[cur]!=='home') return; helpOpen([
+      ['빠른호출','목적지를 몰라도 택시부터 호출해요.','가실 곳은 타신 뒤 <br>기사님께 말씀하세요.',['#goQuick']],
+      ['음성호출','가실 곳을 말로 알려 주세요.','누르고 “집으로”라고 말씀하세요.',['#goVoice']],
+      ['어디로 갈까요?','가실 곳을 직접 찾아서 호출해요.','집 · 병원 · 쇼핑은 <br>바로 누르셔도 돼요.',['#homeSearch','.short']]],{skip:'건너뛰기',end:askKeep}); }
+  function askKeep(){ if(SCR[cur]!=='home') return; aKeep=true; $('#apT').textContent='보조모드를 켜 둘까요?'; $('#apD').textContent='호출하실 때마다 누를 곳을 알려 드려요.'; $('#apOk').textContent='켜 두기'; $('#apNo').textContent='괜찮아요'; $('#aPop').classList.add('on'); $('#apOk').focus({preventScroll:true}); }
+  $('#assistTool').onclick=()=>{ setAssist(!assist,SCR[cur]==='home'); if(assist&&GUIDE[sideKey]) showGuide(sideKey); };
 
   // 검색해서 호출 — 검색 화면 한 장 안의 상태 (원본: 최근 목적지 → 키보드 열림 → 입력 "모"~"모란시장" → 목록 내림 → 스켈레톤 → 검색 결과)
   const FQ=['','모','모란','모란시','모란시장'];
@@ -2611,7 +2612,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223163105';
+  const BUILD='20261223163947';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3158,7 +3159,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
 
   // ① 도움말 — 지금 화면을 하나씩 비추며 설명 [이전][다음](2026-12-23, 예전 '화면 안내' 시트 한 장을 바꿈). 비춘 곳을 눌러도 실제로 실행되지 않고 다음 설명으로
   // 한 단계 = [제목, 무엇인지, 하실 일(굵게), 비출 곳(선택자들 또는 네모를 주는 함수), {r,pad}]
-  let hSteps=[], hI=0;
+  let hSteps=[], hI=0, hOpt={};
   const hEls=q=>q.map(x=>document.querySelector('.scr[data-pos="here"] '+x)).filter(e=>e&&e.getClientRects().length&&e.getBoundingClientRect().width>0);
   const hRect=q=>{ if(typeof q==='function') return q(); const e=hEls(q); return e.length?e.map(grect).reduce((a,b)=>({l:Math.min(a.l,b.l),t:Math.min(a.t,b.t),r:Math.max(a.r,b.r),b:Math.max(a.b,b.b)})):null; };
   const hMap=(top,bot)=>()=>{ const a=top.map(q=>hRect([q])).filter(Boolean), b=hRect([bot]); return a.length&&b?{l:10,r:350,t:Math.max(...a.map(x=>x.b))+6,b:b.t-6}:null; }; // 위 요소와 아래 판 사이의 지도
@@ -3185,15 +3186,17 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       free:()=>line([A,B,M,[200,172]],G)+yel(200,172,'이동 중 0:04',124)+car(200,172,GO),
       end:()=>blk(...D,NM,188,0,-13)+car(...D,2) }[kind]();
     return `<svg viewBox="${170-w*k/2} ${120-h*k/2} ${w*k} ${h*k}" aria-hidden="true"><image href="assets/help_map.webp" x="-50" y="-70" width="440" height="380"/>${body}</svg><b>예시 화면</b><img src="${(document.querySelector('.kmapbox img[src*="naver-logo"]')||{}).src||'https://ssl.pstatic.net/static/maps/mantle/1x/new-naver-logo-normal.png'}" width="45" height="10" alt="네이버 지도">`; }
-  function helpShow(){ const [t,d,n,q,o={}]=hSteps[hI], R={...hRect(q)}, last=hI===hSteps.length-1, pd=o.pad!=null?o.pad:4, P=$('#phone').getBoundingClientRect(), pk=P.width/360, ph=PHONE(), H=ph?Math.min(780-CUT,(window.innerHeight-P.top)/pk):780-CUT, T0=(ph?Math.max(0,-P.top/pk):0)+12; if(o.wide){ R.l=16; R.r=344; } if(o.low) R.b+=o.low;
-    $('#hN').textContent=hSteps.length+'개 중 '+(hI+1)+'번째'; $('#hT').textContent=t; $('#hD').innerHTML=d; $('#hD').hidden=!d; $('#hL').hidden=!o.key; $('#hL').innerHTML=(o.key||[]).map(([k,x])=>'<li>'+hKey[k]+x+'</li>').join(''); $('#hD2').innerHTML=n||''; $('#hD2').hidden=!n; $('#hPrev').hidden=!hI; $('#hNext').textContent=last?'확인':'다음';
+  function helpShow(){ { const e=typeof hSteps[hI][3]==='function'?[]:hEls(hSteps[hI][3]), S=e[0]&&e[0].closest('#s-home .scroll'); if(S){ S.style.paddingBottom=''; S.scrollTop=0; const a=grect(S), o=Math.max(...e.map(x=>grect(x).b))+16-Math.min(a.b,grect($('#s-home .tabbar')).t); if(o>0) S.scrollTop=o; } } // 낮은 화면의 홈: 비출 곳이 아래 탭에 가리면 올림
+    const [t,d,n,q,o={}]=hSteps[hI], R={...hRect(q)}, last=hI===hSteps.length-1, pd=o.pad!=null?o.pad:4, P=$('#phone').getBoundingClientRect(), pk=P.width/360, ph=PHONE(), H=ph?Math.min(780-CUT,(window.innerHeight-P.top)/pk):780-CUT, T0=(ph?Math.max(0,-P.top/pk):0)+12; if(o.wide){ R.l=16; R.r=344; } if(o.low) R.b+=o.low;
+    $('#hN').textContent=hSteps.length>1?hSteps.length+'개 중 '+(hI+1)+'번째':''; $('#helpT .hh').style.display=hSteps.length<2?'none':''; $('#hXt').textContent=hOpt.skip||'닫기'; $('#hT').textContent=t; $('#hD').innerHTML=d; $('#hD').hidden=!d; $('#hL').hidden=!o.key; $('#hL').innerHTML=(o.key||[]).map(([k,x])=>'<li>'+hKey[k]+x+'</li>').join(''); $('#hD2').innerHTML=n||''; $('#hD2').hidden=!n; $('#hPrev').hidden=!hI; $('#hNext').textContent=last?'확인':'다음';
     const el=typeof q==='function'?null:hEls(q)[0], c=$('#hCoach'), ch=c.offsetHeight, rad=(o.r!=null?o.r:el?parseFloat(getComputedStyle(el).borderTopLeftRadius)||8:12)+pd;
+    { const S=$('#s-home .scroll'); if(el&&S.contains(el)&&R.b+pd+22+ch>H-12&&R.t-pd-22-ch<T0){ const was=S.scrollTop, up=R.t-grect(S).t-12; S.style.paddingBottom='400px'; S.scrollTop=was+up; const m=S.scrollTop-was; R.t-=m; R.b-=m; } } // 홈: 위아래 다 자리가 없으면 머리 바로 아래로 올리고 상자는 그 아래에
     if(R.b+pd+22+ch>H-12&&R.t-pd-22-ch<T0) R.b=H-12-ch-22-pd; // 위아래 어디에도 자리가 없으면(지도처럼 큰 칸) 비추는 칸을 줄여 설명이 가리지 않게
     if(o.ex&&R.b-R.t<188){ const h=hRect(['.ride-h']); if(h) R.t=h.b+6; } // 낮은 화면: 예시 그림의 글자가 작아지지 않게 위 안내 자리까지 씀
     $('#hSpot').style.cssText=`left:${R.l-pd}px;top:${R.t-pd}px;width:${R.r-R.l+pd*2}px;height:${R.b-R.t+pd*2}px;border-radius:${rad}px`; $('#hSpot').className='spot'+(o.ex?' ex':''); $('#hSpot').innerHTML=o.ex?hEx(o.ex,R.r-R.l+pd*2-8,R.b-R.t+pd*2-8):'';
     const below=R.b+pd+22, above=R.t-pd-22-ch, dn=below+ch<=H-12; c.className='coach '+(dn?'up':'dn'); c.style.setProperty('--tx',Math.max(30,Math.min(298,(R.l+R.r)/2-16))+'px'); c.style.top=(dn?below:Math.max(T0,above))+'px'; }
-  function helpOpen(list){ hSteps=list.filter(x=>x&&hRect(x[3])); if(!hSteps.length) return; hI=0; holdOn(); $('#helpT').classList.add('on'); helpShow(); $('#hNext').focus({preventScroll:true}); if(UT) utEvent('도움말'); }
-  function helpClose(){ if(!$('#helpT').classList.contains('on')) return; $('#helpT').classList.remove('on'); holdOff(); }
+  function helpOpen(list,opt={}){ hOpt=opt; hSteps=list.filter(x=>x&&hRect(x[3])); if(!hSteps.length) return; hI=0; holdOn(); $('#helpT').classList.add('on'); helpShow(); $('#hNext').focus({preventScroll:true}); if(UT) utEvent('도움말'); }
+  function helpClose(){ if(!$('#helpT').classList.contains('on')) return; $('#helpT').classList.remove('on'); holdOff(); const S=$('#s-home .scroll'); S.style.paddingBottom=''; if(SCR[cur]==='home'&&S.scrollTop) S.scrollTop=0; const f=hOpt.end; hOpt={}; if(f) f(); }
   const helpNext=()=>{ if(hI===hSteps.length-1) return helpClose(); hI++; helpShow(); };
   $('#hNext').onclick=$('#hSpot').onclick=helpNext; $('#hPrev').onclick=()=>{ if(!hI) return; hI--; helpShow(); if(!hI) $('#hNext').focus({preventScroll:true}); }; $('#hX').onclick=helpClose;
   $('#helpT').addEventListener('keydown',e=>{ if(e.key==='Escape') helpClose(); });
@@ -3442,7 +3445,6 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const syncInert=()=>document.querySelectorAll('#phone .scr').forEach(s=>{ s.inert=s.dataset.pos!=='here'; });
   new MutationObserver(syncInert).observe($('#phone'),{subtree:true,attributes:true,attributeFilter:['data-pos']}); syncInert();
   if(new URLSearchParams(location.search).get('assist')==='1') setAssist(true,false);
-  else if(!SHOT){ aAuto=true; setAssist(true,false); }
   if(SHOT){ document.body.classList.add('shot'); paused=true; const s=SHOT.split(':'); if(s[1]) trip=s[1]; if(s[3]){ const v={card:'카드 결제',direct:'직접 결제',family:'가족계정 결제'}[s[3]]; PAY[(s[1]==='home')?'home':'card']=v; } go(s[0]==='vfail'?'vlisten':s[0],true); if(s[0]==='vfail') showFail(); if(s[0]==='ftype'&&s[1]) for(let i=0;i<+s[1];i++) typeNext(); if(s[2]==='req') openReq(); if(s[2]==='pay') openPay(); }
   else if(UT) utBoot();
   else { setFlow(flow); const q=new URLSearchParams(location.search); let seen=q.get('review')==='1'||q.get('ob')==='0'; try{ seen=seen||localStorage.getItem('tayu-ob')==='1'; }catch(e){} go(q.get('ob')==='1'||!seen?'osplash':'home',true,'i'); } // 처음 연 기기에서는 온보딩부터 한 번(2026-12-23), 평가용은 홈부터 · 처음 열 때 옆 판 설명 · 단계 목록이 비어 있던 것(2026-12-21 점검 — 흐름이 같으면 go가 setFlow를 안 부름)
