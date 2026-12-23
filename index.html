@@ -670,6 +670,14 @@ button.crd:active{transform:scale(.98);filter:brightness(.96)}
 .guide .coach p,.guide .coach button{position:relative}
 .guide .coach button{all:unset;position:relative;display:block;margin:12px 0 0 auto;width:114px;height:48px;border-radius:10px;background:var(--primary);color:var(--inverse-label);text-align:center;font:700 18px/48px var(--font-body);letter-spacing:-.01em;cursor:pointer;transition:transform .12s ease,filter .12s ease}
 .guide .coach button:active{transform:scale(.97);filter:brightness(.92)}
+/* 도움말: 보조모드처럼 실제 화면을 하나씩 비추며 설명(2026-12-23 사용자 '시니어가 알아볼 수 있게 자세하게, 요소별로') */
+.guide.help .coach{padding:12px 20px 20px} .guide.help .hh{display:flex;align-items:center;justify-content:space-between;height:48px;font:500 16px/24px var(--font-body);color:var(--label-neutral)}
+.guide.help .coach h2{margin:4px 0 0;font:700 24px/32px var(--font-body);letter-spacing:-.02em;color:var(--label-strong);outline:0}
+.guide.help .coach p{margin:8px 0 0;font:400 18px/27px var(--font-body);color:var(--label-neutral);white-space:normal;word-break:keep-all} .guide.help .coach p.n{font-weight:700;color:var(--label-strong)}
+.guide.help .coach .hx{width:auto;height:48px;margin:0 -8px 0 0;padding:0 8px;display:flex;align-items:center;gap:4px;background:none;color:var(--label-neutral);font:700 16px/48px var(--font-body)}
+.guide.help .hb2{display:flex;gap:8px;margin-top:20px} .guide.help .hb2 button{margin:0;height:56px;border-radius:var(--r-control);font:700 22px/54px var(--font-body);box-sizing:border-box}
+.guide.help .hb2 .hp{flex:0 0 104px;width:104px;background:var(--bg-alt);border:1px solid var(--label-neutral);color:var(--label-neutral)} .guide.help .hb2 .hn{flex:1;width:auto} .guide.help .hb2 .hp[hidden]{display:none}
+.guide.help button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
 body.shot .guide.on,body.shot .apop .dim,body.shot .apop .box{animation:none}
 body.shot{margin:0;background:#fff}
 body.shot .intro,body.shot .side{display:none}
@@ -1445,6 +1453,10 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     </div></div>
     <div class="atoast" id="aToast" role="status"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="7.6" fill="#fafaf8"/><path d="M10.6 14.2l2.3 2.2 4.4-4.5" fill="none" stroke="#305cde" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="aToastT"></span></div>
     <div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="spot" id="gSpot"></div><div class="coach" id="gCoach"><p id="gT"></p><button type="button" id="gOk">알겠어요</button></div></div>
+    <div class="guide help" id="helpT" role="dialog" aria-modal="true" aria-labelledby="hT"><div class="spot" id="hSpot"></div><div class="coach" id="hCoach">
+      <div class="hh"><span id="hN"></span><button type="button" class="hx" id="hX"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>닫기</button></div>
+      <div aria-live="polite"><h2 id="hT"></h2><p id="hD"></p><p class="n" id="hD2"></p></div>
+      <div class="hb2"><button type="button" class="hp" id="hPrev">이전</button><button type="button" class="hn" id="hNext">다음</button></div></div></div>
 
     <img class="status" id="status" src="assets/sb_dark.png" alt="">
     <div class="busy" id="busy"><div class="spin"></div><span>호출하고 있어요</span></div>
@@ -1793,7 +1805,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function closeReq(){ if(!$('#reqs').classList.contains('on')) return; $('#reqs').classList.remove('on'); refreshConfirm(); }
   $('#reqDim').onclick=closeReq; $('#reqOk').onclick=closeReq; $('#reqX').onclick=closeReq;
   document.querySelectorAll('.reqchg').forEach(b=>b.onclick=openReq);
-  function closeOverlays(){ closeCpk(true); closeNew(); $('#reqs').classList.remove('on'); closePay(true); $('#phone').classList.remove('kbopen'); $('#guide').classList.remove('on'); $('#aPop').classList.remove('on'); $('#dlg').classList.remove('on'); $('#acceptBan').classList.remove('on'); $('#vFail').classList.remove('on'); $('#ccPop').classList.remove('on'); }
+  function closeOverlays(){ closeCpk(true); closeNew(); $('#reqs').classList.remove('on'); closePay(true); $('#phone').classList.remove('kbopen'); $('#guide').classList.remove('on'); $('#helpT').classList.remove('on'); $('#aPop').classList.remove('on'); $('#dlg').classList.remove('on'); $('#acceptBan').classList.remove('on'); $('#vFail').classList.remove('on'); $('#ccPop').classList.remove('on'); }
 
   // ── 예약 · 내 장소 · 내 정보 ──
   const josa=(w,a,b)=>{ const c=w.charCodeAt(w.length-1)-0xAC00; const has=c>=0&&c<11172&&c%28!==0; return w+(has?a:b); };
@@ -2389,7 +2401,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223103601';
+  const BUILD='20261223105201';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2934,14 +2946,54 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     if(o.hold!==false) holdOn(); g.classList.add('on'); bs.querySelector('.ga button').focus({preventScroll:true}); }
   const closeAndGo=fn=>()=>{ holdOff(); fn&&fn(); };
 
-  // ① 화면 안내 (원본 도움말 세 장: 호출 확인 · 운행 타기 전 · 탄 뒤)
-  function helpConfirm(){ const T=TRIP(), quick=!T;
-    const payV=quick||T.direct?'내리실 때 기사님께 내시면 돼요.':'고르신 결제수단으로 결제돼요.';
-    const list=quick?[['내 위치','택시를 타실 곳이에요.'],['배차까지 평균 2분','지금 시간대에 이 근처에서 호출하고 <br>배차가 끝날 때까지 걸린 평균 시간이에요.'],['결제수단',payV],['호출하기','누르면 바로 택시를 찾아요.']]
-      :[['출발','택시를 타실 곳이에요.'],['도착','가실 곳이에요.'],['결제수단',payV],['변경','결제수단을 바꿀 때 누르세요.'],['호출하기','누르면 바로 택시를 찾아요.']];
-    gsheet({t:'화면 안내',list,acts:[['확인','p',holdOff]],dim:true}); if(UT) utEvent('도움말'); }
-  function helpBefore(){ gsheet({t:'화면 안내',list:[['지도','파란 점은 지금 계신 곳이에요.'],['노란 말풍선','타실 택시의 번호예요. 택시와 같이 움직여요.'],['[전화]','기사님께 안심번호로 전화해요.']],acts:[['확인','p',holdOff]],dim:true}); if(UT) utEvent('도움말'); }
-  function helpAfter(){ gsheet({t:'화면 안내',list:[['지도','파란 선은 가는 길, 검은 깃발은 가실 곳이에요.'],['노란 말풍선','도착까지 남은 시간을 알려 드려요.'],['[가족에게 내 위치 보내기]','가족에게 지금 계신 곳을 알려 드려요.'],['SOS','불편하거나 위급한 일을 신고해요.']],acts:[['확인','p',holdOff]],dim:true}); if(UT) utEvent('도움말'); }
+  // ① 도움말 — 지금 화면을 하나씩 비추며 설명 [이전][다음](2026-12-23, 예전 '화면 안내' 시트 한 장을 바꿈). 비춘 곳을 눌러도 실제로 실행되지 않고 다음 설명으로
+  // 한 단계 = [제목, 무엇인지, 하실 일(굵게), 비출 곳(선택자들 또는 네모를 주는 함수), {r,pad}]
+  let hSteps=[], hI=0;
+  const hEls=q=>q.map(x=>document.querySelector('.scr[data-pos="here"] '+x)).filter(e=>e&&e.getClientRects().length&&e.getBoundingClientRect().width>0);
+  const hRect=q=>{ if(typeof q==='function') return q(); const e=hEls(q); return e.length?e.map(grect).reduce((a,b)=>({l:Math.min(a.l,b.l),t:Math.min(a.t,b.t),r:Math.max(a.r,b.r),b:Math.max(a.b,b.b)})):null; };
+  const hMap=(top,bot)=>()=>{ const a=top.map(q=>hRect([q])).filter(Boolean), b=hRect([bot]); return a.length&&b?{l:10,r:350,t:Math.max(...a.map(x=>x.b))+6,b:b.t-6}:null; }; // 위 요소와 아래 판 사이의 지도
+  function helpShow(){ const [t,d,n,q,o={}]=hSteps[hI], R={...hRect(q)}, last=hI===hSteps.length-1, pd=o.pad!=null?o.pad:4, P=$('#phone').getBoundingClientRect(), pk=P.width/360, ph=window.innerWidth<=760, H=ph?Math.min(780-CUT,(window.innerHeight-P.top)/pk):780-CUT, T0=(ph?Math.max(0,-P.top/pk):0)+12; if(o.wide){ R.l=16; R.r=344; } if(o.low) R.b+=o.low;
+    $('#hN').textContent=hSteps.length+'개 중 '+(hI+1)+'번째'; $('#hT').textContent=t; $('#hD').innerHTML=d; $('#hD2').innerHTML=n||''; $('#hD2').hidden=!n; $('#hPrev').hidden=!hI; $('#hNext').textContent=last?'확인':'다음';
+    const el=typeof q==='function'?null:hEls(q)[0], c=$('#hCoach'), ch=c.offsetHeight, rad=(o.r!=null?o.r:el?parseFloat(getComputedStyle(el).borderTopLeftRadius)||8:12)+pd;
+    if(R.b+pd+22+ch>H-12&&R.t-pd-22-ch<T0) R.b=H-12-ch-22-pd; // 위아래 어디에도 자리가 없으면(지도처럼 큰 칸) 비추는 칸을 줄여 설명이 가리지 않게
+    $('#hSpot').style.cssText=`left:${R.l-pd}px;top:${R.t-pd}px;width:${R.r-R.l+pd*2}px;height:${R.b-R.t+pd*2}px;border-radius:${rad}px`;
+    const below=R.b+pd+22, above=R.t-pd-22-ch, dn=below+ch<=H-12; c.className='coach '+(dn?'up':'dn'); c.style.setProperty('--tx',Math.max(30,Math.min(298,(R.l+R.r)/2-16))+'px'); c.style.top=(dn?below:Math.max(T0,above))+'px'; }
+  function helpOpen(list){ hSteps=list.filter(x=>x&&hRect(x[3])); if(!hSteps.length) return; hI=0; holdOn(); $('#helpT').classList.add('on'); helpShow(); $('#hNext').focus({preventScroll:true}); if(UT) utEvent('도움말'); }
+  function helpClose(){ if(!$('#helpT').classList.contains('on')) return; $('#helpT').classList.remove('on'); holdOff(); }
+  const helpNext=()=>{ if(hI===hSteps.length-1) return helpClose(); hI++; helpShow(); };
+  $('#hNext').onclick=$('#hSpot').onclick=helpNext; $('#hPrev').onclick=()=>{ if(!hI) return; hI--; helpShow(); if(!hI) $('#hNext').focus({preventScroll:true}); }; $('#hX').onclick=helpClose;
+  $('#helpT').addEventListener('keydown',e=>{ if(e.key==='Escape') helpClose(); });
+  function helpConfirm(){ const T=TRIP();
+    helpOpen(!T?[
+      ['내 위치','택시를 타실 곳이에요.','다르면 왼쪽 위 화살표를 눌러 <br>다시 맞춰 주세요.',['img.kimg[src*="mk_start"]','#confK img[src*="mk_start"]','.map>img[src*="pin_start"]'],{pad:2,r:12,low:10}],
+      ['배차까지 평균 2분','호출하고 기사님이 정해질 때까지 <br>걸리는 시간이에요.','지금 시간대에 이 근처에서 <br>걸린 시간의 평균이에요.',['.avg']],
+      ['결제수단','내리실 때 기사님께 요금을 내세요.','쿠폰·포인트는 쓸 수 없어요.',['.rows .rw:nth-child(1)'],{r:8,pad:2,wide:true}],
+      ['기사님께 부탁','부축이나 짐 싣기를 <br>미리 부탁할 수 있어요.','[선택]을 눌러 골라 주세요.',['.rows .rw:nth-child(2)'],{r:8,pad:2,wide:true}],
+      ['무료 취소','기사님이 정해지고 1분 안에는 <br>그냥 취소하셔도 돼요.','1분이 지나서 취소하면 <br>5분간 호출할 수 없습니다.',['.infobox'],{r:8}],
+      ['호출하기','누르면 바로 택시를 찾아요.','가실 곳은 타신 뒤 <br>기사님께 말씀해 주세요.',['#callBtn']]
+    ]:[
+      ['출발지와 목적지','왼쪽은 타실 곳, <br>오른쪽은 가실 곳이에요.','바꾸려면 그 이름을 눌러 주세요.',['.route']],
+      ['지도','파란 선이 택시가 갈 길이에요.','파란 점에서 타고 <br>검은 깃발에서 내려요.',hMap(['.route'],'.csheet')],
+      ['결제수단',T.direct?'내리실 때 기사님께 요금을 내세요.':'내리실 때 여기 적힌 방법으로 <br>자동으로 결제돼요.','바꾸려면 [변경]을 눌러 주세요.',['.paybox']],
+      ['기사님께 부탁','부축이나 짐 싣기를 <br>미리 부탁할 수 있어요.','[선택]을 눌러 골라 주세요.',['.reqbox']],
+      ['예상 요금','내실 요금을 미리 짐작한 금액이에요.','길이 막히면 달라질 수 있어요.',['.farerow'],{r:8}],
+      ['호출하기','누르면 바로 택시를 찾아요.','',['#tCallBtn']]]); }
+  function helpBefore(){ const at=comeState==='arrived', L='#cCard .top span:first-child', R='#cCard .top span:last-child';
+    helpOpen([
+      ['기사님과 택시','오시는 기사님의 이름과 <br>택시 색, 종류예요.','',['.ride-h .av','.ride-h .nm','.ride-h .sub'],{r:12,pad:6}],
+      ['전화','기사님께 전화를 걸어요.','내 번호는 기사님께 보이지 않아요.',['.ride-h img[alt="전화"]'],{r:12}],
+      ['지도',at?'노란 말풍선이 <br>타실 택시예요.':'노란 번호가 타실 택시예요. <br>택시를 따라 움직여요.',at?'택시가 계신 곳에 와 있어요.':'파란 점은 지금 계신 곳이에요.',hMap(['.ride-h','#cNoticeBox'],'#comePanel')],
+      at?['번호판','타실 택시의 번호예요.','같은 번호인지 보고 타 주세요.',[L,'#cCard .big b'],{r:8,pad:6}]:['예상 도착 시간','택시가 계신 곳까지 <br>오는 데 걸리는 시간이에요.','지금 계신 곳에서 기다려 주세요.',[L,'#cCard .big b'],{r:8,pad:6}],
+      at?['탑승까지','기사님이 기다려 주시는 시간이에요.','시간이 지나면 <br>호출이 취소될 수 있습니다.',[R,'#cCard .big .left'],{r:8,pad:6}]:['무료 취소','이 시간 안에는 <br>그냥 취소하셔도 돼요.','시간이 지나서 취소하면 <br>'+(!TRIP()||TRIP().direct?'5분간 호출할 수 없습니다.':'수수료 2,000원이 결제됩니다.'),[R,'#cancelBox'],{r:8,pad:6}],
+      ['호출 취소','택시를 안 타실 때 누르세요.','취소하기 전에 한 번 더 여쭤봐요.',['.callcancel']]]); }
+  function helpAfter(){ const dest=SCR[cur]==='dest', noDest=!dest&&$('#rK').textContent==='탄 시각', T=TRIP(), direct=!T||T.direct;
+    const sos=['SOS','불편하거나 위급할 때 누르세요.','신고하기와 112 문자가 있어요.',['.ride-h img[alt="SOS"]'],{r:12}];
+    if(dest) return helpOpen([direct?['최종 요금','미터기에 나온 요금이에요.','기사님께 직접 내 주세요.',['#dQuick','#dVoice']]:['결제 금액','할인을 빼고 결제된 금액이에요.','따로 내실 돈은 없어요.',['#dVoice','#dQuick']],
+      ['지도','택시가 멈춘 곳이에요.','',hMap(['.ride-h','.notice'],'#destPanel')],sos]);
+    helpOpen([
+      ['지도',noDest?'노란 말풍선은 <br>택시를 타고 계신 시간이에요.':'파란 선은 가는 길이에요. <br>노란 말풍선은 남은 시간이에요.',noDest?'기사님이 가실 곳을 넣으면 <br>가는 길이 나와요.':'검은 깃발이 가실 곳이에요.',hMap(['.ride-h','#netBand'],'#ridePanel')],
+      noDest?['탄 시각','택시를 타신 시각이에요.',direct?'요금은 내리실 때 <br>기사님께 직접 내세요.':'',['.ridecard']]:['도착 예정 시각','가실 곳에 도착하는 시각이에요. <br>길이 막히면 늦어질 수 있어요.',direct?'요금은 내리실 때 <br>기사님께 직접 내세요.':'요금은 내리실 때 자동으로 결제돼요.',['.ridecard']],
+      ['가족에게 내 위치 보내기','지금 계신 곳을 <br>가족에게 알려 드려요.','걱정하실 때 눌러 주세요.',['#shareBtn']],sos]); }
   const asBtn=(el,fn)=>{ el.setAttribute('role','button'); el.tabIndex=0; el.onclick=fn; el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fn(); } }; };
   document.querySelectorAll('#s-confirm .helppill, #s-tconfirm .helpbtn').forEach(el=>asBtn(el,helpConfirm));
   document.querySelectorAll('#s-come .ride-h img[alt="도움말"]').forEach(el=>asBtn(el,helpBefore));
@@ -3142,7 +3194,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   if(!SHOT&&window.innerWidth<=760){ let d=(history.state&&history.state.tayu)||0, skip=false; const vis=e=>e&&e.getClientRects().length>0;
     const back=()=>{ const on=q=>{ const e=$(q); return e&&e.classList.contains('on')&&vis(e); }, hit=q=>{ const e=$(q); if(vis(e)) e.click(); return true; };
       if(on('#busy')||on('#ccPop')||on('#boardPop')) return true; // 처리 중 · 꼭 골라야 하는 창은 그대로
-      if(on('#guide')) return hit('#gOk'); if(on('#dlg')) return hit('#dlgDim'); if(on('#aPop')) return hit('#apDim'); if(on('#repIn')) return hit('#repInDim'); if(on('#reqs')) return hit('#reqDim');
+      if(on('#helpT')) return hit('#hX'); if(on('#guide')) return hit('#gOk'); if(on('#dlg')) return hit('#dlgDim'); if(on('#aPop')) return hit('#apDim'); if(on('#repIn')) return hit('#repInDim'); if(on('#reqs')) return hit('#reqDim');
       if(on('#gs')) return hit(vis($('#gs .sx'))?'#gs .sx':'#gsDim'); if(on('#cpk')) return hit('#cpkBack'); if(on('#payScr')) return hit('#payBack'); if(on('#repScr')) return hit('#repX'); if(typeof callOv!=='undefined'&&callOv.classList.contains('on')) return hit('#cvEnd');
       const S=document.querySelector('.scr[data-pos="here"]'); if(!S||S.id==='s-home') return false; if(on('#vFail')) $('#vFail').classList.remove('on');
       if(S.id==='s-voice') return hit('#vCancel'); const b=[...S.querySelectorAll('[aria-label="뒤로"],[aria-label="닫기"]')].find(vis); if(b){ b.click(); return true; }
