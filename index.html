@@ -238,8 +238,8 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 .ridecard .foot{display:flex;align-items:center;gap:6px;font:500 16px/24px var(--font-body);color:var(--label-strong);margin-top:12px}
 .ridecard .foot img{width:20px;height:20px}
 .ad{display:block;width:328px;margin-top:16px;border-radius:12px}
-.share{margin-top:16px;height:52px;border:1.5px solid var(--primary);border-radius:var(--r-control);display:flex;align-items:center;justify-content:center;gap:6px;color:var(--primary);font:700 18px/1 var(--font-body)}
-.share img{width:24px;height:24px}
+.mshare{position:absolute;left:16px;height:48px;padding:0 16px 0 12px;border:1px solid var(--line-normal);border-radius:24px;background:var(--bg-normal);box-sizing:border-box;display:flex;align-items:center;gap:5px;color:var(--primary);font:700 16px/1 var(--font-body);z-index:6;cursor:pointer}
+.mshare img{width:20px;height:20px}
 .tip{margin-top:17px;height:46px;background:#305cde1a;border-radius:var(--r-control);padding:0 16px;display:flex;gap:8px;align-items:center;color:var(--navy);font:500 16px/24px var(--font-body)}
 .tip img{width:24px;height:24px}
 
@@ -403,7 +403,7 @@ body.kmap #s-search .map > .wave{display:none}
 .vbox .s{position:absolute;left:73px;font:400 16px/24px var(--font-body);color:var(--label-neutral)}
 .vbox .s .disc{font-weight:700;color:var(--primary)} /* 할인 금액 강조 — 쿠폰·포인트 숫자는 파랑 예외(2026-12-11 사용자) */
 .vbox .chg{position:absolute;left:257px;width:54px;height:44px;border-radius:8px;background:#305cde14;color:var(--primary);font:500 16px/44px var(--font-body);text-align:center}
-.vtrip .ad,.vtrip .share{margin-top:12px}
+.vtrip .ad{margin-top:12px}
 .vtrip #s-search .info{margin-top:14px}
 .ridecard .fare{font:700 16px/24px var(--font-body);white-space:nowrap}
 .ridecard .ln{display:flex;justify-content:space-between;font:400 16px/19px var(--font-body);color:var(--label-neutral);margin-top:6px}
@@ -755,11 +755,8 @@ body.ut .phone{border-radius:0}
 .helppill,.helpbtn{cursor:pointer}
 .ride-h .hb:active{filter:brightness(1.2)}
 .helppill:active,.helpbtn:active{filter:brightness(.95)}
-/* 가족에게 내 위치 보내기: 누르면 버튼 자리에 결과(원본 Button/가족에게 위치 보내기 상태=보냄) */
-.share{cursor:pointer;width:100%;box-sizing:border-box;padding:0;background:transparent;font-family:var(--font-body);transition:transform .12s,filter .12s}
-.share:active{transform:scale(.98);filter:brightness(.95)}
-.share.sent{background:var(--bg-alt);border-color:transparent;color:var(--positive);cursor:default}
-.share.sent:active{transform:none;filter:none}
+/* 내 위치 보내기: 지도 왼쪽 아래 알약 → 받을 분 고르는 시트 → 토스트(2026-12-23 사용자) */
+.mshare:active{filter:brightness(.95)}
 /* 운행 중 인터넷 끊김 안내 띠 */
 #netBand{top:122px;z-index:10}
 /* 불편사항 신고하기 (원본 신고하기 섹션 1줄) */
@@ -887,7 +884,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 .phone button.chg,.phone .chip2.tm,.phone .cin,.phone .creg,.phone .all,.phone .pbtn,.phone .sbtn{line-height:24px!important}
 .phone button.chg,.chip2,.creg,.cin{padding-bottom:3px} /* 줄 상자가 버튼보다 크면 가운데 맞춤이 안 돼서 줄 높이를 줄임 */
 .tbub{line-height:36px}
-.share,.mini,.hint,.infobox,.tip,.assist,.search,.pop .btn{padding-bottom:2px}
+.mini,.hint,.infobox,.tip,.assist,.search,.pop .btn{padding-bottom:2px}
 .fhdr .finput span{top:12px}
 .startchip{line-height:32px}
 .bdg.pend{line-height:26px}.bdg b,.fbody .badge span{top:3.5px}
@@ -904,7 +901,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 .phone.cutd{height:calc(781px - var(--cut,0px))} /* 시트 아래 끝에 1px 틈이 비치지 않게 */
 .phone.cutd .vtitle{top:90px;z-index:1}
 .phone.cutd #s-r3 #r3Date{translate:0 calc(var(--cut,0px)*-.04)} .phone.cutd #s-r3 #r3Date~.t16b{translate:0 calc(var(--cut,0px)*-.1)} .phone.cutd #r3TL{translate:0 calc(var(--cut,0px)*-.17)} .phone.cutd #r3Time,.phone.cutd #r3Pm{translate:0 calc(var(--cut,0px)*-.2)} .phone.cutd #r3Note{translate:0 calc(var(--cut,0px)*-.2)}
-.phone.cutd #ridePanel{overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column} .phone.cutd #ridePanel .share{order:1;flex:none} .phone.cutd #ridePanel .ad{order:2;margin-bottom:28px} /* 낮은 화면: [가족에게 내 위치 보내기]가 먼저, 광고는 아래로 밀어서 봄 */
+.phone.cutd #ridePanel{overflow-y:auto;scrollbar-width:none} .phone.cutd #ridePanel .ad{margin-bottom:28px} /* 낮은 화면: 광고는 아래로 밀어서 봄 */
 /* 한글 줄바꿈은 Figma처럼 낱말 단위로 ('알 수 없어\n요' 방지) */
 .phone{word-break:keep-all;overflow-wrap:break-word}
 /* 택시 찾는 중 시트 간격 — Figma 택시 찾는 중(2327:22083)에 맞춤 */
@@ -1051,11 +1048,11 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       <header class="ride-h"><img class="av" src="assets/avatar_big.png" alt=""><span class="reg">단골</span><div class="nm">김O호 기사님<span class="rt"><span class="sc">★</span> 4.9</span></div><div class="sub">목적지로 가고 있어요</div><button type="button" class="hb hsos"><svg viewBox="2 2.25 20 20" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6zM11 8.2h2v4.3h-2zM11 13.8h2v2h-2z"/></svg><span>SOS</span></button></header>
       <div class="notice" id="netBand" style="display:none"><img src="assets/ic_mega.png" alt=""><span>인터넷이 잠시 끊겼어요. <br>택시는 그대로 가고 있어요.</span></div>
       <div class="notice" id="rNotice" style="top:122px;display:none"><img src="assets/ic_mega.png" alt=""><span>기사님이 모란시장을 입력했어요. <br>다르면 기사님께 말씀해 주세요.</span></div>
-      <div class="helpbtn hmap" style="top:370px">도움말</div>
-      <div class="panel" id="ridePanel" style="top:430px;padding-top:10px;height:350px">
+      <button type="button" class="mshare" id="shareBtn" style="top:430px"><img src="assets/ic_pin.png" alt="">내 위치 보내기</button>
+      <div class="helpbtn hmap" style="top:430px">도움말</div>
+      <div class="panel" id="ridePanel" style="top:498px;padding-top:10px;height:282px">
         <div class="ridecard"><div class="top"><span id="rK">탄 시각</span><span id="rK2">예상 요금</span></div><div class="big"><b id="rV">오전 9:30</b><span class="fare" id="rV2">5,000~8,000원</span></div><div class="foot" id="rFoot">내리실 때 기사님께 직접 내시면 돼요.</div></div>
         <img class="ad" src="assets/ad.webp" alt="광고 — 건강검진 예약하면 10% 할인 쿠폰 증정">
-        <button type="button" class="share" id="shareBtn"><img src="assets/ic_pin.png" alt="">가족에게 내 위치 보내기</button>
       </div>
     </div>
 
@@ -1493,8 +1490,8 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   window.addEventListener('load',()=>[...document.images].forEach(i=>{ if(i.complete&&!i.naturalWidth) imgAgain(i); }));
   // 낮은 휴대폰 화면: 앱 화면 높이 780에서 줄인 만큼(CUT). PT = 아래에 붙는 판의 위치(원래 값에서 CUT만큼 위로), PD = 지도 위쪽 여백
   let CUT=0; const CUTMAX=130, PTB=new Map(), ptop=(e,n)=>e.id==='ridePanel'?Math.min(n,780-CUT-RIDEH):n-CUT+(CUT&&e.closest('#s-tconfirm')?26:0), RIDEH=246;
-  const PT=(q,n)=>{ const e=typeof q==='string'?document.querySelector(q):q; PTB.set(e,n); e.style.top=ptop(e,n)+'px'; const hm=e.previousElementSibling; if(hm&&hm.classList.contains('hmap')) hm.style.top=(ptop(e,n)-60)+'px'; if(e.id==='ridePanel') e.style.height=(CUT?780-CUT-ptop(e,n):350)+'px'; }, PD=n=>n-Math.round(CUT*.5);
-  function setCut(c){ const P=document.querySelector('#phone'); if(!PTB.size){ PTB.set(document.querySelector('#comePanel'),453); PTB.set(document.querySelector('#ridePanel'),430); PTB.set(document.querySelector('#destPanel'),555); PTB.set(document.querySelector('#s-tconfirm .csheet'),375); PTB.set(document.querySelector('#s-tconfirm .helpbtn'),293); }
+  const PT=(q,n)=>{ const e=typeof q==='string'?document.querySelector(q):q; PTB.set(e,n); e.style.top=ptop(e,n)+'px'; const hm=e.previousElementSibling; const ms=e.id==='ridePanel'; if(hm&&hm.classList.contains('hmap')) [hm,ms&&hm.previousElementSibling].forEach(b=>{ if(b) b.style.top=(ptop(e,n)-(ms?68:60))+'px'; }); /* 운행 중은 왼쪽 아래 네이버 로고를 안 가리게 20 위 */ if(ms) e.style.height=(780-CUT-ptop(e,n))+'px'; }, PD=n=>n-Math.round(CUT*.5);
+  function setCut(c){ const P=document.querySelector('#phone'); if(!PTB.size){ PTB.set(document.querySelector('#comePanel'),453); PTB.set(document.querySelector('#ridePanel'),498); PTB.set(document.querySelector('#destPanel'),555); PTB.set(document.querySelector('#s-tconfirm .csheet'),375); PTB.set(document.querySelector('#s-tconfirm .helpbtn'),293); }
     if(c===CUT) return; CUT=c; document.documentElement.style.setProperty('--cut',c+'px'); document.documentElement.style.setProperty('--cutn',c); P.classList.toggle('cutd',c>0); [...PTB].forEach(([e,n])=>PT(e,n));
     const t=document.querySelector('#s-come').classList.contains('mapfull'); ['#comeMap','#comeK'].forEach(q=>document.querySelector(q).style.height=(t?780:453)-c+'px'); }
   const SHOT=new URLSearchParams(location.search).get('shot');
@@ -1708,7 +1705,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     $('#cNotice').innerHTML=D?T.notice:'목적지는 기사님께 <br>직접 말씀해 주세요.';
     $('#rK2').style.display=$('#rV2').style.display=D?'':'none';
     $('#rFoot').textContent=D?T.rideFoot:'내리실 때 기사님께 직접 내시면 돼요.';
-    PT('#ridePanel',D?438:430);
+    PT('#ridePanel',D?502:498);
     // 직접 결제를 고르면 도착은 빠른호출 도착(미터기 요금 · 직접 결제) 모양
     const DD=D&&!T.direct; $('#dQuick').style.display=DD?'none':''; $('#dVoice').style.display=DD?'':'none'; PT('#destPanel',DD?502:555); $('#destBg').src=D?T.destMap:'assets/anim/end_q.webp'; const homeTaxi=flow==='short'&&trip==='home'; // 원본 집 도착은 택시가 지도 밖 층(Group 326, −75°)이라 그림 대신 택시 아이콘을 올림
     const dt=$('#destTaxi'); dt.style.display='none'; // 목적지 도착 지도는 택시까지 Figma 원본 그대로 내보낸 그림(2026-12-01) dt.style.left=homeTaxi?'179.6px':'179.4px'; dt.style.top=homeTaxi?'261.6px':'305.5px'; dt.firstElementChild.style.transform=homeTaxi?'rotate(-75deg)':'rotate(-76deg)';
@@ -1826,7 +1823,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   function goTab(k){ const to={home:'@home',resv:'rmain',place:'pmain',info:'imain'}[k]; go(to,false,'i'); }
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
   // 토스트는 화면 아래 버튼 바로 위(16)에 — 두 줄이면 위로 늘어남 (2026-12-02 사용자 '크기 · 위치가 이상')
-  function toastAbove(text,sel){ const a=$('#aToast'), el=typeof sel==='string'?document.querySelector(sel):sel; $('#aToastT').textContent=text; a.style.top='0px'; const h=a.offsetHeight, R=prect(el); a.style.top=Math.round(R.t-16-h)+'px'; a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); }
+  function toastAbove(text,sel){ const a=$('#aToast'), el=typeof sel==='string'?document.querySelector(sel):sel; $('#aToastT').textContent=text; a.style.top='0px'; const h=a.offsetHeight, R=prect(el), ad=el.classList.contains('ad'); a.style.top=Math.round(ad?Math.min(R.b,780-CUT-33)-h:R.t-16-h)+'px'; /* 운행 중: 지도 · 도착 시각 대신 광고 위에 겹침 */ a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); }
   $('#goVcc').onclick=()=>go('vcc',0,'f'); $('#vccBack').onclick=()=>go('vstart',0,'b'); $('#goVcc2').onclick=()=>{ $('#vFail').classList.remove('on'); go('vcc',0,'f'); }; $('#vccCall').onclick=()=>{ $('#ccPop').classList.add('on'); later(()=>$('#ccPop').classList.remove('on'),1500); }; // 연결 팝업 1초 남짓 → 실제 앱은 전화 앱(규칙_흐름별 '상담원 대신 호출') // 2026-12-21 사용자: 음성호출에서 바로 콜센터로
   $('#vCancel').onclick=()=>{ go('@home'); later(()=>toastAt('음성호출을 취소했어요.',610),350); }; // 음성호출 [취소] → 홈 + 토스트 2초(2026-12-14 사용자)
   function toastAt(text,top){ const a=$('#aToast'); $('#aToastT').textContent=text; a.style.top=top-CUT+'px'; a.classList.add('on'); setTimeout(()=>{a.classList.remove('on'); a.style.top='';},2000); }
@@ -2277,7 +2274,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     comeState=ph; comeView(ph); $('#eta').textContent=ph==='dispatch'?'약 2분':'약 1분';
     runRoute({path:r,mode:'E',from:1,to:ph==='dispatch'?.5:0,dur:ph==='dispatch'?10000:4000,delay,car:$('#taxi'),bub:{el:pl,x:D.plate[0]+MKB.plate[0],y:D.plate[1]+MKB.plate[1]},
       onEnd:()=>{ if(paused) return; const nx=()=>{ if(ph==='dispatch') comeScene('soon'); else later(()=>{ if(comePhase==='soon') comeScene('arrived'); },300); }; if(hold){ heldEnd=nx; return; } nx(); }}); }
-  function startCome(){ boarding=false; if(typeof shareReset==='function') shareReset(); comeSet=isH()?'H':'M'; $('#boardPop').classList.remove('on'); side(cur);
+  function startCome(){ boarding=false; comeSet=isH()?'H':'M'; $('#boardPop').classList.remove('on'); side(cur);
     // 찾는 중에서 넘어오면: 진동 대신 스피너 2초 + '경로를 설정하고 있어요', 0.3초 동안 사라진 뒤 택시가 움직임(Figma 2.3초)
     const sp=SCR[prevStep]==='search', bz=$('#routeBusy'); bz.classList.remove('out'); bz.classList.toggle('on',sp);
     if(sp){ const t0=performance.now(), ready=()=>{ const K=KK.come, el=$('#comeK'); if(!KM||!K) return true; const pn=K.map.m.getPanes&&K.map.m.getPanes().overlayImage;
@@ -2342,7 +2339,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     runRoute({path:r,mode:S.mode,from:S.from,to:S.to,dur:S.dur,car:$('#rTaxi'),bub:{el:b,x:S.bub[1]+bb[0],y:S.bub[2]+bb[1]}}); }
   function setRide(n,scene){
     rideParts(); $('#rNotice').style.display='none'; // 기사님 목적지 입력은 한 번만 토스트로 (사용자 '지도에 계속 떠 있음')
-    if(n===1&&!V()&&flow==='quick'&&scene!==false) later(()=>toastAbove('기사님이 목적지를 모란시장으로 입력했어요.','#ridePanel .share'),300);
+    if(n===1&&!V()&&flow==='quick'&&scene!==false) later(()=>toastAbove('기사님이 목적지를 모란시장으로 입력했어요.','#ridePanel .ad'),300);
     $('#rK').textContent=n===0?'탄 시각':'도착 예정 시각'; $('#rV').textContent=n===0?'오전 9:30':EST().arr;
     if(n===0){ // 목적지 없이 출발: 지나온 길만, 말풍선은 이동 시간 (원본 그대로 내보낸 지도)
       $('#rideBg').src='assets/map_ride0.webp'; $('#rideBg').style.height='558px'; $('#rideMap').style.top='71px';
@@ -2409,7 +2406,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223132137';
+  const BUILD='20261223134128';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2447,7 +2444,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     [37.454009,127.162705,'상원초등학교','sm'],[37.45128,127.164822,'중부초등학교','sm'],[37.452895,127.165632,'노루목공원','sm pk']];
   // 겹치면 숨김: 지도 표시(말풍선 · 핀)와 앞 순서(큰 장소 먼저) 이름을 피하고, 작은 장소는 가까이 볼 때(줌 16 이상)만
   function kDeclutter(K){ if(!K.labs||!K.map.el) return; const z=K.map.m&&K.map.m.getZoom?K.map.m.getZoom():17;
-    const B=K.map.el.getBoundingClientRect(), shown=[...K.map.el.querySelectorAll('img')].filter(im=>{ const s=im.dataset.k||im.src; return /mk_/.test(s)&&!/mk_(eta|soon|plate)/.test(s); }).concat([...K.map.el.querySelectorAll('.kchip,.kstop')],[...K.map.el.closest('.scr').querySelectorAll('.ride-h,.route,.helpbtn')]).map(im=>im.getBoundingClientRect()).filter(r=>r.width>0); // 움직이는 택시 말풍선은 피하지 않음
+    const B=K.map.el.getBoundingClientRect(), shown=[...K.map.el.querySelectorAll('img')].filter(im=>{ const s=im.dataset.k||im.src; return /mk_/.test(s)&&!/mk_(eta|soon|plate)/.test(s); }).concat([...K.map.el.querySelectorAll('.kchip,.kstop')],[...K.map.el.closest('.scr').querySelectorAll('.ride-h,.route,.helpbtn,.mshare')]).map(im=>im.getBoundingClientRect()).filter(r=>r.width>0); // 움직이는 택시 말풍선은 피하지 않음
     const rt=[]; K.map.el.querySelectorAll('svg path,svg polyline').forEach(p=>{ const c=getComputedStyle(p); if(!/48, ?92, ?222/.test(c.stroke)||c.fill!=='none'||!p.getTotalLength) return; try{ const m=p.getScreenCTM(), L=p.getTotalLength(); if(L<30) return; for(let d=0;d<=L;d+=6){ const q=p.getPointAtLength(d).matrixTransform(m); rt.push([q.x,q.y]); } }catch(e){} }); // 파란 경로가 이름을 가로지르면 그 이름은 숨김(2026-12-22)
     K.labs.forEach(l=>{ l.style.visibility='visible'; if(l.classList.contains('sm')&&z<16){ l.style.visibility='hidden'; return; } const r=l.getBoundingClientRect(); if(r.left<B.left+4||r.right>B.right-4||r.top<B.top+4||r.bottom>B.bottom-4){ l.style.visibility='hidden'; return; }
       if(rt.some(q=>q[0]>r.left-4&&q[0]<r.right+4&&q[1]>r.top-3&&q[1]<r.bottom+3)||shown.some(o=>!(r.right+6<o.left||o.right+6<r.left||r.bottom+3<o.top||o.bottom+3<r.top))) l.style.visibility='hidden'; else shown.push(r); }); if(K.dodge) K.dodge(); }
@@ -2477,7 +2474,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const c=car.el.getBoundingClientRect(); if(!c.width) return; const cx=c.left+c.width/2, cy=c.top+c.height/2, w=b.offsetWidth, hb=b.offsetHeight, m=K.map.el.getBoundingClientRect(), P=8, F=o.flex; // P: 표시끼리 띄울 여유(택시가 움직이는 사이에도 닿지 않게)
     const box=(r,f)=>(f||[[0,0,1,1]]).map(q=>[r.left+r.width*q[0]-P,r.top+r.height*q[1]-P,r.left+r.width*q[2]+P,r.top+r.height*q[3]+P]);
     const obs=[], bars=[]; K.map.el.querySelectorAll('img.kimg,.destchip,.destpin,.startchip').forEach(e=>{ if(F&&(e===F.u.im||e===F.d.im)) return; const r=e.getBoundingClientRect(); if(r.width) obs.push(...box(r,KOBS[(e.dataset&&e.dataset.k)||(e.src||'').split('/').pop().replace('.png','')])); });
-    const scr=K.map.el.closest('.scr'); if(scr) scr.querySelectorAll('.ride-h,.notice,.panel,.helpbtn').forEach(e=>{ if(e.offsetParent&&getComputedStyle(e).visibility!=='hidden'){ const r=e.getBoundingClientRect(); if(r.width) bars.push([r.left,r.top-P,r.right,r.bottom+P]); } });
+    const scr=K.map.el.closest('.scr'); if(scr) scr.querySelectorAll('.ride-h,.notice,.panel,.helpbtn,.mshare').forEach(e=>{ if(e.offsetParent&&getComputedStyle(e).visibility!=='hidden'){ const r=e.getBoundingClientRect(); if(r.width) bars.push([r.left,r.top-P,r.right,r.bottom+P]); } });
     // 출발(내 위치)·목적지 표시: 보이는 쪽 그림에서 점 자리를 구해, 위·아래 두 모양의 칸을 계산
     let fb=null; if(F){ const v=F.down?F.d:F.u, r=v.im.getBoundingClientRect(); if(r.width){ const px=r.left+r.width*v.ax, py=r.top+r.height*v.ay;
       fb=d=>{ const t=d?F.d:F.u, [W,H]=KSZ[t.src]; return box({left:px-W*t.ax,top:py-H*t.ay,width:W,height:H},KOBS[t.src]); }; } }
@@ -2539,7 +2536,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const r1=k==='r1', T=r1?(q?KT.r1q:set==='p'?KT.r1p:KT.r1):KT.r2, from=T[0], to=T[1];
     const bub=kBub(K,r1?(q?'약 6분 뒤 도착':'약 '+hm(EST().min)+' 뒤 도착'):'곧 도착',q);
     const car=kCarO(K,4), dU=kImg(K,dm,end,dx,.893,3), dD=kImg(K,dm+'_dn',end,dx,.094,3); dD.im.style.display='none'; bub.flex={u:dU,d:dD,down:false}; kFlexHide(bub.flex); // 목적지 표시도 겹치면 이름 칸을 핀 아래로(2026-12-11 사용자 '목적지 말풍선도 방향 바꿔줘') // 겹침 순서(위부터): 택시 말풍선 5 > 택시 4 > 출발·도착 표시 3 > 내 위치 2 > 경로선 1 (2026-12-11 사용자 '지도 위 구성요소 위계')
-    const view=()=>{ if(r1) kFit(K,kCut(R,from,1),q?200:170,60,40,60); else kCenterFit(K,kCut(R,from,1),end,q?170:130,40,70); };
+    const view=()=>{ if(r1) kFit(K,kCut(R,from,1),q?200:170,60,84,60); else kCenterFit(K,kCut(R,from,1),end,q?170:130,40,70); };
     if(SCR[prevStep]==='ride'&&K.map.smooth) K.map.smooth(view); else view(); // 같은 지도에서 넘어올 때(목적지 없이 → 기사님 입력, 첫 화면 → 곧 도착)는 부드럽게
     kRun({R,blue,past,car,bub,from,to,dur:T[2]}); }
   // 빠른호출 목적지 없이 출발: 택시는 탄 곳 조금 앞, 지나온 길만, 말풍선은 이동 시간
@@ -2547,7 +2544,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     const a=kAt(R,0), car=kCarO(K,4); car.setPosition(kLL(a.p)); car.el.firstChild.style.transform=`rotate(${a.rot}deg)`;
     const w=document.createElement('div'); w.className='kb0'; kB0=document.createElement('div'); kB0.className='tbub down'; kB0.style.left='0'; kB0.style.top='0'; kB0.textContent='이동 중 0:00'; w.appendChild(kB0);
     const o=new KM.CustomOverlay({position:kLL(a.p),content:w,xAnchor:0,yAnchor:0,zIndex:5}); o.setMap(K.map); K.ov.push(o);
-    kFit(K,kCut(R,0,.3),200,60,60,60); }
+    kFit(K,kCut(R,0,.3),200,60,84,60); }
 
   // 타실 곳 확인 · 호출 확인 · 찾는 중도 카카오 지도 (2026-12-02 사용자 '지도 변경 — 내 위치부터 찾는 중까지')
   const KP={home:[37.4421894,127.1353541],moran:[37.429338,127.1266585],hosp:[37.4527829,127.1620911]};
@@ -3025,17 +3022,16 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     helpOpen([
       ['지도','',noDest?'기사님이 가실 곳을 넣으면 <br>가는 길이 나와요.':'',hMap(['.ride-h','#netBand'],'#ridePanel'),noDest?{ex:'free',key:[['y3','택시를 타고 계신 시간'],['past','지나온 길']]}:{ex:'ride',key:[['y2','도착까지 남은 시간'],['line','가는 길'],['flag','가실 곳']]}],
       noDest?['탄 시각','택시를 타신 시각이에요.',direct?'요금은 내리실 때 <br>기사님께 직접 내세요.':'',['.ridecard']]:['도착 예정 시각','가실 곳에 도착하는 시각이에요. <br>길이 막히면 늦어질 수 있어요.',direct?'요금은 내리실 때 <br>기사님께 직접 내세요.':'요금은 내리실 때 자동으로 결제돼요.',['.ridecard']],
-      ['가족에게 내 위치 보내기','지금 계신 곳을 <br>가족에게 알려 드려요.','걱정하실 때 눌러 주세요.',['#shareBtn']],sos]); }
+      ['내 위치 보내기','지금 계신 곳을 <br>가족이나 친구에게 알려 드려요.','누르고 받을 분을 고르세요.',['#shareBtn'],{r:28}],sos]); }
   const asBtn=(el,fn)=>{ el.setAttribute('role','button'); el.tabIndex=0; el.onclick=fn; el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fn(); } }; };
   document.querySelectorAll('#s-confirm .helppill, #s-tconfirm .helpbtn').forEach(el=>asBtn(el,helpConfirm));
   document.querySelectorAll('#s-come .helpbtn').forEach(el=>asBtn(el,helpBefore));
   document.querySelectorAll('#s-ride .helpbtn, #s-dest .helpbtn').forEach(el=>asBtn(el,helpAfter));
 
-  // ② 가족에게 내 위치 보내기 — 누른 버튼 자리에 결과가 남음(토스트 없음). 원본 변수 '가족 위치 보내기'처럼 이번 운행 동안 유지
-  const shareBtn=$('#shareBtn'), shareHTML=shareBtn.innerHTML;
-  function shareReset(){ shareBtn.classList.remove('sent'); shareBtn.innerHTML=shareHTML; shareBtn.removeAttribute('aria-disabled'); }
-  shareBtn.onclick=()=>{ if(shareBtn.classList.contains('sent')) return; shareBtn.classList.add('sent'); shareBtn.setAttribute('aria-disabled','true');
-    shareBtn.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b7c50" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>가족에게 위치를 보냈어요'; if(UT) utEvent('가족에게 위치 보냄'); };
+  // ② 내 위치 보내기 — 받을 분을 고르는 시트(2026-12-23 사용자 '누르면 위치 공유할 시트가 나오니까'). 자동으로 보내지 않고, 고르신 분께만
+  const shareSent=()=>{ holdOff(); toastAbove('큰 아들에게 위치를 보냈어요.','#ridePanel .ad'); if(UT) utEvent('가족에게 위치 보냄'); };
+  const shareApp=(n,t)=>()=>{ openCall(n,t,IC_SMS,'닫기'); if(UT) utEvent(n+'로 위치 보내기'); };
+  $('#shareBtn').onclick=()=>{ gsheet({t:'누구에게 보낼까요?',d:'지금 계신 곳을 알려 드려요.',center:true,gap:24,dim:true,acts:[['큰 아들에게 보내기','p',shareSent],['문자로 보내기','g',shareApp('문자','문자를 열고 있어요…')],['카카오톡으로 보내기','g',shareApp('카카오톡','카카오톡을 열고 있어요…')]]}); if(UT) utEvent('내 위치 보내기 누름'); };
 
   // ③ 호출 취소 → 확인 팝업 (원본 '택시 찾는 중 — 호출 취소 확인 (팝업)' · 취소 정책 시안)
   function askCancel(){ holdOn(); const arrived=SCR[cur]==='come'&&comeState==='arrived', late=SCR[cur]==='come'&&!arrived&&freeS<=0, T=TRIP(), direct=!T||T.direct, fam=!direct&&T.pay==='가족계정 결제';
