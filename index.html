@@ -2192,17 +2192,17 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   renderPlaces(); fillResv();
   // 보조모드 (원본: 보조모드/켤까요 · 끌까요 팝업 → 토스트 / ON이면 흐름마다 정한 곳에서만 딤드 가이드: 어둡게 + 한 곳 강조 + 한 문장 + [알겠어요])
   let assist=false; // 처음에는 꺼 둠. 첫 홈에서 호출 방법 세 가지를 짚어 드린 뒤 켜 둘지 한 번 여쭤 봄(2026-12-23 사용자 — 12-22의 '처음 세 번 저절로 켜 둠'을 되돌림)
-  const PAYG={sel:()=>['#s-'+SCR[cur]+' .paybox'],text:'결제수단은 <br>[변경]에서 바꾸세요.',pos:'above'};
+  const PAYG={sel:()=>['#s-'+SCR[cur]+' .paybox'],text:'결제수단은 [변경]에서 바꾸세요.',pos:'above'};
   const PLATE={sel:()=>['#cCard .top span:first-child','#cCard .big b'],text:'이 번호의 택시를 타 주세요.',pos:'above'};
-  const DESTG={sel:()=>[$('#dVoice').style.display==='none'?'#dQuick':'#dVoice'],pos:'above',text:()=>{ const T=TRIP(); return (!T||T.direct)?'이 요금을 기사님께 내시면 돼요.':T.pay==='가족계정 결제'?'요금은 가족 카드로 <br>결제됐어요.':'요금은 등록하신 결제수단으로 <br>결제됐어요.'; }};
+  const DESTG={sel:()=>[$('#dVoice').style.display==='none'?'#dQuick':'#dVoice'],pos:'above',text:()=>{ const T=TRIP(); return (!T||T.direct)?'이 요금을 기사님께 내시면 돼요.':T.pay==='가족계정 결제'?'요금은 가족 카드로 결제됐어요.':'요금은 등록한 카드로 결제됐어요.'; }};
   const GUIDE={
-    call:{sel:()=>['#s-call .pinimg','#s-call .drag .mk:not(.pinimg)','#s-call img.kimg[src*="mk_start"]'],text:'지금 계신 곳이에요. <br>다르면 지도를 움직여 맞춰 주세요.',pos:'below'},
-    confirm:{sel:()=>['#callBtn'],text:'누르면 이곳으로 <br>택시가 와요.',pos:'above'},
+    call:{sel:()=>['#s-call .pinimg','#s-call .drag .mk:not(.pinimg)','#s-call img.kimg[src*="mk_start"]'],text:'지금 계신 곳이에요.<small>다르면 지도를 움직여 맞춰 주세요.</small>',pos:'below'},
+    confirm:{sel:()=>['#callBtn'],text:'누르면 이곳으로 택시가 와요.',pos:'above'},
     arrived:PLATE, varrived:PLATE, sarrived:PLATE, farrived:PLATE,
     ride0:{sel:null,text:'목적지를 기사님께 말씀해 주세요.',pos:'center'},
     dest:DESTG, vdest:DESTG, sdest:DESTG, fdest:DESTG,
-    vstart:{sel:()=>['#orbBtn'],text:'가운데를 누르고 <br>목적지를 말씀하세요.',pos:'below',round:true},
-    vheard:{sel:()=>['#vHomeCall'],text:'말씀하신 곳이 맞으면 <br>[호출하기]를 눌러 주세요.',pos:'above'},
+    vstart:{sel:()=>['#orbBtn'],text:'누르고 목적지를 말씀하세요.',pos:'below',round:true},
+    vheard:{sel:()=>['#vHomeCall'],text:'맞으면 [호출하기]를 눌러 주세요.',pos:'above'},
     vconfirm:PAYG, sconfirm:PAYG, fconfirm:PAYG,
     frecent:{sel:()=>['#fInput','#s-find.real #fForm','#fRight'],text:'목적지를 여기에 입력해 주세요.<small>마이크를 누르고 말씀하셔도 돼요.</small>',pos:'below',r:12,pad:0}, // 검색칸 + 마이크를 한 칸으로 짚음(2026-12-23 사용자 '검색영역이랑 마이크만 강조')
     ftyped:{sel:()=>['#fBody .rr.pn'],text:'목적지를 눌러 주세요.',pos:'above',r:4}};
@@ -2232,14 +2232,14 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     if(!on) $('#guide').classList.remove('on'); }
   function askAssist(){ const on=assist; aKeep=false; $('#apNo').textContent='취소'; $('#apT').textContent=on?'보조모드를 끌까요?':'보조모드를 켤까요?'; $('#apD').textContent=on?'끄면 누를 곳이 표시되지 않아요.':'누를 곳을 하나씩 알려 드려요.'; $('#apOk').textContent=on?'끄기':'켜기'; $('#aPop').classList.add('on'); $('#apOk').focus({preventScroll:true}); }
   const closeAsk=()=>{ $('#aPop').classList.remove('on'); aKeep=false; };
-  $('#assistBtn').onclick=askAssist; $('#apNo').onclick=()=>{ const k=aKeep; closeAsk(); if(k) helpOpen([['보조모드','필요하시면 언제든 <br>여기를 눌러 켜 주세요.','',['#assistBtn']]]); }; $('#apDim').onclick=closeAsk;
+  $('#assistBtn').onclick=askAssist; $('#apNo').onclick=()=>{ const k=aKeep; closeAsk(); if(k) helpOpen([['보조모드','필요하면 여기를 눌러 켜 주세요.','',['#assistBtn']]]); }; $('#apDim').onclick=closeAsk;
   $('#apOk').onclick=()=>{ const k=aKeep; closeAsk(); setAssist(k||!assist,true); };
   // 첫 홈 가이드(원본 `배우기/처음 홈 1~5`): 빠른호출 → 음성호출 → 목적지 찾기를 하나씩 비추고, 끝내거나 건너뛰면 보조모드를 켤지 한 번 여쭤 봄. 온보딩을 마치고 홈에 처음 올 때만
   let aKeep=false, tourDue=false;
   function homeTour(){ if(SCR[cur]!=='home') return; helpOpen([
-      ['빠른호출','택시부터 바로 호출해요.','목적지는 타신 뒤 <br>기사님께 말씀하세요.',['#goQuick']],
+      ['빠른호출','택시부터 바로 호출해요.','목적지는 기사님께 말씀하세요.',['#goQuick']],
       ['음성호출','목적지를 말로 알려 주세요.','누르고 “집으로”라고 말씀하세요.',['#goVoice']],
-      ['어디로 갈까요?','목적지를 직접 찾아서 호출해요.','집, 병원, 쇼핑은 장소를 저장하면 <br>그곳으로 바로 호출해요.',['#homeSearch','.short']]],{skip:'건너뛰기',end:askKeep}); }
+      ['어디로 갈까요?','찾거나 저장한 곳으로 바로 호출해요.','집, 병원, 쇼핑을 저장해 두세요.',['#homeSearch','.short']]],{skip:'건너뛰기',end:askKeep}); }
   function askKeep(){ if(SCR[cur]!=='home') return; aKeep=true; $('#apT').textContent='보조모드를 켜 둘까요?'; $('#apD').textContent='호출하실 때마다 누를 곳을 알려 드려요.'; $('#apOk').textContent='켜 두기'; $('#apNo').textContent='괜찮아요'; $('#aPop').classList.add('on'); $('#apOk').focus({preventScroll:true}); }
   $('#assistTool').onclick=()=>{ setAssist(!assist,SCR[cur]==='home'); if(assist&&GUIDE[sideKey]) showGuide(sideKey); };
 
@@ -2625,7 +2625,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261224025053';
+  const BUILD='20261224030744';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3215,35 +3215,35 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   $('#helpT').addEventListener('keydown',e=>{ if(e.key==='Escape') helpClose(); });
   function helpConfirm(){ const T=TRIP();
     helpOpen(!T?[
-      ['내 위치','택시를 타실 곳이에요.','다르면 왼쪽 위 화살표를 눌러 <br>다시 맞춰 주세요.',['img.kimg[src*="mk_start"]','#confK img[src*="mk_start"]','.map>img[src*="pin_start"]'],{pad:2,r:12,low:10}],
-      ['배차까지 평균 2분','호출하고 기사님이 정해질 때까지 <br>걸리는 시간이에요.','지금 시간대에 이 근처에서 <br>걸린 시간의 평균이에요.',['.avg']],
+      ['내 위치','택시를 타실 곳이에요.','다르면 왼쪽 위 화살표를 누르세요.',['img.kimg[src*="mk_start"]','#confK img[src*="mk_start"]','.map>img[src*="pin_start"]'],{pad:2,r:12,low:10}],
+      ['배차까지 평균 2분','호출 뒤 배차까지 걸리는 시간이에요.','이 시간대 이 근처의 평균이에요.',['.avg']],
       ['결제수단','내리실 때 기사님께 요금을 내세요.','쿠폰과 포인트는 쓸 수 없어요.',['.rows .rw:nth-child(1)'],{r:8,pad:2,wide:true}],
-      ['기사님께 부탁','부축이나 짐 싣기를 <br>미리 부탁할 수 있어요.','[선택]을 눌러 골라 주세요.',['.rows .rw:nth-child(2)'],{r:8,pad:2,wide:true}],
-      ['무료 취소','기사님이 정해지고 1분 안에는 <br>그냥 취소하셔도 돼요.','1분이 지나서 취소하면 <br>5분간 호출할 수 없습니다.',['.infobox'],{r:8}],
-      ['호출하기','누르면 바로 택시를 찾아요.','목적지는 타신 뒤 <br>기사님께 말씀해 주세요.',['#callBtn']]
+      ['기사님께 부탁','부축이나 짐 싣기를 부탁할 수 있어요.','[선택]을 눌러 골라 주세요.',['.rows .rw:nth-child(2)'],{r:8,pad:2,wide:true}],
+      ['무료 취소','배차되고 1분까지는 무료로 취소돼요.','늦게 취소하면 5분간 호출 못 합니다.',['.infobox'],{r:8}],
+      ['호출하기','누르면 바로 택시를 찾아요.','목적지는 기사님께 말씀하세요.',['#callBtn']]
     ]:[
-      ['출발지와 목적지','왼쪽은 타실 곳, <br>오른쪽은 목적지예요.','바꾸려면 그 이름을 눌러 주세요.',['.route']],
+      ['출발지와 목적지','왼쪽은 타실 곳, 오른쪽은 목적지예요.','바꾸려면 그 이름을 눌러 주세요.',['.route']],
       ['지도','','',hMap(['.route'],'.csheet'),{ex:'go',key:[['dot','타실 곳'],['line','택시가 갈 길'],['flag','내리실 곳']]}],
-      ['결제수단',T.direct?'내리실 때 기사님께 요금을 내세요.':'내리실 때 여기 적힌 방법으로 <br>자동으로 결제돼요.','바꾸려면 [변경]을 눌러 주세요.',['.paybox']],
-      ['기사님께 부탁','부축이나 짐 싣기를 <br>미리 부탁할 수 있어요.','[선택]을 눌러 골라 주세요.',['.reqbox']],
+      ['결제수단',T.direct?'내리실 때 기사님께 요금을 내세요.':'내리실 때 자동으로 결제돼요.','바꾸려면 [변경]을 눌러 주세요.',['.paybox']],
+      ['기사님께 부탁','부축이나 짐 싣기를 부탁할 수 있어요.','[선택]을 눌러 골라 주세요.',['.reqbox']],
       ['예상 요금','미리 계산한 요금이에요.','길이 막히면 달라질 수 있어요.',['.farerow'],{r:8}],
       ['호출하기','누르면 바로 택시를 찾아요.','',['#tCallBtn']]]); }
   function helpBefore(){ const at=comeState==='arrived', L='#cCard .top span:first-child', R='#cCard .top span:last-child';
     helpOpen([
-      ['기사님과 택시','오시는 기사님의 이름과 <br>택시 색, 종류예요.','',['.ride-h .av','.ride-h .nm','.ride-h .sub'],{r:12,pad:6}],
+      ['기사님과 택시','기사님 이름과 택시 색, 종류예요.','',['.ride-h .av','.ride-h .nm','.ride-h .sub'],{r:12,pad:6}],
       ['전화','기사님께 전화를 걸어요.','내 번호는 기사님께 보이지 않아요.',['.ride-h .hcall'],{r:26}],
       ['지도','',at?'택시가 와서 기다리고 있어요.':'',hMap(['.ride-h','#cNoticeBox'],'#comePanel'),at?{ex:'here',key:[['car','타실 택시'],['dot','지금 계신 곳']]}:{ex:'come',key:[['y1','타실 택시의 번호'],['line','택시가 오는 길'],['dot','지금 계신 곳']]}],
-      at?['번호판','타실 택시의 번호예요.','같은 번호인지 보고 타 주세요.',[L,'#cCard .big b'],{r:8,pad:6}]:['예상 도착 시간','택시가 여기까지 <br>오는 데 걸리는 시간이에요.','지금 계신 곳에서 기다려 주세요.',[L,'#cCard .big b'],{r:8,pad:6}],
-      at?['탑승까지','기사님이 기다려 주시는 시간이에요.','시간이 지나면 <br>호출이 취소될 수 있습니다.',[R,'#cCard .big .left'],{r:8,pad:6}]:['무료 취소','이 시간 안에는 <br>그냥 취소하셔도 돼요.','시간이 지나서 취소하면 <br>'+(!TRIP()||TRIP().direct?'5분간 호출할 수 없습니다.':'수수료 2,000원이 결제됩니다.'),[R,'#cancelBox'],{r:8,pad:6}],
+      at?['번호판','타실 택시의 번호예요.','같은 번호인지 보고 타 주세요.',[L,'#cCard .big b'],{r:8,pad:6}]:['예상 도착 시간','택시가 오는 데 걸리는 시간이에요.','지금 계신 곳에서 기다려 주세요.',[L,'#cCard .big b'],{r:8,pad:6}],
+      at?['탑승까지','기사님이 기다려 주시는 시간이에요.','시간이 지나면 취소될 수 있습니다.',[R,'#cCard .big .left'],{r:8,pad:6}]:['무료 취소','이 시간 안에는 무료로 취소돼요.','늦게 취소하면 '+(!TRIP()||TRIP().direct?'5분간 호출 못 합니다.':'2,000원이 결제됩니다.'),[R,'#cancelBox'],{r:8,pad:6}],
       ['호출 취소','택시를 안 타실 때 누르세요.','취소하기 전에 한 번 더 여쭤봐요.',['.callcancel']]]); }
   function helpAfter(){ const dest=SCR[cur]==='dest', noDest=!dest&&$('#rK').textContent==='탑승 시간', T=TRIP(), direct=!T||T.direct;
     const sos=['SOS','불편하거나 위급할 때 누르세요.','신고하거나 112에 문자할 수 있어요.',['.ride-h .hsos'],{r:26}];
     if(dest) return helpOpen([direct?['최종 요금','미터기에 나온 요금이에요.','기사님께 직접 내 주세요.',['#dQuick','#dVoice']]:['결제 금액','할인을 빼고 결제된 금액이에요.','따로 내실 돈은 없어요.',['#dVoice','#dQuick']],
       ['지도','','',hMap(['.ride-h','.notice'],'#destPanel'),{ex:'end',key:[['flag','도착하신 곳'],['car','지금 타고 계신 택시']]}],sos]);
     helpOpen([
-      ['지도','',noDest?'기사님이 목적지를 넣으면 <br>가는 길이 나와요.':'',hMap(['.ride-h','#netBand'],'#ridePanel'),noDest?{ex:'free',key:[['y3','택시를 타고 계신 시간'],['past','지나온 길']]}:{ex:'ride',key:[['y2','도착까지 남은 시간'],['line','가는 길'],['flag','목적지']]}],
-      noDest?['탑승 시간','택시를 타신 시간이에요.',direct?'요금은 내리실 때 <br>기사님께 직접 내세요.':'',['.ridecard']]:['도착 예정 시간','목적지에 도착하는 시간이에요. <br>길이 막히면 늦어질 수 있어요.',direct?'요금은 내리실 때 <br>기사님께 직접 내세요.':'요금은 내리실 때 자동으로 결제돼요.',['.ridecard']],
-      ['내 위치 보내기','지금 계신 곳을 <br>가족이나 친구에게 알려 드려요.','누르고 받을 분을 고르세요.',['#shareBtn'],{r:28}],sos]); }
+      ['지도','',noDest?'목적지를 넣으면 가는 길이 나와요.':'',hMap(['.ride-h','#netBand'],'#ridePanel'),noDest?{ex:'free',key:[['y3','택시를 타고 계신 시간'],['past','지나온 길']]}:{ex:'ride',key:[['y2','도착까지 남은 시간'],['line','가는 길'],['flag','목적지']]}],
+      noDest?['탑승 시간','택시를 타신 시간이에요.',direct?'요금은 기사님께 직접 내세요.':'',['.ridecard']]:['도착 예정 시간','길이 막히면 늦어질 수 있어요.',direct?'요금은 기사님께 직접 내세요.':'요금은 내리실 때 자동으로 결제돼요.',['.ridecard']],
+      ['내 위치 보내기','지금 계신 곳을 가족에게 알려 드려요.','누르고 받을 분을 고르세요.',['#shareBtn'],{r:28}],sos]); }
   const asBtn=(el,fn)=>{ el.setAttribute('role','button'); el.tabIndex=0; el.onclick=fn; el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fn(); } }; };
   document.querySelectorAll('#s-confirm .helppill, #s-tconfirm .helpbtn').forEach(el=>asBtn(el,helpConfirm));
   document.querySelectorAll('#s-come .helpbtn').forEach(el=>asBtn(el,helpBefore));
