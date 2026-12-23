@@ -1028,7 +1028,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <div class="scroll">
         <button type="button" class="hcard" id="homeResv" hidden><span class="bdg pend" style="left:16px;top:16px">배정 중</span><span class="bdg ok" style="left:16px;top:16px" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1b7c50"/><path d="M4.8 8.2l2.1 2 4.3-4.4" fill="none" stroke="#fafaf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>예약됨</b></span><span class="ab t18b rWhen" style="left:16px;top:52px">10월 26일 (월) 오전 11:30</span><span class="ab t16r g4 rTo" style="left:16px;top:78px">성남중앙병원</span><span class="ab t16b bl" style="left:239px;top:47px">예약 보기 ›</span></button>
         <img class="card-img press" id="goQuick" tabindex="0" role="button" src="assets/card_quick.webp" alt="빠른호출 — 목적지를 정하지 않아도 바로 택시를 호출해요" width="328" height="132">
-        <img class="card-img press" id="goVoice" tabindex="0" role="button" src="assets/card_voice.webp?v=2" alt="음성호출 — 가실 곳을 말씀하시면 택시가 와요" width="328" height="138">
+        <img class="card-img press" id="goVoice" tabindex="0" role="button" src="assets/card_voice.webp?v=3" alt="음성호출 — 목적지를 말씀하시면 택시가 와요" width="328" height="138">
         <h2 class="sec-t">어디로 갈까요?</h2>
         <div class="search press" id="homeSearch" role="button" tabindex="0"><img src="assets/ic_search.png" width="48" height="48" alt="">목적지를 입력해 주세요.</div>
         <div class="short"><div class="it press" role="button" tabindex="0" data-trip="home"><img src="assets/sc_home_t.png" alt="">집</div><div class="it press" role="button" tabindex="0" data-trip="hosp"><img src="assets/sc_hosp_t.png" alt="">병원</div><div class="it press" role="button" tabindex="0" data-trip="shop"><img src="assets/sc_shop_t.png" alt="">쇼핑</div></div>
@@ -1250,7 +1250,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       </div>
       <button class="iconbtn floatbtn" id="vccBack" aria-label="뒤로" style="left:16px;top:38px;z-index:6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
       <div class="sheet tight">
-        <div style="padding:0 18px"><h2 class="h1">여기서 타실 건가요?</h2><p class="b1">상담원이 전화를 받아요.<br>가실 곳만 말씀하세요.</p></div>
+        <div style="padding:0 18px"><h2 class="h1">여기서 타실 건가요?</h2><p class="b1">상담원이 전화를 받아요.<br>목적지만 말씀하세요.</p></div>
         <div class="rows key">
           <div class="rw"><img src="assets/ic_pin_fill.svg" alt=""><div><div class="k">탑승 위치</div><div class="v">수정구 수정로 137</div></div></div>
           <div class="rw"><img src="assets/pay/ic_direct.png" alt=""><div><div class="k">결제수단</div><div class="v">기사님께 직접 결제</div></div></div>
@@ -2199,13 +2199,13 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     call:{sel:()=>['#s-call .pinimg','#s-call .drag .mk:not(.pinimg)','#s-call img.kimg[src*="mk_start"]'],text:'지금 계신 곳이에요. <br>다르면 지도를 움직여 맞춰 주세요.',pos:'below'},
     confirm:{sel:()=>['#callBtn'],text:'누르면 이곳으로 <br>택시가 와요.',pos:'above'},
     arrived:PLATE, varrived:PLATE, sarrived:PLATE, farrived:PLATE,
-    ride0:{sel:null,text:'가실 곳을 기사님께 말씀해 주세요.',pos:'center'},
+    ride0:{sel:null,text:'목적지를 기사님께 말씀해 주세요.',pos:'center'},
     dest:DESTG, vdest:DESTG, sdest:DESTG, fdest:DESTG,
-    vstart:{sel:()=>['#orbBtn'],text:'가운데를 누르고 <br>가실 곳을 말씀하세요.',pos:'below',round:true},
+    vstart:{sel:()=>['#orbBtn'],text:'가운데를 누르고 <br>목적지를 말씀하세요.',pos:'below',round:true},
     vheard:{sel:()=>['#vHomeCall'],text:'말씀하신 곳이 맞으면 <br>[호출하기]를 눌러 주세요.',pos:'above'},
     vconfirm:PAYG, sconfirm:PAYG, fconfirm:PAYG,
-    frecent:{sel:()=>['#fInput','#s-find.real #fForm','#fRight'],text:'가실 곳을 여기에 입력해 주세요.<small>마이크를 누르고 말씀하셔도 돼요.</small>',pos:'below',r:12,pad:0}, // 검색칸 + 마이크를 한 칸으로 짚음(2026-12-23 사용자 '검색영역이랑 마이크만 강조')
-    ftyped:{sel:()=>['#fBody .rr.pn'],text:'가실 곳을 눌러 주세요.',pos:'above',r:4}};
+    frecent:{sel:()=>['#fInput','#s-find.real #fForm','#fRight'],text:'목적지를 여기에 입력해 주세요.<small>마이크를 누르고 말씀하셔도 돼요.</small>',pos:'below',r:12,pad:0}, // 검색칸 + 마이크를 한 칸으로 짚음(2026-12-23 사용자 '검색영역이랑 마이크만 강조')
+    ftyped:{sel:()=>['#fBody .rr.pn'],text:'목적지를 눌러 주세요.',pos:'above',r:4}};
   function prect(el){ const p=$('#phone').getBoundingClientRect(), r=el.getBoundingClientRect(), k=p.width/360; return {l:(r.left-p.left)/k,t:(r.top-p.top)/k,r:(r.right-p.left)/k,b:(r.bottom-p.top)/k}; }
   // 화면이 아직 넘어가는 중이어도 제자리를 짚도록, 그 화면(.scr) 안에서의 위치로 잰다(2026-12-22 아이폰에서 오른쪽으로 밀렸음)
   function grect(el){ const s=el.closest('.scr'); if(!s) return prect(el); const p=s.getBoundingClientRect(), r=el.getBoundingClientRect(), k=p.width/360; return {l:(r.left-p.left)/k,t:(r.top-p.top)/k,r:(r.right-p.left)/k,b:(r.bottom-p.top)/k}; }
@@ -2237,9 +2237,9 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   // 첫 홈 가이드(원본 `배우기/처음 홈 1~5`): 빠른호출 → 음성호출 → 목적지 찾기를 하나씩 비추고, 끝내거나 건너뛰면 보조모드를 켤지 한 번 여쭤 봄. 온보딩을 마치고 홈에 처음 올 때만
   let aKeep=false, tourDue=false;
   function homeTour(){ if(SCR[cur]!=='home') return; helpOpen([
-      ['빠른호출','목적지를 몰라도 택시부터 호출해요.','가실 곳은 타신 뒤 <br>기사님께 말씀하세요.',['#goQuick']],
-      ['음성호출','가실 곳을 말로 알려 주세요.','누르고 “집으로”라고 말씀하세요.',['#goVoice']],
-      ['어디로 갈까요?','가실 곳을 직접 찾아서 호출해요.','집 · 병원 · 쇼핑은 <br>바로 누르셔도 돼요.',['#homeSearch','.short']]],{skip:'건너뛰기',end:askKeep}); }
+      ['빠른호출','택시부터 바로 호출해요.','목적지는 타신 뒤 <br>기사님께 말씀하세요.',['#goQuick']],
+      ['음성호출','목적지를 말로 알려 주세요.','누르고 “집으로”라고 말씀하세요.',['#goVoice']],
+      ['어디로 갈까요?','목적지를 직접 찾아서 호출해요.','집 · 병원 · 쇼핑은 <br>바로 누르셔도 돼요.',['#homeSearch','.short']]],{skip:'건너뛰기',end:askKeep}); }
   function askKeep(){ if(SCR[cur]!=='home') return; aKeep=true; $('#apT').textContent='보조모드를 켜 둘까요?'; $('#apD').textContent='호출하실 때마다 누를 곳을 알려 드려요.'; $('#apOk').textContent='켜 두기'; $('#apNo').textContent='괜찮아요'; $('#aPop').classList.add('on'); $('#apOk').focus({preventScroll:true}); }
   $('#assistTool').onclick=()=>{ setAssist(!assist,SCR[cur]==='home'); if(assist&&GUIDE[sideKey]) showGuide(sideKey); };
 
@@ -2625,7 +2625,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223165322';
+  const BUILD='20261223170358';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3220,9 +3220,9 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       ['결제수단','내리실 때 기사님께 요금을 내세요.','쿠폰·포인트는 쓸 수 없어요.',['.rows .rw:nth-child(1)'],{r:8,pad:2,wide:true}],
       ['기사님께 부탁','부축이나 짐 싣기를 <br>미리 부탁할 수 있어요.','[선택]을 눌러 골라 주세요.',['.rows .rw:nth-child(2)'],{r:8,pad:2,wide:true}],
       ['무료 취소','기사님이 정해지고 1분 안에는 <br>그냥 취소하셔도 돼요.','1분이 지나서 취소하면 <br>5분간 호출할 수 없습니다.',['.infobox'],{r:8}],
-      ['호출하기','누르면 바로 택시를 찾아요.','가실 곳은 타신 뒤 <br>기사님께 말씀해 주세요.',['#callBtn']]
+      ['호출하기','누르면 바로 택시를 찾아요.','목적지는 타신 뒤 <br>기사님께 말씀해 주세요.',['#callBtn']]
     ]:[
-      ['출발지와 목적지','왼쪽은 타실 곳, <br>오른쪽은 가실 곳이에요.','바꾸려면 그 이름을 눌러 주세요.',['.route']],
+      ['출발지와 목적지','왼쪽은 타실 곳, <br>오른쪽은 목적지예요.','바꾸려면 그 이름을 눌러 주세요.',['.route']],
       ['지도','','',hMap(['.route'],'.csheet'),{ex:'go',key:[['dot','타실 곳'],['line','택시가 갈 길'],['flag','내리실 곳']]}],
       ['결제수단',T.direct?'내리실 때 기사님께 요금을 내세요.':'내리실 때 여기 적힌 방법으로 <br>자동으로 결제돼요.','바꾸려면 [변경]을 눌러 주세요.',['.paybox']],
       ['기사님께 부탁','부축이나 짐 싣기를 <br>미리 부탁할 수 있어요.','[선택]을 눌러 골라 주세요.',['.reqbox']],
@@ -3241,8 +3241,8 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     if(dest) return helpOpen([direct?['최종 요금','미터기에 나온 요금이에요.','기사님께 직접 내 주세요.',['#dQuick','#dVoice']]:['결제 금액','할인을 빼고 결제된 금액이에요.','따로 내실 돈은 없어요.',['#dVoice','#dQuick']],
       ['지도','','',hMap(['.ride-h','.notice'],'#destPanel'),{ex:'end',key:[['flag','도착하신 곳'],['car','지금 타고 계신 택시']]}],sos]);
     helpOpen([
-      ['지도','',noDest?'기사님이 가실 곳을 넣으면 <br>가는 길이 나와요.':'',hMap(['.ride-h','#netBand'],'#ridePanel'),noDest?{ex:'free',key:[['y3','택시를 타고 계신 시간'],['past','지나온 길']]}:{ex:'ride',key:[['y2','도착까지 남은 시간'],['line','가는 길'],['flag','가실 곳']]}],
-      noDest?['탑승 시간','택시를 타신 시간이에요.',direct?'요금은 내리실 때 <br>기사님께 직접 내세요.':'',['.ridecard']]:['도착 예정 시간','가실 곳에 도착하는 시간이에요. <br>길이 막히면 늦어질 수 있어요.',direct?'요금은 내리실 때 <br>기사님께 직접 내세요.':'요금은 내리실 때 자동으로 결제돼요.',['.ridecard']],
+      ['지도','',noDest?'기사님이 목적지를 넣으면 <br>가는 길이 나와요.':'',hMap(['.ride-h','#netBand'],'#ridePanel'),noDest?{ex:'free',key:[['y3','택시를 타고 계신 시간'],['past','지나온 길']]}:{ex:'ride',key:[['y2','도착까지 남은 시간'],['line','가는 길'],['flag','목적지']]}],
+      noDest?['탑승 시간','택시를 타신 시간이에요.',direct?'요금은 내리실 때 <br>기사님께 직접 내세요.':'',['.ridecard']]:['도착 예정 시간','목적지에 도착하는 시간이에요. <br>길이 막히면 늦어질 수 있어요.',direct?'요금은 내리실 때 <br>기사님께 직접 내세요.':'요금은 내리실 때 자동으로 결제돼요.',['.ridecard']],
       ['내 위치 보내기','지금 계신 곳을 <br>가족이나 친구에게 알려 드려요.','누르고 받을 분을 고르세요.',['#shareBtn'],{r:28}],sos]); }
   const asBtn=(el,fn)=>{ el.setAttribute('role','button'); el.tabIndex=0; el.onclick=fn; el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fn(); } }; };
   document.querySelectorAll('#s-confirm .helppill, #s-tconfirm .helpbtn').forEach(el=>asBtn(el,helpConfirm));
