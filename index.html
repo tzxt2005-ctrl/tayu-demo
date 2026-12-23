@@ -2238,7 +2238,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   let aKeep=false, tourDue=false;
   function homeTour(){ if(SCR[cur]!=='home') return; helpOpen([
       ['빠른호출','택시부터 바로 호출해요.','목적지는 기사님께 말씀하세요.',['#goQuick']],
-      ['음성호출','목적지를 말로 알려 주세요.','누르고 “집으로”라고 말씀하세요.',['#goVoice']],
+      ['음성호출','말로 택시를 호출해요.','누르고 목적지를 말씀하시면 돼요.',['#goVoice']],
       ['어디로 갈까요?','집, 병원, 쇼핑에 장소를 저장하세요.','다음부터는 누르면 바로 호출돼요.',['#homeSearch','.short']]],{skip:'건너뛰기',end:askKeep}); }
   function askKeep(){ if(SCR[cur]!=='home') return; aKeep=true; $('#apT').textContent='보조모드를 켜 둘까요?'; $('#apD').textContent='호출하실 때마다 누를 곳을 알려 드려요.'; $('#apOk').textContent='켜 두기'; $('#apNo').textContent='괜찮아요'; $('#aPop').classList.add('on'); $('#apOk').focus({preventScroll:true}); }
   $('#assistTool').onclick=()=>{ setAssist(!assist,SCR[cur]==='home'); if(assist&&GUIDE[sideKey]) showGuide(sideKey); };
@@ -2625,7 +2625,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261224031028';
+  const BUILD='20261224031551';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
