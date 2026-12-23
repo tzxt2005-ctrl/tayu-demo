@@ -169,10 +169,14 @@ svg.ov{position:absolute;left:0;top:0;width:360px;height:483px;pointer-events:no
 .rows .rw{display:flex;align-items:center;gap:14px;padding:8px 16px;min-height:62px}
 .rows .rw img{width:44px;height:44px;flex:none;box-sizing:border-box;background:#fff;border:1px solid #e1e2e4;border-radius:12px} /* 2026-12-18 사용자: 아이콘만 덩그러니 → 둥근 흰 칸(44 · 모서리 12) + 면 아이콘(큰 호출 확인과 같은 Icon/결제수단 · 말풍선), 안쪽 여백 16. 칸 바탕은 [선택]·[변경]과 헷갈리지 않게 흰색 */
 /* 2026-12-04 사용자 결정(정보 위계 C2): 이름은 16 보통 회색, 값은 18 굵게, 빈 값 '없음'은 흐린 회색 보통 */
-.rows .k{font:400 16px/20px var(--font-body);color:var(--label-neutral)} .rows .n{font:400 16px/19px var(--font-body);color:var(--label-neutral);margin-top:3px} #s-confirm .infobox{margin-top:16px} .rows .reqv.none{font-weight:400;color:var(--label-alt)} .rows .v{font:700 18px/27px var(--font-body);color:var(--label-strong);display:flex;align-items:center;gap:4px}
+.rows .k{font:400 16px/20px var(--font-body);color:var(--label-neutral)} .rows .n{font:400 16px/19px var(--font-body);color:var(--label-neutral);margin-top:3px} .rows .reqv.none{font-weight:400;color:var(--label-alt)} .rows .v{font:700 18px/27px var(--font-body);color:var(--label-strong);display:flex;align-items:center;gap:4px}
 .rows .chg{margin-left:auto;height:44px;padding:0 13px;border-radius:8px;background:#305cde14;color:var(--primary);font:500 16px/44px var(--font-body)}
 .infobox{margin:17px 16px 0;height:48px;background:#305cde1a;border-radius:var(--r-control);padding:0 16px;display:flex;gap:8px;align-items:center;color:var(--navy);font:500 16px/24px var(--font-body)}
 .infobox img{width:24px;height:24px}
+/* 호출 확인 · 상담원 호출 시트(2026-12-23 사용자 '간격이 너무 길고 지도가 많이 잘렸어'): 여백을 줄이고 한 칸으로 묶고, 안내는 바탕 없이 한 줄. '배차까지 평균 2분'은 시트 바로 위 지도에 띄움(찾는 중 알약과 같은 모양) */
+.sheet.tight{padding:20px 0 108px} .tight .b1{margin-top:4px;line-height:26px} .tight .rows{margin-top:12px;padding:0} .tight .rows .reqv{font-size:18px;line-height:27px}
+.tight .infobox{height:24px;margin:12px 18px 0;padding:0;background:none;gap:6px;color:var(--label-neutral)}
+.avg{position:absolute;left:50%;top:-62px;transform:translateX(-50%);height:44px;padding:0 18px;border-radius:999px;background:#fff;box-shadow:0 2px 10px #00000024;font:500 18px/42px var(--font-body);color:var(--label-neutral);white-space:nowrap} .avg b{font-weight:700;color:var(--label-strong);margin-left:4px}
 .busy{position:absolute;inset:0;background:var(--dimmer);display:none;place-items:center;z-index:60;align-content:center;gap:12px;color:#fff;font:500 18px/27px var(--font-body)}
 .busy.on{display:grid}
 .spin{width:44px;height:44px;border-radius:50%;border:4px solid #ffffff55;border-top-color:#fff;animation:sp .9s linear infinite}
@@ -723,7 +727,7 @@ body.ut .phone{border-radius:0}
 .gs .gb{margin:8px 0 0;font:700 18px/27px var(--font-body);color:var(--label-strong)}
 .gs .gl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px}
 .gs .gl b{display:block;font:700 18px/22px var(--font-body);color:var(--label-strong)}
-.gs .gl span{display:block;margin-top:2px;font:400 16px/19px var(--font-body);color:var(--label-neutral)}
+.gs .gl span{display:block;margin-top:0;font:400 16px/24px var(--font-body);color:var(--label-neutral)}
 .gs .ga{align-self:stretch;display:grid;gap:12px;margin-top:32px}
 .gs .ga button{all:unset;box-sizing:border-box;height:60px;border-radius:var(--r-control);font:700 28px/60px var(--font-body);letter-spacing:-.02em;text-align:center;cursor:pointer;transition:transform .12s,filter .12s}
 .gs .ga button:active{transform:scale(.98);filter:brightness(.92)}
@@ -955,23 +959,21 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 호출 확인 -->
     <div class="scr" id="s-confirm" data-pos="right">
-      <div class="map" style="height:500px"><img class="bg" src="assets/map_confirm.webp" alt="" style="left:-54px;top:-277px;width:468px;height:936px">
-        <div class="mk" style="left:180px;top:192px"><div class="pulse"></div><div class="halo"></div></div>
-        <img class="mk" src="assets/pin_start.png" alt="" style="left:128px;top:132px;width:103.5px;height:76px">
-        <div class="kmapbox" id="confK" style="height:384px"></div>
+      <div class="map" style="height:500px"><img class="bg" src="assets/map_confirm.webp" alt="" style="left:-54px;top:-221px;width:468px;height:936px">
+        <div class="mk" style="left:180px;top:248px"><div class="pulse"></div><div class="halo"></div></div>
+        <img class="mk" src="assets/pin_start.png" alt="" style="left:128px;top:188px;width:103.5px;height:76px">
+        <div class="kmapbox" id="confK" style="height:496px"></div>
       </div>
       <button class="iconbtn floatbtn" data-go="call" aria-label="뒤로" style="left:16px;top:38px;z-index:6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
       <div class="helppill">도움말</div>
-      <div class="sheet" style="height:524px;padding-top:24px">
-        <div style="padding:0 18px"><h2 class="h1">가까운 택시를 호출할게요</h2><p class="b1" style="margin-top:6px">목적지는 타신 뒤 기사님께 말씀해 주세요.</p></div>
+      <div class="sheet tight">
+        <div class="avg">배차까지 <b>평균 2분</b></div>
+        <div style="padding:0 18px"><h2 class="h1">가까운 택시를 호출할게요</h2><p class="b1">목적지는 타신 뒤 기사님께 말씀해 주세요.</p></div>
         <div class="rows key">
-          <div class="rw"><img src="assets/ic_clock_fill.svg" alt=""><div><div class="k">예상 도착 시간</div><div class="v">3~5분 안에 도착</div></div></div>
           <div class="rw"><img src="assets/pay/ic_direct.png" alt=""><div><div class="k">결제수단</div><div class="v">기사님께 직접 결제</div><div class="n">쿠폰·포인트는 쓸 수 없어요.</div></div></div>
-        </div>
-        <div class="rows">
           <div class="rw"><img src="assets/ic_req_people.png" alt=""><div><div class="k">기사님께 부탁</div><div class="v reqv none">없음</div></div><button type="button" class="chg reqchg">선택</button></div>
         </div>
-        <div class="infobox"><img src="assets/ic_info.png" alt="">배차 후 2분 안에는 무료로 취소돼요.</div>
+        <div class="infobox"><img src="assets/ic_info.png" alt="">배차 후 1분 안에는 무료로 취소돼요.</div>
         <button class="cta primary" id="callBtn">호출하기</button>
       </div>
     </div>
@@ -1087,14 +1089,14 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 
     <!-- 음성호출 → 콜센터로 호출: 상담원 대신 호출 (2026-12-21 사용자) -->
     <div class="scr" id="s-vcc" data-pos="right">
-      <div class="map" style="height:420px"><img class="bg" src="assets/map_confirm.webp" alt="" style="left:-54px;top:-317px;width:468px;height:936px">
-        <div class="mk" style="left:180px;top:152px"><div class="pulse"></div><div class="halo"></div></div>
-        <img class="mk" src="assets/pin_start.png" alt="" style="left:128px;top:92px;width:103.5px;height:76px">
-        <div class="kmapbox" id="vccK" style="height:304px"></div>
+      <div class="map" style="height:460px"><img class="bg" src="assets/map_confirm.webp" alt="" style="left:-54px;top:-254px;width:468px;height:936px">
+        <div class="mk" style="left:180px;top:215px"><div class="pulse"></div><div class="halo"></div></div>
+        <img class="mk" src="assets/pin_start.png" alt="" style="left:128px;top:155px;width:103.5px;height:76px">
+        <div class="kmapbox" id="vccK" style="height:430px"></div>
       </div>
       <button class="iconbtn floatbtn" id="vccBack" aria-label="뒤로" style="left:16px;top:38px;z-index:6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
-      <div class="sheet" style="height:520px;padding-top:24px">
-        <div style="padding:0 18px"><h2 class="h1">여기서 타실 건가요?</h2><p class="b1" style="margin-top:6px">상담원이 전화를 받아요.<br>가실 곳만 말씀하세요.</p></div>
+      <div class="sheet tight">
+        <div style="padding:0 18px"><h2 class="h1">여기서 타실 건가요?</h2><p class="b1">상담원이 전화를 받아요.<br>가실 곳만 말씀하세요.</p></div>
         <div class="rows key">
           <div class="rw"><img src="assets/ic_pin_fill.svg" alt=""><div><div class="k">탑승 위치</div><div class="v">수정구 수정로 137</div></div></div>
           <div class="rw"><img src="assets/pay/ic_direct.png" alt=""><div><div class="k">결제수단</div><div class="v">기사님께 직접 결제</div></div></div>
@@ -2264,13 +2266,15 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       later(chk,2000); }
     comeTall(false); $('#s-come').classList.toggle('rload',sp); if(sp&&!KM) later(()=>$('#s-come').classList.remove('rload'),2000); // 그림 지도는 2초 뒤 그대로
     comeScene('dispatch',sp?2300:0);
-    let cancel=94; tick=setInterval(()=>{cancel=Math.max(0,cancel-1); const c=$('#cancelLeft'); if(c) c.textContent=fmt(cancel); const w=$('#waitLeft'); if(w){ w.dataset.s=Math.max(0,(+w.dataset.s)-1); w.textContent=fmt(+w.dataset.s);} },1000); }
+    freeS=54; tick=setInterval(()=>{ if(freeS>0){ freeS--; const c=$('#cancelBox'); if(c) c.innerHTML=freeHTML(); } const w=$('#waitLeft'); if(w){ w.dataset.s=Math.max(0,(+w.dataset.s)-1); w.textContent=fmt(+w.dataset.s);} },1000); }
   // 배차 완료에서 지도나 아래 카드를 누르면 곧 도착으로 (곧 도착부터는 저절로 도착)
   let boarding=false;
   // 도착 뒤 화면을 누르면 = 기사님이 미터기에서 '탑승'을 누른 것: '손님이 타셔서 출발합니다.' 알림 뒤 운행으로 (사용자 제안)
   function boardStart(){ if(boarding) return; boarding=true; $('#boardPop').classList.remove('on'); toastAbove('손님이 타셔서 출발합니다.','#s-come > .cta'); later(()=>{ boarding=false; $('#boarded').click(); },1800); }
   const toSoon=()=>{ if(SCR[cur]!=='come'||$('#routeBusy').classList.contains('on')) return; if(comePhase==='dispatch') comeScene('soon'); else if(comeState==='arrived') boardStart(); };
   $('#comeMap').addEventListener('click',toSoon); $('#comePanel').addEventListener('click',toSoon);
+  // 무료 취소: 배차 후 1분(2026-12-23 사용자, 예전 2분). 끝나면 회색 '끝났어요', 취소 팝업에서 불이익을 알림
+  let freeS=54; const freeHTML=()=>freeS>0?CLOCK+fmt(freeS)+' 남음':'<span style="color:var(--label-alt)">끝났어요</span>';
   const CLOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>';
   // 안내 띠 접기 · 펼치기 — 접힌 채로 곧 도착 · 도착까지 이어짐, 새 배차에서 다시 펼침
   const nBox=$('#cNoticeBox'), setFold=f=>{ clearTimeout(nBox.ft); nBox.classList.remove('opening','reveal');
@@ -2295,7 +2299,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
       $('#cT').textContent=st==='dispatch'?'배차 완료!':'기사님이 곧 도착해요!';
       $('#cS').textContent=st==='dispatch'?'기사님이 출발지로 오고 계세요.':'번호판을 확인하고 손을 흔들어 보세요!';
       card.classList.remove('hl');
-      card.innerHTML=`<div class="top"><span>예상 도착 시간</span><span>무료 취소</span></div><div class="big"><b id="eta">약 2분</b><span class="left">${CLOCK}<span id="cancelLeft">${$('#cancelLeft')?$('#cancelLeft').textContent:'1:34'}</span> 남음</span></div><div class="foot"><img src="assets/ic_target.png" alt="">지금 계신 곳에서 기다려 주세요.</div>`;
+      card.innerHTML=`<div class="top"><span>예상 도착 시간</span><span>무료 취소</span></div><div class="big"><b id="eta">약 2분</b><span class="left" id="cancelBox">${freeHTML()}</span></div><div class="foot"><img src="assets/ic_target.png" alt="">지금 계신 곳에서 기다려 주세요.</div>`;
     } else {
       $('#cT').textContent='기사님이 도착했어요!'; $('#cS').textContent='번호판을 확인하고 타 주세요.';
       card.classList.add('hl');
@@ -2385,7 +2389,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223025406';
+  const BUILD='20261223103352';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2933,7 +2937,7 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
   // ① 화면 안내 (원본 도움말 세 장: 호출 확인 · 운행 타기 전 · 탄 뒤)
   function helpConfirm(){ const T=TRIP(), quick=!T;
     const payV=quick||T.direct?'내리실 때 기사님께 내시면 돼요.':'고르신 결제수단으로 결제돼요.';
-    const list=quick?[['출발','택시를 타실 곳이에요.'],['결제수단',payV],['호출하기','누르면 바로 택시를 찾아요.']]
+    const list=quick?[['내 위치','택시를 타실 곳이에요.'],['배차까지 평균 2분','지금 시간대에 이 근처에서 호출하고 <br>배차가 끝날 때까지 걸린 평균 시간이에요.'],['결제수단',payV],['호출하기','누르면 바로 택시를 찾아요.']]
       :[['출발','택시를 타실 곳이에요.'],['도착','가실 곳이에요.'],['결제수단',payV],['변경','결제수단을 바꿀 때 누르세요.'],['호출하기','누르면 바로 택시를 찾아요.']];
     gsheet({t:'화면 안내',list,acts:[['확인','p',holdOff]],dim:true}); if(UT) utEvent('도움말'); }
   function helpBefore(){ gsheet({t:'화면 안내',list:[['지도','파란 점은 지금 계신 곳이에요.'],['노란 말풍선','타실 택시의 번호예요. 택시와 같이 움직여요.'],['[전화]','기사님께 안심번호로 전화해요.']],acts:[['확인','p',holdOff]],dim:true}); if(UT) utEvent('도움말'); }
@@ -2950,9 +2954,9 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
     shareBtn.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b7c50" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>가족에게 위치를 보냈어요'; if(UT) utEvent('가족에게 위치 보냄'); };
 
   // ③ 호출 취소 → 확인 팝업 (원본 '택시 찾는 중 — 호출 취소 확인 (팝업)' · 취소 정책 시안)
-  function askCancel(){ holdOn(); const arrived=SCR[cur]==='come'&&comeState==='arrived', T=TRIP(), direct=!T||T.direct, fam=!direct&&T.pay==='가족계정 결제';
-    if(!arrived) dialog({kind:'r',top:258,h:264,t:'호출을 취소할까요?',d:'나중에 다시 호출하셔도 돼요.',a:'계속 기다리기',b:'호출 취소하기',aTop:132,bTop:192,onA:holdOff,onB:()=>cancelDone()});
-    else dialog({kind:'r',top:243,h:294,t:'호출을 취소할까요?',d:direct?'택시가 도착했어요.':'택시가 이미 도착했어요.',d2:direct?'취소하면 5분간 호출할 수 없습니다.':'수수료 2,000원이 결제됩니다.',a:'계속 이용하기',b:'호출 취소하기',aTop:162,bTop:222,onA:holdOff,
+  function askCancel(){ holdOn(); const arrived=SCR[cur]==='come'&&comeState==='arrived', late=SCR[cur]==='come'&&!arrived&&freeS<=0, T=TRIP(), direct=!T||T.direct, fam=!direct&&T.pay==='가족계정 결제';
+    if(!arrived&&!late) dialog({kind:'r',top:258,h:264,t:'호출을 취소할까요?',d:'나중에 다시 호출하셔도 돼요.',a:'계속 기다리기',b:'호출 취소하기',aTop:132,bTop:192,onA:holdOff,onB:()=>cancelDone()});
+    else dialog({kind:'r',top:243,h:294,t:'호출을 취소할까요?',d:late?'무료 취소 시간이 지났어요.':direct?'택시가 도착했어요.':'택시가 이미 도착했어요.',d2:direct?'취소하면 5분간 호출할 수 없습니다.':'수수료 2,000원이 결제됩니다.',a:late?'계속 기다리기':'계속 이용하기',b:'호출 취소하기',aTop:162,bTop:222,onA:holdOff,
       onB:()=>cancelDone(direct?null:(fam?'가족 카드로':josa(T.paySub,'으로','로'))+' 결제했어요.')});
     $('#dlgDim').onclick=()=>{ $('#dlg').classList.remove('on'); holdOff(); }; if(UT) utEvent('호출 취소 누름'); }
   function cancelDone(fee){ go('@home'); if(UT) utEvent('호출 취소함');
