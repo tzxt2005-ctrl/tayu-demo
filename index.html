@@ -1010,11 +1010,11 @@ body.shot .ob *{animation-duration:.001s!important;animation-delay:0s!important}
 
 <script>if(!navigator.maxTouchPoints)document.body.classList.add('desk')</script>
 <script>{const q=new URLSearchParams(location.search);let n=q.get('ob')!=='0'&&q.get('review')!=='1'&&!q.get('shot')&&q.get('ut')!=='1'&&!/(^|[#&])ut\b/.test(location.hash);try{n=n&&localStorage.getItem('tayu-ob')!=='1'}catch(e){}if(n||q.get('ob')==='1')document.body.classList.add('ob1')} // 온보딩부터 열 때 홈이 먼저 비치지 않게
-if(new URLSearchParams(location.search).get('review')==='1'){document.body.classList.add('review');document.title='TAYU 호출 데모 · 평가용'}</script>
+if(new URLSearchParams(location.search).get('review')==='1'){document.body.classList.add('review');document.title='TAYU 호출 데모 (평가용)'}</script>
 <div class="wrap">
   <section class="intro" aria-labelledby="ttl">
-    <div class="eyebrow">TAYU · 시니어 택시 앱 · 코드 데모</div>
-    <div class="flows" role="tablist" aria-label="호출 방법"><button type="button" role="tab" data-flow="ob">온보딩</button><button type="button" role="tab" data-flow="quick">빠른호출</button><button type="button" role="tab" data-flow="voice">음성호출</button><button type="button" role="tab" data-flow="short">집 · 병원 · 쇼핑</button><button type="button" role="tab" data-flow="find">검색해서 호출</button><button type="button" role="tab" data-flow="my">예약 · 내 장소 · 내 정보</button></div>
+    <div class="eyebrow">TAYU 시니어 택시 앱 코드 데모</div>
+    <div class="flows" role="tablist" aria-label="호출 방법"><button type="button" role="tab" data-flow="ob">온보딩</button><button type="button" role="tab" data-flow="quick">빠른호출</button><button type="button" role="tab" data-flow="voice">음성호출</button><button type="button" role="tab" data-flow="short">집, 병원, 쇼핑</button><button type="button" role="tab" data-flow="find">검색해서 호출</button><button type="button" role="tab" data-flow="my">예약, 내 장소, 내 정보</button></div>
     <h1 id="ttl">빠른호출</h1>
     <p class="lead" id="lead"></p>
     <ol class="steps" id="steps"></ol>
@@ -1121,7 +1121,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
         <div class="avg">배차까지 <b>평균 2분</b></div>
         <div style="padding:0 18px"><h2 class="h1">가까운 택시를 호출할게요</h2><p class="b1">목적지는 타신 뒤 기사님께 말씀해 주세요.</p></div>
         <div class="rows key">
-          <div class="rw"><img src="assets/pay/ic_direct.png" alt=""><div><div class="k">결제수단</div><div class="v">기사님께 직접 결제</div><div class="n">쿠폰·포인트는 쓸 수 없어요.</div></div></div>
+          <div class="rw"><img src="assets/pay/ic_direct.png" alt=""><div><div class="k">결제수단</div><div class="v">기사님께 직접 결제</div><div class="n">쿠폰과 포인트는 쓸 수 없어요.</div></div></div>
           <div class="rw"><img src="assets/ic_req_people.png" alt=""><div><div class="k">기사님께 부탁</div><div class="v reqv none">없음</div></div><button type="button" class="chg reqchg">선택</button></div>
         </div>
         <div class="infobox"><img src="assets/ic_info.png" alt="">배차 후 1분 안에는 무료로 취소돼요.</div>
@@ -1205,7 +1205,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <div class="notice" style="top:122px"><img src="assets/ic_mega.png" alt=""><span>잠시 후 운행을 종료합니다.</span></div>
       <div class="helpbtn hmap" style="top:495px">도움말</div>
       <div class="panel" id="destPanel" style="top:555px;padding-top:10px;height:225px">
-        <div class="ridecard" id="dVoice" style="display:none"><div class="top"><span>결제 금액</span><span>이동 시간</span></div><div class="big"><b>4,000원</b><span class="fare">6분 50초</span></div><div class="ln" style="margin-top:12px"><span>요금</span><span>7,200원</span></div><div class="ln"><span id="dDisc">쿠폰·포인트 할인</span><span>−3,200원</span></div><div class="foot" id="dFoot" style="letter-spacing:-.03em">등록하신 카드로 요금이 결제되었습니다.</div></div>
+        <div class="ridecard" id="dVoice" style="display:none"><div class="top"><span>결제 금액</span><span>이동 시간</span></div><div class="big"><b>4,000원</b><span class="fare">6분 50초</span></div><div class="ln" style="margin-top:12px"><span>요금</span><span>7,200원</span></div><div class="ln"><span id="dDisc">쿠폰, 포인트 할인</span><span>−3,200원</span></div><div class="foot" id="dFoot" style="letter-spacing:-.03em">등록하신 카드로 요금이 결제되었습니다.</div></div>
         <div class="ridecard" id="dQuick"><div class="top"><span>최종 요금 (미터기 기준)</span><span>이동 시간</span></div><div class="big"><b>7,200원</b><span style="font:700 18px/27px var(--font-body)">6분 50초</span></div><div class="foot">요금은 기사님께 직접 내 주세요.</div></div>
         <div class="tip"><img src="assets/ic_info.png" alt="">두고 내린 물건이 없는지 확인해 주세요.</div>
       </div>
@@ -1254,7 +1254,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
         <div class="rows key">
           <div class="rw"><img src="assets/ic_pin_fill.svg" alt=""><div><div class="k">탑승 위치</div><div class="v">수정구 수정로 137</div></div></div>
           <div class="rw"><img src="assets/pay/ic_direct.png" alt=""><div><div class="k">결제수단</div><div class="v">기사님께 직접 결제</div></div></div>
-          <div class="rw"><img src="assets/ic_clock_fill.svg" alt=""><div><div class="k">상담 시간 · 통화료 무료</div><div class="v">오전 8시 ~ 오후 7시</div></div></div>
+          <div class="rw"><img src="assets/ic_clock_fill.svg" alt=""><div><div class="k">상담 시간 (통화료 무료)</div><div class="v">오전 8시 ~ 오후 7시</div></div></div>
         </div>
         <div class="infobox"><img src="assets/ic_info.png" alt="">다른 데서 타셔도 말씀만 하세요.</div>
         <button class="cta primary" id="vccCall">콜센터에 전화하기</button>
@@ -1282,7 +1282,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <div class="helpbtn">도움말</div>
       <div class="sheet csheet" style="top:375px;height:405px;bottom:auto">
         <h2 class="h1" style="position:absolute;left:18px;top:24px">아래 내용으로 호출할게요.</h2>
-        <div class="vbox paybox" style="top:70px;height:107px"><img class="pic itile" src="assets/ic_pay_card.png" alt="" style="left:16px;top:31.5px"><span class="k" style="top:12px">결제수단</span><span class="v" id="tPay" style="top:39px">가족계정 결제</span><span class="s" id="tPaySub" style="top:71px">큰 아들 · 농협카드 2374</span><button type="button" class="chg paychg" style="top:35px">변경</button></div>
+        <div class="vbox paybox" style="top:70px;height:107px"><img class="pic itile" src="assets/ic_pay_card.png" alt="" style="left:16px;top:31.5px"><span class="k" style="top:12px">결제수단</span><span class="v" id="tPay" style="top:39px">가족계정 결제</span><span class="s" id="tPaySub" style="top:71px">큰 아들 농협카드 2374</span><button type="button" class="chg paychg" style="top:35px">변경</button></div>
         <div class="vbox reqbox" style="top:187px;height:75px"><img class="itile" src="assets/ic_req_people.png" alt="" style="left:16px;top:15.5px"><span class="k" style="top:12px">기사님께 부탁</span><span class="v reqv none" style="top:39px">없음</span><button type="button" class="chg reqchg" style="top:15px">선택</button></div>
         <p class="feenote farerow" style="position:absolute;left:16px;top:274px;width:328px;margin:0"><span class="k">예상 요금</span><b class="fv">5,000~8,000원</b></p>
         <button class="cta primary" id="tCallBtn">호출하기</button>
@@ -1371,7 +1371,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
           <span class="ab t18m rDate" style="left:16px;top:19px">10월 28일 (수)</span><span class="bdg pend" style="right:16px;top:16px" hidden>배정 중</span><span class="bdg ok" style="left:228px;top:16px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1b7c50"/><path d="M4.8 8.2l2.1 2 4.3-4.4" fill="none" stroke="#fafaf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>예약됨</b></span>
           <span class="ab t24 rTime" style="left:16px;top:48px">오전 9:30</span>
           <span class="ab t20b rTo" style="left:16px;top:81px">성남중앙병원</span>
-          <span class="ab t16r g4 rDrvL" style="left:16px;top:109px">김O호 기사님 · 흰색 쏘나타</span>
+          <span class="ab t16r g4 rDrvL" style="left:16px;top:109px">김O호 기사님, 흰색 쏘나타</span>
         </button>
         <button type="button" class="sbtn" style="top:261px" data-go="r1">+ 예약 추가하기</button>
       </div>
@@ -1437,7 +1437,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     <!-- 예약 6 완료 -->
     <div class="scr pg" id="s-r6" data-pos="right">
       <h2 class="ab t24" style="left:16px;top:70px">택시를 예약했어요.</h2>
-      <div class="crd" style="top:119px;height:177px"><p class="ab t20m rDate" style="left:16px;top:20px">10월 28일 (수)</p><p class="ab rTime" style="left:16px;top:48px;font:700 32px/38px var(--font-body);letter-spacing:-.03em">오전 9:30</p><i class="ab" style="left:16px;top:90px;width:296px;height:1px;background:#eaeaea"></i><p class="ab t24 rTo" style="left:16px;top:107px">성남중앙병원</p><p class="ab t16r g4 rToA" style="left:16px;top:138px">중원구 산성대로476번길 12</p></div><p class="ab t16r g4" style="left:18px;top:316px;width:56px">출발</p><p class="ab t18m rFrom" style="left:86px;top:316px">수정구 수정로 137</p><p class="ab t16r g4" style="left:18px;top:350px;width:56px">기사님</p><p class="ab t18m rDrv" style="left:86px;top:350px">김O호 · 흰색 쏘나타</p><p class="ab t16r g4" style="left:18px;top:384px;width:56px">결제</p><p class="ab t18m " style="left:86px;top:384px">농협카드 6324</p>
+      <div class="crd" style="top:119px;height:177px"><p class="ab t20m rDate" style="left:16px;top:20px">10월 28일 (수)</p><p class="ab rTime" style="left:16px;top:48px;font:700 32px/38px var(--font-body);letter-spacing:-.03em">오전 9:30</p><i class="ab" style="left:16px;top:90px;width:296px;height:1px;background:#eaeaea"></i><p class="ab t24 rTo" style="left:16px;top:107px">성남중앙병원</p><p class="ab t16r g4 rToA" style="left:16px;top:138px">중원구 산성대로476번길 12</p></div><p class="ab t16r g4" style="left:18px;top:316px;width:56px">출발</p><p class="ab t18m rFrom" style="left:86px;top:316px">수정구 수정로 137</p><p class="ab t16r g4" style="left:18px;top:350px;width:56px">기사님</p><p class="ab t18m rDrv" style="left:86px;top:350px">김O호, 흰색 쏘나타</p><p class="ab t16r g4" style="left:18px;top:384px;width:56px">결제</p><p class="ab t18m " style="left:86px;top:384px">농협카드 6324</p>
       <p class="ab t16r g6" style="left:16px;top:426px">출발 30분 전에 알려 드려요.</p>
       <button type="button" class="cta primary" id="r6Ok">확인</button>
     </div>
@@ -1445,7 +1445,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     <!-- 예약 내용 · 취소 -->
     <div class="scr pg" id="s-rdet" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="rmain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>예약 내용</span></div>
-      <div class="crd" style="top:110px;height:209px"><span class="bdg pend" style="left:16px;top:20px" hidden>배정 중</span><span class="bdg ok" style="left:16px;top:20px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1b7c50"/><path d="M4.8 8.2l2.1 2 4.3-4.4" fill="none" stroke="#fafaf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>예약됨</b></span><p class="ab t20m rDate" style="left:16px;top:52px">10월 28일 (수)</p><p class="ab rTime" style="left:16px;top:80px;font:700 32px/38px var(--font-body);letter-spacing:-.03em">오전 9:30</p><i class="ab" style="left:16px;top:122px;width:296px;height:1px;background:#eaeaea"></i><p class="ab t24 rTo" style="left:16px;top:139px">성남중앙병원</p><p class="ab t16r g4 rToA" style="left:16px;top:170px">중원구 산성대로476번길 12</p></div><p class="ab t16r g4" style="left:18px;top:339px;width:56px">출발</p><p class="ab t18m rFrom" style="left:86px;top:339px">수정구 수정로 137</p><p class="ab t16r g4" style="left:18px;top:373px;width:56px">기사님</p><p class="ab t18m rDrv" style="left:86px;top:373px">김O호 · 흰색 쏘나타</p><p class="ab t16r g4" style="left:18px;top:407px;width:56px">결제</p><p class="ab t18m " style="left:86px;top:407px">농협카드 6324</p>
+      <div class="crd" style="top:110px;height:209px"><span class="bdg pend" style="left:16px;top:20px" hidden>배정 중</span><span class="bdg ok" style="left:16px;top:20px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1b7c50"/><path d="M4.8 8.2l2.1 2 4.3-4.4" fill="none" stroke="#fafaf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>예약됨</b></span><p class="ab t20m rDate" style="left:16px;top:52px">10월 28일 (수)</p><p class="ab rTime" style="left:16px;top:80px;font:700 32px/38px var(--font-body);letter-spacing:-.03em">오전 9:30</p><i class="ab" style="left:16px;top:122px;width:296px;height:1px;background:#eaeaea"></i><p class="ab t24 rTo" style="left:16px;top:139px">성남중앙병원</p><p class="ab t16r g4 rToA" style="left:16px;top:170px">중원구 산성대로476번길 12</p></div><p class="ab t16r g4" style="left:18px;top:339px;width:56px">출발</p><p class="ab t18m rFrom" style="left:86px;top:339px">수정구 수정로 137</p><p class="ab t16r g4" style="left:18px;top:373px;width:56px">기사님</p><p class="ab t18m rDrv" style="left:86px;top:373px">김O호, 흰색 쏘나타</p><p class="ab t16r g4" style="left:18px;top:407px;width:56px">결제</p><p class="ab t18m " style="left:86px;top:407px">농협카드 6324</p>
       <p class="ab t16r g6 rNoteD" style="left:16px;top:449px;line-height:24px">출발 30분 전에 알려 드려요. <br>출발 1시간 전까지는 취소해도 무료예요.</p>
       <button type="button" class="cta outline" id="rCancel">예약 취소</button>
     </div>
@@ -1485,7 +1485,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     <div class="scr pg" id="s-ialarm" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>알림 설정</span></div>
       <div class="crd" style="top:110px;height:230px" id="iaList"></div>
-      <p class="ab t16r g4" style="left:18px;top:352px;width:324px;line-height:24px">배차·도착 알림은 켜 두세요. <br>끄시면 택시가 와도 알려 드리지 못해요.</p>
+      <p class="ab t16r g4" style="left:18px;top:352px;width:324px;line-height:24px">배차와 도착 알림은 켜 두세요. <br>끄시면 택시가 와도 알려 드리지 못해요.</p>
     </div>
     <div class="scr pg" id="s-ipoint" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>포인트</span></div>
@@ -1614,12 +1614,12 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     <div><div class="lbl">이 화면에서</div><h2 id="sideT"></h2></div>
     <p id="sideD"></p>
     <div class="acts" id="acts"></div>
-      <p class="osmnote">장소 · 길 정보 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</p>
+      <p class="osmnote">장소와 길 정보 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</p>
     <div class="prog" id="prog" hidden><span id="progT"></span><div class="bar"><i id="progF"></i></div></div>
     <div class="tools"><button type="button" id="restart">처음부터</button><button type="button" id="pause" aria-pressed="false">자동 진행 멈춤</button><button type="button" id="assistTool" aria-pressed="false">보조모드 켜기</button><button type="button" id="utTool">사용성 테스트 모드</button></div>
-    <p class="note">색 · 글자 · 간격 · 모서리는 TAYU Design System v1.2 토큰을 CSS 변수로 옮겼어요. 지도 · 3D 그림 · 아이콘은 Figma 원본에서 내보낸 이미지예요.</p>
+    <p class="note">색, 글자, 간격, 모서리는 TAYU Design System v1.2 토큰을 CSS 변수로 옮겼어요. 지도, 3D 그림, 아이콘은 Figma 원본에서 내보낸 이미지예요.</p>
   </aside>
-  <p class="osmfoot">장소 · 길 정보 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</p>
+  <p class="osmfoot">장소와 길 정보 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</p>
 </div>
 
 <script>
@@ -1641,26 +1641,26 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   // 흐름: 빠른호출 · 음성호출 (다음: 집 · 병원 · 쇼핑, 검색해서 호출)
   const FLOWS={
     ob:{name:'온보딩',home:'osplash',lead:'앱을 처음 열었을 때 한 번 보이는 화면이에요. 권한이 왜 필요한지 먼저 알려 드리고, 기능 세 가지를 소개한 다음 휴대폰 번호로 가입해요.',
-      steps:[{id:'osplash',t:'앱 열기'},{id:'operm',t:'권한 안내'},{id:'oi1',t:'소개 1 · 빠른호출'},{id:'oi2',t:'소개 2 · 음성호출'},{id:'oi3',t:'소개 3 · 가족'},{id:'ostart',t:'시작하기'},{id:'ophone',t:'휴대폰 번호'},{id:'ocode',t:'인증번호'},{id:'oterm',t:'약관 동의'},{id:'ohi',t:'인사 → 홈'}]},
+      steps:[{id:'osplash',t:'앱 열기'},{id:'operm',t:'권한 안내'},{id:'oi1',t:'소개 1 빠른호출'},{id:'oi2',t:'소개 2 음성호출'},{id:'oi3',t:'소개 3 가족'},{id:'ostart',t:'시작하기'},{id:'ophone',t:'휴대폰 번호'},{id:'ocode',t:'인증번호'},{id:'oterm',t:'약관 동의'},{id:'ohi',t:'인사 → 홈'}]},
     quick:{name:'빠른호출',home:'home',lead:'목적지를 넣지 않고, 지금 계신 곳으로 바로 택시를 호출해요. 목적지는 타신 뒤 기사님께 말씀하시면 기사님이 넣어 드려요.',
-      steps:[{id:'home',t:'홈에서 빠른호출'},{id:'call',t:'타실 곳 확인'},{id:'confirm',t:'호출 확인'},{id:'search',t:'택시 찾기'},{id:'come',t:'배차 · 곧 도착 · 도착'},{id:'ride0',t:'타면 목적지 없이 출발'},{id:'ride1',t:'기사님이 목적지 입력'},{id:'ride2',t:'목적지 곧 도착'},{id:'dest',t:'도착 · 직접 결제'},{id:'rate',t:'기사님 평가'}]},
+      steps:[{id:'home',t:'홈에서 빠른호출'},{id:'call',t:'타실 곳 확인'},{id:'confirm',t:'호출 확인'},{id:'search',t:'택시 찾기'},{id:'come',t:'배차, 곧 도착, 도착'},{id:'ride0',t:'타면 목적지 없이 출발'},{id:'ride1',t:'기사님이 목적지 입력'},{id:'ride2',t:'목적지 곧 도착'},{id:'dest',t:'도착, 직접 결제'},{id:'rate',t:'기사님 평가'}]},
     voice:{name:'음성호출',home:'vhome',lead:'목적지를 말로 넣어요. 가운데 원을 누르고 “모란”처럼 이름만 말씀하시면, 후보를 보여 드리고 바로 호출해 드려요.',
-      steps:[{id:'vhome',t:'홈에서 음성호출'},{id:'vstart',t:'눌러서 말하기'},{id:'vwait',t:'말 기다림'},{id:'vlisten',t:'듣는 중'},{id:'vcands',t:'목적지 후보 고르기'},{id:'vcall',t:'타실 곳 확인'},{id:'vconfirm',t:'호출 확인'},{id:'vsearch',t:'택시 찾기'},{id:'vcome',t:'배차 · 곧 도착 · 도착'},{id:'vride7',t:'목적지로 출발'},{id:'vsoon',t:'목적지 곧 도착'},{id:'vdest',t:'도착 · 자동 결제'},{id:'vrate',t:'기사님 평가'}]},
-    short:{name:'집 · 병원 · 쇼핑',home:'shome',lead:'자주 가는 곳은 홈의 바로가기를 누르기만 하면 돼요. 집은 가족계정(자녀 카드)으로, 병원 · 쇼핑은 등록해 둔 카드로 결제해요.',
-      steps:[{id:'shome',t:'홈에서 바로가기'},{id:'scall',t:'타실 곳 확인'},{id:'sconfirm',t:'호출 확인'},{id:'ssearch',t:'택시 찾기'},{id:'scome',t:'배차 · 곧 도착 · 도착'},{id:'sride7',t:'목적지로 출발'},{id:'ssoon',t:'목적지 곧 도착'},{id:'sdest',t:'도착 · 자동 결제'},{id:'srate',t:'기사님 평가'}]},
-    my:{name:'예약 · 내 장소 · 내 정보',home:'mhome',lead:'홈 아래 탭의 예약 · 내 장소 · 내 정보예요. 예약은 4단계로 하고, 내 장소에서 홈 바로가기와 즐겨찾기를 관리해요. 내 정보에서 기사님께 부탁 · 알림을 켜고 끌 수 있어요.',
-      steps:[{id:'mhome',t:'홈 하단 탭'},{id:'rmain',t:'예약 탭'},{id:'r1',t:'예약 1 출발지'},{id:'r2',t:'예약 2 목적지'},{id:'r3',t:'예약 3 날짜 · 시간'},{id:'r4',t:'예약 4 기사님'},{id:'r5',t:'예약 요청 보냄'},{id:'r6',t:'수락 알림 → 예약 완료'},{id:'rdet',t:'예약 내용 · 취소'},
+      steps:[{id:'vhome',t:'홈에서 음성호출'},{id:'vstart',t:'눌러서 말하기'},{id:'vwait',t:'말 기다림'},{id:'vlisten',t:'듣는 중'},{id:'vcands',t:'목적지 후보 고르기'},{id:'vcall',t:'타실 곳 확인'},{id:'vconfirm',t:'호출 확인'},{id:'vsearch',t:'택시 찾기'},{id:'vcome',t:'배차, 곧 도착, 도착'},{id:'vride7',t:'목적지로 출발'},{id:'vsoon',t:'목적지 곧 도착'},{id:'vdest',t:'도착, 자동 결제'},{id:'vrate',t:'기사님 평가'}]},
+    short:{name:'집, 병원, 쇼핑',home:'shome',lead:'집, 병원, 쇼핑에 장소를 저장해 두면 한 번 눌러 바로 호출해요. 집은 가족계정(자녀 카드)으로, 병원과 쇼핑은 등록해 둔 카드로 결제해요.',
+      steps:[{id:'shome',t:'홈에서 바로가기'},{id:'scall',t:'타실 곳 확인'},{id:'sconfirm',t:'호출 확인'},{id:'ssearch',t:'택시 찾기'},{id:'scome',t:'배차, 곧 도착, 도착'},{id:'sride7',t:'목적지로 출발'},{id:'ssoon',t:'목적지 곧 도착'},{id:'sdest',t:'도착, 자동 결제'},{id:'srate',t:'기사님 평가'}]},
+    my:{name:'예약, 내 장소, 내 정보',home:'mhome',lead:'홈 아래 탭의 예약, 내 장소, 내 정보예요. 예약은 4단계로 하고, 내 장소에서 홈 바로가기와 즐겨찾기를 관리해요. 내 정보에서 기사님께 부탁과 알림을 켜고 끌 수 있어요.',
+      steps:[{id:'mhome',t:'홈 하단 탭'},{id:'rmain',t:'예약 탭'},{id:'r1',t:'예약 1 출발지'},{id:'r2',t:'예약 2 목적지'},{id:'r3',t:'예약 3 날짜, 시간'},{id:'r4',t:'예약 4 기사님'},{id:'r5',t:'예약 요청 보냄'},{id:'r6',t:'수락 알림 → 예약 완료'},{id:'rdet',t:'예약 내용, 취소'},
         {id:'pmain',t:'내 장소'},{id:'pchg',t:'바로가기 바꾸기'},{id:'pedit',t:'즐겨찾기 편집'},{id:'padd',t:'장소 추가'},
         {id:'imain',t:'내 정보'},{id:'ireq',t:'기사님께 부탁'},{id:'ialarm',t:'알림 설정'},{id:'ihist',t:'이용 기록'},{id:'idet',t:'이용 기록 상세'},{id:'idrv',t:'단골 기사님'},{id:'ipoint',t:'포인트'},{id:'icoupon',t:'쿠폰함'},{id:'icadd',t:'쿠폰 추가'},{id:'ievent',t:'이벤트'},{id:'ievdet',t:'이벤트 상세'}]},
     find:{name:'검색해서 호출',home:'fhome',lead:'홈 검색창에서 목적지를 찾아 호출해요. 다녀온 곳은 최근 목적지에서 바로 고르고, 처음 가는 곳은 이름을 쳐서 찾은 뒤 지도로 한 번 더 확인해요.',
-      steps:[{id:'fhome',t:'홈에서 검색창'},{id:'frecent',t:'최근 목적지'},{id:'ftype',t:'목적지 입력'},{id:'flist',t:'결과 목록'},{id:'fresult',t:'검색 결과'},{id:'fmap',t:'목적지 확인'},{id:'fcall',t:'타실 곳 확인'},{id:'fconfirm',t:'호출 확인'},{id:'fsearch',t:'택시 찾기'},{id:'fcome',t:'배차 · 곧 도착 · 도착'},{id:'fride7',t:'목적지로 출발'},{id:'fsoon',t:'목적지 곧 도착'},{id:'fdest',t:'도착 · 자동 결제'},{id:'frate',t:'기사님 평가'}]}
+      steps:[{id:'fhome',t:'홈에서 검색창'},{id:'frecent',t:'최근 목적지'},{id:'ftype',t:'목적지 입력'},{id:'flist',t:'결과 목록'},{id:'fresult',t:'검색 결과'},{id:'fmap',t:'목적지 확인'},{id:'fcall',t:'타실 곳 확인'},{id:'fconfirm',t:'호출 확인'},{id:'fsearch',t:'택시 찾기'},{id:'fcome',t:'배차, 곧 도착, 도착'},{id:'fride7',t:'목적지로 출발'},{id:'fsoon',t:'목적지 곧 도착'},{id:'fdest',t:'도착, 자동 결제'},{id:'frate',t:'기사님 평가'}]}
   };
   // 목적지가 정해진 호출의 내용 (집 = 가족계정, 병원 = 성남중앙병원, 쇼핑 = 모란시장 — 음성호출 · 검색해서 호출도 모란시장이라 쇼핑과 같은 한 벌을 씀, 2026-12-14 일관성 정리)
-  const CARD={pay:'카드 결제',paySub:'농협카드 6324',notice:'요금은 도착하면 <br>자동으로 결제돼요.',rideFoot:'요금은 도착하면 자동으로 결제돼요.',discount:'쿠폰·포인트 할인',destFoot:'등록하신 카드로 요금이 결제되었습니다.'};
+  const CARD={pay:'카드 결제',paySub:'농협카드 6324',notice:'요금은 도착하면 <br>자동으로 결제돼요.',rideFoot:'요금은 도착하면 자동으로 결제돼요.',discount:'쿠폰, 포인트 할인',destFoot:'등록하신 카드로 요금이 결제되었습니다.'};
   const TRIPS={
     shop:{...CARD,name:'쇼핑',from:'수정구 수정로 137',to:'모란시장',destMap:'assets/anim/end_m.webp'},
     hosp:{...CARD,name:'병원',from:'수정구 수정로 137',to:'성남중앙병원',destMap:'assets/anim/end_p.webp'},
-    home:{name:'집',from:'중원구 둔촌대로 68',to:'집',pay:'가족계정 결제',paySub:'큰 아들 · 농협카드 2374',notice:'요금은 도착하면 <br>가족 카드로 결제돼요.',rideFoot:'요금은 도착하면 가족 카드로 결제돼요.',discount:'가족 쿠폰·포인트 할인',destFoot:'가족 카드로 요금이 결제되었습니다.',destMap:'assets/anim/end_h.webp'}
+    home:{name:'집',from:'중원구 둔촌대로 68',to:'집',pay:'가족계정 결제',paySub:'큰 아들 농협카드 2374',notice:'요금은 도착하면 <br>가족 카드로 결제돼요.',rideFoot:'요금은 도착하면 가족 카드로 결제돼요.',discount:'가족 쿠폰, 포인트 할인',destFoot:'가족 카드로 요금이 결제되었습니다.',destMap:'assets/anim/end_h.webp'}
   };
   let trip='home';
   // 직접 입력해서 고른 목적지(2026-12-22 사용자 '목적지 직접 입력, 나오는 곳으로 경로도') = TRIPS.any. H = 모란시장에서 출발(집 호출에서 목적지를 바꾼 경우)
@@ -1694,27 +1694,27 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   SCR.rfrom='find'; SCR.rdest='find';
   const SIDE={
     osplash:{t:'앱 열기',d:'로고의 파란 점에서 내 위치처럼 파장이 한 번 퍼지고, 택시가 와서 멈춰요. 3초쯤 뒤 권한 안내로 넘어가요.',acts:[['operm','다음으로','',1]],auto:['operm',3700]},
-    operm:{t:'권한 안내',d:'시스템 창이 뜨기 전에 왜 필요한지 먼저 알려 드려요. 처음에는 위치와 알림만 묻고, 마이크 · 카메라 · 연락처는 그 기능을 처음 쓰실 때 물어요.',acts:[['@obperm','확인 누르기','위치 → 알림 순서로 물어요',1],['@obdeny','위치를 허용하지 않았을 때','위치가 필요한 이유를 다시 알려 드려요']]},
-    oi1:{t:'소개 1 · 빠른호출',d:'한 장에 하나씩 소개해요. 6초마다 넘어가고, [다음]이나 화살표를 누르면 그때부터는 저절로 넘어가지 않아요.',acts:[['oi2','다음 장','',1],['ostart','건너뛰기','']],auto:['oi2',6000]},
-    oi2:{t:'소개 2 · 음성호출',d:'글자를 치기 어려우면 말로 호출하면 된다고 알려 줘요.',acts:[['oi3','다음 장','',1],['ostart','건너뛰기','']],auto:['oi3',6000]},
-    oi3:{t:'소개 3 · 가족',d:'마지막 장은 [시작하기]를 누를 때까지 그대로 있어요.',acts:[['ostart','시작하기','',1]]},
-    ostart:{t:'시작하기',d:'버튼마다 이름을 적었어요. 카카오 · 네이버 · 구글 버튼은 각 회사의 로그인 버튼 규정을 따랐어요. 카드 등록은 여기서 묻지 않아요.',acts:[['ophone','휴대폰 번호로 시작하기','',1],['@obsoc','카카오 로그인','번호 인증 없이 약관으로 가요']]},
-    ophone:{t:'가입 1/3 · 휴대폰 번호',d:'번호를 다 넣으시면 키보드가 내려가고 버튼이 보여요. 데모라서 번호는 어디에도 보내거나 저장하지 않아요. 키보드 위 예시 번호를 누르셔도 돼요.',acts:[['@obnum','예시 번호 넣기','',1]]},
-    ocode:{t:'가입 2/3 · 인증번호',d:'인증번호 대신 “문자로 받은 번호”라고 불러요. 데모라서 문자는 오지 않아요. 키보드 위에 뜬 번호를 누르시면 돼요.',acts:[['@obcode','문자로 받은 번호 넣기','',1],['@obbad','번호가 틀렸을 때',''],['@obexp','시간이 지났을 때','']]},
-    oterm:{t:'가입 3/3 · 약관',d:'버튼이 꺼져 있는 이유를 바로 위에 적어 두었어요.',acts:[['@oball','전체 동의','',1]]},
+    operm:{t:'권한 안내',d:'시스템 창이 뜨기 전에 왜 필요한지 먼저 알려 드려요. 처음에는 위치와 알림만 묻고, 마이크, 카메라, 연락처는 그 기능을 처음 쓰실 때 물어요.',acts:[['@obperm','확인 누르기','위치 → 알림 순서로 물어요',1],['@obdeny','위치를 허용하지 않았을 때','위치가 필요한 이유를 다시 알려 드려요']]},
+    oi1:{t:'소개 1 빠른호출',d:'한 장에 하나씩 소개해요. 6초마다 넘어가고, [다음]이나 화살표를 누르면 그때부터는 저절로 넘어가지 않아요.',acts:[['oi2','다음 장','',1],['ostart','건너뛰기','']],auto:['oi2',6000]},
+    oi2:{t:'소개 2 음성호출',d:'글자를 치기 어려우면 말로 호출하면 된다고 알려 줘요.',acts:[['oi3','다음 장','',1],['ostart','건너뛰기','']],auto:['oi3',6000]},
+    oi3:{t:'소개 3 가족',d:'마지막 장은 [시작하기]를 누를 때까지 그대로 있어요.',acts:[['ostart','시작하기','',1]]},
+    ostart:{t:'시작하기',d:'버튼마다 이름을 적었어요. 카카오, 네이버, 구글 버튼은 각 회사의 로그인 버튼 규정을 따랐어요. 카드 등록은 여기서 묻지 않아요.',acts:[['ophone','휴대폰 번호로 시작하기','',1],['@obsoc','카카오 로그인','번호 인증 없이 약관으로 가요']]},
+    ophone:{t:'가입 1/3 휴대폰 번호',d:'번호를 다 넣으시면 키보드가 내려가고 버튼이 보여요. 데모라서 번호는 어디에도 보내거나 저장하지 않아요. 키보드 위 예시 번호를 누르셔도 돼요.',acts:[['@obnum','예시 번호 넣기','',1]]},
+    ocode:{t:'가입 2/3 인증번호',d:'인증번호 대신 “문자로 받은 번호”라고 불러요. 데모라서 문자는 오지 않아요. 키보드 위에 뜬 번호를 누르시면 돼요.',acts:[['@obcode','문자로 받은 번호 넣기','',1],['@obbad','번호가 틀렸을 때',''],['@obexp','시간이 지났을 때','']]},
+    oterm:{t:'가입 3/3 약관',d:'버튼이 꺼져 있는 이유를 바로 위에 적어 두었어요.',acts:[['@oball','전체 동의','',1]]},
     ohi:{t:'인사 → 홈',d:'택시가 와서 문이 열리고, 3.5초 뒤 홈으로 가요. 홈에 처음 오시면 호출 방법 세 가지를 하나씩 비춰 드리고, 보조모드를 켜 둘지 한 번 여쭤 봐요.',acts:[['home','홈으로','',1]]},
     rdest:{t:'목적지 바꾸기',d:'헤더의 목적지를 누르면 지금 목적지로 검색한 결과가 바로 나와요. 같은 곳을 다시 누르면 원래 화면으로 돌아가요.',acts:[['@rback','지금 목적지 누르기','호출 확인으로 돌아가요',1]]},
     rfrom:{t:'출발지 바꾸기',d:'헤더의 출발지를 누르면 지금 출발지로 검색한 결과가 바로 나와요. 같은 곳을 다시 누르면 원래 화면으로 돌아가요.',acts:[['@rback','지금 출발지 누르기','호출 확인으로 돌아가요',1]]},
     home:{t:'홈 첫 화면',d:'가장 큰 카드가 빠른호출이에요. 목적지를 고르지 않아도 돼요. 보조모드는 오른쪽 위에서 켜고 끌 수 있어요.',acts:[['call','빠른호출 누르기','폰의 파란 카드를 눌러도 돼요',1],['@tour','첫 실행 가이드 보기','온보딩을 마치고 홈에 처음 오면 한 번 나와요'],['@locoff','위치 기능이 꺼져 있을 때','처음 실행 때 위치를 허용하지 않은 경우']]},
     call:{t:'타실 곳 확인',d:'지도를 끌면 가운데에 탑승지가 생기고, 택시가 설 자리도 함께 옮겨 가요. [내 위치로]를 누르면 처음 자리로 돌아와요.',acts:[['@drag','지도 끌어 보기','탑승지를 옮긴 화면으로'],['confirm','위치 확인','',1]]},
-    confirm:{t:'호출 확인',d:'빠른호출은 목적지를 묻지 않아요. 요금은 내리실 때 기사님께 직접 내시면 돼요.',acts:[['@call','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@req','기사님께 부탁 바꾸기','부축 · 짐 싣기 · 휠체어 · 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
+    confirm:{t:'호출 확인',d:'빠른호출은 목적지를 묻지 않아요. 요금은 내리실 때 기사님께 직접 내시면 돼요.',acts:[['@call','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@req','기사님께 부탁 바꾸기','부축, 짐 싣기, 휠체어, 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
     search:{t:'택시 찾기',d:'3분 거리부터 4분, 5분까지 넓혀 가며 찾아요. 단골 기사님께 먼저 연결해요.',acts:[['come','택시 잡힘','기다리지 않고 바로 배차로',1],['@nofound','택시를 못 찾았을 때','5분 거리까지 넓혀도 빈 택시가 없는 경우']],auto:['come',5400]},
-    come:{t:'배차 · 곧 도착 · 도착',d:'택시를 찾으면 \'경로를 설정하고 있어요\'가 2초 보이고 배차 화면이 나와요. 택시는 10초 동안 길을 따라 와요. 지도나 카드를 누르면 바로 곧 도착으로 넘어가고, 4초 뒤에 도착해요.',acts:[['@soon','곧 도착으로','지도나 아래 카드를 눌러도 돼요',1],['@arrive','바로 도착시키기','곧 도착 4초도 건너뛰어요']]},
+    come:{t:'배차, 곧 도착, 도착',d:'택시를 찾으면 \'경로를 설정하고 있어요\'가 2초 보이고 배차 화면이 나와요. 택시는 10초 동안 길을 따라 와요. 지도나 카드를 누르면 바로 곧 도착으로 넘어가고, 4초 뒤에 도착해요.',acts:[['@soon','곧 도착으로','지도나 아래 카드를 눌러도 돼요',1],['@arrive','바로 도착시키기','곧 도착 4초도 건너뛰어요']]},
     arrived:{t:'택시 도착',d:'기사님이 미터기에서 탑승을 누르면 \'손님이 타셔서 출발합니다.\' 알림이 뜨고 운행 화면으로 넘어가요. 데모에서는 화면을 누르시면 돼요. 10초가 지나도 안 타시면 \'택시에 타셨나요?\'라고 여쭤봐요.',acts:[['ride0','택시에 탐','앱이 탑승을 알아챈 경우',1],['@nopick','10초 동안 타지 않음','탑승 확인 팝업이 떠요']]},
     ride0:{t:'목적지 없이 출발',d:'목적지 없이 출발해서 예상 요금은 안 보여요. 지도에는 지나온 길만 그리고, 말풍선에는 이동한 시간이 나와요.',acts:[['ride1','기사님이 목적지 입력','말로 전한 목적지를 기사님이 넣었을 때',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['ride1',4500]},
     ride1:{t:'기사님이 목적지 입력',d:'말로 전한 목적지를 기사님이 맞게 넣으셨는지 보실 수 있게 알려 드려요. 택시는 10초 동안 움직이고, 지도나 카드를 누르면 바로 곧 도착으로 가요.',acts:[['ride2','목적지 가까이','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['ride2',10000]},
     ride2:{t:'목적지 곧 도착',d:'택시가 4초 만에 목적지까지 와요.',acts:[['dest','목적지 도착','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['dest',4300]},
-    dest:{t:'도착 · 직접 결제',d:'최종 요금은 미터기 기준이에요. 카드를 등록하지 않아도 기사님께 바로 내면 돼요.',acts:[['rate','평가로','실제 앱은 잠시 뒤 넘어가요',1]],auto:['rate',6000]},
+    dest:{t:'도착, 직접 결제',d:'최종 요금은 미터기 기준이에요. 카드를 등록하지 않아도 기사님께 바로 내면 돼요.',acts:[['rate','평가로','실제 앱은 잠시 뒤 넘어가요',1]],auto:['rate',6000]},
     rate:RATE,
     vhome:{t:'홈 첫 화면',d:'빠른호출 아래 음성호출 카드를 누르면, 바로 듣지 않고 누르고 말하는 화면으로 가요.',acts:[['vstart','음성호출 누르기','폰의 남색 카드를 눌러도 돼요',1]]},
     vstart:{t:'눌러서 말하기',d:'가운데 원을 눌러야 듣기 시작해요. 잘못 들어왔을 때 하신 말이 목적지로 잡히지 않게 하려고요. 말하기 어려우시면 아래 [콜센터로 호출하기]를 누르시면 돼요.',acts:[['vwait','원 누르기','폰의 파란 원을 눌러도 돼요',1],['vcc','콜센터로 호출하기','상담원이 대신 호출해 드려요'],['@micoff','마이크를 허용하지 않았을 때','시스템 창에서 [허용 안 함]을 누른 뒤']]},
@@ -1723,33 +1723,33 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     vlisten:{t:'듣는 중',d:'들은 말이 제목 자리에 한 글자씩 써져요. 구슬은 말소리에 맞춰 커졌다 작아져요. 말이 끝나면 저절로 넘어가요.',acts:[['vcands','다 말함','들은 말로 목적지 후보를 찾아요',1],['@sayhome','“집으로”라고 말함','등록된 집 주소로 알아들어요'],['@vfail','알아듣지 못함','다시 말하도록 안내해요']],auto:['vcands',3000]},
     vfail:{t:'잘 알아듣지 못했을 때',d:'다시 말하거나, 목적지를 검색하거나, 콜센터에 맡기실 수 있어요. 안내는 직접 닫으실 때까지 남아 있어요.',acts:[['vwait','다시 말하기','',1],['vcc','콜센터로 호출하기','상담원이 대신 호출해 드려요']]},
     vcands:{t:'목적지 후보',d:'주소를 다 말하지 않고 “모란”처럼 이름만 말해도, 후보를 번호로 보여 드려요. 번호를 말씀하시거나 누르시면 돼요.',acts:[['vcall','1 모란시장 고르기','',1]]},
-    vheard:{t:'알아들음 — 집',d:'“집으로”는 등록해 둔 집 주소로 알아들어요. [호출하기]를 누르면 집 바로가기와 같은 호출 확인으로 이어져요.',acts:[['@homecall','호출하기','집 · 병원 · 쇼핑 흐름의 집 호출로',1]]},
-    shome:{t:'홈 바로가기',d:'자주 가는 곳은 바로가기 한 번이면 호출 확인으로 가요. 목적지를 찾거나 말하지 않아도 돼요.',acts:[['@trip:home','집','가족계정 결제 · 큰 아들 카드',1],['@trip:hosp','병원','성남중앙병원 · 등록한 카드'],['@trip:shop','쇼핑','모란시장 · 등록한 카드']]},
-    sconfirm:{t:'호출 확인',d:'',acts:[['@tcall','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@rdest','목적지 바꾸기','헤더의 목적지 누르기'],['@rfrom','출발지 바꾸기','헤더의 출발지 누르기'],['@pay','결제수단 바꾸기',''],['@req','기사님께 부탁 바꾸기','부축 · 짐 싣기 · 휠체어 · 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
+    vheard:{t:'알아들음 — 집',d:'“집으로”는 등록해 둔 집 주소로 알아들어요. [호출하기]를 누르면 집 바로가기와 같은 호출 확인으로 이어져요.',acts:[['@homecall','호출하기','집, 병원, 쇼핑 흐름의 집 호출로',1]]},
+    shome:{t:'홈 바로가기',d:'저장해 둔 곳을 누르면 바로 호출 확인으로 가요. 목적지를 찾거나 말하지 않아도 돼요.',acts:[['@trip:home','집','가족계정 결제, 큰 아들 카드',1],['@trip:hosp','병원','성남중앙병원, 등록한 카드'],['@trip:shop','쇼핑','모란시장, 등록한 카드']]},
+    sconfirm:{t:'호출 확인',d:'',acts:[['@tcall','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@rdest','목적지 바꾸기','헤더의 목적지 누르기'],['@rfrom','출발지 바꾸기','헤더의 출발지 누르기'],['@pay','결제수단 바꾸기',''],['@req','기사님께 부탁 바꾸기','부축, 짐 싣기, 휠체어, 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
     ssearch:{t:'택시 찾기',d:'3분 거리부터 4분, 5분까지 넓혀 가며 찾아요. 단골 기사님께 먼저 연결해요.',acts:[['scome','택시 잡힘','기다리지 않고 바로 배차로',1],['@nofound','택시를 못 찾았을 때','5분 거리까지 넓혀도 빈 택시가 없는 경우']],auto:['scome',5400]},
-    scome:{t:'배차 · 곧 도착 · 도착',d:'택시는 10초 동안 길을 따라 와요. 지도나 카드를 누르면 바로 곧 도착으로 넘어가고, 4초 뒤에 도착해요.',acts:[['@soon','곧 도착으로','지도나 아래 카드를 눌러도 돼요',1],['@arrive','바로 도착시키기','곧 도착 4초도 건너뛰어요']]},
+    scome:{t:'배차, 곧 도착, 도착',d:'택시는 10초 동안 길을 따라 와요. 지도나 카드를 누르면 바로 곧 도착으로 넘어가고, 4초 뒤에 도착해요.',acts:[['@soon','곧 도착으로','지도나 아래 카드를 눌러도 돼요',1],['@arrive','바로 도착시키기','곧 도착 4초도 건너뛰어요']]},
     sarrived:{t:'택시 도착',d:'기사님이 미터기에서 탑승을 누르면 \'손님이 타셔서 출발합니다.\' 알림이 뜨고 운행 화면으로 넘어가요. 데모에서는 화면을 누르시면 돼요. 10초가 지나도 안 타시면 \'택시에 타셨나요?\'라고 여쭤봐요.',acts:[['sride7','택시에 탐','앱이 탑승을 알아챈 경우',1],['@nopick','10초 동안 타지 않음','탑승 확인 팝업이 떠요']]},
-    sride7:{t:'목적지로 출발',d:'남은 길 · 도착 예정 시간 · 예상 요금이 처음부터 보여요. 택시는 10초(병원은 15초) 동안 움직이고, 지도나 카드를 누르면 바로 곧 도착으로 가요.',acts:[['ssoon','목적지 가까이','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['ssoon',10000]},
+    sride7:{t:'목적지로 출발',d:'남은 길, 도착 예정 시간, 예상 요금이 처음부터 보여요. 택시는 10초(병원은 15초) 동안 움직이고, 지도나 카드를 누르면 바로 곧 도착으로 가요.',acts:[['ssoon','목적지 가까이','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['ssoon',10000]},
     ssoon:{t:'목적지 곧 도착',d:'택시가 4초 만에 목적지까지 와요.',acts:[['sdest','목적지 도착','',1],['@netband','인터넷이 잠시 끊겼을 때','3초 뒤 다시 연결돼요']],auto:['sdest',4300]},
-    sdest:{t:'도착 · 자동 결제',d:'',acts:[['srate','평가로','실제 앱은 잠시 뒤 넘어가요',1],['@payfail','결제가 안 될 때','카드 결제 실패 시트']],auto:['srate',6000]},
+    sdest:{t:'도착, 자동 결제',d:'',acts:[['srate','평가로','실제 앱은 잠시 뒤 넘어가요',1],['@payfail','결제가 안 될 때','카드 결제 실패 시트']],auto:['srate',6000]},
     srate:RATE,
-    mhome:{t:'홈 하단 탭',d:'홈 아래 탭으로 예약 · 내 장소 · 내 정보에 들어가요. 예약을 요청하고 홈에 오면 맨 위에 예약 카드가 보이고, 3초 뒤 기사님이 수락했다는 알림이 떠요. 알림을 누르면 예약 완료 화면으로 가요.',acts:[['@tab:resv','예약 탭','',1],['@tab:place','내 장소 탭',''],['@tab:info','내 정보 탭','']]},
+    mhome:{t:'홈 하단 탭',d:'홈 아래 탭으로 예약, 내 장소, 내 정보에 들어가요. 예약을 요청하고 홈에 오면 맨 위에 예약 카드가 보이고, 3초 뒤 기사님이 수락했다는 알림이 떠요. 알림을 누르면 예약 완료 화면으로 가요.',acts:[['@tab:resv','예약 탭','',1],['@tab:place','내 장소 탭',''],['@tab:info','내 정보 탭','']]},
     rmain:{t:'택시 예약',d:'병원 가는 날처럼 정해진 날에 미리 예약해요. 예약하면 이 탭에 카드로 남아요.',acts:[['r1','예약 추가하기','4단계로 예약해요',1]]},
-    r1:{t:'예약 1/4 · 출발지',d:'지금 계신 곳 · 집 · 최근에 다녀온 곳 중에서 골라요. 줄을 누르면 바뀌어요.',acts:[['r2','다음','',1]]},
-    r2:{t:'예약 2/4 · 목적지',d:'최근 목적지에서 골라요. 고른 곳은 뒤 화면에 그대로 이어져요.',acts:[['r3','다음','',1]]},
-    r3:{t:'예약 3/4 · 날짜 · 시간',d:'처음엔 \'오늘\'이 골라져 있어요. 오늘은 지금부터 2시간 뒤(11:30)부터 고를 수 있어요. 시간은 30분 간격이에요.',acts:[['r4','다음','',1]]},
-    r4:{t:'예약 4/4 · 기사님',d:'단골 기사님께 먼저 여쭤봐요. 모두 안 되시면 다른 기사님을 찾아 드려요.',acts:[['r5','예약 요청하기','',1]]},
+    r1:{t:'예약 1/4 출발지',d:'지금 계신 곳, 집, 최근에 다녀온 곳 중에서 골라요. 줄을 누르면 바뀌어요.',acts:[['r2','다음','',1]]},
+    r2:{t:'예약 2/4 목적지',d:'최근 목적지에서 골라요. 고른 곳은 뒤 화면에 그대로 이어져요.',acts:[['r3','다음','',1]]},
+    r3:{t:'예약 3/4 날짜, 시간',d:'처음엔 \'오늘\'이 골라져 있어요. 오늘은 지금부터 2시간 뒤(11:30)부터 고를 수 있어요. 시간은 30분 간격이에요.',acts:[['r4','다음','',1]]},
+    r4:{t:'예약 4/4 기사님',d:'단골 기사님께 먼저 여쭤봐요. 모두 안 되시면 다른 기사님을 찾아 드려요.',acts:[['r5','예약 요청하기','',1]]},
     r5:{t:'예약 요청 보냄',d:'기사님이 언제 수락하실지 몰라서, 기다리게 하지 않고 요청을 보냈다고 알려 드려요. 수락하시면 알림이 와요. 그때까지 예약 카드에는 \'배정 중\'이라고 나와요.',acts:[['@home','홈으로','3초 뒤 수락 알림이 떠요',1]]},
-    r6:{t:'기사님 수락 · 예약 완료',d:'기사님이 수락하시면 보여 드리는 화면이에요. 날짜 · 시간 · 목적지를 크게 보여 주고, 출발 30분 전에 알려 드려요.',acts:[['@r6ok','확인','예약 탭으로',1]]},
+    r6:{t:'기사님 수락, 예약 완료',d:'기사님이 수락하시면 보여 드리는 화면이에요. 날짜, 시간, 목적지를 크게 보여 주고, 출발 30분 전에 알려 드려요.',acts:[['@r6ok','확인','예약 탭으로',1]]},
     rdet:{t:'예약 내용',d:'출발 1시간 전까지는 무료로 취소하실 수 있어요. 취소는 팝업으로 한 번 더 물어요.',acts:[['@rcancel','예약 취소','확인 팝업',1]]},
-    pmain:{t:'내 장소',d:'홈 바로가기(집 · 병원 · 쇼핑)와 즐겨찾기를 관리해요. 바꾸거나 지우면 5초 동안 되돌릴 수 있어요.',acts:[['@pchg:hosp','병원 바로가기 바꾸기','',1],['pedit','즐겨찾기 편집',''],['padd','장소 추가하기','']]},
+    pmain:{t:'내 장소',d:'홈 바로가기(집, 병원, 쇼핑)와 즐겨찾기를 관리해요. 바꾸거나 지우면 5초 동안 되돌릴 수 있어요.',acts:[['@pchg:hosp','병원 바로가기 바꾸기','',1],['pedit','즐겨찾기 편집',''],['padd','장소 추가하기','']]},
     pchg:{t:'바로가기 바꾸기',d:'즐겨찾기에서 고르면 한 번 더 묻고, 원래 장소는 즐겨찾기로 옮겨요.',acts:[]},
     pedit:{t:'즐겨찾기 편집',d:'목록에는 [호출]만 두고, 이름 변경과 삭제는 여기서 해요.',acts:[['pmain','완료','',1]]},
     padd:{t:'장소 추가',d:'최근 방문한 곳에서 바로 즐겨찾기에 추가해요.',acts:[]},
-    imain:{t:'내 정보',d:'포인트 · 쿠폰 · 소식 · 결제 · 설정을 한 화면에 모았어요. 아래로 스크롤하면 설정이 있어요.',acts:[['ireq','기사님께 부탁','',1],['ialarm','알림 설정',''],['ihist','이용 기록',''],['idrv','단골 기사님',''],['ipoint','포인트',''],['icoupon','쿠폰함',''],['ievent','이벤트','']]},
+    imain:{t:'내 정보',d:'포인트, 쿠폰, 소식, 결제, 설정을 한 화면에 모았어요. 아래로 스크롤하면 설정이 있어요.',acts:[['ireq','기사님께 부탁','',1],['ialarm','알림 설정',''],['ihist','이용 기록',''],['idrv','단골 기사님',''],['ipoint','포인트',''],['icoupon','쿠폰함',''],['ievent','이벤트','']]},
     ireq:{t:'기사님께 부탁',d:'켜 둔 항목은 호출하실 때 기사님께 알려 드려요. 호출 확인의 [선택]과 같은 값이에요.',acts:[['imain','내 정보로','',1]]},
-    ialarm:{t:'알림 설정',d:'배차 · 도착 알림을 끄면 택시가 와도 알 수 없다는 안내를 붙였어요.',acts:[['imain','내 정보로','',1]]},
-    ihist:{t:'이용 기록',d:'달마다 묶어 보여 주고, 할인 · 포인트 사용도 함께 적어요. 분당서울대학교병원 줄을 누르면 상세로 가요.',acts:[['idet','분당서울대학교병원 상세','',1]]},
+    ialarm:{t:'알림 설정',d:'배차와 도착 알림을 끄면 택시가 와도 알 수 없다는 안내를 붙였어요.',acts:[['imain','내 정보로','',1]]},
+    ihist:{t:'이용 기록',d:'달마다 묶어 보여 주고, 할인과 포인트 사용도 함께 적어요. 분당서울대학교병원 줄을 누르면 상세로 가요.',acts:[['idet','분당서울대학교병원 상세','',1]]},
     idet:{t:'이용 기록 상세',d:'운행 정보와 결제 금액을 한 카드에 모았어요.',acts:[['ihist','이용 기록으로','',1]]},
     ipoint:{t:'포인트',d:'남은 포인트와 곧 사라질 포인트, 받고 쓴 내역을 보여 드려요. 자동 사용을 켜 두면 카드로 결제할 때 알아서 써요.',acts:[['imain','내 정보로','',1]]},
     icoupon:{t:'쿠폰함',d:'쿠폰은 할인이 가장 큰 것부터 자동으로 써요(결제 한 번에 1장). 다른 쿠폰은 결제수단 관리 → 쿠폰 [변경]에서 골라요. [받기]로 쿠폰을 받고, ⇅로 보는 순서를 바꿔요. [쿠폰 추가하기]로 쿠폰 번호를 넣을 수 있어요.',acts:[['icadd','쿠폰 추가하기','',1],['imain','내 정보로','']]},
@@ -1759,16 +1759,16 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     idrv:{t:'단골 기사님',d:'평가할 때 \'이 기사님 또 만나기\'를 고르신 기사님이에요. 예약하실 때 먼저 여쭤봐요.',acts:[['imain','내 정보로','',1]]},
     fhome:{t:'홈에서 검색창',d:'홈의 검색창을 누르면 목적지 검색으로 가요. 최근 목적지의 [호출]을 누르면 검색 없이 바로 호출 확인으로 가요.',acts:[['frecent','검색창 누르기','최근 목적지가 먼저 보여요',1],['@frecall','모란시장 [호출]','바로 호출 확인으로']]},
     frecent:{t:'최근 목적지',d:'키보드를 열기 전에 다녀온 곳부터 보여 드려요. 줄을 누르면 바로 호출 확인으로 가요.',acts:[['@real','직접 입력하기','가고 싶은 곳을 직접 써 보세요',1],['ftype','예시로 입력 보기','‘모란시장’이 한 글자씩 쳐져요'],['fcall','모란시장 고르기','타실 곳 확인으로']]},
-    ftype:{t:'목적지 입력',d:'한 글자 칠 때마다 결과가 바뀌어요. 검색창을 누르고 가고 싶은 곳을 직접 써 보세요. 고르신 곳까지 실제 길도 찾아 드려요.',acts:[['@real','직접 입력하기','서현역 · 분당서울대병원처럼 가고 싶은 곳',1],['@type','예시로 한 글자씩 치기','모 → 모란 → 모란시 → 모란시장']]},
+    ftype:{t:'목적지 입력',d:'한 글자 칠 때마다 결과가 바뀌어요. 검색창을 누르고 가고 싶은 곳을 직접 써 보세요. 고르신 곳까지 실제 길도 찾아 드려요.',acts:[['@real','직접 입력하기','서현역이나 분당서울대병원처럼 가고 싶은 곳',1],['@type','예시로 한 글자씩 치기','모 → 모란 → 모란시 → 모란시장']]},
     ftyped:{t:'목적지 입력',d:'돋보기 줄은 검색어, 핀 줄은 장소예요. 장소를 누르면 지도로 한 번 더 확인해요.',acts:[['flist','키보드 검색 누르기','키보드를 내리고 결과를 다 보여 줘요',1],['fmap','‘모란시장’ 장소 고르기','목적지 확인 지도로']]},
     flist:{t:'결과 목록',d:'키보드를 내려서 결과를 끝까지 볼 수 있어요.',acts:[['fresult','‘모란시장’ 검색어 누르기','검색 결과로',1],['fmap','‘모란시장’ 장소 고르기','목적지 확인 지도로']]},
     fresult:{t:'검색 결과',d:'이름이 딱 맞는 곳은 ‘이름이 같은 곳’으로 맨 위에, 비슷한 곳은 그 아래에 따로 보여 드려요.',acts:[['fmap','모란시장 고르기','목적지 확인 지도로',1]]},
     fmap:{t:'목적지 확인',d:'고른 곳을 지도로 한 번 더 보여 드려요. 이름이 같은 다른 곳으로 잘못 호출하지 않게요.',acts:[['fcall','목적지로 정하기','타실 곳 확인으로',1]]},
   };
-  const TRIP_SIDE={any:{sconfirm:'고르신 곳까지 실제 길을 찾아 경로와 걸리는 시간, 예상 요금을 보여 드려요. 등록해 둔 카드로 결제해요.',sdest:'쿠폰 · 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.'},
-    home:{sconfirm:'집은 가족계정으로 결제해요. 자녀가 연결해 둔 카드로 결제되니 시니어 본인 카드가 없어도 돼요.',sdest:'가족 쿠폰 · 포인트가 먼저 빠지고, 남은 금액은 가족 카드로 결제돼요.'},
-    hosp:{sconfirm:'성남중앙병원까지 길과 걸리는 시간을 보여 드려요. 등록해 둔 카드로 결제하고, 예상 요금도 미리 보여 드려요.',sdest:'쿠폰 · 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.'},
-    shop:{sconfirm:'모란시장까지 길과 걸리는 시간을 보여 드려요. 등록해 둔 카드로 결제하고, 예상 요금도 미리 보여 드려요.',sdest:'쿠폰 · 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.'}};
+  const TRIP_SIDE={any:{sconfirm:'고르신 곳까지 실제 길을 찾아 경로와 걸리는 시간, 예상 요금을 보여 드려요. 등록해 둔 카드로 결제해요.',sdest:'쿠폰과 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.'},
+    home:{sconfirm:'집은 가족계정으로 결제해요. 자녀가 연결해 둔 카드로 결제되니 시니어 본인 카드가 없어도 돼요.',sdest:'가족 쿠폰과 포인트가 먼저 빠지고, 남은 금액은 가족 카드로 결제돼요.'},
+    hosp:{sconfirm:'성남중앙병원까지 길과 걸리는 시간을 보여 드려요. 등록해 둔 카드로 결제하고, 예상 요금도 미리 보여 드려요.',sdest:'쿠폰과 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.'},
+    shop:{sconfirm:'모란시장까지 길과 걸리는 시간을 보여 드려요. 등록해 둔 카드로 결제하고, 예상 요금도 미리 보여 드려요.',sdest:'쿠폰과 포인트 할인이 먼저 빠지고, 남은 금액이 등록한 카드로 결제돼요.'}};
   // 검색해서 호출의 호출 확인부터는 바로가기(쇼핑) 단계 설명을 그대로 씀
   SIDE.scall={...SIDE.call,d:'목적지가 있는 호출도 빠른호출처럼 먼저 타실 곳을 확인해요. '+SIDE.call.d,acts:SIDE.call.acts.map(a=>[a[0]==='confirm'?'sconfirm':a[0],...a.slice(1)])}; // 모든 호출에 탑승지 확인(2026-12-14 사용자)
   Object.entries(ALIAS).forEach(([f,sid])=>{ const o=SIDE[sid]; if(!o) return; const m=x=>(x[0]==='s'&&ALIAS[f[0]+x.slice(1)])?f[0]+x.slice(1):x; SIDE[f]={...o,acts:o.acts.map(a=>[m(a[0]),...a.slice(1)]),auto:o.auto?[m(o.auto[0]),o.auto[1]]:undefined}; });
@@ -1835,14 +1835,14 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     if(kid) kid.addEventListener('transitionend',fin,{once:true}); setTimeout(fin,D*6);
   }
   let sideKey=null;
-  function side(key){const s=SIDE[key]; sideKey=key; const g=assist&&GUIDE[key]?key:null; if(g) later(()=>showGuide(g),450); if(key==='home'&&tourDue){ tourDue=false; later(homeTour,700); } $('#sideT').textContent=s.t+(flow==='short'&&key!=='shome'?' · '+TRIPS[trip].name:''); $('#sideD').textContent=(isTrip()&&TRIP_SIDE[trip][base(key)])||s.d; const a=$('#acts'); a.innerHTML='';
+  function side(key){const s=SIDE[key]; sideKey=key; const g=assist&&GUIDE[key]?key:null; if(g) later(()=>showGuide(g),450); if(key==='home'&&tourDue){ tourDue=false; later(homeTour,700); } $('#sideT').textContent=s.t+(flow==='short'&&key!=='shome'?' ('+TRIPS[trip].name+')':''); $('#sideD').textContent=(isTrip()&&TRIP_SIDE[trip][base(key)])||s.d; const a=$('#acts'); a.innerHTML='';
     s.acts.filter(([to])=>to!=='@payfail'||(TRIP()&&!TRIP().direct)).forEach(([to,label,sub,main])=>{const b=document.createElement('button');b.type='button';if(main)b.className='main';b.innerHTML=label+(sub?`<small>${sub}</small>`:'');b.onclick=()=>act(to);a.appendChild(b);});
     $('#prog').hidden=true;
     if(s.auto&&!paused&&!g&&!(SCR[key]==='ointro'&&obMan)) progress(s.auto[0],autoMs(key,s.auto[1])); }
   const autoMs=(key,ms)=>{ const b=base(key), hosp=b==='sride7'&&trip==='hosp';
     if(KM){ if(['ride1','vride7','sride7'].includes(b)) return hosp?15000:12000; if(['ride2','vsoon','ssoon'].includes(b)) return 6300; }
     return hosp?15000:ms; }; // 병원 운행 첫 화면은 넓은 지도라 15초 (Figma와 같게)
-  function progress(next,ms){const t0=performance.now();$('#prog').hidden=false;$('#progT').textContent='다음 · '+steps()[idx(next)].t;
+  function progress(next,ms){const t0=performance.now();$('#prog').hidden=false;$('#progT').textContent='다음: '+steps()[idx(next)].t;
     const f=n=>{const p=Math.min(1,(n-t0)/ms);$('#progF').style.width=(p*100)+'%';if(p<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);tm=setTimeout(()=>go(next),ms);}
   function act(to){ if(/^@ob/.test(to)){ obAct(to); return; } if(to==='@rdest'||to==='@rfrom'){ routeOpen(to.slice(2)); return;} if(to==='@rback'){ routeBack(); return;} if(to==='@drag'){ toMoved(); return;} if(to==='@call'){ $('#callBtn').click(); return;} 
     if(to==='@arrive'){ comeScene('arrived'); return;} if(to==='@soon'){ if(comePhase==='dispatch') comeScene('soon'); return;} if(to==='@nopick'){ $('#boardPop').classList.add('on'); return;} if(to==='@vfail'){ showFail(); return;} if(to==='@tcall'){ $('#tCallBtn').click(); return;} if(to==='@homecall'){ $('#vHomeCall').click(); return;} if(to==='@vccCall'){ $('#vccCall').click(); return;} if(to==='vcc'){ $('#goVcc').click(); return;} if(to==='vstart'&&cur==='vcc'){ $('#vccBack').click(); return;}
@@ -1962,7 +1962,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   function refreshConfirm(){ const T=TRIP();
     document.querySelectorAll('.csheet').forEach(sh=>{ const scr=sh.closest('.scr'); const t=scr.id==='s-tconfirm'&&isTrip()?T:null; if(!t) return;
       const box=sh.querySelector('.paybox'), dir=!!t.direct, card=t.pay==='카드 결제', up=(dir?32:0); // 보조 줄이 없으면 줄이 32 줄고 시트는 아래에 붙은 채 움직임. 카드 결제는 값 = 카드 이름, 보조 = '쿠폰·포인트 −N원' 한 줄(2026-12-11 사용자 결정 B — 그전엔 카드 결제 아래 세 줄)
-      box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=card?t.paySub:t.pay; const s=box.querySelector('.s'); if(card){ s.textContent='쿠폰·포인트 '; const b=document.createElement('b'); b.className='disc'; b.textContent='−'+cpkTotal()+'원'; s.appendChild(b); } else s.textContent=t.paySub; s.style.display=dir?'none':'';
+      box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=card?t.paySub:t.pay; const s=box.querySelector('.s'); if(card){ s.textContent='쿠폰, 포인트 '; const b=document.createElement('b'); b.className='disc'; b.textContent='−'+cpkTotal()+'원'; s.appendChild(b); } else s.textContent=t.paySub; s.style.display=dir?'none':'';
       const bh=107-up; /* 2026-12-08 칸 위아래 여백 12(원본 Sheet/호출 압축) */ box.style.height=bh+'px'; box.querySelector('.pic').style.top=((bh-44)/2)+'px'; box.querySelector('.chg').style.top=Math.floor((bh-44)/2)+'px';
       sh.querySelector('.reqbox').style.top=(187-up)+'px'; sh.querySelector('.feenote').style.top=(274-up)+'px';
       PT(sh,357+up+18); sh.style.height=(423-up-18)+'px'; const hb=scr.querySelector('.helpbtn'); if(hb) PT(hb,293+up+18); /* 예상 요금 ↔ 호출하기 16 */ });
@@ -2005,7 +2005,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   document.querySelectorAll('.paychg').forEach(b=>b.onclick=openPay);
 
   // 기사님께 부탁: 스위치 4개, 닫으면 호출 확인 줄에 '없음' · 짧은 이름 · '첫째 외 N개'
-  const REQ=[['타고 내릴 때 부축해 주세요','부축'],['짐을 실어 주세요','짐 싣기'],['휠체어·보행기가 있어요','휠체어·보행기'],['도착하면 전화해 주세요','도착 전화']], reqOn=[0,0,0,0];
+  const REQ=[['타고 내릴 때 부축해 주세요','부축'],['짐을 실어 주세요','짐 싣기'],['휠체어나 보행기가 있어요','휠체어나 보행기'],['도착하면 전화해 주세요','도착 전화']], reqOn=[0,0,0,0];
   function reqText(){ const on=REQ.filter((r,i)=>reqOn[i]); return !on.length?'없음':on.length===1?on[0][1]:on[0][1]+' 외 '+(on.length-1)+'개'; }
   REQ.forEach(([full],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='sw'; b.style.top=(85+68*i)+'px'; b.setAttribute('role','switch'); b.setAttribute('aria-checked','false'); b.innerHTML='<span>'+full+'</span><i aria-hidden="true"></i>';
     b.onclick=()=>{ reqOn[i]=reqOn[i]?0:1; b.setAttribute('aria-checked',reqOn[i]?'true':'false'); }; $('#reqRows').appendChild(b); });
@@ -2044,7 +2044,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const R1=[['지금 계신 곳','수정구 수정로 137'],['집','수정구 수정로 131'],['성남중앙병원','중원구 산성대로476번길 12']];
   const R2=[['성남중앙병원','중원구 산성대로476번길 12'],['모란시장','중원구 둔촌대로 68'],['분당서울대학교병원','분당구 구미로173번길 82']];
   const RD=[['오늘','26일 (월)'],['내일','27일 (화)'],['모레','28일 (수)']], RT=['8:00','8:30','9:00','9:30','10:00','10:30','11:00','11:30'];
-  const DRV=[['김O호 기사님 ★ 4.9','흰색 쏘나타 · 3번 타셨어요','김O호 · 흰색 쏘나타','김O호 기사님 · 흰색 쏘나타'],['이O수 기사님 ★ 4.8','회색 K5 · 2번 타셨어요','이O수 · 회색 K5','이O수 기사님 · 회색 K5']];
+  const DRV=[['김O호 기사님 ★ 4.9','흰색 쏘나타, 3번 타셨어요','김O호, 흰색 쏘나타','김O호 기사님, 흰색 쏘나타'],['이O수 기사님 ★ 4.8','회색 K5, 2번 타셨어요','이O수, 회색 K5','이O수 기사님, 회색 K5']];
   function radioList(el,list,key){ el.innerHTML=''; list.forEach(([n,a],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='rrow'; b.style.top=(10+60*i)+'px'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',RS[key]===i);
     b.innerHTML='<img src="assets/tabs/radio_'+(RS[key]===i?'on':'off')+'.png" alt=""><b>'+n+'</b><small>'+a+'</small>'; b.onclick=()=>{ RS[key]=i; radioList(el,list,key); fillResv(); }; el.appendChild(b); }); }
   function chips(){ const d=$('#r3Date'); d.innerHTML=''; RD.forEach(([l,v],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip2'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',RS.date===i); b.style.cssText=`left:${16+112*i}px;top:211px;width:104px;height:67px`; b.innerHTML='<small>'+l+'</small><b>'+v+'</b>'; b.onclick=()=>{RS.date=i;chips();fillResv();}; d.appendChild(b); });
@@ -2138,11 +2138,11 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
         if(to) b.onclick=()=>go(to,false,to==='pmain'?'f':undefined); else b.style.cursor='default'; c.appendChild(b); }); };
     sec('소식',326,[['m_notice','공지사항','새 글 1개',null,1],['m_event','이벤트','3개 진행 중','ievent'],['m_hist','이용 기록','최근 10월 9일','ihist']]);
     sec('결제',559,[['m_pay','결제수단 관리','농협카드 6324'],['m_family','가족계정 관리','큰 아들 연결됨'],['m_coupon','쿠폰함',cpTotal()+'장','icoupon']]);
-    sec('도움',792,[['m_help','고객센터','',null,0,'자주 묻는 질문 · 서비스 문의']]);
+    sec('도움',792,[['m_help','고객센터','',null,0,'자주 묻는 질문, 서비스 문의']]);
     sec('설정',906,[['m_place','내 장소 설정','3곳','pmain'],['m_req','기사님께 부탁',reqText(),'ireq'],['m_driver','단골 기사님','2명','idrv'],['m_alarm','알림 설정',AL[0]?'켜짐':'꺼짐','ialarm'],['m_lang','언어 설정','한국어'],['m_terms','약관 및 정책',''],['m_ver','버전 정보','1.0.0 최신 버전']]);
     W.style.height=(906+31+61*7+24+O)+'px'; }
-  swRows($('#irList'),[['타고 내릴 때 부축','기사님이 내려서 도와드려요.'],['짐 실어 주기','트렁크에 짐을 실어 드려요.'],['휠체어·보행기 있음','접어서 실을 수 있어야 해요.'],['도착하면 전화해 주기','택시가 오면 기사님이 전화해요.',1]],reqOn,()=>{ document.querySelectorAll('#reqRows .sw').forEach((b,i)=>b.setAttribute('aria-checked',!!reqOn[i])); refreshConfirm(); renderInfo(); });
-  swRows($('#iaList'),[['배차·도착 알림','택시가 오면 알려 드려요.'],['가족계정 알림','가족 연결과 결제를 알려 드려요.'],['이벤트·혜택 알림','광고성 정보 수신 동의 (선택)']],AL,renderInfo);
+  swRows($('#irList'),[['타고 내릴 때 부축','기사님이 내려서 도와드려요.'],['짐 실어 주기','트렁크에 짐을 실어 드려요.'],['휠체어나 보행기 있음','접어서 실을 수 있어야 해요.'],['도착하면 전화해 주기','택시가 오면 기사님이 전화해요.',1]],reqOn,()=>{ document.querySelectorAll('#reqRows .sw').forEach((b,i)=>b.setAttribute('aria-checked',!!reqOn[i])); refreshConfirm(); renderInfo(); });
+  swRows($('#iaList'),[['배차와 도착 알림','택시가 오면 알려 드려요.'],['가족계정 알림','가족 연결과 결제를 알려 드려요.'],['이벤트와 혜택 알림','광고성 정보 수신 동의 (선택)']],AL,renderInfo);
   // 이용 기록 · 상세 · 단골 기사님 (고정 내용)
   (()=>{ const L=$('#ihList'); const rows=[[0,'10월 9일 (금) 오후 2:10','모란시장','수정구 수정로 137에서 출발','쿠폰으로 1,000원 할인','6,200원',133,null],[133,'10월 7일 (수) 오전 9:40','분당서울대학교병원','수정구 수정로 137에서 출발','','12,400원',109,'idet'],[242,'10월 3일 (토) 오후 4:25','이마트 성남점','중원구 둔촌대로 68에서 출발','포인트 200P 사용','5,600원',134,null]];
     rows.forEach(([y,d,n,f,x,p,h,to],i)=>{ if(i) L.insertAdjacentHTML('beforeend',`<i class="ab" style="left:16px;top:${y}px;width:312px;height:1px;background:#eaeaea"></i>`); const b=document.createElement('button'); b.type='button'; b.className='mrow'; b.style.cssText=`top:${y}px;height:${h}px`;
@@ -2151,7 +2151,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   (()=>{ const C=$('#idCard'); const kv=(k,v,y,b)=>`<p class="ab ${b?'t18b':'t16r g4'}" style="left:14px;top:${y}px">${k}</p><p class="ab ${b?'t18b':'t16m'}" style="right:14px;top:${y}px;text-align:right">${v}</p>`;
     C.innerHTML='<p class="ab t20b" style="left:14px;top:14px">운행 정보</p>'+kv('출발','성남시 수정구 수정로 137',48.5)+kv('도착','분당서울대학교병원',78.5)+kv('운행 시간','오전 9:40 - 10:02',108.5)+kv('날짜','26. 10. 07',136)+'<i class="ab" style="left:14px;top:166px;width:296px;height:2px;background:#d7d7d7"></i>'+kv('요금','12,400원',181.5)+kv('결제 금액','12,400원',210,1)+kv('결제수단','농협카드 6324',241.5)+kv('번호판','서울 31 바 4821',269);
     $('#idMore').innerHTML=[['m_receipt','영수증 보기',0],['m_lost','물건을 두고 내렸어요',60]].map(([ic,t,y])=>`<div class="mrow" style="top:${y}px;height:60px;cursor:default"><img src="assets/tabs/${ic}.png" alt=""><b>${t}</b><i class="ch">›</i></div>`).join('');
-    $('#idrList').innerHTML=[[180,'drv1','김O호 기사님','★ 4.9','흰색 쏘나타 · 경기 12가 1234','3번 타셨어요 · 마지막 10월 9일'],[290,'drv2','이O수 기사님','★ 4.8','회색 K5 · 서울 34나 5678','2번 타셨어요 · 마지막 9월 30일']].map(([y,im,n,s,a,b])=>`<div class="crd" style="top:${y}px;height:98px"><img class="ab" src="assets/tabs/${im}.png" alt="" style="left:14px;top:19px;width:60px;height:60px"><p class="ab t20b" style="left:84px;top:16px">${n}</p><p class="ab t16m g4" style="left:203px;top:18.5px">${s}</p><p class="ab t16r g4" style="left:84px;top:42px">${a}</p><p class="ab t16r g4" style="left:84px;top:63px">${b}</p></div>`).join(''); })();
+    $('#idrList').innerHTML=[[180,'drv1','김O호 기사님','★ 4.9','흰색 쏘나타, 경기 12가 1234','3번 타셨어요 (마지막 10월 9일)'],[290,'drv2','이O수 기사님','★ 4.8','회색 K5, 서울 34나 5678','2번 타셨어요 (마지막 9월 30일)']].map(([y,im,n,s,a,b])=>`<div class="crd" style="top:${y}px;height:98px"><img class="ab" src="assets/tabs/${im}.png" alt="" style="left:14px;top:19px;width:60px;height:60px"><p class="ab t20b" style="left:84px;top:16px">${n}</p><p class="ab t16m g4" style="left:203px;top:18.5px">${s}</p><p class="ab t16r g4" style="left:84px;top:42px">${a}</p><p class="ab t16r g4" style="left:84px;top:63px">${b}</p></div>`).join(''); })();
   // 쿠폰 추가 — 빈 칸 → (칸 누름) 입력 중 → [등록] 처리 중 1초 → 쿠폰함 + 토스트 2초. 오류 3가지는 옆 판에서(원본도 예외 상황 모음에서 띄움), 오류에서 [등록]도 원본처럼 등록됨
   let cpAdded=false;
   const CPE={type:['TAYU2026GIFT',''],e1:['TAYU2026GIFF','쿠폰 번호가 맞지 않아요. 다시 확인해 주세요.'],e2:['TAYU2026WELCOME','이미 등록하신 쿠폰이에요.'],e3:['TAYU2025AUTUMN','사용 기간이 지난 쿠폰이에요.']};
@@ -2239,7 +2239,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   function homeTour(){ if(SCR[cur]!=='home') return; helpOpen([
       ['빠른호출','택시부터 바로 호출해요.','목적지는 타신 뒤 <br>기사님께 말씀하세요.',['#goQuick']],
       ['음성호출','목적지를 말로 알려 주세요.','누르고 “집으로”라고 말씀하세요.',['#goVoice']],
-      ['어디로 갈까요?','목적지를 직접 찾아서 호출해요.','집 · 병원 · 쇼핑은 <br>바로 누르셔도 돼요.',['#homeSearch','.short']]],{skip:'건너뛰기',end:askKeep}); }
+      ['어디로 갈까요?','목적지를 직접 찾아서 호출해요.','집, 병원, 쇼핑은 장소를 저장하면 <br>그곳으로 바로 호출해요.',['#homeSearch','.short']]],{skip:'건너뛰기',end:askKeep}); }
   function askKeep(){ if(SCR[cur]!=='home') return; aKeep=true; $('#apT').textContent='보조모드를 켜 둘까요?'; $('#apD').textContent='호출하실 때마다 누를 곳을 알려 드려요.'; $('#apOk').textContent='켜 두기'; $('#apNo').textContent='괜찮아요'; $('#aPop').classList.add('on'); $('#apOk').focus({preventScroll:true}); }
   $('#assistTool').onclick=()=>{ setAssist(!assist,SCR[cur]==='home'); if(assist&&GUIDE[sideKey]) showGuide(sideKey); };
 
@@ -2283,7 +2283,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   $('#fKb').onclick=typeNext;
   // 호출 확인 헤더에서 온 검색: 지금 이름이 검색창에 들어 있고 결과가 바로 보임 (Figma '목적지 변경 · 출발지 변경 (검색창에 지금 …)')
   let rRet=null, rName='', rClear=false;
-  const RADDR={'모란시장':'경기 성남시 중원구 둔촌대로 68','집':'낙원스카이뷰 · 수정구 수정로 131','성남중앙병원':'경기 성남시 중원구 산성대로476번길 12'};
+  const RADDR={'모란시장':'경기 성남시 중원구 둔촌대로 68','집':'낙원스카이뷰, 수정구 수정로 131','성남중앙병원':'경기 성남시 중원구 산성대로476번길 12'};
   function routeOpen(kind){ const scr=$('#s-'+SCR[cur]); if(!scr||!scr.querySelector('.route')) return; rRet=cur; rClear=false;
     rName=scr.querySelector(kind==='from'?'.route .from':'.route .to').textContent.trim(); const id=kind==='from'?'rfrom':'rdest'; FLOW_OF[id]=flow; go(id,false,'f'); }
   function routeBack(){ if(rRet) go(rRet,false,'b'); }
@@ -2328,7 +2328,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     if(onBusy===q){ const sk=(x,t,w,h,r)=>'<i class="sk" style="left:'+x+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px'+(r?';border-radius:50%':'')+'"></i>'; [0,1,2].forEach(i=>{ parts.push(sk(16,y+22,32,32,1),sk(58,y+18,[150,120,154][i],14),sk(58,y+51,[224,271,208][i],12)); y+=93; }); }
     else if(!o){ if(L.length) bt('fmore','더 찾아보기 ›',56); else { msg('이 이름으로 더 찾아볼까요?','이름을 다 쓰고 [찾아보기]를 눌러 주세요.',75); bt('fgo','찾아보기',72); } }
     else if(o.err){ msg('지금은 더 찾을 수 없어요.','인터넷 연결을 확인하고 다시 찾아 주세요.',75); bt('fgo','다시 찾기',72); }
-    else if(!L.length) msg('찾는 곳이 없어요.','이름이나 주소를 다시 확인해 주세요. <br>서울 · 경기에 있는 곳만 찾을 수 있어요.',103);
+    else if(!L.length) msg('찾는 곳이 없어요.','이름이나 주소를 다시 확인해 주세요. <br>서울과 경기에 있는 곳만 찾을 수 있어요.',103);
     parts.push('<p class="fosm" style="top:'+(y+8)+'px">장소 정보 © OpenStreetMap</p>'); const st=fb.scrollTop; body(y+56,parts); if(o) fb.scrollTop=st; }
   const getJ=(u,ms)=>{ const c=new AbortController(), t=setTimeout(()=>c.abort(),ms); return fetch(u,{signal:c.signal}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).finally(()=>clearTimeout(t)); };
   function addrOf(a){ const s=v=>(v||'').replace(/^(서울|인천)(특별시|광역시)$/,'$1').replace(/^경기도$/,'경기'), top=/^(서울|인천)/.test(a.city||'')?s(a.city):[s(a.province||a.state)||'경기',a.city||a.county||a.town].filter(Boolean).join(' ');
@@ -2625,7 +2625,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223171249';
+  const BUILD='20261224024513';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3201,7 +3201,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return `<svg viewBox="${170-w*k/2} ${120-h*k/2} ${w*k} ${h*k}" aria-hidden="true"><image href="assets/help_map.webp" x="-50" y="-70" width="440" height="380"/>${body}</svg><b>예시 화면</b><img src="${(document.querySelector('.kmapbox img[src*="naver-logo"]')||{}).src||'https://ssl.pstatic.net/static/maps/mantle/1x/new-naver-logo-normal.png'}" width="45" height="10" alt="네이버 지도">`; }
   function helpShow(){ { const e=typeof hSteps[hI][3]==='function'?[]:hEls(hSteps[hI][3]), S=e[0]&&e[0].closest('#s-home .scroll'); if(S){ S.style.paddingBottom=''; S.scrollTop=0; const a=grect(S), o=Math.max(...e.map(x=>grect(x).b))+16-Math.min(a.b,grect($('#s-home .tabbar')).t); if(o>0) S.scrollTop=o; } } // 낮은 화면의 홈: 비출 곳이 아래 탭에 가리면 올림
     const [t,d,n,q,o={}]=hSteps[hI], R={...hRect(q)}, last=hI===hSteps.length-1, pd=o.pad!=null?o.pad:4, P=$('#phone').getBoundingClientRect(), pk=P.width/360, ph=PHONE(), H=ph?Math.min(780-CUT,(window.innerHeight-P.top)/pk):780-CUT, T0=(ph?Math.max(0,-P.top/pk):0)+12; if(o.wide){ R.l=16; R.r=344; } if(o.low) R.b+=o.low;
-    $('#hN').textContent=hSteps.length>1?hSteps.length+'개 중 '+(hI+1)+'번째':''; $('#helpT .hh').style.display=hSteps.length<2?'none':''; $('#hXt').textContent=hOpt.skip||'닫기'; $('#hT').textContent=t; $('#hD').innerHTML=d; $('#hD').hidden=!d; $('#hL').hidden=!o.key; $('#hL').innerHTML=(o.key||[]).map(([k,x])=>'<li>'+hKey[k]+x+'</li>').join(''); $('#hD2').innerHTML=n||''; $('#hD2').hidden=!n; $('#hPrev').hidden=!hI; $('#hNext').textContent=last?'확인':'다음';
+    $('#hN').textContent=hSteps.length>1?(hI+1)+'/'+hSteps.length:''; $('#helpT .hh').style.display=hSteps.length<2?'none':''; $('#hXt').textContent=hOpt.skip||'닫기'; $('#hT').textContent=t; $('#hD').innerHTML=d; $('#hD').hidden=!d; $('#hL').hidden=!o.key; $('#hL').innerHTML=(o.key||[]).map(([k,x])=>'<li>'+hKey[k]+x+'</li>').join(''); $('#hD2').innerHTML=n||''; $('#hD2').hidden=!n; $('#hPrev').hidden=!hI; $('#hNext').textContent=last?'확인':'다음';
     const el=typeof q==='function'?null:hEls(q)[0], c=$('#hCoach'), ch=c.offsetHeight, rad=(o.r!=null?o.r:el?parseFloat(getComputedStyle(el).borderTopLeftRadius)||8:12)+pd;
     { const S=$('#s-home .scroll'); if(el&&S.contains(el)&&R.b+pd+22+ch>H-12&&R.t-pd-22-ch<T0){ const was=S.scrollTop, up=R.t-grect(S).t-12; S.style.paddingBottom='400px'; S.scrollTop=was+up; const m=S.scrollTop-was; R.t-=m; R.b-=m; } } // 홈: 위아래 다 자리가 없으면 머리 바로 아래로 올리고 상자는 그 아래에
     if(R.b+pd+22+ch>H-12&&R.t-pd-22-ch<T0) R.b=H-12-ch-22-pd; // 위아래 어디에도 자리가 없으면(지도처럼 큰 칸) 비추는 칸을 줄여 설명이 가리지 않게
@@ -3217,7 +3217,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     helpOpen(!T?[
       ['내 위치','택시를 타실 곳이에요.','다르면 왼쪽 위 화살표를 눌러 <br>다시 맞춰 주세요.',['img.kimg[src*="mk_start"]','#confK img[src*="mk_start"]','.map>img[src*="pin_start"]'],{pad:2,r:12,low:10}],
       ['배차까지 평균 2분','호출하고 기사님이 정해질 때까지 <br>걸리는 시간이에요.','지금 시간대에 이 근처에서 <br>걸린 시간의 평균이에요.',['.avg']],
-      ['결제수단','내리실 때 기사님께 요금을 내세요.','쿠폰·포인트는 쓸 수 없어요.',['.rows .rw:nth-child(1)'],{r:8,pad:2,wide:true}],
+      ['결제수단','내리실 때 기사님께 요금을 내세요.','쿠폰과 포인트는 쓸 수 없어요.',['.rows .rw:nth-child(1)'],{r:8,pad:2,wide:true}],
       ['기사님께 부탁','부축이나 짐 싣기를 <br>미리 부탁할 수 있어요.','[선택]을 눌러 골라 주세요.',['.rows .rw:nth-child(2)'],{r:8,pad:2,wide:true}],
       ['무료 취소','기사님이 정해지고 1분 안에는 <br>그냥 취소하셔도 돼요.','1분이 지나서 취소하면 <br>5분간 호출할 수 없습니다.',['.infobox'],{r:8}],
       ['호출하기','누르면 바로 택시를 찾아요.','목적지는 타신 뒤 <br>기사님께 말씀해 주세요.',['#callBtn']]
@@ -3293,7 +3293,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   $('#repX').onclick=closeRep; $('#repOk').onclick=closeRep;
   $('#repGo').onclick=()=>{ if(!repOn.some(Boolean)) return; const sel=REPS.filter((n,i)=>repOn[i]).map(n=>n.replace(' <br>',' '));
     $('#aToast').classList.remove('on'); $('#busy span').textContent='신고를 보내고 있어요'; $('#busy').classList.add('on');
-    setTimeout(()=>{ $('#busy').classList.remove('on'); $('#busy span').textContent='호출하고 있어요'; $('#aToast').classList.remove('on'); $('#repWhat').innerHTML=sel.map(x=>'<span class="nw">'+x+'</span>').join(' · '); $('#repInfo').style.display=repNo.classList.contains('on')?'':'none'; $('#repMain').hidden=true; $('#repDone').hidden=false; if(UT) utEvent('신고 접수'); },1000); };
+    setTimeout(()=>{ $('#busy').classList.remove('on'); $('#busy span').textContent='호출하고 있어요'; $('#aToast').classList.remove('on'); $('#repWhat').innerHTML=sel.map(x=>'<span class="nw">'+x+'</span>').join(', '); $('#repInfo').style.display=repNo.classList.contains('on')?'':'none'; $('#repMain').hidden=true; $('#repDone').hidden=false; if(UT) utEvent('신고 접수'); },1000); };
   // 고객센터에 문의하기 → 문의 방법 시트 → 전화 / 직접 입력
   $('#repInq').onclick=()=>gsheet({t:'어떻게 문의할까요?',d:'전화 상담은 평일 낮에만 받아요.',center:true,hold:false,dim:true,
     acts:[['고객센터에 전화하기','p',()=>openCall('TAYU 고객센터','전화를 걸고 있어요…',IC_PHONE)],['직접 입력하기','o',repInput]]});
@@ -3322,7 +3322,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       acts:[['기사님께 직접 결제','p',payDirect]].concat(fam?[]:[['다른 카드로 결제','o',payOther]])}); if(UT) utEvent('결제 실패 시트'); }
   function payDirect(){ const T=TRIP(), fam=T&&T.pay==='가족계정 결제', c=$('#dVoice');
     c.querySelector('.big b').textContent=won(EST().fare); c.querySelectorAll('.ln').forEach(e=>e.style.display='none');
-    $('#dFoot').innerHTML='요금은 기사님께 직접 내 주세요.'+(fam?'':'<span style="display:block;color:var(--label-neutral);font-weight:400">쿠폰·포인트는 쓰지 않고 남겨 뒀어요.</span>'); $('#dFoot').style.cssText+=';display:block;margin-top:12px;font-weight:400';
+    $('#dFoot').innerHTML='요금은 기사님께 직접 내 주세요.'+(fam?'':'<span style="display:block;color:var(--label-neutral);font-weight:400">쿠폰과 포인트는 쓰지 않고 남겨 뒀어요.</span>'); $('#dFoot').style.cssText+=';display:block;margin-top:12px;font-weight:400';
     payPanel(fam?550:526); payDone(); }
   function payOther(){ let pick=0; const rows=()=>OCARD.map((t,i)=>`<button type="button" class="srow" role="radio" aria-checked="${i===pick}" data-i="${i}"><img src="assets/tabs/radio_${i===pick?'on':'off'}.png" alt="">${t}</button>`).join('');
     gsheet({t:'다른 카드로 결제',html:'<div class="srows" id="pcSR">'+rows()+'</div>',close:true,gap:24,
@@ -3376,7 +3376,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <div class="utlbl">진행 중 표시</div>
       <div class="utmarks"><button type="button" data-mark="힌트">힌트 1번 줌</button><button type="button" data-mark="도움">화면 짚어 드림</button></div>
       <div class="utlbl">과제 끝</div>
-      <div class="utmarks"><button type="button" data-end="혼자 성공" class="g">혼자 성공</button><button type="button" data-end="힌트 받고 성공">힌트 받고 성공</button><button type="button" data-end="도움 · 실패" class="r">도움 · 실패</button></div>
+      <div class="utmarks"><button type="button" data-end="혼자 성공" class="g">혼자 성공</button><button type="button" data-end="힌트 받고 성공">힌트 받고 성공</button><button type="button" data-end="도움, 실패" class="r">도움, 실패</button></div>
       <div class="utlbl">기록</div>
       <div class="utmarks"><button type="button" id="utCsv">CSV 내려받기</button><button type="button" id="utCopy">CSV 복사</button><button type="button" id="utShow">요약 보기</button><button type="button" id="utClear" class="r">기록 지우기</button></div>
       <textarea id="utOut" readonly rows="6" aria-label="기록 (복사용)"></textarea></div>`;
@@ -3402,8 +3402,8 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     const tq=+new URLSearchParams(location.search).get('task');
     if(UT_TASKS[tq]) utStart(tq); else { go('home',true); utOpen(); }
   }
-  function utNow(){ const n=$('#utNow'); if(!n) return; if(!uTask){ const c=ulog.filter(r=>r.kind==='과제 끝').length; n.textContent=`지금 진행 중인 과제 없음 · 이 기기 기록: 끝난 과제 ${c}개`; return; }
-    n.textContent=`${uP} · 과제 ${uTask} 진행 중 · ${Math.round((Date.now()-uT0)/1000)}초 지남 · ${uDone?'성공 동작 했음':'아직 성공 동작 전'}`; }
+  function utNow(){ const n=$('#utNow'); if(!n) return; if(!uTask){ const c=ulog.filter(r=>r.kind==='과제 끝').length; n.textContent=`지금 진행 중인 과제 없음, 이 기기 기록: 끝난 과제 ${c}개`; return; }
+    n.textContent=`${uP}, 과제 ${uTask} 진행 중, ${Math.round((Date.now()-uT0)/1000)}초 지남, ${uDone?'성공 동작 했음':'아직 성공 동작 전'}`; }
   let nowTick=null;
   function utOpen(){ const p=$('#utPanel'); if(!p) return; p.hidden=false; $('#utP').value=uP; utNow(); clearInterval(nowTick); nowTick=setInterval(utNow,1000); }
   function utClose(){ const p=$('#utPanel'); if(p) p.hidden=true; clearInterval(nowTick); }
@@ -3417,7 +3417,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       if(r.kind==='30초 넘게 멈춤') row.stops.push(r.scr+' '+r.note); if(r.kind==='과제 끝'){ row.result=r.note; row.end=Math.round(r.t/100)/10; } });
     return out; }
   function utSummaryText(){ const rows=utRows(); if(!rows.length) return '아직 기록이 없어요.';
-    return rows.map(r=>`${r.p} 과제${r.task} · ${r.result||'진행 중'} · 성공 동작 ${r.succ===''?'없음':r.succ+'초'} · 힌트 ${r.hint} · 도움 ${r.help} · 누름 ${r.taps}${r.stops.length?' · 멈춤: '+r.stops.join(' / '):''}`).join('\n'); }
+    return rows.map(r=>`${r.p} 과제${r.task}, ${r.result||'진행 중'}, 성공 동작 ${r.succ===''?'없음':r.succ+'초'}, 힌트 ${r.hint}, 도움 ${r.help}, 누름 ${r.taps}${r.stops.length?', 멈춤: '+r.stops.join(' / '):''}`).join('\n'); }
   function utCsv(textOnly){ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"', L=[];
     L.push(['요약'].map(q).join(','));
     L.push(['참가자','과제','과제 이름','시작 시각','결과(진행자 표시)','성공 동작까지(초)','끝낼 때까지(초)','힌트','도움','누른 횟수','30초 넘게 멈춘 화면'].map(q).join(','));
