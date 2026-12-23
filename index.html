@@ -1055,7 +1055,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <button type="button" class="oblink" id="oiSkip">건너뛰기</button><button type="button" class="cta primary" id="oiGo">다음</button>
     </div>
     <div class="scr ob" id="s-ostart" data-pos="right"><img class="oblogo" data-src="assets/ob/logo.webp" alt="TAYU"><p class="obsub">마음이 편한 이동. 타유</p>
-      <button type="button" class="cta primary" id="osGo" style="bottom:328px">휴대폰 번호로 시작하기</button>
+      <button type="button" class="cta primary" id="osGo" style="bottom:328px;font-size:22px">휴대폰 번호로 시작하기</button>
       <button type="button" class="obsoc k" style="--i:0"><img data-src="assets/ob/login_kakao.webp" alt="">카카오 로그인</button><button type="button" class="obsoc n" style="--i:1"><img data-src="assets/ob/login_naver.svg" alt="">네이버 로그인</button><button type="button" class="obsoc g" style="--i:2"><img data-src="assets/ob/login_google.webp" alt="">Google 계정으로 로그인</button>
       <button type="button" class="oblink" id="osChg" style="left:70px;width:220px;top:calc(684px - var(--cut,0px));font-weight:700;font-size:16px">휴대폰 번호가 바뀌었어요 ›</button>
     </div>
@@ -2602,7 +2602,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261223154904';
+  const BUILD='20261223160238';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
