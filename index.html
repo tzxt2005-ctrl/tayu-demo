@@ -370,7 +370,7 @@ body.kmap #s-search .map > .wave{display:none}
 .vrow i{position:absolute;left:16px;top:17px;width:36px;height:36px;border-radius:50%;background:#e6eaf6;color:var(--label-neutral);font:normal 700 18px/34.6px var(--font-body);text-align:center} /* 숫자 글꼴이 아래로 처져 보여 줄 높이로 올림(2026-12-24 사용자) */
 .vosm{position:absolute;left:16px;width:328px;top:calc(664px - var(--cut,0px));margin:0;text-align:center;font:400 16px/22px var(--font-body);color:var(--label-alt)}.vosm[hidden]{display:none}
 #s-vcands.real .vrow,#s-vcands.real .vosm{translate:0 calc(-32px + var(--cut,0px)*.1)} /* 출처 한 줄이 들어가는 만큼 목록을 올림 */
-.vrow .km{all:unset;position:absolute;right:16px;top:13px;font:500 16px/22px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)}#s-vcands.real .vrow b{max-width:158px}
+.vrow .km{all:unset;position:absolute;right:16px;top:13px;font:500 16px/22px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)}#s-vcands .vrow b{max-width:158px}
 .voice.finding .vslow{visibility:hidden}
 /* 1번 = 가장 가까운 결과: '추천' 배지 + 은은하게 빛나는 외곽선, 번호 원은 셋 다 옅게(2026-12-24 사용자 'C로 하고 번호들 좀 더 죽이자'). 빛은 세 번 숨 쉬고 켜진 채 멈춤. 한 곳뿐이면 배지 없이 */
 .vrow.top{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
@@ -2471,9 +2471,9 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     Promise.race([moreT||0,new Promise(r=>setTimeout(r,4000))]).then(()=>{ if(!ok()) return; const N=near(); if(N){ setTimeout(()=>{ if(ok()) show(...N); },500); return; }
       findOnline(q0,ok).then(o=>{ if(!o||!ok()) return; if(o.err) showFail('지금은 찾을 수 없어요','인터넷 연결을 확인해 주세요.',q0); else if(o.list.length) show(o.list); else { const T=q0.split(' '); while(T.length>1){ T.pop(); const w=T.join(' '), M=w.length>1?localFind(w):[]; if(M.length){ show(M,w); return; } } /* '서울역 앞'처럼 뒤에 붙은 말은 떼고 한 번 더 */ showFail('찾는 곳이 없어요','이름이나 주소로 말씀해 주세요.',q0); } }); }); }
   // 후보 화면: 들은 말로 채우거나(최대 3곳), 비우면 '모란' 예시로 되돌림
-  const candRows=[...document.querySelectorAll('#s-vcands .vrow')], cand0=candRows.map(b=>[b.querySelector('b').textContent,b.querySelector('small').textContent]);
+  const candRows=[...document.querySelectorAll('#s-vcands .vrow')], cand0=candRows.map((b,i)=>[b.querySelector('b').textContent,b.querySelector('small').textContent,...[[37.429338,127.1266585],[37.433739,127.129155],[37.42886,127.12722]][i]]); // 예시에도 거리(2026-12-24 사용자)
   function candFill(q,L){ const R=!!L; $('#s-vcands').classList.toggle('real',R); $('#vcQ').textContent='“'+(q||'모란')+'”'; $('#vcT').textContent=R&&L.length===1?'이곳이 맞으세요?':'어디로 가실까요?'; $('#vcD').textContent=!R?'번호를 말씀하시거나 눌러 주세요.':L.length===1?'맞으면 눌러 주세요.':'번호를 눌러 주세요.'; $('#vcO').hidden=!R;
-    candRows[0].classList.toggle('one',R&&L.length===1); candRows.forEach((b,i)=>{ const p=R?L[i]:cand0[i]; b.hidden=!p; b.style.display=p?'':'none'; if(!p) return; const k=b.querySelector('.km'); if(k) k.remove(); if(R) b.insertAdjacentHTML('beforeend',kmTag(p)); b.querySelector('b').textContent=p[0]; b.querySelector('small').textContent=R?p[1].replace(/^경기 성남시 /,''):p[1]; b.onclick=()=>R?pickPlace(p,'vcall'):go('vcall'); }); }
+    candRows[0].classList.toggle('one',R&&L.length===1); candRows.forEach((b,i)=>{ const p=R?L[i]:cand0[i]; b.hidden=!p; b.style.display=p?'':'none'; if(!p) return; const k=b.querySelector('.km'); if(k) k.remove(); b.insertAdjacentHTML('beforeend',kmTag(p)); b.querySelector('b').textContent=p[0]; b.querySelector('small').textContent=R?p[1].replace(/^경기 성남시 /,''):p[1]; b.onclick=()=>R?pickPlace(p,'vcall'):go('vcall'); }); }
   document.addEventListener('visibilitychange',()=>{ if(document.hidden&&hr) go('vstart'); }); // 다른 앱으로 가시면 듣기를 멈춤
 
   // 위치 확인: 지도 끌기
@@ -2682,7 +2682,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261224152808';
+  const BUILD='20261224153629';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3518,6 +3518,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const syncInert=()=>document.querySelectorAll('#phone .scr').forEach(s=>{ s.inert=s.dataset.pos!=='here'; });
   new MutationObserver(syncInert).observe($('#phone'),{subtree:true,attributes:true,attributeFilter:['data-pos']}); syncInert();
   if(new URLSearchParams(location.search).get('assist')==='1') setAssist(true,false);
+  candFill(); // '모란' 예시 채우기(거리 계산 값이 다 준비된 뒤)
   if(SHOT){ document.body.classList.add('shot'); paused=true; const s=SHOT.split(':'); if(s[1]) trip=s[1]; if(s[3]){ const v={card:'카드 결제',direct:'직접 결제',family:'가족계정 결제'}[s[3]]; PAY[(s[1]==='home')?'home':'card']=v; } go(s[0]==='vfail'?'vlisten':s[0],true); if(s[0]==='vfail') showFail(); if(s[0]==='ftype'&&s[1]) for(let i=0;i<+s[1];i++) typeNext(); if(s[2]==='req') openReq(); if(s[2]==='pay') openPay(); }
   else if(UT) utBoot();
   else { setFlow(flow); const q=new URLSearchParams(location.search); let seen=q.get('review')==='1'||q.get('ob')==='0'; try{ seen=seen||localStorage.getItem('tayu-ob')==='1'; }catch(e){} go(q.get('ob')==='1'||!seen?'osplash':'home',true,'i'); } // 처음 연 기기에서는 온보딩부터 한 번(2026-12-23), 평가용은 홈부터 · 처음 열 때 옆 판 설명 · 단계 목록이 비어 있던 것(2026-12-21 점검 — 흐름이 같으면 go가 setFlow를 안 부름)
