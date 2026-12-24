@@ -335,7 +335,7 @@ body.kmap #s-search .map > .wave{display:none}
 /* 구슬은 원본 Figma 키프레임을 영상으로 뽑아 넣음(누르기 전 6.4초 반복 · 누른 뒤 · 듣는 중) */
 .orbv{position:absolute;left:0;top:160px;width:360px;height:358px;pointer-events:none;user-select:none;-webkit-mask:radial-gradient(circle at 50% 50%,#000 158px,transparent 178px);mask:radial-gradient(circle at 50% 50%,#000 158px,transparent 178px)}
 .orbbtn{all:unset;position:absolute;left:75px;top:233px;width:210px;height:210px;border-radius:50%;cursor:pointer;z-index:2}
-.orbv,.orbbtn{translate:0 calc(var(--cut,0px)*-.45);scale:calc(1 - var(--cutn,0)/740)} /* 짧은 폰에서는 공을 조금 작게 */
+.orbv,.orbbtn{translate:0 calc(var(--cut,0px)*-.45);scale:min(1,calc(1 - var(--cutn,0)/740))} /* 짧은 폰에서는 공을 조금 작게 */
 .orbbtn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
 .st-wait .orbbtn,.st-listen .orbbtn{display:none}
 .vhint{position:absolute;left:16px;top:calc(506px - var(--cut,0px));width:328px;height:84px;border-radius:20px;background:var(--disable);display:grid;place-content:center;text-align:center;font:400 20px/30px var(--font-body);color:var(--label-neutral);letter-spacing:-.02em}
@@ -464,7 +464,7 @@ body.kmap #s-search .map > .wave{display:none}
 .reqs{position:absolute;inset:0;z-index:50;display:none}
 .reqs.on{display:block}
 .reqs .dim{position:absolute;inset:0;background:var(--dimmer);animation:fade .3s}
-.reqs .bs{position:absolute;left:0;top:276px;width:360px;height:504px;background:var(--bg-normal);border-radius:24px 24px 0 0;animation:sheetUp .45s cubic-bezier(.2,.8,.2,1)}
+.reqs .bs{position:absolute;left:0;bottom:0;/* 화면 높이가 달라도 바닥에 붙음(2026-12-24) */width:360px;height:504px;background:var(--bg-normal);border-radius:24px 24px 0 0;animation:sheetUp .45s cubic-bezier(.2,.8,.2,1)}
 .reqs .t{position:absolute;left:18px;top:36px;margin:0;font:700 24px/29px var(--font-body);letter-spacing:-.02em}
 .reqs .sw{all:unset;position:absolute;left:16px;width:328px;height:56px;border-radius:10px;cursor:pointer;transition:background .12s}
 .reqs .sw:active{background:#1f1f1f0f}
@@ -477,6 +477,7 @@ body.kmap #s-search .map > .wave{display:none}
 .sx{left:308px;top:27px;z-index:2}
 .sx:active{background:#1f1f1f14}
 .sx:focus-visible{outline:3px solid var(--focus-ring)}
+.adr{letter-spacing:-.03em!important} /* 긴 주소가 오른쪽 버튼에 닿지 않게 */
 .reqs .note{position:absolute;left:18px;top:357px;margin:0;font:400 16px/19px var(--font-body);color:var(--label-neutral);letter-spacing:-.01em}
 .reqs .hb{position:absolute;left:0;bottom:0;width:360px;height:20px;display:grid;place-items:center}
 .reqs .hb i{width:108px;height:4px;border-radius:4px;background:var(--inverse-bg)}
@@ -530,6 +531,7 @@ body.shot .payscr{transition:none!important}
 .fbody .fgo{all:unset;position:absolute;left:16px;box-sizing:border-box;width:328px;height:56px;border-radius:12px;background:var(--primary);color:#fff;text-align:center;font:700 18px/56px var(--font-body);cursor:pointer}
 .fbody .fgo:active{filter:brightness(.9)}.fbody .fgo:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
 .fbody .fosm{position:absolute;left:16px;margin:0;font:400 16px/24px var(--font-body);color:var(--label-alt)}
+.turn{display:none}html.lying .turn{display:grid;place-items:center;position:fixed;inset:0;z-index:999;background:var(--page);color:var(--ink);font:700 24px/1.4 var(--font-body);letter-spacing:-.02em} /* 휴대폰을 가로로 눕히면(2026-12-24) */
 .osmfoot{display:none;order:4;margin:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));text-align:center;font:400 13px/1.5 var(--font-body);color:var(--ink-3)}.osmfoot a{color:inherit}
 .osmnote{margin:16px 0 0;font:400 14px/1.6 var(--font-body);color:var(--label-alt)}.osmnote a{color:inherit}
 #s-fmap .kmapbox{display:none}body.kmap #s-fmap.live .kmapbox{display:block}body.kmap #s-fmap.live .map>.bg{display:none}
@@ -904,6 +906,9 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 .phone.cutd .csheet{height:auto!important;bottom:0!important} .phone.cutd .csheet>.h1{translate:0 -6px} .phone.cutd .csheet .paybox{translate:0 -12px} .phone.cutd .csheet .reqbox{translate:0 -14px;height:67px!important} .phone.cutd .csheet .reqbox>*{translate:0 -4px} .phone.cutd .csheet .feenote{translate:0 -26px} /* 낮은 화면: 큰 호출 확인 시트를 26 줄여 경로가 보일 자리를 냄 */
 .phone.cutd{height:calc(781px - var(--cut,0px))} /* 시트 아래 끝에 1px 틈이 비치지 않게 */
 .phone.cutd .vtitle{top:90px;z-index:1}
+/* 길쭉한 휴대폰(--tall만큼 늘어남): 지도 가운데는 그대로 두고 위아래로 넓혀 시트까지 채움(2026-12-24 사용자 '화면크기별로 대응') */
+.phone.tall .map{overflow:visible}
+.phone.tall :is(#callK,#confK,#srchK,#vccK,#fmapK){margin-top:calc(var(--tall)*-.8);height:calc(var(--kh) + var(--tall)*1.6)!important} #callK{--kh:580px}#confK{--kh:496px}#srchK{--kh:400px}#vccK{--kh:430px}#fmapK{--kh:490px}
 .phone.cutd #s-r3 #r3Date{translate:0 calc(var(--cut,0px)*-.04)} .phone.cutd #s-r3 #r3Date~.t16b{translate:0 calc(var(--cut,0px)*-.1)} .phone.cutd #r3TL{translate:0 calc(var(--cut,0px)*-.17)} .phone.cutd #r3Time,.phone.cutd #r3Pm{translate:0 calc(var(--cut,0px)*-.2)} .phone.cutd #r3Note{translate:0 calc(var(--cut,0px)*-.2)}
 .phone.cutd #ridePanel{overflow-y:auto;scrollbar-width:none} .phone.cutd #ridePanel .ad{margin-bottom:28px} /* 낮은 화면: 광고는 아래로 밀어서 봄 */
 /* 한글 줄바꿈은 Figma처럼 낱말 단위로 ('알 수 없어\n요' 방지) */
@@ -1619,6 +1624,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     <div class="tools"><button type="button" id="restart">처음부터</button><button type="button" id="pause" aria-pressed="false">자동 진행 멈춤</button><button type="button" id="assistTool" aria-pressed="false">보조모드 켜기</button><button type="button" id="utTool">사용성 테스트 모드</button></div>
     <p class="note">색, 글자, 간격, 모서리는 TAYU Design System v1.2 토큰을 CSS 변수로 옮겼어요. 지도, 3D 그림, 아이콘은 Figma 원본에서 내보낸 이미지예요.</p>
   </aside>
+  <div class="turn" role="status">휴대폰을 세로로 세워 주세요.</div>
   <p class="osmfoot">장소와 길 정보 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</p>
 </div>
 
@@ -1631,11 +1637,11 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   window.addEventListener('load',()=>[...document.images].forEach(i=>{ if(i.complete&&!i.naturalWidth) imgAgain(i); }));
   // 낮은 휴대폰 화면: 앱 화면 높이 780에서 줄인 만큼(CUT). PT = 아래에 붙는 판의 위치(원래 값에서 CUT만큼 위로), PD = 지도 위쪽 여백
   var PHONE=()=>window.innerWidth<=760&&!document.body.classList.contains('desk'); // 창만 좁은 컴퓨터는 휴대폰이 아님
-  let CUT=0; const CUTMAX=130, PTB=new Map(), ptop=(e,n)=>e.id==='ridePanel'?Math.min(n,780-CUT-RIDEH):n-CUT+(CUT&&e.closest('#s-tconfirm')?26:0), RIDEH=246;
+  let CUT=0, mapDead=!/github\.io$/.test(location.hostname)&&!/[?&](nmap|kakao)=1\b/.test(location.search); /* 네이버 지도가 안 열리면 대신 쓰는 그림 지도는 늘릴 수 없어서 780에 멈춤 */ const CUTMAX=130, CUTMIN=-200, PTB=new Map(), ptop=(e,n)=>e.id==='ridePanel'?Math.min(n-Math.min(0,CUT),780-CUT-RIDEH):n-CUT+(CUT>0&&e.closest('#s-tconfirm')?26:0), RIDEH=246;
   const PT=(q,n)=>{ const e=typeof q==='string'?document.querySelector(q):q; PTB.set(e,n); e.style.top=ptop(e,n)+'px'; const hm=e.previousElementSibling; const ms=e.id==='ridePanel'; if(hm&&hm.classList.contains('hmap')) [hm,ms&&hm.previousElementSibling].forEach(b=>{ if(b) b.style.top=(ptop(e,n)-(ms?68:60))+'px'; }); /* 운행 중은 왼쪽 아래 네이버 로고를 안 가리게 20 위 */ if(ms) e.style.height=(780-CUT-ptop(e,n))+'px'; }, PD=n=>n-Math.round(CUT*.5);
   function setCut(c){ const P=document.querySelector('#phone'); if(!PTB.size){ PTB.set(document.querySelector('#comePanel'),453); PTB.set(document.querySelector('#ridePanel'),498); PTB.set(document.querySelector('#destPanel'),555); PTB.set(document.querySelector('#s-tconfirm .csheet'),375); PTB.set(document.querySelector('#s-tconfirm .helpbtn'),293); }
-    if(c===CUT) return; CUT=c; document.documentElement.style.setProperty('--cut',c+'px'); document.documentElement.style.setProperty('--cutn',c); P.classList.toggle('cutd',c>0); [...PTB].forEach(([e,n])=>PT(e,n));
-    const t=document.querySelector('#s-come').classList.contains('mapfull'); ['#comeMap','#comeK'].forEach(q=>document.querySelector(q).style.height=(t?780:453)-c+'px'); }
+    if(c===CUT) return; CUT=c; document.documentElement.style.setProperty('--cut',c+'px'); document.documentElement.style.setProperty('--cutn',c); P.classList.toggle('cutd',c>0); P.classList.toggle('tall',c<0); document.documentElement.style.setProperty('--tall',Math.max(0,-c)+'px'); [...PTB].forEach(([e,n])=>PT(e,n));
+    const t=document.querySelector('#s-come').classList.contains('mapfull'); ['#comeMap','#comeK'].forEach(q=>document.querySelector(q).style.height=(t?780:453)-c+'px'); try{ Object.values(KK).forEach(K=>K&&K.map&&K.map.relayout()); }catch(e){} /* 처음 부를 때는 지도가 아직 없음 */ }
   const SHOT=new URLSearchParams(location.search).get('shot');
   let UT=!SHOT&&(new URLSearchParams(location.search).get('ut')==='1'||/(^|[#&])ut\b/.test(location.hash)); // 사용성 테스트 모드 (?ut=1 또는 #ut, 옆 판 [사용성 테스트 모드] 버튼)
   // 흐름: 빠른호출 · 음성호출 (다음: 집 · 병원 · 쇼핑, 검색해서 호출)
@@ -1987,7 +1993,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   function closeCpk(instant){ const c=$('#cpk'); if(!c.classList.contains('on')) return; if(instant){ c.style.transition='none'; } c.classList.remove('on'); if(instant){ void c.offsetWidth; c.style.transition=''; } payCoupon(); applyTrip(); }
   $('#cpkBack').onclick=()=>closeCpk(); $('#cpkOk').onclick=()=>closeCpk();
   function payCoupon(){ const pin=$('#payIn'); pin.querySelectorAll('.cppatch').forEach(e=>e.remove()); const img=$('#payImg').src.split('/').pop().replace('.png',''), q=CPKPOS[img]; if(!q) return;
-    if(cpkAuto) return; const d=document.createElement('div'); d.className='cppatch'; d.style.top=q[1]+'px'; d.innerHTML='<p class="t">쿠폰</p><p class="s">'+cpkAmt()+' 할인</p>'; pin.appendChild(d); }
+    const d=document.createElement('div'); d.className='cppatch'; d.style.top=q[1]+'px'; d.innerHTML='<p class="t">쿠폰</p><p class="s">'+cpkAmt()+' 할인'+(cpkAuto?', 자동 사용':'')+'</p>'; pin.appendChild(d); }
   function openPay(){ const k=payKey(), v=PAY[k], [img,h,bottom,hots]=PAYV[k][v], pin=$('#payIn');
     $('#payImg').src='assets/pay/'+img+'.png'; $('#payImg').height=h; pin.style.height=h+'px';
     pin.querySelectorAll('.hot').forEach(b=>b.remove());
@@ -2081,7 +2087,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     const W=pin($('#pmBody'),0); let y=24; W.insertAdjacentHTML('beforeend',`<h2 class="ab t22" style="left:18px;top:${y}px">바로가기</h2><p class="ab t16r g4" style="left:18px;top:${y+30}px">홈에서 바로 호출하는 곳이에요.</p>`);
     const sc=document.createElement('div'); sc.className='crd ln'; sc.style.top=(y+59)+'px'; W.appendChild(sc); let ry=5;
     ['home','hosp','shop'].forEach((k,i)=>{ const v=SCP[k], last=i===2, r=document.createElement('div'); r.className='prow'+(last?' last':''); r.style.top=ry+'px'; const [lab,ic]=SLOT[k];
-      if(v){ r.style.height='105px'; r.innerHTML=`<img class="ab" src="assets/${plIc(k)}.png" alt="" style="left:0;top:30px;width:44px;height:44px"><p class="ab t16m g4" style="left:54px;top:16px">${lab}</p><p class="ab t18b" style="left:54px;top:41px">${v[0]}</p><p class="ab t16r g4" style="left:54px;top:69px">${v[1]}</p>`;
+      if(v){ r.style.height='105px'; r.innerHTML=`<img class="ab" src="assets/${plIc(k)}.png" alt="" style="left:0;top:30px;width:44px;height:44px"><p class="ab t16m g4" style="left:54px;top:16px">${lab}</p><p class="ab t18b" style="left:54px;top:41px">${v[0]}</p><p class="ab t16r g4 adr" style="left:54px;top:69px">${v[1]}</p>`;
         r.appendChild(ob('gr','변경',242,30,52,()=>openChg(k))); ry+=105; }
       else { r.style.height='81px'; r.innerHTML=`<img class="ab" src="assets/tabs/${ic}.png" alt="" style="left:0;top:16px;width:44px;height:44px"><p class="ab t16m g4" style="left:54px;top:16px">${lab}</p><p class="ab t16r g6" style="left:54px;top:41px">아직 없어요</p>`;
         r.appendChild(ob('blu','등록하기',213,16,81,null)); ry+=81; }
@@ -2095,7 +2101,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     // 바로가기 바꾸기
     const C=pin($('#pcBody'),0), cur=SCP[chgSlot], [lab,ic]=SLOT[chgSlot]; $('#s-pchg .vhdr span').textContent=lab+' 바꾸기';
     C.insertAdjacentHTML('beforeend',`<h2 class="ab t22" style="left:18px;top:24px">지금 등록해 두신 곳</h2>`);
-    const cc=document.createElement('div'); cc.className='crd'; cc.style.cssText='top:60px;height:81px;border:2px solid var(--primary)'; cc.innerHTML=cur?`<img class="ab" src="assets/${plIc(chgSlot)}.png" alt="" style="left:16px;top:16.5px;width:44px;height:44px"><p class="ab t18b" style="left:70px;top:16px">${cur[0]}</p><p class="ab t16r g4" style="left:70px;top:42px">${cur[1]}</p>`:'<p class="ab t16r g6" style="left:16px;top:29px">아직 없어요</p>';
+    const cc=document.createElement('div'); cc.className='crd'; cc.style.cssText='top:60px;height:81px;border:2px solid var(--primary)'; cc.innerHTML=cur?`<img class="ab" src="assets/${plIc(chgSlot)}.png" alt="" style="left:14px;top:16.5px;width:44px;height:44px"><p class="ab t18b" style="left:66px;top:16px">${cur[0]}</p><p class="ab t16r g4 adr" style="left:66px;top:42px">${cur[1]}</p>`:'<p class="ab t16r g6" style="left:16px;top:29px">아직 없어요</p>';
     if(cur){ const u=ob('on','해제',251,16.5,57,null); cc.appendChild(u); } C.appendChild(cc);
     C.insertAdjacentHTML('beforeend',`<h2 class="ab t22" style="left:18px;top:165px">바로가기 변경</h2>`);
     const lc=document.createElement('div'); lc.className='crd ln'; lc.style.top='201px'; lc.innerHTML='<div class="ab" style="left:17px;top:21px;width:294px;height:52px;box-sizing:border-box;border:1px solid #6b6b6b;border-radius:8px"><img class="ab" src="assets/tabs/search36.png" alt="" style="left:8px;top:7px;width:36px;height:36px"><span class="ab t18r g6" style="left:50px;top:14px">장소 검색</span></div><p class="ab t16m g4" style="left:17px;top:93px">즐겨찾기에서 고르기</p>'; C.appendChild(lc);
@@ -2130,7 +2136,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       b.onclick=()=>{ state[i]=state[i]?0:1; b.setAttribute('aria-checked',!!state[i]); onT&&onT(); }; el.appendChild(b); y+=h; }); }
   function renderInfo(){ const W=pin($('#imBody'),0), O=-30; let h='';
     h+=`<h1 class="ab t24" style="left:16px;top:${44+O}px">내 정보</h1>`;
-    h+=`<div class="crd" style="top:${94+O}px;height:100px"><img class="ab" src="assets/tabs/avatar.png" alt="" style="left:16px;top:18px;width:64px;height:64px;border-radius:32px"><p class="ab" style="left:94px;top:25.5px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">김영수 님</p><p class="ab t16r g4" style="left:94px;top:55.5px">010-1324-7327</p><i class="ab" style="left:305px;top:37px;font:500 22px/26px var(--font-body);font-style:normal;color:#4a4a4a">›</i></div>`;
+    h+=`<div class="crd" style="top:${94+O}px;height:100px"><img class="ab" src="assets/tabs/avatar.png" alt="" style="left:16px;top:18px;width:64px;height:64px;border-radius:32px"><p class="ab" style="left:94px;top:25.5px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">김영수 님</p><p class="ab t16r g4" style="left:94px;top:55.5px">010-1234-5678</p><i class="ab" style="left:305px;top:37px;font:500 22px/26px var(--font-body);font-style:normal;color:#4a4a4a">›</i></div>`;
     h+=`<div class="crd" style="top:${206+O}px;height:100px">`+[['포인트','1,200P',54],['쿠폰',cpTotal()+'장',164],['이벤트','3개',273.5]].map(([a,b,c])=>`<p class="ab t16r g4" style="left:${c-60}px;width:120px;text-align:center;top:26.5px">${a}</p><p class="ab t20b" style="left:${c-60}px;width:120px;text-align:center;top:49.5px;color:var(--primary)">${b}</p>`).join('')+`<i class="ab" style="left:108.7px;top:30px;width:1px;height:40px;background:#eaeaea"></i><i class="ab" style="left:218.3px;top:30px;width:1px;height:40px;background:#eaeaea"></i>`+[['ipoint','포인트 1,200P',0],['icoupon','쿠폰 '+(cpAdded?3:2)+'장',110],['ievent','이벤트 3개',219]].map(([to,l,x])=>`<button type="button" class="myhit" data-to="${to}" aria-label="${l}" style="left:${x}px"></button>`).join('')+`</div>`;
     W.innerHTML=h; W.querySelectorAll('.myhit').forEach(b=>b.onclick=()=>go(b.dataset.to));
     const sec=(title,top,rows)=>{ W.insertAdjacentHTML('beforeend',`<p class="ab t16m g4" style="left:18px;top:${top+O}px">${title}</p>`); const c=document.createElement('div'); c.className='crd'; c.style.top=(top+31+O)+'px'; c.style.height=(61*rows.length)+'px'; W.appendChild(c);
@@ -2626,15 +2632,15 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261224132142';
+  const BUILD='20261224133813';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
       const q=new URLSearchParams(location.search); q.set('v',m[1]); location.replace(location.pathname+'?'+q.toString()+location.hash); }).catch(()=>{});
     chk(); addEventListener('pageshow',e=>{ if(e.persisted) chk(); }); })();
   (function naverInit(){ if(SHOT) return; if(!/github\.io$/.test(location.hostname)&&!/[?&](nmap|kakao)=1\b/.test(location.search)) return;
-    window.navermap_authFailure=()=>{ KM=null; document.body.classList.remove('kmap'); };
-    window.__tayuNaverReady=()=>{ if(KM) return; try{ KM=naverAdapter(); document.body.classList.add('kmap'); }catch(e){ return; } kPreload();
+    const dead=v=>{ if(mapDead!==v){ mapDead=v; fit(); } }; window.navermap_authFailure=()=>{ KM=null; document.body.classList.remove('kmap'); dead(true); }; setTimeout(()=>{ if(!KM) dead(true); },8000);
+    window.__tayuNaverReady=()=>{ if(KM) return; try{ KM=naverAdapter(); document.body.classList.add('kmap'); dead(false); }catch(e){ return; } kPreload();
       // 지도가 늦게 준비되면(사용자 '처음 누르면 예전 지도, 뒤로 갔다 다시 누르면 지금 지도') 지금 보고 있는 지도 화면을 그 자리에서 다시 그림
       try{ if(document.querySelector('.scr[data-pos="here"] .kmapbox')){ const p=prevStep; go(cur,true,'i'); prevStep=p; } }catch(e){} };
     // 네이버 지도는 주소 찾기(geocoder) 묶음을 document.write로 붙이는데, 나중에 붙인 스크립트에서는 막혀서 준비 신호가 안 오고 연습용 지도로 떨어지는 일이 있었음 →
@@ -3434,10 +3440,13 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   function fit(){ if(SHOT) return;
     if(UT){ scale=Math.min(window.innerWidth/360,window.innerHeight/780); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(780*scale)+'px'; const hs=$('#utHot'); if(hs) hs.style.height=Math.max(28,24*scale)+'px'; return; }
     if(PHONE()){ const sw=document.querySelector('.stage').clientWidth||window.innerWidth; const pv=document.createElement('div'); pv.style.cssText='position:fixed;top:0;width:0;height:100svh;visibility:hidden'; document.body.appendChild(pv); const vh=pv.offsetHeight||window.innerHeight; pv.remove(); // 주소 막대가 펼쳐졌을 때의 높이(키보드가 떠도 안 바뀜)
-      const w=Math.min(sw/360,1.2); setCut(Math.min(CUTMAX,Math.max(0,Math.round(726-vh/w)))); const H=726-CUT; scale=Math.min(w,Math.max(.8,vh/H)); document.body.classList.toggle('fitw',scale<w-.01); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(H*scale)+'px'; return; } // 휴대폰: 베젤 없이 폭을 꽉 채우고, 넘치는 높이만큼 앱 화면을 낮춤(아주 작은 폰은 그래도 넘치면 조금 줄임)
+      const w=Math.min(sw/360,1.2); setCut(Math.min(CUTMAX,Math.max(mapDead?0:CUTMIN,Math.round(726-vh/w)))); /* 길쭉한 폰은 음수: 그만큼 앱 화면을 늘려 아래까지 채움(2026-12-24 사용자) */ const H=726-CUT; scale=Math.min(w,Math.max(.8,vh/H)); document.body.classList.toggle('fitw',scale<w-.01); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(H*scale)+'px'; return; } // 휴대폰: 베젤 없이 폭을 꽉 채우고, 넘치는 높이만큼 앱 화면을 낮춤(아주 작은 폰은 그래도 넘치면 조금 줄임)
     setCut(0);
     const nar=window.innerWidth<=760, h=window.innerHeight-(nar&&!document.body.classList.contains('review')?76:24); scale=Math.min(1,Math.max(.6,h/800),nar?(window.innerWidth-16)/380:1);
     dev.style.transform=`scale(${scale})`; sc.style.width=(380*scale)+'px'; sc.style.height=(800*scale)+'px'; }
+  // 휴대폰을 가로로 눕히면 세로로 세워 달라고 알림(키보드가 떠서 낮아진 화면 · 태블릿 · 컴퓨터는 아님)
+  const lying=()=>{ const o=screen.orientation&&screen.orientation.type, land=o?/^landscape/.test(o):Math.abs(window.orientation||0)===90; document.documentElement.classList.toggle('lying',!SHOT&&land&&window.innerWidth>window.innerHeight&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<500); };
+  addEventListener('resize',lying); addEventListener('orientationchange',lying); lying();
   addEventListener('resize',fit); fit();
   // 휴대폰의 '뒤로'(안드로이드 뒤로 · 아이폰 밀기): 데모가 통째로 닫히지 않고 앱 안에서 한 단계 뒤로(2026-12-23 안드로이드 확인)
   // 누를 때마다 방문 기록을 몇 칸 쌓아 두고, 뒤로 한 번에 한 칸씩 쓴다. 더 갈 곳이 없으면(홈 · 운행 중) 한 번 알리고, 다시 누르면 닫힘
