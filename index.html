@@ -363,20 +363,24 @@ body.kmap #s-search .map > .wave{display:none}
 .vhdr{position:absolute;left:0;top:30px;width:360px;height:64px;background:var(--bg-normal)}
 .vhdr .iconbtn{left:8px;top:8px}
 .vhdr span{position:absolute;left:76px;top:21px;font:500 18px/22px var(--font-body)}
-.vheard{position:absolute;left:16px;width:328px;text-align:center;margin:0}
+.vheard{width:328px;text-align:center;margin:0}
+/* 제목 줄 아래부터 [다시 말하기] 위까지를 나눠 씀(2026-12-25 사용자 '위에 다닥다닥 붙은 느낌'): 남는 높이를 네 군데 간격에 비율대로. 예시(모란 3곳)는 780에서 예전 자리 그대로 */
+.vflow{position:absolute;left:16px;width:328px;top:94px;bottom:90px;display:grid;justify-items:center;grid-template-rows:20fr auto 10px auto 40fr auto 20fr auto 86fr auto 35fr}
+.vflow .vsay{grid-row:2}.vflow .vq{grid-row:4}.vflow .vask{grid-row:6}.vflow #vcD{grid-row:8}.vflow .vlist{grid-row:10;display:grid;gap:13px}.vflow .vosm{grid-row:12}
+.real .vflow{grid-template-rows:minmax(6px,26fr) auto 8px auto minmax(10px,28fr) auto 6px auto minmax(20px,22fr) auto minmax(10px,44fr) auto 12px}
+#s-vheard .vflow{bottom:164px;grid-template-rows:26fr auto 8px auto 28fr auto 22fr auto 44fr}#s-vheard .vhome{grid-row:8}
+#s-vcands{container:vc/size}@container vc (max-height:710px){.real.n3 #vcD{display:none}} /* 낮은 폰에 3곳이면 안내 한 줄을 빼서 숨통을 틔움 */
 /* 들은 말: 길면 글자를 줄이고 두 줄까지(2026-12-25 사용자). 두 줄일 때는 아래 질문을 22로 낮춰 들은 말이 가장 크게 보이게 */
 .vq{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
-.q2 .vq~.vask{font-size:22px!important;line-height:calc(33px - min(var(--cut,0px),100px)*.05)!important}
-#s-vheard.q2 .vq{top:153px!important}#s-vheard.q2 .vask{top:250px!important}
-#s-vcands.q2 .vsay{top:calc(112px - var(--cut,0px)*.158)!important}#s-vcands.q2 .vq{top:calc(151px - var(--cut,0px)*.22)!important}#s-vcands.q2 .vask{top:calc(246px - var(--cut,0px)*.4)!important}#s-vcands.q2 #vcD{top:calc(291px - var(--cut,0px)*.54)!important}
+.q2 .vq~.vask{font-size:22px!important;line-height:30px!important}
 .voice.q2 #vT1{font-size:22px;line-height:30px;height:34px}
-.phone.cutd .voice.q2 .orbv{translate:0 calc(var(--cut,0px)*-.33);transition:translate .3s cubic-bezier(.2,.8,.2,1)}
-.vrow{all:unset;box-sizing:border-box;position:absolute;left:32px;width:296px;height:72px;border:1px solid var(--line-strong);border-radius:12px;background:var(--bg-normal);cursor:pointer;transition:transform .12s ease,filter .12s ease}
+.voice :is(.orbv,.vtitle){transition:translate .3s cubic-bezier(.2,.8,.2,1)} /* 실제로 듣는 동안은 아래 안내가 빠진 만큼 제목과 구슬을 내림(예시 화면은 포트폴리오 영상과 같게 그대로) */
+.voice.live.st-listen .orbv{translate:0 calc(30px + max(var(--cut,0px),0px)*-.45)}.voice.live.st-listen .vslow{translate:0 30px}.voice.live.st-listen .vtitle{translate:0 calc(10px - max(var(--cut,0px),0px)*.03)}
+.vrow{all:unset;box-sizing:border-box;position:relative;width:296px;height:72px;border:1px solid var(--line-strong);border-radius:12px;background:var(--bg-normal);cursor:pointer;transition:transform .12s ease,filter .12s ease}
 .vrow:active{transform:scale(.98);filter:brightness(.95)}
 .vrow:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
 .vrow i{position:absolute;left:16px;top:17px;width:36px;height:36px;border-radius:50%;background:#e6eaf6;color:var(--label-neutral);font:normal 700 18px/34.6px var(--font-body);text-align:center} /* 숫자 글꼴이 아래로 처져 보여 줄 높이로 올림(2026-12-24 사용자) */
-.vosm{position:absolute;left:16px;width:328px;top:calc(664px - var(--cut,0px));margin:0;text-align:center;font:400 16px/22px var(--font-body);color:var(--label-alt)}.vosm[hidden]{display:none}
-#s-vcands.real .vrow,#s-vcands.real .vosm{translate:0 calc(-32px + var(--cut,0px)*.1)} /* 출처 한 줄이 들어가는 만큼 목록을 올림 */
+.vosm{width:328px;margin:0;text-align:center;font:400 16px/22px var(--font-body);color:var(--label-alt)}.vosm[hidden]{display:none}
 .vrow .km{all:unset;position:absolute;right:16px;top:13px;font:500 16px/22px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)}#s-vcands .vrow b{max-width:158px}
 .voice.finding .vslow{visibility:hidden}
 /* 1번 = 가장 가까운 결과: '추천' 배지 + 은은하게 빛나는 외곽선, 번호 원은 셋 다 옅게(2026-12-24 사용자 'C로 하고 번호들 좀 더 죽이자'). 빛은 세 번 숨 쉬고 켜진 채 멈춤. 한 곳뿐이면 배지 없이 */
@@ -1293,14 +1297,18 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     <!-- 음성호출: 후보가 여러 개 -->
     <div class="scr" id="s-vcands" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="@home" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>음성호출</span></div>
-      <p class="vheard vsay" style="top:calc(114px - var(--cut,0px)*0.1);font:700 22px/33px var(--font-body);color:var(--primary);letter-spacing:-.02em">이렇게 들었어요</p>
-      <p class="vheard vq" style="top:calc(157px - var(--cut,0px)*0.2);font:700 36px/45px var(--font-body);letter-spacing:-.03em" id="vcQ">“모란”</p>
-      <p class="vheard vask" style="top:calc(242px - var(--cut,0px)*0.45);font:700 26px/39px var(--font-body);letter-spacing:-.02em" id="vcT">어디로 가실까요?</p>
-      <p class="vheard b1" style="top:calc(301px - var(--cut,0px)*0.6);font-size:18px;line-height:26px" id="vcD">번호를 말씀하시거나 눌러 주세요.</p>
-      <button class="vrow top" type="button" style="top:calc(413px - var(--cut,0px)*1)" data-go="vcall"><i>1</i><b>모란시장</b><small>중원구 둔촌대로 68</small></button>
-      <button class="vrow" type="button" style="top:calc(498px - var(--cut,0px)*1)" data-go="vcall"><i>2</i><b>모란역</b><small>중원구 성남대로 지하 1147</small></button>
-      <button class="vrow" type="button" style="top:calc(583px - var(--cut,0px)*1)" data-go="vcall"><i>3</i><b>모란민속5일장</b><small>중원구 성남동</small></button>
+      <div class="vflow">
+      <p class="vheard vsay" style="font:700 22px/33px var(--font-body);color:var(--primary);letter-spacing:-.02em">이렇게 들었어요</p>
+      <p class="vheard vq" style="font:700 36px/45px var(--font-body);letter-spacing:-.03em" id="vcQ">“모란”</p>
+      <p class="vheard vask" style="font:700 26px/39px var(--font-body);letter-spacing:-.02em" id="vcT">어디로 가실까요?</p>
+      <p class="vheard b1" style="font-size:18px;line-height:26px" id="vcD">번호를 말씀하시거나 눌러 주세요.</p>
+      <div class="vlist">
+      <button class="vrow top" type="button" data-go="vcall"><i>1</i><b>모란시장</b><small>중원구 둔촌대로 68</small></button>
+      <button class="vrow" type="button" data-go="vcall"><i>2</i><b>모란역</b><small>중원구 성남대로 지하 1147</small></button>
+      <button class="vrow" type="button" data-go="vcall"><i>3</i><b>모란민속5일장</b><small>중원구 성남동</small></button>
+      </div>
       <p class="vosm" id="vcO" hidden>장소 정보 © OpenStreetMap</p>
+      </div>
       <button class="cta outline" style="bottom:30px" data-go="vwait">다시 말하기</button>
     </div>
 
@@ -1321,14 +1329,16 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     <!-- 음성호출: 알아들음: 집 -->
     <div class="scr" id="s-vheard" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="@home" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>음성호출</span></div>
-      <p class="vheard vsay" style="top:114px;font:700 22px/33px var(--font-body);color:var(--primary);letter-spacing:-.02em">이렇게 들었어요</p>
-      <p class="vheard vq" style="top:157px;font:700 36px/45px var(--font-body);letter-spacing:-.03em" id="vhQ">“집으로”</p>
-      <p class="vheard vask" style="top:242px;font:700 26px/39px var(--font-body);letter-spacing:-.02em">이곳으로 호출할까요?</p>
-      <div class="abs" style="left:16px;top:321px;width:328px;height:126px;border:1px solid var(--primary);border-radius:12px;background:var(--bg-normal)">
+      <div class="vflow">
+      <p class="vheard vsay" style="font:700 22px/33px var(--font-body);color:var(--primary);letter-spacing:-.02em">이렇게 들었어요</p>
+      <p class="vheard vq" style="font:700 36px/45px var(--font-body);letter-spacing:-.03em" id="vhQ">“집으로”</p>
+      <p class="vheard vask" style="font:700 26px/39px var(--font-body);letter-spacing:-.02em">이곳으로 호출할까요?</p>
+      <div class="vhome" style="position:relative;box-sizing:border-box;width:328px;height:126px;border:1px solid var(--primary);border-radius:12px;background:var(--bg-normal)">
         <img src="assets/ic_house.png" alt="" style="position:absolute;left:15px;top:43px;width:38px;height:38px">
         <span style="position:absolute;left:63px;top:15px;font:500 16px/30px var(--font-body);color:#4a4a4a">등록해 두신 집 주소</span>
         <span style="position:absolute;left:63px;top:55px;font:700 18px/24px var(--font-body)">낙원스카이뷰</span>
         <span style="position:absolute;left:63px;top:79px;font:400 16px/30px var(--font-body);color:#4a4a4a">수정구 수정로 131</span>
+      </div>
       </div>
       <button class="cta primary" style="bottom:104px" id="vHomeCall">호출하기</button>
       <button class="cta outline" data-go="vwait">다시 말하기</button>
@@ -2443,7 +2453,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const vs=$('#s-voice');
   function voice(st){ ['start','wait','listen','stop'].forEach(s=>vs.classList.remove('st-'+s)); vs.classList.add('st-'+st); vs.classList.remove('bloom','talk','finding'); playOrb(st);
     $('#vFail').classList.remove('on');
-    const t1=$('#vT1'), t2=$('#vT2'); t2.style.fontSize=t2.style.lineHeight=t2.style.whiteSpace=''; vs.classList.remove('q2');
+    const t1=$('#vT1'), t2=$('#vT2'); t2.style.fontSize=t2.style.lineHeight=t2.style.whiteSpace=''; vs.classList.remove('q2'); vs.classList.toggle('live',!!hr);
     if(st==='start'){ t1.textContent='어디로 가시나요?'; t2.textContent='누르고 말씀하세요.'; }
     if(st==='stop'){ t1.textContent='말씀이 안 들려서'; t2.textContent='잠시 멈췄어요.'; }
     if(st==='wait'||st==='listen'){ t1.textContent='듣고 있어요'; t2.textContent='어디로 가시나요?'; }
@@ -2488,7 +2498,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       findOnline(q0,ok).then(o=>{ if(!o||!ok()) return; if(o.err) showFail('지금은 찾을 수 없어요','인터넷 연결을 확인해 주세요.',q0); else if(o.list.length) show(o.list); else { const T=q0.split(' '); while(T.length>1){ T.pop(); if(T.every(x=>/^(경기|서울|.+(도|시|구|군))$/.test(x))) break; /* 지역 이름만 남으면 엉뚱한 곳이 나와서 멈춤 */ const w=T.join(' '), M=w.length>1?localFind(w):[]; if(M.length){ show(M,w); return; } } /* '서울역 앞'처럼 뒤에 붙은 말은 떼고 한 번 더 */ showFail('찾는 곳이 없어요','이름이나 주소로 말씀해 주세요.',q0); } }); }); }
   // 후보 화면: 들은 말로 채우거나(최대 3곳), 비우면 '모란' 예시로 되돌림
   const candRows=[...document.querySelectorAll('#s-vcands .vrow')], cand0=candRows.map((b,i)=>[b.querySelector('b').textContent,b.querySelector('small').textContent,...[[37.429338,127.1266585],[37.433739,127.129155],[37.42886,127.12722]][i]]); // 예시에도 거리(2026-12-24 사용자)
-  function candFill(q,L){ const R=!!L; $('#s-vcands').classList.toggle('real',R); quote($('#vcQ'),q||'모란',36); $('#vcT').textContent=R&&L.length===1?'이곳이 맞으세요?':'어디로 가실까요?'; $('#vcD').textContent=!R?'번호를 말씀하시거나 눌러 주세요.':L.length===1?'맞으면 눌러 주세요.':'번호를 눌러 주세요.'; $('#vcO').hidden=!R;
+  function candFill(q,L){ const R=!!L; $('#s-vcands').classList.toggle('real',R); $('#s-vcands').classList.toggle('n3',R&&L.length===3); quote($('#vcQ'),q||'모란',36); $('#vcT').textContent=R&&L.length===1?'이곳이 맞으세요?':'어디로 가실까요?'; $('#vcD').textContent=!R?'번호를 말씀하시거나 눌러 주세요.':L.length===1?'맞으면 눌러 주세요.':'번호를 눌러 주세요.'; $('#vcO').hidden=!R;
     candRows[0].classList.toggle('one',R&&L.length===1); candRows.forEach((b,i)=>{ const p=R?L[i]:cand0[i]; b.hidden=!p; b.style.display=p?'':'none'; if(!p) return; const k=b.querySelector('.km'); if(k) k.remove(); b.insertAdjacentHTML('beforeend',kmTag(p)); b.querySelector('b').textContent=p[0]; b.querySelector('small').textContent=R?p[1].replace(/^경기 성남시 /,''):p[1]; b.onclick=()=>R?pickPlace(p,'vcall'):go('vcall'); }); }
   document.addEventListener('visibilitychange',()=>{ if(document.hidden&&hr) go('vstart'); }); // 다른 앱으로 가시면 듣기를 멈춤
 
@@ -2698,7 +2708,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261225005324';
+  const BUILD='20261225011209';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
