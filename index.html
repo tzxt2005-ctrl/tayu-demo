@@ -922,14 +922,14 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 .oblink{all:unset;position:absolute;box-sizing:border-box;height:48px;display:grid;place-items:center;font:500 18px/27px var(--font-body);color:var(--label-neutral);cursor:pointer;border-radius:10px;padding:0 10px}.oblink:active{background:#1f1f1f0d}
 body.ob1 #s-home{visibility:hidden}
 /* 권한 안내 */
-.obperm{position:absolute;left:0;top:30px;width:360px;bottom:100px;overflow-y:auto;scrollbar-width:none;padding:calc(40px - var(--cut,0px)*.17) 16px 8px}
+.obperm{position:absolute;left:0;top:30px;width:360px;bottom:100px;overflow-y:auto;scrollbar-width:none;padding:calc(105px - max(var(--cut,0px),0px)*.45 + var(--tall,0px)*.15) 16px 8px} /* 헤더가 없어도 제목은 다른 화면 제목 줄에(2026-12-24 사용자 '레이아웃이 좀 높은 거 같아') */
 .obperm::-webkit-scrollbar{display:none}
 .obperm h2{margin:0;font:700 24px/30px var(--font-body);letter-spacing:-.02em}.obperm .s{margin:10px 0 0;font:400 18px/22px var(--font-body);color:var(--label-neutral)}
-.obperm h3{margin:calc(38px - var(--cut,0px)*.12) 0 16px;font:700 22px/26px var(--font-body);letter-spacing:-.02em}
+.obperm h3{margin:calc(32px - var(--cut,0px)*.12) 0 16px;font:700 22px/26px var(--font-body);letter-spacing:-.02em}
 .obperm ul{list-style:none;margin:0;padding:0;display:grid;gap:calc(16px - var(--cut,0px)*.07)}
 .obperm li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}.obperm li img{width:44px;height:44px;border-radius:50%}
 .obperm li b{display:block;font:700 18px/22px var(--font-body)}.obperm li span{display:block;margin-top:2px;font:400 16px/19px var(--font-body);color:var(--label-neutral)}
-.obperm .n{margin:calc(34px - var(--cut,0px)*.14) 0 0;font:400 16px/19px var(--font-body);color:var(--label-neutral)}
+.obperm .n{margin:calc(24px - var(--cut,0px)*.08) 0 0;font:400 16px/19px var(--font-body);color:var(--label-neutral)}
 /* 안드로이드 권한 창 — 실제로 읽고 누르실 수 있게 글자 16 · 줄 48로 키움 */
 .obdlg{position:absolute;inset:0;z-index:20;display:none}.obdlg.on{display:grid;place-items:center}.obdlg .dim{position:absolute;inset:0;background:#00000099;animation:fade .2s}
 .obdlg .w{position:relative;width:288px;background:#fff;border-radius:16px;overflow:hidden;padding-top:16px;text-align:center;color:#212121;animation:fade .2s}
@@ -968,6 +968,7 @@ body.ob1 #s-home{visibility:hidden}
 #s-ostart .oblogo{top:calc(180px - var(--cut,0px)*.65)}#s-ostart .obsub{top:calc(241px - var(--cut,0px)*.65)}#s-osplash .oblogo{top:calc(262px - var(--cut,0px)*.5);overflow:visible}#s-osplash .obsub{top:calc(325px - var(--cut,0px)*.5)}
 /* 앱 열기(2026-12-23 사용자, 시안 C): 로고 → 파란 점에서 내 위치처럼 파장 한 번 → 문구가 나오면서 택시가 와서 멈춤. 바퀴는 차와 같은 빠르기로 굴러감 */
 #s-osplash .oblogo path{fill:none;stroke:#000;stroke-width:26;stroke-linecap:round;stroke-linejoin:round}#s-osplash .oblogo circle{fill:var(--primary);transform-box:fill-box;transform-origin:center}#s-osplash .wv{opacity:0}
+#s-r6>:not(.cta){translate:0 65px} #s-icadd>:not(.vhdr):not(.ckb),#s-ievdet>:not(.vhdr):not(.cta){translate:0 8px} /* 제목 높이를 다른 화면과 맞춤(2026-12-24) */
 #s-osplash .obcar{top:calc(322px - var(--cut,0px)*.5);scale:.86;transform-origin:50% 0}#s-osplash:not(.run)>*{visibility:hidden}
 #s-osplash.run .oblogo{animation:obrise .45s ease-out both}#s-osplash.run .wv{animation:obwv 1.3s .5s ease-out}@keyframes obwv{0%{transform:none;opacity:0}10%{opacity:.6}60%{opacity:.46}100%{transform:scale(5);opacity:0}}#s-osplash.run .dt{animation:obdt .45s .45s ease-in-out}@keyframes obdt{45%{transform:scale(1.18)}}
 #s-osplash.run .obsub{animation:obrise .4s 1.25s ease-out both}#s-osplash.run .x{animation:obin2 1.6s 1.25s both,obnod .45s 2.35s ease-in-out}@keyframes obin2{0%{transform:translate(370px,-170.8px);animation-timing-function:cubic-bezier(.3,.55,.4,1)}78%{transform:translate(-5.4px,2.5px);animation-timing-function:ease-in-out}100%{transform:none}}
@@ -1535,8 +1536,8 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <p class="ab t16r g4" style="left:18px;top:142px">11월 30일까지</p>
       <i class="ab" style="left:16px;top:173px;width:328px;height:1px;background:#eaeaea"></i>
       <p class="ab" style="left:18px;top:186px;width:324px;font:400 18px/27px var(--font-body);letter-spacing:-.01em;word-break:keep-all">앱으로 호출하실 때만 드려요.</p>
-      <p class="ab" style="left:18px;top:254px;width:324px;font:400 18px/27px var(--font-body);letter-spacing:-.01em">포인트는 타신 다음 날 들어와요.</p>
-      <p class="ab" style="left:18px;top:295px;width:324px;font:400 18px/27px var(--font-body);letter-spacing:-.01em">카드로 결제하실 때 자동으로 써요.</p>
+      <p class="ab" style="left:18px;top:227px;width:324px;font:400 18px/27px var(--font-body);letter-spacing:-.01em">포인트는 타신 다음 날 들어와요.</p>
+      <p class="ab" style="left:18px;top:268px;width:324px;font:400 18px/27px var(--font-body);letter-spacing:-.01em">카드로 결제하실 때 자동으로 써요.</p>
       <button class="cta primary" type="button" id="evCall">호출하러 가기</button>
     </div>
     <div class="scr pg" id="s-ihist" data-pos="right">
@@ -2134,7 +2135,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       el.insertAdjacentHTML('beforeend',`<p class="ab t18m" style="left:16px;top:${y+(two?11:16.5)}px;width:236px">${t}</p><p class="ab t16r g4" style="left:16px;top:${y+(two?35:40.5)}px;width:236px;${two?'line-height:24px':''}">${d}</p>`);
       const b=document.createElement('button'); b.type='button'; b.className='swc'; b.setAttribute('role','switch'); b.setAttribute('aria-label',t); b.setAttribute('aria-checked',!!state[i]); b.style.top=(y+(two?(h-48)/2:14))+'px'; b.innerHTML='<i aria-hidden="true"></i>';
       b.onclick=()=>{ state[i]=state[i]?0:1; b.setAttribute('aria-checked',!!state[i]); onT&&onT(); }; el.appendChild(b); y+=h; }); }
-  function renderInfo(){ const W=pin($('#imBody'),0), O=-30; let h='';
+  function renderInfo(){ const W=pin($('#imBody'),0), O=-20; let h='';
     h+=`<h1 class="ab t24" style="left:16px;top:${44+O}px">내 정보</h1>`;
     h+=`<div class="crd" style="top:${94+O}px;height:100px"><img class="ab" src="assets/tabs/avatar.png" alt="" style="left:16px;top:18px;width:64px;height:64px;border-radius:32px"><p class="ab" style="left:94px;top:25.5px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">김영수 님</p><p class="ab t16r g4" style="left:94px;top:55.5px">010-1234-5678</p><i class="ab" style="left:305px;top:37px;font:500 22px/26px var(--font-body);font-style:normal;color:#4a4a4a">›</i></div>`;
     h+=`<div class="crd" style="top:${206+O}px;height:100px">`+[['포인트','1,200P',54],['쿠폰',cpTotal()+'장',164],['이벤트','3개',273.5]].map(([a,b,c])=>`<p class="ab t16r g4" style="left:${c-60}px;width:120px;text-align:center;top:26.5px">${a}</p><p class="ab t20b" style="left:${c-60}px;width:120px;text-align:center;top:49.5px;color:var(--primary)">${b}</p>`).join('')+`<i class="ab" style="left:108.7px;top:30px;width:1px;height:40px;background:#eaeaea"></i><i class="ab" style="left:218.3px;top:30px;width:1px;height:40px;background:#eaeaea"></i>`+[['ipoint','포인트 1,200P',0],['icoupon','쿠폰 '+(cpAdded?3:2)+'장',110],['ievent','이벤트 3개',219]].map(([to,l,x])=>`<button type="button" class="myhit" data-to="${to}" aria-label="${l}" style="left:${x}px"></button>`).join('')+`</div>`;
@@ -2269,15 +2270,15 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     kw.forEach(k=>{ parts.push(row('kw',y,52,'<img src="assets/find/kw.png" alt="" style="top:10px"><b>'+hl(k,q)+'</b>',k===q&&q==='모란시장'?'@fres':null)); y+=68; });
     PL.slice(0,n).forEach((p,i)=>{ const [nm,ad]=p; parts.push(row('pn',y,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b>'+hl(nm,q)+'</b>'+kmTag(p)+'<small>'+ad+'</small>',i===0?'fmap':null)); y+=93; });
     body(all?y+40:y,parts); }
-  function resultBody(sk){ const bars=(x,y,w,h)=>'<i class="sk" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"></i>';
+  function resultBody(sk){ const up=()=>{ fb.querySelector('.in').style.marginTop='-40px'; }; /* 제목을 '최근 목적지'와 같은 높이로(2026-12-24) */ const bars=(x,y,w,h)=>'<i class="sk" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"></i>';
     const parts=['<h2 class="t" style="top:66px">검색 결과</h2>','<i class="hr"></i>','<p class="sub">이름이 비슷한 곳</p>'];
     if(sk){ parts.push(bars(16,114,116,28),bars(16,171,32,32).replace('border-radius','x'),bars(58,166,68,14),bars(58,199,208,12));
       [0,1,2,3].forEach(i=>{ const y=328.5+85*i; parts.push(bars(16,y,32,32),bars(58,y-4.5,[150,154,150,150][i],14),bars(58,y+28.5,[224,271,208,208][i],12)); });
-      body(660,parts); fb.querySelectorAll('.sk').forEach(e=>{ if(e.offsetWidth===32) e.style.borderRadius='50%'; }); return; }
+      body(660,parts); up(); fb.querySelectorAll('.sk').forEach(e=>{ if(e.offsetWidth===32) e.style.borderRadius='50%'; }); return; }
     parts.push('<div class="badge"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1b7c50"/><path d="M4.8 8.2l2.1 2 4.3-4.4" fill="none" stroke="#fafaf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>이름이 같은 곳</span></div>');
     parts.push(row('pn',148,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b><em>모란시장</em></b>'+kmTag(PL[0])+'<small>경기 성남시 중원구 둔촌대로 68</small>','fmap'));
     PL.slice(1).forEach((p,i)=>parts.push(row('pn',306+85*i,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b>'+hl(p[0],'모란시장')+'</b>'+kmTag(p)+'<small>'+p[1]+'</small>',null)));
-    body(660,parts); }
+    body(660,parts); up(); }
   function findState(id){ const from=fLast; fLast=id; const real=fWant&&canReal(); fWant=false; fs.classList.toggle('real',real); const kb=id==='ftype'&&!real; fs.classList.toggle('kb',kb); $('#phone').classList.toggle('kbopen',kb);
     if(real){ renderReal(); return; }
     if(id==='rdest'||id==='rfrom'){ routeBody(); return; }
@@ -2632,7 +2633,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261224133813';
+  const BUILD='20261224135156';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
