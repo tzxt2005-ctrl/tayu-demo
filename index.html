@@ -677,6 +677,8 @@ button.crd:active{transform:scale(.98);filter:brightness(.96)}
 .atoast.on{opacity:1;transform:none}
 .atoast svg{position:absolute;left:16px;top:16px}
 .atoast span{display:block;font:500 18px/27px var(--font-body);color:var(--inverse-label);letter-spacing:-.01em}
+.totop{all:unset;box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;gap:6px;width:124px;height:48px;margin:0 auto 24px;border:1px solid var(--label-neutral);border-radius:24px;background:var(--bg-normal);color:var(--label-neutral);font:700 18px/46px var(--font-body);letter-spacing:-.01em;cursor:pointer;transition:transform .12s ease,filter .12s ease} /* 긴 화면 끝의 [맨 위로](2026-12-24 사용자). 떠 있으면 [호출]과 겹쳐서 목록 끝에 둠 */
+.home .scroll .totop{margin:20px auto 0} .totop:active{transform:scale(.97);filter:brightness(.94)} .totop:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
 .guide{position:absolute;inset:0;z-index:58;display:none;overflow:hidden}
 .guide.on{display:block;animation:fade .25s}
 .guide .spot{position:absolute;box-sizing:border-box;border:4px solid #fff;box-shadow:0 0 0 2000px #000000bf} /* 더 어둡게 · 테두리 4 · 설명 상자에 꼬리(2026-12-23 사용자가 시안 C 고름) */
@@ -2685,7 +2687,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261224162140';
+  const BUILD='20261224165516';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3521,6 +3523,12 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const syncInert=()=>document.querySelectorAll('#phone .scr').forEach(s=>{ s.inert=s.dataset.pos!=='here'; });
   new MutationObserver(syncInert).observe($('#phone'),{subtree:true,attributes:true,attributeFilter:['data-pos']}); syncInert();
   if(new URLSearchParams(location.search).get('assist')==='1') setAssist(true,false);
+  // [맨 위로]: 150 넘게 내려가는 화면에만 목록 끝에 붙임. 화면을 다시 그리거나 높이가 바뀌면 다시 잼(2026-12-24 사용자)
+  document.querySelectorAll('.home .scroll,.pscroll,.mybody,#fBody,#payBody').forEach(el=>{ const b=document.createElement('button'); b.type='button'; b.className='totop'; b.innerHTML='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5"/></svg>맨 위로';
+    b.onclick=()=>{ el.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); b.blur(); };
+    let q=0; const fit=()=>{ q=0; if(!el.clientHeight) return; const on=b.parentNode===el, c=on&&getComputedStyle(b), own=on?b.offsetHeight+parseFloat(c.marginTop)+parseFloat(c.marginBottom):0;
+      const long=el.scrollHeight-el.clientHeight-own>=150&&!el.closest('.kb'); if(long){ if(el.lastElementChild!==b) el.append(b); } else if(on) b.remove(); };
+    const ask=()=>{ if(!q) q=requestAnimationFrame(fit); }; new MutationObserver(ask).observe(el,{childList:true,subtree:true}); new ResizeObserver(ask).observe(el); });
   candFill(); // '모란' 예시 채우기(거리 계산 값이 다 준비된 뒤)
   if(SHOT){ document.body.classList.add('shot'); paused=true; const s=SHOT.split(':'); if(s[1]) trip=s[1]; if(s[3]){ const v={card:'카드 결제',direct:'직접 결제',family:'가족계정 결제'}[s[3]]; PAY[(s[1]==='home')?'home':'card']=v; } go(s[0]==='vfail'?'vlisten':s[0],true); if(s[0]==='vfail') showFail(); if(s[0]==='ftype'&&s[1]) for(let i=0;i<+s[1];i++) typeNext(); if(s[2]==='req') openReq(); if(s[2]==='pay') openPay(); }
   else if(UT) utBoot();
