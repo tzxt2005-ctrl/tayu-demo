@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TAYU 호출 데모</title>
 <link rel="icon" href="data:,">
+<!-- 홈 화면에 추가하면 주소 막대 없이 앱처럼 열림(2026-12-25 사용자). 아이폰 사파리는 전체 화면 버튼을 막아 둬서 이 길뿐 -->
+<link rel="manifest" href="assets/app.webmanifest"><link rel="apple-touch-icon" href="assets/app_icon_180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TAYU"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#fafaf8">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,14 +34,16 @@ body{background:var(--page);color:var(--ink);font-family:var(--font-body);font-s
   body:not(.ut):not(.shot){margin:0}
   body:not(.ut):not(.shot) .stage{margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
   /* 실제 휴대폰엔 상태줄이 이미 있어서 그림 상태줄(위 30px)은 잘라 냄. 폭은 폰에 꽉 채우고, 주소 막대에 가리는 만큼(--cut) 앱 화면 높이를 줄임(2026-12-22 사용자 "폰 크기만큼 키워야겠는데") */
-  body:not(.ut):not(.shot):not(.desk) .device{width:360px;height:calc(726px - var(--cut,0px));padding:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
-  body:not(.ut):not(.shot):not(.desk) .phone{border-radius:0;margin-top:-30px}
-  body:not(.ut):not(.shot):not(.desk) .fkb{top:calc(512px - var(--cut,0px))} body:not(.ut):not(.shot):not(.desk) .rin .kb{bottom:-24px} body:not(.ut):not(.shot):not(.desk) .ckb{translate:0 24px} /* 그림 키보드의 아래 막대 칸도 잘라 냄 */
+  body:not(.ut):not(.shot):not(.desk) .device{width:360px;height:calc(780px - var(--tc,30px) - var(--bc,24px) - var(--cut,0px));padding:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
+  body:not(.ut):not(.shot):not(.desk) .phone{border-radius:0;margin-top:calc(var(--tc,30px)*-1)}
+  /* --tc · --bc = 위 상태줄 · 아래 막대 그림을 잘라 내는 높이. 전체 화면(.fs)에서는 휴대폰 것이 사라지므로 그림을 되살리고, 홈 화면에서 연 아이폰(.sa)은 진짜 아래 막대 자리만 비워 둠(2026-12-25) */
+  body.fs{--tc:0px;--bc:0px} body.sa{--bc:0px;background:var(--bg-normal)}
+  body:not(.ut):not(.shot):not(.desk) .fkb{top:calc(488px + var(--bc,24px) - var(--cut,0px))} body:not(.ut):not(.shot):not(.desk) .rin .kb{bottom:calc(var(--bc,24px)*-1)} body:not(.ut):not(.shot):not(.desk) .ckb{translate:0 var(--bc,24px)} /* 그림 키보드의 아래 막대 칸도 잘라 냄 */
   /* 휴대폰에서는 앱만 보임. 설명 카드 · 단계 목록 · 버튼은 평가용 판(?review=1, 주소 /review/)에서만(2026-12-23 사용자) */
   body:not(.review):not(.ut):not(.shot) :is(.side,.intro){display:none} body:not(.review):not(.ut):not(.shot) .osmfoot{display:block} body:not(.review):not(.ut):not(.shot) .wrap{gap:0;padding-block:0}
   html,body{overscroll-behavior-y:none} /* 아래로 당기면 새로고침돼 처음으로 돌아가던 것(2026-12-23 안드로이드 확인) — body에 넣어야 크롬에서 막힘 */
   body:not(.ut):not(.shot):not(.desk) .phone,body:not(.ut):not(.shot):not(.desk) .phone *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation} body:not(.ut):not(.shot):not(.desk) .phone{-webkit-user-select:none;user-select:none} body:not(.ut):not(.shot):not(.desk) .phone :is(input,textarea){-webkit-user-select:text;user-select:text} body:not(.ut):not(.shot):not(.desk) .phone .drag{touch-action:none} /* 누를 때 회색 네모가 번쩍이던 것 · 두 번 누르면 확대 · 길게 누르면 글자 선택되던 것(2026-12-23 아이폰 확인) */
-  body:not(.ut):not(.shot):not(.desk) .homebar{display:none} /* 아래 막대도 휴대폰에 이미 있어서 그림 막대 칸(24px)을 잘라 냄(2026-12-23 안드로이드 확인) */
+  body:not(.ut):not(.shot):not(.desk):not(.fs) .homebar{display:none} /* 아래 막대도 휴대폰에 이미 있어서 그림 막대 칸(24px)을 잘라 냄(2026-12-23 안드로이드 확인) */
   body.fitw:not(.ut):not(.shot):not(.desk) .device{border-radius:20px}
   body.desk:not(.review):not(.ut):not(.shot) .wrap{padding-block:12px 0} /* 컴퓨터에서 창만 좁을 때: 앱만 보이되 테두리 · 상태줄 · 아래 막대는 그대로(2026-12-23 사용자) */}
 .intro{min-width:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px)}
@@ -1027,7 +1032,7 @@ body.ob1 #s-home{visibility:hidden}
 .obnote{position:absolute;left:0;width:360px;margin:0;bottom:104px;text-align:center;font:500 16px/22px var(--font-body);color:var(--label-neutral);letter-spacing:-.03em}
 #s-oterm .obrow,#s-oterm .obgo{top:calc(297px + (64px - var(--cut,0px)*.09)*var(--i))}
 .cutd .obst{left:auto;right:18px;top:50px;z-index:2}.cutd .obh{top:122px}.cutd .obfld{top:200px;height:72px}.cutd .obmsg,.cutd .obre{top:282px}.cutd .obexp{top:334px}.cutd .oball{top:172px}.cutd #s-oterm .obrow,.cutd #s-oterm .obgo{top:calc(248px + (62px - var(--cut,0px)*.08)*var(--i))}
-@media (max-width:760px){body:not(.ut):not(.shot):not(.desk) .obkb{bottom:-24px}}
+@media (max-width:760px){body:not(.ut):not(.shot):not(.desk) .obkb{bottom:calc(var(--bc,24px)*-1)}}
 /* 인사 */
 .obcar{position:absolute;left:0;top:calc(141px - var(--cut,0px)*.5);width:360px;height:290px}.obcar .x{position:absolute;left:28px;top:80px;width:304px;height:196px}.obcar img{position:absolute}
 #s-ohi .t36{top:calc(471px - var(--cut,0px)*.6)}
@@ -2715,7 +2720,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261225022210';
+  const BUILD='20261225023034';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3522,14 +3527,19 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   let scale=1; const dev=$('#device'), sc=$('#scaler');
   function fit(){ if(SHOT) return;
     if(UT){ scale=Math.min(window.innerWidth/360,window.innerHeight/780); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(780*scale)+'px'; const hs=$('#utHot'); if(hs) hs.style.height=Math.max(28,24*scale)+'px'; return; }
-    if(PHONE()){ const sw=document.querySelector('.stage').clientWidth||window.innerWidth; const pv=document.createElement('div'); pv.style.cssText='position:fixed;top:0;width:0;height:100svh;visibility:hidden'; document.body.appendChild(pv); const vh=pv.offsetHeight||window.innerHeight; pv.remove(); // 주소 막대가 펼쳐졌을 때의 높이(키보드가 떠도 안 바뀜)
-      const w=Math.min(sw/360,1.2); setCut(Math.min(CUTMAX,Math.max(mapDead?0:CUTMIN,Math.round(726-vh/w)))); /* 길쭉한 폰은 음수: 그만큼 앱 화면을 늘려 아래까지 채움(2026-12-24 사용자) */ const H=726-CUT; scale=Math.min(w,Math.max(.8,vh/H)); document.body.classList.toggle('fitw',scale<w-.01); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(H*scale)+'px'; return; } // 휴대폰: 베젤 없이 폭을 꽉 채우고, 넘치는 높이만큼 앱 화면을 낮춤(아주 작은 폰은 그래도 넘치면 조금 줄임)
+    if(PHONE()){ const BASE=780-(document.body.classList.contains('fs')?0:document.body.classList.contains('sa')?30:54), sw=document.querySelector('.stage').clientWidth||window.innerWidth; const pv=document.createElement('div'); pv.style.cssText='position:fixed;top:0;width:0;height:100svh;visibility:hidden'; document.body.appendChild(pv); const vh=pv.offsetHeight||window.innerHeight; pv.remove(); // 주소 막대가 펼쳐졌을 때의 높이(키보드가 떠도 안 바뀜)
+      const w=Math.min(sw/360,1.2); setCut(Math.min(CUTMAX,Math.max(mapDead?0:CUTMIN,Math.round(BASE-vh/w)))); /* 길쭉한 폰은 음수: 그만큼 앱 화면을 늘려 아래까지 채움(2026-12-24 사용자) */ const H=BASE-CUT; scale=Math.min(w,Math.max(.8,vh/H)); document.body.classList.toggle('fitw',scale<w-.01); dev.style.transform=`scale(${scale})`; sc.style.width=(360*scale)+'px'; sc.style.height=(H*scale)+'px'; return; } // 휴대폰: 베젤 없이 폭을 꽉 채우고, 넘치는 높이만큼 앱 화면을 낮춤(아주 작은 폰은 그래도 넘치면 조금 줄임)
     setCut(0);
     const nar=window.innerWidth<=760, h=window.innerHeight-(nar&&!document.body.classList.contains('review')?76:24); scale=Math.min(1,Math.max(.6,h/800),nar?(window.innerWidth-16)/380:1);
     dev.style.transform=`scale(${scale})`; sc.style.width=(380*scale)+'px'; sc.style.height=(800*scale)+'px'; }
   // 휴대폰을 가로로 눕히면 세로로 세워 달라고 알림(키보드가 떠서 낮아진 화면 · 태블릿 · 컴퓨터는 아님)
   const lying=()=>{ const o=screen.orientation&&screen.orientation.type, land=o?/^landscape/.test(o):Math.abs(window.orientation||0)===90; document.documentElement.classList.toggle('lying',!SHOT&&land&&window.innerWidth>window.innerHeight&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<500); };
   addEventListener('resize',lying); addEventListener('orientationchange',lying); lying();
+  // 전체 화면(2026-12-25 사용자 '브라우저 때문에 위아래를 손해 보는데'): 브라우저는 누르기 전에는 못 바꾸게 막아서, 처음 한 번 누를 때 바꿈(안드로이드). 스스로 나가신 뒤에는 다시 안 바꿈. 아이폰은 홈 화면에 추가해서 열어야 함
+  const SA=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches; if(SA&&navigator.standalone===true) document.body.classList.add('sa');
+  if(!SHOT&&!SA&&PHONE()&&!document.body.classList.contains('review')&&document.fullscreenEnabled&&matchMedia('(pointer:coarse)').matches){
+    document.addEventListener('click',e=>{ if(!e.isTrusted||UT||document.fullscreenElement) return; try{ document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{}); }catch(x){} },{capture:true,once:true});
+    document.addEventListener('fullscreenchange',()=>{ document.body.classList.toggle('fs',!!document.fullscreenElement); fit(); }); }
   addEventListener('resize',fit); fit();
   // 휴대폰의 '뒤로'(안드로이드 뒤로 · 아이폰 밀기): 데모가 통째로 닫히지 않고 앱 안에서 한 단계 뒤로(2026-12-23 안드로이드 확인)
   // 누를 때마다 방문 기록을 몇 칸 쌓아 두고, 뒤로 한 번에 한 칸씩 쓴다. 더 갈 곳이 없으면(홈 · 운행 중) 한 번 알리고, 다시 누르면 닫힘
