@@ -364,6 +364,13 @@ body.kmap #s-search .map > .wave{display:none}
 .vhdr .iconbtn{left:8px;top:8px}
 .vhdr span{position:absolute;left:76px;top:21px;font:500 18px/22px var(--font-body)}
 .vheard{position:absolute;left:16px;width:328px;text-align:center;margin:0}
+/* 들은 말: 길면 글자를 줄이고 두 줄까지(2026-12-25 사용자). 두 줄일 때는 아래 질문을 22로 낮춰 들은 말이 가장 크게 보이게 */
+.vq{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.q2 .vq~.vask{font-size:22px!important;line-height:calc(33px - min(var(--cut,0px),100px)*.05)!important}
+#s-vheard.q2 .vq{top:153px!important}#s-vheard.q2 .vask{top:250px!important}
+#s-vcands.q2 .vsay{top:calc(112px - var(--cut,0px)*.158)!important}#s-vcands.q2 .vq{top:calc(151px - var(--cut,0px)*.22)!important}#s-vcands.q2 .vask{top:calc(246px - var(--cut,0px)*.4)!important}#s-vcands.q2 #vcD{top:calc(291px - var(--cut,0px)*.54)!important}
+.voice.q2 #vT1{font-size:22px;line-height:30px;height:34px}
+.phone.cutd .voice.q2 .orbv{translate:0 calc(var(--cut,0px)*-.33);transition:translate .3s cubic-bezier(.2,.8,.2,1)}
 .vrow{all:unset;box-sizing:border-box;position:absolute;left:32px;width:296px;height:72px;border:1px solid var(--line-strong);border-radius:12px;background:var(--bg-normal);cursor:pointer;transition:transform .12s ease,filter .12s ease}
 .vrow:active{transform:scale(.98);filter:brightness(.95)}
 .vrow:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
@@ -1247,7 +1254,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     <!-- 음성호출: 눌러서 말하기 → 말 기다림 → 듣는 중 (한 화면 상태 변화) -->
     <div class="scr voice st-start" id="s-voice" data-pos="right">
       <div class="vtop"><img src="assets/logo.png" alt="TAYU" width="84" height="20"><img src="assets/ic_volume.png" alt="소리로 듣기" width="48" height="48" style="left:308px;top:8px"></div>
-      <div class="vtitle" aria-live="polite"><div id="vT1">어디로 가시나요?</div><div id="vT2">누르고 말씀하세요.</div></div>
+      <div class="vtitle" aria-live="polite"><div id="vT1">어디로 가시나요?</div><div id="vT2" class="vq">누르고 말씀하세요.</div></div>
       <img class="orbv" id="orbV" src="assets/orb_start.webp" alt="" width="360" height="358">
       <button class="orbbtn" id="orbBtn" type="button" aria-label="눌러서 말하기"></button>
       <div class="vhint">집으로 가시나요?<b>“집으로”라고 말씀해 보세요.</b></div>
@@ -1286,9 +1293,9 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     <!-- 음성호출: 후보가 여러 개 -->
     <div class="scr" id="s-vcands" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="@home" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>음성호출</span></div>
-      <p class="vheard" style="top:calc(114px - var(--cut,0px)*0.1);font:700 22px/33px var(--font-body);color:var(--primary);letter-spacing:-.02em">이렇게 들었어요</p>
-      <p class="vheard" style="top:calc(157px - var(--cut,0px)*0.2);font:700 36px/45px var(--font-body);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="vcQ">“모란”</p>
-      <p class="vheard" style="top:calc(242px - var(--cut,0px)*0.45);font:700 26px/39px var(--font-body);letter-spacing:-.02em" id="vcT">어디로 가실까요?</p>
+      <p class="vheard vsay" style="top:calc(114px - var(--cut,0px)*0.1);font:700 22px/33px var(--font-body);color:var(--primary);letter-spacing:-.02em">이렇게 들었어요</p>
+      <p class="vheard vq" style="top:calc(157px - var(--cut,0px)*0.2);font:700 36px/45px var(--font-body);letter-spacing:-.03em" id="vcQ">“모란”</p>
+      <p class="vheard vask" style="top:calc(242px - var(--cut,0px)*0.45);font:700 26px/39px var(--font-body);letter-spacing:-.02em" id="vcT">어디로 가실까요?</p>
       <p class="vheard b1" style="top:calc(301px - var(--cut,0px)*0.6);font-size:18px;line-height:26px" id="vcD">번호를 말씀하시거나 눌러 주세요.</p>
       <button class="vrow top" type="button" style="top:calc(413px - var(--cut,0px)*1)" data-go="vcall"><i>1</i><b>모란시장</b><small>중원구 둔촌대로 68</small></button>
       <button class="vrow" type="button" style="top:calc(498px - var(--cut,0px)*1)" data-go="vcall"><i>2</i><b>모란역</b><small>중원구 성남대로 지하 1147</small></button>
@@ -1314,9 +1321,9 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     <!-- 음성호출: 알아들음: 집 -->
     <div class="scr" id="s-vheard" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="@home" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>음성호출</span></div>
-      <p class="vheard" style="top:114px;font:700 22px/33px var(--font-body);color:var(--primary);letter-spacing:-.02em">이렇게 들었어요</p>
-      <p class="vheard" style="top:157px;font:700 36px/45px var(--font-body);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="vhQ">“집으로”</p>
-      <p class="vheard" style="top:242px;font:700 26px/39px var(--font-body);letter-spacing:-.02em">이곳으로 호출할까요?</p>
+      <p class="vheard vsay" style="top:114px;font:700 22px/33px var(--font-body);color:var(--primary);letter-spacing:-.02em">이렇게 들었어요</p>
+      <p class="vheard vq" style="top:157px;font:700 36px/45px var(--font-body);letter-spacing:-.03em" id="vhQ">“집으로”</p>
+      <p class="vheard vask" style="top:242px;font:700 26px/39px var(--font-body);letter-spacing:-.02em">이곳으로 호출할까요?</p>
       <div class="abs" style="left:16px;top:321px;width:328px;height:126px;border:1px solid var(--primary);border-radius:12px;background:var(--bg-normal)">
         <img src="assets/ic_house.png" alt="" style="position:absolute;left:15px;top:43px;width:38px;height:38px">
         <span style="position:absolute;left:63px;top:15px;font:500 16px/30px var(--font-body);color:#4a4a4a">등록해 두신 집 주소</span>
@@ -2436,14 +2443,18 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const vs=$('#s-voice');
   function voice(st){ ['start','wait','listen','stop'].forEach(s=>vs.classList.remove('st-'+s)); vs.classList.add('st-'+st); vs.classList.remove('bloom','talk','finding'); playOrb(st);
     $('#vFail').classList.remove('on');
-    const t1=$('#vT1'), t2=$('#vT2');
+    const t1=$('#vT1'), t2=$('#vT2'); t2.style.fontSize=t2.style.lineHeight=t2.style.whiteSpace=''; vs.classList.remove('q2');
     if(st==='start'){ t1.textContent='어디로 가시나요?'; t2.textContent='누르고 말씀하세요.'; }
     if(st==='stop'){ t1.textContent='말씀이 안 들려서'; t2.textContent='잠시 멈췄어요.'; }
     if(st==='wait'||st==='listen'){ t1.textContent='듣고 있어요'; t2.textContent='어디로 가시나요?'; }
     if(st==='wait'&&!hr) candFill(); // 예시로 들을 때는 후보도 예시(모란)로
     if(st==='listen'&&!hr){ later(()=>t2.textContent='“모”',400); later(()=>t2.textContent='“모란”',800); } }
-  function sayHome(){ clearAll(); $('#vhQ').textContent='“집으로”'; $('#prog').hidden=true; const t2=$('#vT2'); later(()=>t2.textContent='“집”',400); later(()=>t2.textContent='“집으”',800); later(()=>t2.textContent='“집으로”',1200); later(()=>go('vheard'),2400); }
-  function showFail(t,d,q){ hearStop(); clearAll(); voice('stop'); $('#vfT').textContent=t||'잘 알아듣지 못했어요'; $('#vfD').textContent=d||'천천히 다시 말씀해 주세요.'; if(q){ $('#vT1').textContent='이렇게 들었어요'; $('#vT2').textContent='“'+q+'”'; } $('#vFail').classList.add('on'); $('#status').src='assets/sb_dark.png'; side('vfail'); }
+  // 들은 말 보여 주기: 한 줄로 6까지 줄여 보고, 안 되면 두 줄로 20까지. 그래도 길면 낱말째 덜어 냄(듣는 중에는 앞을, 그 밖에는 뒤를)
+  function quote(el,s,max,tail){ const box=el.closest('.scr'), put=(t,px,two)=>{ const lh=Math.round(px*1.26); el.textContent='“'+t+'”'; el.style.fontSize=px+'px'; el.style.lineHeight=lh+'px'; el.style.whiteSpace=two?'normal':'nowrap'; return el.scrollWidth<=el.clientWidth&&el.offsetHeight<=lh*2+1; };
+    box.classList.remove('q2'); for(let p=max;p>=max-6;p-=2) if(put(s,p)) return; box.classList.add('q2'); for(let p=Math.min(max,CUT>50?26:30);p>=20;p-=2) if(put(s,p,1)) return;
+    const W=s.split(' '); while(W.length>1){ tail?W.shift():W.pop(); if(put(tail?'…'+W.join(' '):W.join(' ')+'…',20,1)) return; } let t=W[0]; while(t.length>1){ t=tail?t.slice(1):t.slice(0,-1); if(put(tail?'…'+t:t+'…',20,1)) return; } }
+  function sayHome(){ clearAll(); quote($('#vhQ'),'집으로',36); $('#prog').hidden=true; const t2=$('#vT2'); later(()=>t2.textContent='“집”',400); later(()=>t2.textContent='“집으”',800); later(()=>t2.textContent='“집으로”',1200); later(()=>go('vheard'),2400); }
+  function showFail(t,d,q){ hearStop(); clearAll(); voice('stop'); $('#vfT').textContent=t||'잘 알아듣지 못했어요'; $('#vfD').textContent=d||'천천히 다시 말씀해 주세요.'; if(q){ $('#vT1').textContent='이렇게 들었어요'; quote($('#vT2'),q,26); } $('#vFail').classList.add('on'); $('#status').src='assets/sb_dark.png'; side('vfail'); }
   $('#orbBtn').onclick=()=>hear();
   $('#vRetry').onclick=()=>hear();
   // 실제 음성 인식(2026-12-24 사용자 '마이크 기능도 넣어서 배포해줘'): 폰의 원 · [다시 말하기] · [마이크 켜기]를 직접 누를 때만 들음(옆 판의 단계 버튼은 예시 그대로).
@@ -2457,7 +2468,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     go('vwait'); let r; try{ r=h.r=new SR(); r.lang='ko-KR'; r.interimResults=true; r.maxAlternatives=3; r.continuous=false; }catch(e){ hearDemo(); return; }
     r.onstart=()=>{ if(on()){ hNo=false; wait(10000,done); } }; // 10초 동안 말씀이 없으면 멈춤
     r.onresult=e=>{ if(!on()) return; const R=[...e.results], say=R.map(x=>x[0].transcript).join(' ').replace(/\s+/g,' ').trim(); if(!say) return; h.say=say; const L=R[R.length-1]; h.alts=R.length===1?[...L].slice(1).map(x=>x.transcript.trim()):[];
-      if(cur!=='vlisten') go('vlisten'); $('#vT2').textContent='“'+(say.length>20?'…'+say.slice(-19):say)+'”'; wait(L.isFinal?500:1800,done); }; // 사파리는 끝났다는 신호가 안 올 때가 있어 1.8초 조용하면 끝난 것으로
+      if(cur!=='vlisten') go('vlisten'); quote($('#vT2'),say,32,true); wait(L.isFinal?500:1800,done); }; // 사파리는 끝났다는 신호가 안 올 때가 있어 1.8초 조용하면 끝난 것으로
     r.onerror=e=>{ if(!on()) return; const k=e.error; if(h.say){ done(); return; }
       if(k==='not-allowed'){ if(hNo) hearDemo(); else { hNo=true; go('vstart'); micOff(); } } // 두 번째도 막혀 있으면 예시로
       else if(k==='no-speech'||k==='aborted') showFail(); else hearDemo(); };
@@ -2469,15 +2480,15 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     for(let i=0;i<2;i++) t=add(t.replace(/\s*(택시\s*)?(좀\s*)?((가|데려다|불러|호출해|태워)\s*(주세요|줘요?|주십시오|주시겠어요|주실래요)|부탁\s*(해요|합니다|드려요|드립니다)|가고\s*싶(어요?|습니다)|가려고\s*(요|해요|합니다)|갈\s*(거예요|거야|게요?|래요?)|가겠습니다|갑시다|가자|가요|이요|이에요|예요|입니다)$/,''));
     t=add(t.replace(/\s*(으로|로|까지|에|을|를)(\s+가)?$/,'')); return out; }
   function heard(says){ hearStop(); clearAll(); $('#prog').hidden=true; const my=hTry, ok=()=>my===hTry&&SCR[cur]==='voice', W=[...new Set(says.flatMap(sayWords))], Q=sayWords(says[0]), q0=Q[Q.length-1];
-    if(W.some(w=>/^(우리\s*)?집(으로|에|까지)?$/.test(w))){ $('#vhQ').textContent='“'+says[0]+'”'; go('vheard'); return; }
-    $('#status').src='assets/sb_dark.png'; vs.classList.add('finding'); $('#vT1').textContent='찾고 있어요'; $('#vT2').textContent='“'+(q0.length>20?q0.slice(0,19)+'…':q0)+'”';
+    if(W.some(w=>/^(우리\s*)?집(으로|에|까지)?$/.test(w))){ quote($('#vhQ'),says[0],36); go('vheard'); return; }
+    $('#status').src='assets/sb_dark.png'; vs.classList.add('finding'); $('#vT1').textContent='찾고 있어요'; quote($('#vT2'),q0,32);
     const show=(L,w)=>{ const same=p=>[w||q0,(w||q0)+'역'].some(n=>n.replace(/\s/g,'')===p[0].replace(/\s/g,'')); L=[...L.filter(same),...L.filter(p=>!same(p))]; /* 이름이 똑같은 곳 먼저 */ candFill(w||q0,L.slice(0,3)); go('vcands'); };
     const near=()=>{ for(const w of W){ const L=w.length>1?localFind(w):[]; if(L.length){ if(w==='병원'){ const i=L.findIndex(p=>p[0]===TRIPS.hosp.to), p=i>=0?L.splice(i,1)[0]:PLACES.find(x=>x[0]===TRIPS.hosp.to); if(p) L.unshift(p); } return [L,w]; } } return null; }; // 다르게 들은 말(두 번째 후보)로 찾았으면 그 말을 보여 줌
     Promise.race([moreT||0,new Promise(r=>setTimeout(r,4000))]).then(()=>{ if(!ok()) return; const N=near(); if(N){ setTimeout(()=>{ if(ok()) show(...N); },500); return; }
-      findOnline(q0,ok).then(o=>{ if(!o||!ok()) return; if(o.err) showFail('지금은 찾을 수 없어요','인터넷 연결을 확인해 주세요.',q0); else if(o.list.length) show(o.list); else { const T=q0.split(' '); while(T.length>1){ T.pop(); const w=T.join(' '), M=w.length>1?localFind(w):[]; if(M.length){ show(M,w); return; } } /* '서울역 앞'처럼 뒤에 붙은 말은 떼고 한 번 더 */ showFail('찾는 곳이 없어요','이름이나 주소로 말씀해 주세요.',q0); } }); }); }
+      findOnline(q0,ok).then(o=>{ if(!o||!ok()) return; if(o.err) showFail('지금은 찾을 수 없어요','인터넷 연결을 확인해 주세요.',q0); else if(o.list.length) show(o.list); else { const T=q0.split(' '); while(T.length>1){ T.pop(); if(T.every(x=>/^(경기|서울|.+(도|시|구|군))$/.test(x))) break; /* 지역 이름만 남으면 엉뚱한 곳이 나와서 멈춤 */ const w=T.join(' '), M=w.length>1?localFind(w):[]; if(M.length){ show(M,w); return; } } /* '서울역 앞'처럼 뒤에 붙은 말은 떼고 한 번 더 */ showFail('찾는 곳이 없어요','이름이나 주소로 말씀해 주세요.',q0); } }); }); }
   // 후보 화면: 들은 말로 채우거나(최대 3곳), 비우면 '모란' 예시로 되돌림
   const candRows=[...document.querySelectorAll('#s-vcands .vrow')], cand0=candRows.map((b,i)=>[b.querySelector('b').textContent,b.querySelector('small').textContent,...[[37.429338,127.1266585],[37.433739,127.129155],[37.42886,127.12722]][i]]); // 예시에도 거리(2026-12-24 사용자)
-  function candFill(q,L){ const R=!!L; $('#s-vcands').classList.toggle('real',R); $('#vcQ').textContent='“'+(q||'모란')+'”'; $('#vcT').textContent=R&&L.length===1?'이곳이 맞으세요?':'어디로 가실까요?'; $('#vcD').textContent=!R?'번호를 말씀하시거나 눌러 주세요.':L.length===1?'맞으면 눌러 주세요.':'번호를 눌러 주세요.'; $('#vcO').hidden=!R;
+  function candFill(q,L){ const R=!!L; $('#s-vcands').classList.toggle('real',R); quote($('#vcQ'),q||'모란',36); $('#vcT').textContent=R&&L.length===1?'이곳이 맞으세요?':'어디로 가실까요?'; $('#vcD').textContent=!R?'번호를 말씀하시거나 눌러 주세요.':L.length===1?'맞으면 눌러 주세요.':'번호를 눌러 주세요.'; $('#vcO').hidden=!R;
     candRows[0].classList.toggle('one',R&&L.length===1); candRows.forEach((b,i)=>{ const p=R?L[i]:cand0[i]; b.hidden=!p; b.style.display=p?'':'none'; if(!p) return; const k=b.querySelector('.km'); if(k) k.remove(); b.insertAdjacentHTML('beforeend',kmTag(p)); b.querySelector('b').textContent=p[0]; b.querySelector('small').textContent=R?p[1].replace(/^경기 성남시 /,''):p[1]; b.onclick=()=>R?pickPlace(p,'vcall'):go('vcall'); }); }
   document.addEventListener('visibilitychange',()=>{ if(document.hidden&&hr) go('vstart'); }); // 다른 앱으로 가시면 듣기를 멈춤
 
@@ -2687,7 +2698,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261224165516';
+  const BUILD='20261225005324';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
