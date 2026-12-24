@@ -922,14 +922,14 @@ button.evc.go:active{transform:scale(.98);filter:brightness(.96)}
 .oblink{all:unset;position:absolute;box-sizing:border-box;height:48px;display:grid;place-items:center;font:500 18px/27px var(--font-body);color:var(--label-neutral);cursor:pointer;border-radius:10px;padding:0 10px}.oblink:active{background:#1f1f1f0d}
 body.ob1 #s-home{visibility:hidden}
 /* 권한 안내 */
-.obperm{position:absolute;left:0;top:30px;width:360px;bottom:100px;overflow-y:auto;scrollbar-width:none;padding:calc(105px - max(var(--cut,0px),0px)*.45 + var(--tall,0px)*.15) 16px 8px} /* 헤더가 없어도 제목은 다른 화면 제목 줄에(2026-12-24 사용자 '레이아웃이 좀 높은 거 같아') */
+.obperm{position:absolute;left:0;top:30px;width:360px;bottom:100px;overflow-y:auto;scrollbar-width:none;padding:calc(62px - max(var(--cut,0px),0px)*.36 + var(--tall,0px)*.2) 16px 8px} /* 제목 36으로 키우고 위 여백 줄임(2026-12-24 사용자 시안 A) */
 .obperm::-webkit-scrollbar{display:none}
-.obperm h2{margin:0;font:700 24px/30px var(--font-body);letter-spacing:-.02em}.obperm .s{margin:10px 0 0;font:400 18px/22px var(--font-body);color:var(--label-neutral)}
-.obperm h3{margin:calc(32px - var(--cut,0px)*.12) 0 16px;font:700 22px/26px var(--font-body);letter-spacing:-.02em}
+.obperm h2{margin:0;font:700 36px/44px var(--font-body);letter-spacing:-.03em}.obperm .s{margin:10px 0 0;font:400 18px/22px var(--font-body);color:var(--label-neutral)}
+.obperm h3{margin:calc(28px - var(--cut,0px)*.1) 0 16px;font:700 22px/26px var(--font-body);letter-spacing:-.02em}
 .obperm ul{list-style:none;margin:0;padding:0;display:grid;gap:calc(16px - var(--cut,0px)*.07)}
 .obperm li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}.obperm li img{width:44px;height:44px;border-radius:50%}
 .obperm li b{display:block;font:700 18px/22px var(--font-body)}.obperm li span{display:block;margin-top:2px;font:400 16px/19px var(--font-body);color:var(--label-neutral)}
-.obperm .n{margin:calc(24px - var(--cut,0px)*.08) 0 0;font:400 16px/19px var(--font-body);color:var(--label-neutral)}
+.obperm .n{margin:calc(24px - var(--cut,0px)*.08) 0 0;font:400 16px/24px var(--font-body);color:var(--label-neutral)}
 /* 안드로이드 권한 창 — 실제로 읽고 누르실 수 있게 글자 16 · 줄 48로 키움 */
 .obdlg{position:absolute;inset:0;z-index:20;display:none}.obdlg.on{display:grid;place-items:center}.obdlg .dim{position:absolute;inset:0;background:#00000099;animation:fade .2s}
 .obdlg .w{position:relative;width:288px;background:#fff;border-radius:16px;overflow:hidden;padding-top:16px;text-align:center;color:#212121;animation:fade .2s}
@@ -1053,7 +1053,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <div class="obperm"><h2>앱 접근 권한 안내</h2><p class="s">꼭 필요한 권한은 위치 하나예요.</p>
         <h3>필수 권한</h3><ul><li><img data-src="assets/ob/p_loc.webp" alt=""><div><b>위치</b><span>계신 곳으로 택시를 호출할 때 써요.</span></div></li></ul>
         <h3>선택 권한</h3><ul><li><img data-src="assets/ob/p_bell.webp" alt=""><div><b>알림</b><span>택시가 잡히거나 도착하면 알려 드려요.</span></div></li><li><img data-src="assets/ob/p_mic.webp" alt=""><div><b>마이크</b><span>말로 택시를 호출할 때 써요.</span></div></li><li><img data-src="assets/ob/p_cam.webp" alt=""><div><b>카메라</b><span>결제 카드를 찍어 등록할 때 써요.</span></div></li><li><img data-src="assets/ob/p_con.webp" alt=""><div><b>연락처</b><span>연락처에서 가족을 고를 때 써요.</span></div></li></ul>
-        <p class="n">선택 권한은 허용하지 않으셔도 돼요.</p></div>
+        <p class="n">선택 권한은 허용하지 않으셔도 돼요. <br>휴대폰 설정에서 바꾸실 수 있어요.</p></div>
       <button type="button" class="cta primary" id="opOk">확인</button>
       <div class="obdlg" id="opLoc" role="dialog" aria-modal="true" aria-label="위치 권한"><div class="dim"></div><div class="w"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#305cde" stroke-width="1.8" aria-hidden="true"><path d="M10 18.2c3.4-3.9 5.6-6.8 5.6-9.9a5.6 5.6 0 10-11.2 0c0 3.1 2.2 6 5.6 9.9z"/><circle cx="10" cy="8.2" r="2"/></svg>
         <p><b>TAYU</b>에서 이 기기의 위치 정보에 <br>액세스하도록 허용하시겠습니까?</p>
@@ -2633,7 +2633,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261224135156';
+  const BUILD='20261224141858';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
