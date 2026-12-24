@@ -682,6 +682,8 @@ button.crd:active{transform:scale(.98);filter:brightness(.96)}
 .guide .spot{position:absolute;box-sizing:border-box;border:4px solid #fff;box-shadow:0 0 0 2000px #000000bf} /* 더 어둡게 · 테두리 4 · 설명 상자에 꼬리(2026-12-23 사용자가 시안 C 고름) */
 .guide .coach.up::before,.guide .coach.dn::before{content:"";position:absolute;left:var(--tx,50%);width:26px;height:26px;margin-left:-13px;border-radius:4px;background:inherit;transform:rotate(45deg)}
 .guide .coach.up::before{top:-11px}.guide .coach.dn::before{bottom:-11px}
+.guide .spot::after{content:"";position:absolute;inset:-4px;border-radius:inherit;box-shadow:0 0 12px 3px #e4ecffb3,0 0 32px 10px #a9c2ffb3;pointer-events:none;animation:vglow 2.4s ease-in-out 3} /* 짚은 곳 테두리가 은은하게 빛남(2026-12-24 사용자) */
+.guide .spot.none::after{display:none}
 .guide .spot.none{border:0;left:0;top:0;width:0;height:0}
 .guide .coach{position:absolute;left:16px;width:328px;box-sizing:border-box;padding:20px;border-radius:12px;background:var(--bg-normal)}
 .guide .coach p{margin:0;font:700 20px/30px var(--font-body);letter-spacing:-.01em;color:var(--label-strong);white-space:nowrap} /* 원본은 문장을 <br>로만 나눔 */
@@ -696,7 +698,7 @@ button.crd:active{transform:scale(.98);filter:brightness(.96)}
 .guide.help .coach .hx{width:auto;height:48px;margin:0 -8px 0 0;padding:0 8px;display:flex;align-items:center;gap:4px;background:none;color:var(--label-neutral);font:700 16px/48px var(--font-body)}
 .guide.help .hb2{display:flex;gap:8px;margin-top:20px} .guide.help .hb2 button{margin:0;height:56px;border-radius:var(--r-control);font:700 22px/54px var(--font-body);box-sizing:border-box}
 .guide.help .hb2 .hp{flex:0 0 104px;width:104px;background:var(--bg-alt);border:1px solid var(--label-neutral);color:var(--label-neutral)} .guide.help .hb2 .hn{flex:1;width:auto} .guide.help .hb2 .hp[hidden]{display:none}
-.guide.help .spot.ex{overflow:hidden;background:var(--bg-alt)} .guide.help .spot.ex svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block} .guide.help .spot.ex img{position:absolute;left:10px;bottom:8px;display:block} .guide.help .spot.ex b{position:absolute;left:8px;top:8px;height:32px;padding:0 12px;border-radius:8px;background:var(--label-strong);color:#fff;font:700 16px/32px var(--font-body);letter-spacing:-.01em} /* 지도 설명은 예시 그림으로(2026-12-23 사용자) */
+.guide.help .spot.ex{background:var(--bg-alt)} .guide.help .spot.ex svg{border-radius:var(--ri,12px);overflow:hidden;position:absolute;left:0;top:0;width:100%;height:100%;display:block} .guide.help .spot.ex img{position:absolute;left:10px;bottom:8px;display:block} .guide.help .spot.ex b{position:absolute;left:8px;top:8px;height:32px;padding:0 12px;border-radius:8px;background:var(--label-strong);color:#fff;font:700 16px/32px var(--font-body);letter-spacing:-.01em} /* 지도 설명은 예시 그림으로(2026-12-23 사용자) */
 .guide.help .hl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px} .guide.help .hl li{display:flex;align-items:center;gap:12px;font:500 18px/27px var(--font-body);letter-spacing:-.01em;color:var(--label-strong)} .guide.help .hl+p.n{margin-top:12px} .guide.help .hl svg{flex:none;width:44px;height:28px;display:block}
 .guide.help button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
 body.shot .guide.on,body.shot .apop .dim,body.shot .apop .box{animation:none}
@@ -2233,6 +2235,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   // 사라진 알림 글은 비워 둔다(화면 낭독기)
   [['#aToast','#aToastT'],['#snack','#snackT']].forEach(([b,x])=>{ const e=$(b); new MutationObserver(()=>{ if(!e.classList.contains('on')) setTimeout(()=>{ if(!e.classList.contains('on')) $(x).textContent=''; },400); }).observe(e,{attributes:true,attributeFilter:['class']}); });
   GUIDE.scall=GUIDE.vcall=GUIDE.fcall=GUIDE.call; // 타실 곳 확인 안내는 어느 호출이든 같게
+  function glowOn(e){ e.getAnimations({subtree:true}).forEach(a=>{ a.cancel(); a.play(); }); } // 다음 곳을 짚을 때마다 빛을 처음부터
   function showGuide(key){ const g=GUIDE[key]; if(!g||!assist||sideKey!==key) return; clearTimeout(tm); cancelAnimationFrame(raf); $('#prog').hidden=true;
     const spot=$('#gSpot'), coach=$('#gCoach'); $('#gT').innerHTML=typeof g.text==='function'?g.text():g.text;
     $('#guide').classList.add('on'); const ch=coach.offsetHeight;
@@ -2241,7 +2244,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     { const k=$('#fKb'), b=$('#fBody'); if(k.getClientRects().length&&b.contains(els[0])){ const o=Math.max(...els.map(e=>grect(e).b))+12-grect(k).t; if(o>0) b.scrollTop+=o; } } // 짚는 줄이 키보드에 가리면 목록을 올림(2026-12-23)
     const R=els.map(grect).reduce((a,b)=>({l:Math.min(a.l,b.l),t:Math.min(a.t,b.t),r:Math.max(a.r,b.r),b:Math.max(a.b,b.b)}));
     const pd=g.pad!=null?g.pad:4, rad=g.round?'50%':((g.r!=null?g.r:parseFloat(getComputedStyle(els[0]).borderTopLeftRadius)||0)+pd)+'px';
-    spot.className='spot'; spot.style.cssText=`left:${R.l-pd}px;top:${R.t-pd}px;width:${R.r-R.l+pd*2}px;height:${R.b-R.t+pd*2}px;border-radius:${rad}`;
+    spot.className='spot'; spot.style.cssText=`left:${R.l-pd}px;top:${R.t-pd}px;width:${R.r-R.l+pd*2}px;height:${R.b-R.t+pd*2}px;border-radius:${rad}`; glowOn(spot);
     coach.className='coach '+(g.pos==='below'?'up':'dn'); coach.style.setProperty('--tx',Math.max(30,Math.min(298,(R.l+R.r)/2-16))+'px');
     coach.style.top=(g.pos==='below'?R.b+pd+22:R.t-pd-22-ch)+'px'; $('#gOk').focus({preventScroll:true}); }
   function closeGuide(){ if(!$('#guide').classList.contains('on')) return; $('#guide').classList.remove('on'); const s=SIDE[sideKey]; if(s&&s.auto&&!paused) progress(s.auto[0],autoMs(sideKey,s.auto[1])); }
@@ -2682,7 +2685,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261224153629';
+  const BUILD='20261224162140';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3263,7 +3266,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     { const S=$('#s-home .scroll'); if(el&&S.contains(el)&&R.b+pd+22+ch>H-12&&R.t-pd-22-ch<T0){ const was=S.scrollTop, up=R.t-grect(S).t-12; S.style.paddingBottom='400px'; S.scrollTop=was+up; const m=S.scrollTop-was; R.t-=m; R.b-=m; } } // 홈: 위아래 다 자리가 없으면 머리 바로 아래로 올리고 상자는 그 아래에
     if(R.b+pd+22+ch>H-12&&R.t-pd-22-ch<T0) R.b=H-12-ch-22-pd; // 위아래 어디에도 자리가 없으면(지도처럼 큰 칸) 비추는 칸을 줄여 설명이 가리지 않게
     if(o.ex&&R.b-R.t<188){ const h=hRect(['.ride-h']); if(h) R.t=h.b+6; } // 낮은 화면: 예시 그림의 글자가 작아지지 않게 위 안내 자리까지 씀
-    $('#hSpot').style.cssText=`left:${R.l-pd}px;top:${R.t-pd}px;width:${R.r-R.l+pd*2}px;height:${R.b-R.t+pd*2}px;border-radius:${rad}px`; $('#hSpot').className='spot'+(o.ex?' ex':''); $('#hSpot').innerHTML=o.ex?hEx(o.ex,R.r-R.l+pd*2-8,R.b-R.t+pd*2-8):'';
+    $('#hSpot').style.cssText=`left:${R.l-pd}px;top:${R.t-pd}px;width:${R.r-R.l+pd*2}px;height:${R.b-R.t+pd*2}px;border-radius:${rad}px;--ri:${Math.max(0,rad-4)}px`; glowOn($('#hSpot')); $('#hSpot').className='spot'+(o.ex?' ex':''); $('#hSpot').innerHTML=o.ex?hEx(o.ex,R.r-R.l+pd*2-8,R.b-R.t+pd*2-8):'';
     const below=R.b+pd+22, above=R.t-pd-22-ch, dn=below+ch<=H-12; c.className='coach '+(dn?'up':'dn'); c.style.setProperty('--tx',Math.max(30,Math.min(298,(R.l+R.r)/2-16))+'px'); c.style.top=(dn?below:Math.max(T0,above))+'px'; }
   function helpOpen(list,opt={}){ hOpt=opt; hSteps=list.filter(x=>x&&hRect(x[3])); if(!hSteps.length) return; hI=0; holdOn(); $('#helpT').classList.add('on'); helpShow(); $('#hNext').focus({preventScroll:true}); if(UT) utEvent('도움말'); }
   function helpClose(){ if(!$('#helpT').classList.contains('on')) return; $('#helpT').classList.remove('on'); holdOff(); const S=$('#s-home .scroll'); S.style.paddingBottom=''; if(SCR[cur]==='home'&&S.scrollTop) S.scrollTop=0; const f=hOpt.end; hOpt={}; if(f) f(); }
