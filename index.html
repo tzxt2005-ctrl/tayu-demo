@@ -1306,7 +1306,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <p class="vheard vq" style="font:700 36px/45px var(--font-body);letter-spacing:-.03em" id="vcQ">“모란”</p>
       </div>
       <p class="vheard vask" style="font:700 26px/39px var(--font-body);letter-spacing:-.02em" id="vcT">어디로 가실까요?</p>
-      <p class="vheard b1" style="font-size:18px;line-height:26px" id="vcD">번호를 말씀하시거나 눌러 주세요.</p>
+      <p class="vheard b1" style="font-size:18px;line-height:26px" id="vcD">번호를 눌러 주세요.</p>
       <div class="vlist">
       <button class="vrow top" type="button" data-go="vcall"><i>1</i><b>모란시장</b><small>중원구 둔촌대로 68</small></button>
       <button class="vrow" type="button" data-go="vcall"><i>2</i><b>모란역</b><small>중원구 성남대로 지하 1147</small></button>
@@ -1769,7 +1769,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     vwait:{t:'말 기다림',d:'구슬이 나오면 말씀하시면 돼요. 듣는 동안에는 상태 표시줄에 마이크 표시가 떠요.',acts:[['vlisten','말하기 시작','“모란”이라고 말한 경우',1]],auto:['vlisten',2000]},
     vlisten:{t:'듣는 중',d:'들은 말이 제목 자리에 한 글자씩 써져요. 구슬은 말소리에 맞춰 커졌다 작아져요. 말이 끝나면 저절로 넘어가요.',acts:[['vcands','다 말함','들은 말로 목적지 후보를 찾아요',1],['@sayhome','“집으로”라고 말함','등록된 집 주소로 알아들어요'],['@vfail','알아듣지 못함','다시 말하도록 안내해요']],auto:['vcands',3000]},
     vfail:{t:'잘 알아듣지 못했을 때',d:'다시 말하거나, 목적지를 검색하거나, 콜센터에 맡기실 수 있어요. 안내는 직접 닫으실 때까지 남아 있어요.',acts:[['vwait','다시 말하기','',1],['vcc','콜센터로 호출하기','상담원이 대신 호출해 드려요']]},
-    vcands:{t:'목적지 후보',d:'“모란”처럼 이름만 말해도 후보가 번호로 나와요. 번호를 말하거나 누르면 돼요.',acts:[['vcall','1 모란시장 고르기','',1]]},
+    vcands:{t:'목적지 후보',d:'“모란”처럼 이름만 말해도 후보가 번호로 나와요. 목적지의 번호를 누르면 돼요.',acts:[['vcall','1 모란시장 고르기','',1]]},
     vheard:{t:'알아들음: 집',d:'“집으로”는 등록해 둔 집 주소로 알아들어요. [호출하기]를 누르면 집 바로가기와 같은 호출 확인으로 이어져요.',acts:[['@homecall','호출하기','집, 병원, 쇼핑 흐름의 집 호출로',1]]},
     shome:{t:'홈 바로가기',d:'저장해 둔 곳을 누르면 바로 호출 확인으로 가요. 목적지를 찾거나 말하지 않아도 돼요.',acts:[['@trip:home','집','가족계정 결제, 큰 아들 카드',1],['@trip:hosp','병원','성남중앙병원, 등록한 카드'],['@trip:shop','쇼핑','모란시장, 등록한 카드']]},
     sconfirm:{t:'호출 확인',d:'',acts:[['@tcall','호출하기','1초 처리 중을 거쳐 택시를 찾아요',1],['@rdest','목적지 바꾸기','헤더의 목적지 누르기'],['@rfrom','출발지 바꾸기','헤더의 출발지 누르기'],['@pay','결제수단 바꾸기',''],['@req','기사님께 부탁 바꾸기','부축, 짐 싣기, 휠체어, 도착 전화'],['@offline','인터넷이 끊겼을 때','호출하기를 눌렀는데 연결이 안 되는 경우']]},
@@ -2505,7 +2505,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       findOnline(q0,ok).then(o=>{ if(!o||!ok()) return; if(o.err) showFail('지금은 찾을 수 없어요','인터넷 연결을 확인해 주세요.',q0); else if(o.list.length) show(o.list); else { const T=q0.split(' '); while(T.length>1){ T.pop(); if(T.every(x=>/^(경기|서울|.+(도|시|구|군))$/.test(x))) break; /* 지역 이름만 남으면 엉뚱한 곳이 나와서 멈춤 */ const w=T.join(' '), M=w.length>1?localFind(w):[]; if(M.length){ show(M,w); return; } } /* '서울역 앞'처럼 뒤에 붙은 말은 떼고 한 번 더 */ showFail('찾는 곳이 없어요','이름이나 주소로 말씀해 주세요.',q0); } }); }); }
   // 후보 화면: 들은 말로 채우거나(최대 3곳), 비우면 '모란' 예시로 되돌림
   const candRows=[...document.querySelectorAll('#s-vcands .vrow')], cand0=candRows.map((b,i)=>[b.querySelector('b').textContent,b.querySelector('small').textContent,...[[37.429338,127.1266585],[37.433739,127.129155],[37.42886,127.12722]][i]]); // 예시에도 거리(2026-12-24 사용자)
-  function candFill(q,L){ const R=!!L; $('#s-vcands').classList.toggle('real',R); $('#s-vcands').classList.toggle('n3',!R||L.length===3); quote($('#vcQ'),q||'모란',36); $('#vcT').textContent=R&&L.length===1?'이곳이 맞으세요?':'어디로 가실까요?'; $('#vcD').textContent=!R?'번호를 말씀하시거나 눌러 주세요.':L.length===1?'맞으면 눌러 주세요.':'번호를 눌러 주세요.'; $('#vcO').hidden=!R;
+  function candFill(q,L){ const R=!!L; $('#s-vcands').classList.toggle('real',R); $('#s-vcands').classList.toggle('n3',!R||L.length===3); quote($('#vcQ'),q||'모란',36); $('#vcT').textContent=R&&L.length===1?'이곳이 맞으세요?':'어디로 가실까요?'; $('#vcD').textContent=R&&L.length===1?'맞으면 눌러 주세요.':'번호를 눌러 주세요.'; $('#vcO').hidden=!R;
     candRows[0].classList.toggle('one',R&&L.length===1); candRows.forEach((b,i)=>{ const p=R?L[i]:cand0[i]; b.hidden=!p; b.style.display=p?'':'none'; if(!p) return; const k=b.querySelector('.km'); if(k) k.remove(); b.insertAdjacentHTML('beforeend',kmTag(p)); b.querySelector('b').textContent=p[0]; b.querySelector('small').textContent=R?p[1].replace(/^경기 성남시 /,''):p[1]; b.onclick=()=>R?pickPlace(p,'vcall'):go('vcall'); }); }
   document.addEventListener('visibilitychange',()=>{ if(document.hidden&&hr) go('vstart'); }); // 다른 앱으로 가시면 듣기를 멈춤
 
@@ -2715,7 +2715,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261225013538';
+  const BUILD='20261225022210';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
