@@ -364,15 +364,18 @@ body.kmap #s-search .map > .wave{display:none}
 .vhdr .iconbtn{left:8px;top:8px}
 .vhdr span{position:absolute;left:76px;top:21px;font:500 18px/22px var(--font-body)}
 .vheard{width:328px;text-align:center;margin:0}
-/* 제목 줄 아래부터 [다시 말하기] 위까지를 나눠 씀(2026-12-25 사용자 '위에 다닥다닥 붙은 느낌'): 남는 높이를 네 군데 간격에 비율대로. 예시(모란 3곳)는 780에서 예전 자리 그대로 */
-.vflow{position:absolute;left:16px;width:328px;top:94px;bottom:90px;display:grid;justify-items:center;grid-template-rows:20fr auto 10px auto 40fr auto 20fr auto 86fr auto 35fr}
-.vflow .vsay{grid-row:2}.vflow .vq{grid-row:4}.vflow .vask{grid-row:6}.vflow #vcD{grid-row:8}.vflow .vlist{grid-row:10;display:grid;gap:13px}.vflow .vosm{grid-row:12}
-.real .vflow{grid-template-rows:minmax(6px,26fr) auto 8px auto minmax(10px,28fr) auto 6px auto minmax(20px,22fr) auto minmax(10px,44fr) auto 12px}
-#s-vheard .vflow{bottom:164px;grid-template-rows:26fr auto 8px auto 28fr auto 22fr auto 44fr}#s-vheard .vhome{grid-row:8}
-#s-vcands{container:vc/size}@container vc (max-height:710px){.real.n3 #vcD{display:none}} /* 낮은 폰에 3곳이면 안내 한 줄을 빼서 숨통을 틔움 */
+/* 들은 말은 말풍선에(2026-12-25 사용자 시안 B). 제목 줄 아래부터 [다시 말하기] 위까지 남는 높이는 말풍선과 질문 · 질문과 카드 · 카드 아래에 비율대로 나눔 */
+.vflow{position:absolute;left:16px;width:328px;top:94px;bottom:90px;display:grid;justify-items:center;grid-template-rows:12px auto minmax(30px,12fr) auto 4px auto minmax(20px,6fr) auto minmax(8px,18fr) auto 12px}
+.vsaid{grid-row:2;position:relative;width:328px;box-sizing:border-box;padding:14px 8px 18px;border-radius:20px;background:var(--bg-info);display:grid;gap:6px}
+.vsaid::after{content:'';position:absolute;left:50%;bottom:-8px;width:22px;height:22px;margin-left:-11px;background:inherit;border-radius:0 0 5px 0;rotate:45deg}
+.vsaid .vheard{position:relative;z-index:1;width:312px}
+.vflow .vask{grid-row:4}.vflow #vcD{grid-row:6}.vflow .vlist{grid-row:8;display:grid;gap:13px}.vflow .vosm{grid-row:10}
+#s-vheard .vflow{bottom:164px;grid-template-rows:12px auto minmax(30px,12fr) auto minmax(18px,7fr) auto minmax(8px,14fr)}#s-vheard .vhome{grid-row:6}
+/* 낮은 폰에 카드가 셋이면 안내 한 줄을 빼고 말풍선과 카드 사이를 조금 줄임 */
+#s-vcands{container:vc/size}@container vc (max-height:740px){.n3 #vcD{display:none}.n3 .vflow{grid-template-rows:4px auto minmax(22px,12fr) auto 0 auto minmax(20px,6fr) auto minmax(6px,10fr) auto 8px}.n3 .vsaid{padding:8px 8px 12px;gap:2px}.n3 .vlist{gap:10px}.n3 .vask{font-size:22px!important;line-height:30px!important}}
 /* 들은 말: 길면 글자를 줄이고 두 줄까지(2026-12-25 사용자). 두 줄일 때는 아래 질문을 22로 낮춰 들은 말이 가장 크게 보이게 */
 .vq{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
-.q2 .vq~.vask{font-size:22px!important;line-height:30px!important}
+.q2 .vask{font-size:22px!important;line-height:30px!important}
 .voice.q2 #vT1{font-size:22px;line-height:30px;height:34px}
 .voice :is(.orbv,.vtitle){transition:translate .3s cubic-bezier(.2,.8,.2,1)} /* 실제로 듣는 동안은 아래 안내가 빠진 만큼 제목과 구슬을 내림(예시 화면은 포트폴리오 영상과 같게 그대로) */
 .voice.live.st-listen .orbv{translate:0 calc(30px + max(var(--cut,0px),0px)*-.45)}.voice.live.st-listen .vslow{translate:0 30px}.voice.live.st-listen .vtitle{translate:0 calc(10px - max(var(--cut,0px),0px)*.03)}
@@ -1295,11 +1298,13 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     </div>
 
     <!-- 음성호출: 후보가 여러 개 -->
-    <div class="scr" id="s-vcands" data-pos="right">
+    <div class="scr n3" id="s-vcands" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="@home" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>음성호출</span></div>
       <div class="vflow">
+      <div class="vsaid">
       <p class="vheard vsay" style="font:700 22px/33px var(--font-body);color:var(--primary);letter-spacing:-.02em">이렇게 들었어요</p>
       <p class="vheard vq" style="font:700 36px/45px var(--font-body);letter-spacing:-.03em" id="vcQ">“모란”</p>
+      </div>
       <p class="vheard vask" style="font:700 26px/39px var(--font-body);letter-spacing:-.02em" id="vcT">어디로 가실까요?</p>
       <p class="vheard b1" style="font-size:18px;line-height:26px" id="vcD">번호를 말씀하시거나 눌러 주세요.</p>
       <div class="vlist">
@@ -1330,8 +1335,10 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     <div class="scr" id="s-vheard" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="@home" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>음성호출</span></div>
       <div class="vflow">
+      <div class="vsaid">
       <p class="vheard vsay" style="font:700 22px/33px var(--font-body);color:var(--primary);letter-spacing:-.02em">이렇게 들었어요</p>
       <p class="vheard vq" style="font:700 36px/45px var(--font-body);letter-spacing:-.03em" id="vhQ">“집으로”</p>
+      </div>
       <p class="vheard vask" style="font:700 26px/39px var(--font-body);letter-spacing:-.02em">이곳으로 호출할까요?</p>
       <div class="vhome" style="position:relative;box-sizing:border-box;width:328px;height:126px;border:1px solid var(--primary);border-radius:12px;background:var(--bg-normal)">
         <img src="assets/ic_house.png" alt="" style="position:absolute;left:15px;top:43px;width:38px;height:38px">
@@ -2498,7 +2505,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       findOnline(q0,ok).then(o=>{ if(!o||!ok()) return; if(o.err) showFail('지금은 찾을 수 없어요','인터넷 연결을 확인해 주세요.',q0); else if(o.list.length) show(o.list); else { const T=q0.split(' '); while(T.length>1){ T.pop(); if(T.every(x=>/^(경기|서울|.+(도|시|구|군))$/.test(x))) break; /* 지역 이름만 남으면 엉뚱한 곳이 나와서 멈춤 */ const w=T.join(' '), M=w.length>1?localFind(w):[]; if(M.length){ show(M,w); return; } } /* '서울역 앞'처럼 뒤에 붙은 말은 떼고 한 번 더 */ showFail('찾는 곳이 없어요','이름이나 주소로 말씀해 주세요.',q0); } }); }); }
   // 후보 화면: 들은 말로 채우거나(최대 3곳), 비우면 '모란' 예시로 되돌림
   const candRows=[...document.querySelectorAll('#s-vcands .vrow')], cand0=candRows.map((b,i)=>[b.querySelector('b').textContent,b.querySelector('small').textContent,...[[37.429338,127.1266585],[37.433739,127.129155],[37.42886,127.12722]][i]]); // 예시에도 거리(2026-12-24 사용자)
-  function candFill(q,L){ const R=!!L; $('#s-vcands').classList.toggle('real',R); $('#s-vcands').classList.toggle('n3',R&&L.length===3); quote($('#vcQ'),q||'모란',36); $('#vcT').textContent=R&&L.length===1?'이곳이 맞으세요?':'어디로 가실까요?'; $('#vcD').textContent=!R?'번호를 말씀하시거나 눌러 주세요.':L.length===1?'맞으면 눌러 주세요.':'번호를 눌러 주세요.'; $('#vcO').hidden=!R;
+  function candFill(q,L){ const R=!!L; $('#s-vcands').classList.toggle('real',R); $('#s-vcands').classList.toggle('n3',!R||L.length===3); quote($('#vcQ'),q||'모란',36); $('#vcT').textContent=R&&L.length===1?'이곳이 맞으세요?':'어디로 가실까요?'; $('#vcD').textContent=!R?'번호를 말씀하시거나 눌러 주세요.':L.length===1?'맞으면 눌러 주세요.':'번호를 눌러 주세요.'; $('#vcO').hidden=!R;
     candRows[0].classList.toggle('one',R&&L.length===1); candRows.forEach((b,i)=>{ const p=R?L[i]:cand0[i]; b.hidden=!p; b.style.display=p?'':'none'; if(!p) return; const k=b.querySelector('.km'); if(k) k.remove(); b.insertAdjacentHTML('beforeend',kmTag(p)); b.querySelector('b').textContent=p[0]; b.querySelector('small').textContent=R?p[1].replace(/^경기 성남시 /,''):p[1]; b.onclick=()=>R?pickPlace(p,'vcall'):go('vcall'); }); }
   document.addEventListener('visibilitychange',()=>{ if(document.hidden&&hr) go('vstart'); }); // 다른 앱으로 가시면 듣기를 멈춤
 
@@ -2708,7 +2715,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261225011209';
+  const BUILD='20261225013538';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
