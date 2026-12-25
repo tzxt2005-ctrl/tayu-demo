@@ -2731,7 +2731,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261225201054';
+  const BUILD='20261225201439';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3053,11 +3053,11 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       let r=q0; if(ok&&q0.ref&&near(h0,2)&&!scr.classList.contains('moved')){ try{ r=refine(q0,await mask()); }catch(e){} }
       if(my!==seq) return; put(r,h0); fitChip(); kDeclutter(K); w.style.transition='opacity .15s ease-out'; w.style.opacity='1'; })(); }
   const kPickP=()=>isH()?KP.moran:KP.home; // 타실 곳: 집 호출은 모란시장 앞, 나머지는 내 위치
-  function kCall(){ kMv=null; for(const k in kRc) delete kRc[k]; const K=kMap('call'), home=kLL(kPickP()); K.pp=kPickP(); K.map.setDraggable(true); K.map.setZoomable(true); K.map.setLevel(2); K.map.setCenter(home); kStop(K); kMvLine(K,home); kImg(K,'mk_start',home,.5,.803,2); kCallMoved(false);
+  function kCall(){ kMv=null; for(const k in kRc) delete kRc[k]; const K=kMap('call'), home=kLL(kPickP()); K.pp=kPickP(); K.map.setDraggable(true); K.map.setZoomable(true); if(K.zcOff) K.zcOff(); K.map.__c=home; /* 뒤로 돌아오면 늘 내 위치부터(2026-12-25 사용자). 확대해 둔 뒤에도 옮긴 자리가 되살아나지 않게 */ K.map.setLevel(2); K.map.setCenter(home); kStop(K); kMvLine(K,home); kImg(K,'mk_start',home,.5,.803,2); kCallMoved(false);
     if(!K.drag){ K.drag=true; const moved=()=>{ const c=K.map.getCenter(), d=Math.hypot((c.getLat()-K.pp[0])*111320,(c.getLng()-K.pp[1])*88200), m=d>12; kCallMoved(m); if(m) kAddr(c); else if(d>1) K.map.panTo(kLL(K.pp)); /* 조금만 끌었으면 내 위치로 되돌림 */ if(K.stopAt) K.stopAt(m?c:kLL(K.pp)); };
       KM.event.addListener(K.map,'dragstart',()=>{ scr.classList.add('kdrag'); if(K.mvlRun) K.mvlRun(); }); KM.event.addListener(K.map,'dragend',()=>{ scr.classList.remove('kdrag'); moved(); });
       // 확대·축소(사용자 '지도 확대도 가능하게'): 두 손가락·휠로 15–20단계. 가운데 탑승지는 그대로 두고(확대 뒤 가운데를 되돌림), 끝나면 택시 자리를 새 축척에 맞춰 다시 놓음
-      let zc=null, zt=0; KM.event.addListener(K.map,'zoom_changed',()=>{ if(!zc) zc=K.map.__c||K.map.getCenter(); clearTimeout(zt); zt=setTimeout(()=>{ const c=zc; zc=null; K.map.setCenter(c); moved(); },350); });
+      let zc=null, zt=0; K.zcOff=()=>{ clearTimeout(zt); zc=null; }; KM.event.addListener(K.map,'zoom_changed',()=>{ if(!zc) zc=K.map.__c||K.map.getCenter(); clearTimeout(zt); zt=setTimeout(()=>{ const c=zc; zc=null; K.map.setCenter(c); moved(); },350); });
       KM.event.addListener(K.map,'idle',()=>{ if(!zc) K.map.__c=K.map.getCenter(); if(K.mvl) K.mvl(); }); } }
   // 호출 확인(빠른호출): 타실 곳만
   function kConf(key){ const K=kMap(key||'conf'), p=kLL(kMv?kMv.pin:KP.home); K.map.setLevel(2); K.map.setCenter(p); if(kMv) kImg(K,'mk_pick',p,.5,.789,2); else kImg(K,'mk_start',p,.5,.803,2); }
