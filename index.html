@@ -1240,7 +1240,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <button type="button" class="mshare" id="shareBtn" style="top:430px"><img src="assets/ic_pin.png" alt="">내 위치 보내기</button>
       <div class="helpbtn hmap" style="top:430px">도움말</div>
       <div class="panel" id="ridePanel" style="top:498px;padding-top:10px;height:282px">
-        <div class="ridecard"><div class="top"><span id="rK">탑승 시간</span><span id="rK2">예상 요금</span></div><div class="big"><b id="rV">오전 9:30</b><span class="fare" id="rV2">5,000~8,000원</span></div><div class="foot" id="rFoot">내리실 때 기사님께 직접 내시면 돼요.</div></div>
+        <div class="ridecard"><div class="top"><span id="rK">탑승 시간</span><span id="rK2">예상 요금</span></div><div class="big"><b id="rV">오전 9:30</b><span class="fare" id="rV2">5,000~8,000원</span></div><div class="foot" id="rFoot">요금은 내리실 때 기사님께 직접 내 주세요.</div></div>
         <img class="ad" src="assets/ad.webp" alt="광고, 건강검진 예약하면 10% 할인 쿠폰 증정">
       </div>
     </div>
@@ -1735,7 +1735,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   function fillEst(){ const E=EST(), q=(s,v)=>{ const e=$(s); if(e) e.textContent=v; }; q('#s-tconfirm .feenote .fv',E.range); q('#rV2',E.range);
     q('#dVoice .big b',won(E.fare-3200)); q('#dVoice .big .fare',E.tm); q('#dVoice .ln span:nth-child(2)',won(E.fare)); q('#dQuick .big b',won(E.fare)); q('#dQuick .big span',E.tm); }
   // 호출 확인에서 고른 결제수단 (원본 변수 결제수단/값 · 결제수단 (집 호출)/값과 같게 두 갈래)
-  const DIRECT={pay:'직접 결제',paySub:'',direct:true,notice:'내리실 때 기사님께 <br>직접 내시면 돼요.',rideFoot:'내리실 때 기사님께 직접 내시면 돼요.'};
+  const DIRECT={pay:'직접 결제',paySub:'',direct:true,notice:'요금은 내리실 때 <br>기사님께 내 주세요.',rideFoot:'요금은 내리실 때 기사님께 직접 내 주세요.'};
   const FAMILY=(({pay,paySub,notice,rideFoot,discount,destFoot})=>({pay,paySub,notice,rideFoot,discount,destFoot}))(TRIPS.home);
   const PAY={card:'카드 결제',home:'가족계정 결제'};
   const payKey=()=>(flow==='short'&&trip==='home')?'home':'card';
@@ -1920,7 +1920,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     $('#sSub').textContent='단골 기사님께 먼저 연결해 드려요.'; // 모든 호출에서 단골 기사님께 먼저(2026-12-14 사용자)
     $('#cNotice').innerHTML=D?T.notice:'목적지는 기사님께 <br>직접 말씀해 주세요.';
     $('#rK2').style.display=$('#rV2').style.display=D?'':'none';
-    $('#rFoot').textContent=D?T.rideFoot:'내리실 때 기사님께 직접 내시면 돼요.';
+    $('#rFoot').textContent=D?T.rideFoot:'요금은 내리실 때 기사님께 직접 내 주세요.';
     PT('#ridePanel',D?502:498);
     // 직접 결제를 고르면 도착은 빠른호출 도착(미터기 요금 · 직접 결제) 모양
     const DD=D&&!T.direct; $('#dQuick').style.display=DD?'none':''; $('#dVoice').style.display=DD?'':'none'; PT('#destPanel',DD?502:555); $('#destBg').src=D?T.destMap:'assets/anim/end_q.webp'; const homeTaxi=flow==='short'&&trip==='home'; // 원본 집 도착은 택시가 지도 밖 층(Group 326, −75°)이라 그림 대신 택시 아이콘을 올림
@@ -2724,7 +2724,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261225181508';
+  const BUILD='20261225181537';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
