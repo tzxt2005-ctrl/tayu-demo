@@ -722,7 +722,15 @@ button.crd:active{transform:scale(.98);filter:brightness(.96)}
 .guide.help .spot.ex{background:var(--bg-alt)} .guide.help .spot.ex svg{border-radius:var(--ri,12px);overflow:hidden;position:absolute;left:0;top:0;width:100%;height:100%;display:block} .guide.help .spot.ex img{position:absolute;left:10px;bottom:8px;display:block} .guide.help .spot.ex b{position:absolute;left:8px;top:8px;height:32px;padding:0 12px;border-radius:8px;background:var(--label-strong);color:#fff;font:700 16px/32px var(--font-body);letter-spacing:-.01em} /* 지도 설명은 예시 그림으로(2026-12-23 사용자) */
 .guide.help .hl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px} .guide.help .hl li{display:flex;align-items:center;gap:12px;font:500 18px/27px var(--font-body);letter-spacing:-.01em;color:var(--label-strong)} .guide.help .hl+p.n{margin-top:12px} .guide.help .hl svg{flex:none;width:44px;height:28px;display:block}
 .guide.help button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
-body.shot .guide.on,body.shot .apop .dim,body.shot .apop .box{animation:none}
+/* 보조모드 안내(2026-12-25 사용자: 어둡게 · 큰 상자 · [알겠어요] 대신 누를 곳 테두리 + 작은 한 줄 말풍선, 누름을 막지 않음. 기능마다 처음 한 번(.first)만 45% 어둡게) */
+.guide.lite{pointer-events:none} .guide.lite .coach{left:0;width:max-content;padding:0 14px;border-radius:10px;background:var(--label-strong);animation:gbob 1.2s ease-in-out 3} .guide.lite .coach p{font:700 18px/36px var(--font-body);color:#fff}
+.guide.lite .coach.up::before,.guide.lite .coach.dn::before{width:14px;height:14px;margin-left:-7px;border-radius:2px} .guide.lite .coach.up::before{top:-6px} .guide.lite .coach.dn::before{bottom:-6px} @keyframes gbob{50%{transform:translateY(4px)}}
+.guide.lite .spot{border-color:var(--primary);box-shadow:none} .guide.lite .spot:not(.none)::after{box-shadow:0 0 0 4px #305cde33,0 0 24px 8px #305cde66} /* 누르는 곳 파랑 · 보기만 하는 곳(차 번호, 요금) 검정 */
+.guide.lite .spot.see{border-color:var(--label-strong)} .guide.lite .spot.see::after{box-shadow:0 0 0 4px #1f1f1f1f,0 0 20px 6px #1f1f1f33}
+.guide.lite.first .spot{border-color:#fff;box-shadow:0 0 0 2000px #00000073} .guide.lite.first .spot:not(.none)::after{box-shadow:0 0 12px 3px #e4ecffb3,0 0 32px 10px #a9c2ffb3} .guide.lite.first .coach{background:var(--bg-normal)} .guide.lite.first .coach p{color:var(--label-strong)}
+.phone.asg #s-call .sheet{height:341px!important} .phone.asg #s-call .gps{margin-top:-44px} .phone.asg .sheet.tight{padding-bottom:152px} .phone.asg:has(#guide.on .spot.see) #cS{visibility:hidden} /* 말풍선 자리 44: 주소 · 취소 안내를 가리지 않게 */
+@media (prefers-reduced-motion:reduce){.guide.lite .spot::after,.guide.lite .coach{animation:none}}
+body.shot .guide.lite .coach,body.shot .guide.on,body.shot .apop .dim,body.shot .apop .box{animation:none}
 body.shot{margin:0;background:#fff}
 body.shot .intro,body.shot .side{display:none}
 body.shot .wrap{display:block;padding:0;max-width:none}
@@ -1649,7 +1657,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <button type="button" class="b1" id="apOk">켜기</button><button type="button" class="b2" id="apNo">취소</button>
     </div></div>
     <div class="atoast" id="aToast" role="status"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="7.6" fill="#fafaf8"/><path d="M10.6 14.2l2.3 2.2 4.4-4.5" fill="none" stroke="#305cde" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="aToastT"></span></div>
-    <div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="spot" id="gSpot"></div><div class="coach" id="gCoach"><p id="gT"></p><button type="button" id="gOk">알겠어요</button></div></div>
+    <div class="guide lite" id="guide" role="status"><div class="spot" id="gSpot"></div><div class="coach" id="gCoach"><p id="gT"></p></div></div>
     <div class="guide help" id="helpT" role="dialog" aria-modal="true" aria-labelledby="hT"><div class="spot" id="hSpot"></div><div class="coach" id="hCoach">
       <div class="hh"><span id="hN"></span><button type="button" class="hx" id="hX"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg><span id="hXt">닫기</span></button></div>
       <div aria-live="polite"><h2 id="hT"></h2><p id="hD"></p><ul class="hl" id="hL" hidden></ul><p class="n" id="hD2"></p></div>
@@ -1887,11 +1895,12 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     const kid=kids[kids.length-1]; // 내용이 다 나타난 뒤 정리(멈춰 둔 화면에서도 끝까지 보이게 transitionend로)
     if(kid) kid.addEventListener('transitionend',fin,{once:true}); setTimeout(fin,D*6);
   }
-  let sideKey=null;
+  let sideKey=null, asgRun=null, asgFirst=false; const asgSeen=new Set(); // 보조모드: 기능(빠른 · 음성 · 검색 · 바로가기)마다 한 번 호출할 때까지는 '처음'
   function side(key){const s=SIDE[key]; sideKey=key; const g=assist&&GUIDE[key]?key:null; if(g) later(()=>showGuide(g),450); if(key==='home'&&tourDue){ tourDue=false; later(homeTour,700); } $('#sideT').textContent=s.t+(flow==='short'&&key!=='shome'?' ('+TRIPS[trip].name+')':''); $('#sideD').textContent=(isTrip()&&TRIP_SIDE[trip][base(key)])||s.d; const a=$('#acts'); a.innerHTML='';
     s.acts.filter(([to])=>to!=='@payfail'||(TRIP()&&!TRIP().direct)).forEach(([to,label,sub,main])=>{const b=document.createElement('button');b.type='button';if(main)b.className='main';b.innerHTML=label+(sub?`<small>${sub}</small>`:'');b.onclick=()=>act(to);a.appendChild(b);});
     $('#prog').hidden=true;
-    if(s.auto&&!paused&&!g&&!(SCR[key]==='ointro'&&obMan)&&!(hr&&SCR[key]==='voice')) progress(s.auto[0],autoMs(key,s.auto[1])); }
+    if(SCR[key]==='home') asgRun=null; else if(SCR[key]==='search'&&asgRun) asgSeen.add(asgRun);
+    if(s.auto&&!paused&&!(SCR[key]==='ointro'&&obMan)&&!(hr&&SCR[key]==='voice')) progress(s.auto[0],g?Math.max(6000,autoMs(key,s.auto[1])):autoMs(key,s.auto[1])); }
   const autoMs=(key,ms)=>{ const b=base(key), hosp=b==='sride7'&&trip==='hosp';
     if(KM){ if(['ride1','vride7','sride7'].includes(b)) return hosp?15000:12000; if(['ride2','vsoon','ssoon'].includes(b)) return 6300; }
     return hosp?15000:ms; }; // 병원 운행 첫 화면은 넓은 지도라 15초 (Figma와 같게)
@@ -2244,44 +2253,39 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const MY={icadd:()=>cpSet('empty'),icoupon:cpRender,rmain:rmainState,r1:()=>radioList($('#r1List'),R1,'from'),r2:()=>radioList($('#r2List'),R2,'to'),r3:chips,r4:drvList,r5:()=>{ RS.has='pending'; fillResv(); },r6:fillResv,rdet:fillResv,pmain:renderPlaces,pedit:renderPlaces,padd:renderPlaces,imain:renderInfo,
     ireq:()=>document.querySelectorAll('#irList .swc').forEach((b,i)=>b.setAttribute('aria-checked',!!reqOn[i])) };
   renderPlaces(); fillResv();
-  // 보조모드 (원본: 보조모드/켤까요 · 끌까요 팝업 → 토스트 / ON이면 흐름마다 정한 곳에서만 딤드 가이드: 어둡게 + 한 곳 강조 + 한 문장 + [알겠어요])
+  // 보조모드: ON이면 화면마다 다음에 누를 곳 하나에 테두리 + 작은 말풍선. 화면은 그대로 누를 수 있고 자동 넘김도 멈추지 않음(2026-12-25). 기능마다 처음은 약한 딤
   let assist=false; // 처음에는 꺼 둠. 첫 홈에서 호출 방법 세 가지를 짚어 드린 뒤 켜 둘지 한 번 여쭤 봄(2026-12-23 사용자 — 12-22의 '처음 세 번 저절로 켜 둠'을 되돌림)
-  const PAYG={sel:()=>['#s-'+SCR[cur]+' .paybox'],text:'결제수단은 [변경]에서 바꾸세요.',pos:'above'};
-  const PLATE={sel:()=>['#cCard .top span:first-child','#cCard .big b'],text:'이 번호의 택시를 타 주세요.',pos:'above'};
-  const DESTG={sel:()=>[$('#dVoice').style.display==='none'?'#dQuick':'#dVoice'],pos:'above',text:()=>{ const T=TRIP(); return (!T||T.direct)?'이 요금을 기사님께 내시면 돼요.':T.pay==='가족계정 결제'?'요금은 가족 카드로 결제됐어요.':'요금은 등록한 카드로 결제됐어요.'; }};
-  const GUIDE={
-    call:{sel:()=>['#s-call .pinimg','#s-call .drag .mk:not(.pinimg)','#s-call img.kimg[src*="mk_start"]'],text:'지금 계신 곳이에요.<small>다르면 지도를 움직여 맞춰 주세요.</small>',pos:'below'},
-    confirm:{sel:()=>['#callBtn'],text:'누르면 이곳으로 택시가 와요.',pos:'above'},
+  const PLATE={see:true,sel:()=>['#cCard .top span:first-child','#cCard .big b'],text:'이 번호의 택시를 타세요',pad:7};
+  const DESTG={see:true,rmax:258,sel:()=>[$('#dVoice').style.display==='none'?'#dQuick':'#dVoice'],text:()=>{ const T=TRIP(); return (!T||T.direct)?'기사님께 내세요':T.pay==='가족계정 결제'?'가족 카드로 냈어요':'등록한 카드로 냈어요'; }}; // rmax: 오른쪽 [도움말]을 가리지 않게
+  const CALLG={sel:()=>['#callOk'],text:'맞으면 누르세요'}, CF={sel:()=>['#callBtn'],text:'누르면 택시를 호출해요'}, CT={sel:()=>['#tCallBtn'],text:'눌러 주세요',right:true}; // CT: 예상 요금을 가리지 않게 오른쪽
+  const GUIDE={ call:CALLG, scall:CALLG, vcall:CALLG, fcall:CALLG, confirm:CF, vconfirm:CT, sconfirm:CT, fconfirm:CT,
     arrived:PLATE, varrived:PLATE, sarrived:PLATE, farrived:PLATE,
-    ride0:{sel:null,text:'목적지를 기사님께 말씀해 주세요.',pos:'center'},
+    ride0:{sel:null,text:'목적지를 기사님께 말씀해 주세요'},
     dest:DESTG, vdest:DESTG, sdest:DESTG, fdest:DESTG,
-    vstart:{sel:()=>['#orbBtn'],text:'누르고 목적지를 말씀하세요.',pos:'below',round:true},
-    vheard:{sel:()=>['#vHomeCall'],text:'맞으면 [호출하기]를 눌러 주세요.',pos:'above'},
-    vconfirm:PAYG, sconfirm:PAYG, fconfirm:PAYG,
-    frecent:{sel:()=>['#fInput','#s-find.real #fForm','#fRight'],text:'목적지를 여기에 입력해 주세요.<small>마이크를 누르고 말씀하셔도 돼요.</small>',pos:'below',r:12,pad:0}, // 검색칸 + 마이크를 한 칸으로 짚음(2026-12-23 사용자 '검색영역이랑 마이크만 강조')
-    ftyped:{sel:()=>['#fBody .rr.pn'],text:'목적지를 눌러 주세요.',pos:'above',r:4}};
+    vstart:{sel:()=>['#orbBtn'],text:'누르고 말씀하세요',pos:'below',round:true},
+    vheard:{sel:()=>['#vHomeCall'],text:'맞으면 누르세요'},
+    frecent:{sel:()=>['#fInput','#s-find.real #fForm','#fRight'],text:'눌러서 입력하세요',pos:'below',right:true,r:12,pad:0}, // 검색칸 + 마이크를 한 칸으로 짚음(2026-12-23 사용자 '검색영역이랑 마이크만 강조')
+    ftyped:{sel:()=>['#fBody .rr.pn'],text:'눌러 주세요',right:true,r:4}};
   function prect(el){ const p=$('#phone').getBoundingClientRect(), r=el.getBoundingClientRect(), k=p.width/360; return {l:(r.left-p.left)/k,t:(r.top-p.top)/k,r:(r.right-p.left)/k,b:(r.bottom-p.top)/k}; }
   // 화면이 아직 넘어가는 중이어도 제자리를 짚도록, 그 화면(.scr) 안에서의 위치로 잰다(2026-12-22 아이폰에서 오른쪽으로 밀렸음)
   function grect(el){ const s=el.closest('.scr'); if(!s) return prect(el); const p=s.getBoundingClientRect(), r=el.getBoundingClientRect(), k=p.width/360; return {l:(r.left-p.left)/k,t:(r.top-p.top)/k,r:(r.right-p.left)/k,b:(r.bottom-p.top)/k}; }
   // 사라진 알림 글은 비워 둔다(화면 낭독기)
   [['#aToast','#aToastT'],['#snack','#snackT']].forEach(([b,x])=>{ const e=$(b); new MutationObserver(()=>{ if(!e.classList.contains('on')) setTimeout(()=>{ if(!e.classList.contains('on')) $(x).textContent=''; },400); }).observe(e,{attributes:true,attributeFilter:['class']}); });
-  GUIDE.scall=GUIDE.vcall=GUIDE.fcall=GUIDE.call; // 타실 곳 확인 안내는 어느 호출이든 같게
   function glowOn(e){ e.getAnimations({subtree:true}).forEach(a=>{ a.cancel(); a.play(); }); } // 다음 곳을 짚을 때마다 빛을 처음부터
-  function showGuide(key){ const g=GUIDE[key]; if(!g||!assist||sideKey!==key) return; clearTimeout(tm); cancelAnimationFrame(raf); $('#prog').hidden=true;
-    const spot=$('#gSpot'), coach=$('#gCoach'); $('#gT').innerHTML=typeof g.text==='function'?g.text():g.text;
-    $('#guide').classList.add('on'); const ch=coach.offsetHeight;
-    if(!g.sel){ spot.className='spot none'; spot.style.cssText='box-shadow:0 0 0 2000px #000000bf'; coach.className='coach'; coach.style.top=((780-CUT-ch)/2)+'px'; return; }
-    const els=g.sel().map(s=>document.querySelector(s)).filter(e=>e&&e.getClientRects().length&&e.getBoundingClientRect().width>0); if(!els.length){ closeGuide(); return; }
+  function showGuide(key){ const g=GUIDE[key], G=$('#guide'); if(!g||!assist||sideKey!==key||$('#boardPop').classList.contains('on')) return;
+    if(asgRun!==flow){ asgRun=flow; asgFirst=!asgSeen.has(flow); } G.classList.toggle('first',asgFirst);
+    const spot=$('#gSpot'), coach=$('#gCoach'); $('#gT').textContent=typeof g.text==='function'?g.text():g.text; coach.className='coach';
+    if(!g.sel){ G.classList.add('on'); spot.className='spot none'; spot.style.cssText=''; coach.style.left=(360-coach.offsetWidth)/2+'px'; coach.style.top='132px'; glowOn(coach); return; }
+    const els=g.sel().map(s=>document.querySelector(s)).filter(e=>e&&e.getClientRects().length&&e.getBoundingClientRect().width>0); if(!els.length){ G.classList.remove('on'); return; }
     { const k=$('#fKb'), b=$('#fBody'); if(k.getClientRects().length&&b.contains(els[0])){ const o=Math.max(...els.map(e=>grect(e).b))+12-grect(k).t; if(o>0) b.scrollTop+=o; } } // 짚는 줄이 키보드에 가리면 목록을 올림(2026-12-23)
     const R=els.map(grect).reduce((a,b)=>({l:Math.min(a.l,b.l),t:Math.min(a.t,b.t),r:Math.max(a.r,b.r),b:Math.max(a.b,b.b)}));
-    const pd=g.pad!=null?g.pad:4, rad=g.round?'50%':((g.r!=null?g.r:parseFloat(getComputedStyle(els[0]).borderTopLeftRadius)||0)+pd)+'px';
-    spot.className='spot'; spot.style.cssText=`left:${R.l-pd}px;top:${R.t-pd}px;width:${R.r-R.l+pd*2}px;height:${R.b-R.t+pd*2}px;border-radius:${rad}`; glowOn(spot);
-    coach.className='coach '+(g.pos==='below'?'up':'dn'); coach.style.setProperty('--tx',Math.max(30,Math.min(298,(R.l+R.r)/2-16))+'px');
-    coach.style.top=(g.pos==='below'?R.b+pd+22:R.t-pd-22-ch)+'px'; $('#gOk').focus({preventScroll:true}); }
-  function closeGuide(){ if(!$('#guide').classList.contains('on')) return; $('#guide').classList.remove('on'); const s=SIDE[sideKey]; if(s&&s.auto&&!paused) progress(s.auto[0],autoMs(sideKey,s.auto[1])); }
-  $('#gOk').onclick=closeGuide;
-  $('#gSpot').onclick=e=>{ closeGuide(); const el=document.elementFromPoint(e.clientX,e.clientY), b=el&&el.closest('button,[role=button]'); if(b) b.click(); }; // 짚어 드린 버튼을 바로 누르셔도 됨(2026-12-22)
-  function setAssist(on,toast){ assist=on; const b=$('#assistBtn'); b.classList.toggle('on',on); b.textContent='보조모드 '+(on?'ON':'OFF'); b.setAttribute('aria-pressed',on);
+    const pd=asgFirst?(g.pad===0?0:4):g.pad!=null?g.pad:g.see?4:8, rad=g.round?'50%':((g.r!=null?g.r:parseFloat(getComputedStyle(els[0]).borderTopLeftRadius)||0)+pd)+'px';
+    G.classList.add('on'); spot.className='spot'+(g.see?' see':''); spot.style.cssText=`left:${R.l-pd}px;top:${R.t-pd}px;width:${R.r-R.l+pd*2}px;height:${R.b-R.t+pd*2}px;border-radius:${rad}`; glowOn(spot);
+    const w=coach.offsetWidth, h=coach.offsetHeight, mid=(R.l+R.r)/2, x=g.right?344-w:Math.max(16,Math.min((g.rmax||344)-w,mid-w/2));
+    coach.classList.add(g.pos==='below'?'up':'dn'); coach.style.left=x+'px'; coach.style.top=(g.pos==='below'?R.b+pd+10:R.t-pd-10-h)+'px'; coach.style.setProperty('--tx',Math.max(16,Math.min(w-16,mid-x))+'px'); glowOn(coach); }
+  $('#phone').addEventListener('click',e=>{ if(e.target.closest('button,[role=button]')) $('#guide').classList.remove('on'); },true); // 무엇이든 누르시면 안내를 걷음
+  new MutationObserver(()=>{ if($('#boardPop').classList.contains('on')) $('#guide').classList.remove('on'); }).observe($('#boardPop'),{attributes:true,attributeFilter:['class']}); // 탑승 물음과 겹치지 않게
+  function setAssist(on,toast){ assist=on; $('#phone').classList.toggle('asg',on); if(on){ asgSeen.clear(); asgRun=null; } const b=$('#assistBtn'); b.classList.toggle('on',on); b.textContent='보조모드 '+(on?'ON':'OFF'); b.setAttribute('aria-pressed',on);
     const t=$('#assistTool'); t.textContent=on?'보조모드 끄기':'보조모드 켜기'; t.setAttribute('aria-pressed',on);
     if(toast){ $('#aToastT').textContent=on?'보조모드를 켰어요.':'보조모드를 껐어요.'; const a=$('#aToast'); a.classList.add('on'); toastOff(); }
     if(!on) $('#guide').classList.remove('on'); }
@@ -2720,7 +2724,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261225030151';
+  const BUILD='20261225181400';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3546,7 +3550,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   if(!SHOT&&PHONE()){ let d=(history.state&&history.state.tayu)||0, skip=false; const vis=e=>e&&e.getClientRects().length>0;
     const back=()=>{ const on=q=>{ const e=$(q); return e&&e.classList.contains('on')&&vis(e); }, hit=q=>{ const e=$(q); if(vis(e)) e.click(); return true; };
       if(on('#busy')||on('#ccPop')||on('#boardPop')||on('#opLoc')||on('#opNoti')) return true; // 처리 중 · 꼭 골라야 하는 창은 그대로
-      if(on('#helpT')) return hit('#hX'); if(on('#guide')) return hit('#gOk'); if(on('#dlg')) return hit('#dlgDim'); if(on('#aPop')) return hit('#apDim'); if(on('#repIn')) return hit('#repInDim'); if(on('#reqs')) return hit('#reqDim');
+      if(on('#helpT')) return hit('#hX'); if(on('#dlg')) return hit('#dlgDim'); if(on('#aPop')) return hit('#apDim'); if(on('#repIn')) return hit('#repInDim'); if(on('#reqs')) return hit('#reqDim');
       if(on('#gs')) return hit(vis($('#gs .sx'))?'#gs .sx':'#gsDim'); if(on('#cpk')) return hit('#cpkBack'); if(on('#payScr')) return hit('#payBack'); if(on('#repScr')) return hit('#repX'); if(typeof callOv!=='undefined'&&callOv.classList.contains('on')) return hit('#cvEnd');
       const S=document.querySelector('.scr[data-pos="here"]'); if(!S||S.id==='s-home') return false; if(on('#vFail')) $('#vFail').classList.remove('on');
       if(S.id==='s-voice') return hit('#vCancel'); if(cur==='oi2'||cur==='oi3'){ obStep(-1); return true; } const b=[...S.querySelectorAll('[aria-label="뒤로"],[aria-label="닫기"]')].find(vis); if(b){ b.click(); return true; }
