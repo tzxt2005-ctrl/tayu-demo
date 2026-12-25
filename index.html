@@ -288,6 +288,9 @@ body.kmap #s-search .map > .wave{display:none}
 .kmapbox .kimg,.kmapbox .kcar img{opacity:1;filter:none}
 .kcar{width:40px;height:40px}.kcar img{width:40px;height:40px;display:block}
 .kimg{display:block;pointer-events:none}
+/* 탑승지를 옮기면 탑승지가 파랑, 내 위치는 회색으로 물러나고 둘을 화살표 선으로 이음(2026-12-25 사용자). 내 위치의 파장은 그대로 */
+#callK .kimg,#drag .mk{transition:filter .2s}#s-call.moved #callK .kimg[data-k=mk_start],#s-call.kdrag #callK .kimg[data-k=mk_start],#s-call.moved #drag .mk{filter:grayscale(1)}
+.kmvl{position:relative;width:0;height:0;pointer-events:none}.kmvl svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}.kmvl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .kb0{position:relative;width:0;height:0}
 .tbub.kt{--dx:0px;--dy:0px;margin-top:-31px;transform:translate(calc(-50% + var(--dx)),-100%);transition:transform .15s ease-out}.tbub.kt.down{margin-top:31px;transform:translate(calc(-50% + var(--dx)),0)}.tbub.kt::after{left:calc(50% - var(--dx))}.tbub.kt.bsl,.tbub.kt.bsr{margin-top:0}.tbub.kt.bsl{transform:translate(calc(-100% - 31px),calc(-50% + var(--dy)))}.tbub.kt.bsr{transform:translate(31px,calc(-50% + var(--dy)))}.tbub.kt.bsl::after,.tbub.kt.bsr::after{top:calc(50% - var(--dy));bottom:auto;transform:translateY(-50%) rotate(-45deg)}.tbub.kt.bsl::after{left:auto;right:-7px}.tbub.kt.bsr::after{left:-7px;border:0;border-left:1px solid var(--score-line);border-top:1px solid var(--score-line)}.tbub.kt.nt{transition:none}
 /* 택시 번호 말풍선 꼬리 = 노란 막대(2026-12-13 사용자 '택시 번호 말풍선 꼬리부분도 그냥 노란색 막대로', '막대가 짧아, 택시까지 닿아야') — 말풍선 끝에서 택시 가운데까지, 택시 그림 아래에 깔림 */
@@ -1138,8 +1141,8 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
           <div class="mk" style="left:234px;top:469px"><div class="pulse"></div><div class="halo"></div><div class="dot"></div></div>
           <img class="mk pinimg" src="assets/pin_start.png" alt="" style="left:182px;top:409px;width:103.5px;height:76px">
         </div>
-        <svg class="ov" viewBox="0 0 360 483" aria-hidden="true">
-          <line id="blueLine" stroke="#305cde" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" opacity="0"/>
+        <svg class="ov" viewBox="0 0 360 483" aria-hidden="true"><defs><marker id="mvA" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="10" refY="8" orient="auto"><path d="M3 2l7 6-7 6" fill="none" stroke="#305cde" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+          <line id="blueLine" stroke="#305cde" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" opacity="0" marker-end="url(#mvA)"/>
           <line id="grayLine" stroke="#4a4a4a" stroke-width="3" stroke-dasharray="0.01 7" stroke-linecap="round"/>
         </svg>
         <img class="taxistop" id="taxiStop" src="assets/taxi_stop.png" alt="" style="left:156px;top:278px;z-index:2">
@@ -2728,7 +2731,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261225200123';
+  const BUILD='20261225200919';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -2768,7 +2771,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const KNEAR=[[37.442458,127.136277,'중앙파출소','nb'],[37.44187,127.135681,'홈플러스<br>익스프레스','nb'],[37.442074,127.134608,'낙원스카이뷰','nb'],[37.441827,127.134051,'KB국민은행','nb'],[37.442236,127.135638,'중앙동물병원','nb'],[37.442049,127.136711,'신한은행','nb'],[37.441487,127.134308,'NH농협은행','nb'],[37.441555,127.13478,'초이스성남<br>복음의원','nb'],[37.443003,127.134909,'태평3동<br>복지회관','nb'],[37.441691,127.133578,'오늘안<br>치과의원','nb'],[37.44262,127.134973,'GS25','nb'],[37.441563,127.135445,'세븐일레븐','nb'],[37.440984,127.135939,'수정<br>커뮤니티센터','nb'],[37.442926,127.137376,'성남수정<br>새마을금고','nb'],[37.442884,127.133257,'성남침례교회','nb'],[37.441112,127.134952,'태종오피스텔','nb'],[37.441342,127.134008,'KT대리점','nb'],[37.441896,127.13611,'커피에반하다','nb'],[37.441487,127.136325,'CU','nb'],[37.44233,127.13345,'두창정미소','nb'],[37.443608,127.134973,'은서유치원','nb'],[37.444017,127.136647,'성원슈퍼','nb'],[37.440652,127.136969,'대림할인마트<br>신흥점','nb'],[37.440618,127.13478,'행운슈퍼마켓','nb'],[37.441154,127.133192,'서울삼성<br>최내과의원','nb'],[37.441197,127.136797,'나성사우나','nb'],[37.442202,127.135188,'삼오아트빌','nb'],[37.441529,127.133192,'신협','nb'],[37.443344,127.134458,'CU','nb'],[37.428887,127.127013,'모란민속<br>5일장','nb'],[37.429721,127.128472,'NH농협은행','nb'],[37.429253,127.128429,'빛과소리<br>한방병원','nb'],[37.430479,127.126347,'여수지구제1호<br>어린이공원','nb'],[37.429304,127.126025,'GS25','nb'],[37.430139,127.127098,'춘향골','nb'],[37.430198,127.127678,'전주집','nb'],[37.42944,127.128343,'GS25','nb'],[37.431144,127.124352,'모란공원','nb'],[37.428537,127.124438,'모란생태공원','nb'],[37.430735,127.127249,'인혜슈퍼','nb'],[37.430454,127.128386,'장터식당','nb'],[37.431263,127.127313,'로그인한진<br>아파트','nb'],[37.431016,127.125425,'성남여수LH<br>1단지아파트','nb'],[37.430394,127.127442,'서울분식','nb'],[37.430905,127.128901,'GS25','nb'],[37.428869,127.125038,'스팀팩토리','nb'],[37.428767,127.126025,'피어몬트','nb'],[37.442466,127.135638,'웅진베어스빌','nb'],[37.442773,127.13551,'모란삼겹','nb'],[37.442483,127.13448,'황소<br>숯불꼼장어','nb'],[37.44273,127.134651,'다해포차','nb'],[37.442679,127.136239,'동네포차','nb'],[37.443054,127.134566,'은행나무집','nb'],[37.441214,127.135424,'명가감자탕','nb'],[37.429117,127.126025,'모젤온더테이블','nb'],[37.430658,127.126712,'신영빌리지','nb'],[37.428597,127.125725,'세렝게티커피','nb'],[37.428256,127.125575,'너드','nb'],[37.42812,127.12609,'호남집보신탕','nb']];
   const KDUP=['중앙파출소','농협','태평3동 우체국'];
   // 겹치면 숨김: 지도 표시(말풍선 · 핀)와 앞 순서(큰 장소 먼저) 이름을 피하고, 작은 장소는 가까이 볼 때(줌 16 이상)만
-  function kDeclutter(K){ if(!K.labs||!K.map.el) return; const z=K.map.m&&K.map.m.getZoom?K.map.m.getZoom():17;
+  function kDeclutter(K){ if(!K.labs||!K.map.el) return; if(K.mvl) K.mvl(); const z=K.map.m&&K.map.m.getZoom?K.map.m.getZoom():17;
     const B=K.map.el.getBoundingClientRect(), shown=[...K.map.el.querySelectorAll('img')].filter(im=>{ const s=im.dataset.k||im.src; return /mk_/.test(s)&&!/mk_(eta|soon|plate)/.test(s); }).concat([...K.map.el.querySelectorAll('.kchip,.kstop')],[...K.map.el.closest('.scr').querySelectorAll('.ride-h,.route,.helpbtn,.mshare,#callBack,#s-call .gps,#s-call .hint,#s-call .sheet,#callK img[src*=naver-logo]')]).map(im=>im.getBoundingClientRect()).filter(r=>r.width>0); // 움직이는 택시 말풍선은 피하지 않음
     const rt=[]; K.map.el.querySelectorAll('svg path,svg polyline').forEach(p=>{ const c=getComputedStyle(p); if(!/48, ?92, ?222/.test(c.stroke)||c.fill!=='none'||!p.getTotalLength) return; try{ const m=p.getScreenCTM(), L=p.getTotalLength(); if(L<30) return; for(let d=0;d<=L;d+=6){ const q=p.getPointAtLength(d).matrixTransform(m); rt.push([q.x,q.y]); } }catch(e){} }); // 파란 경로가 이름을 가로지르면 그 이름은 숨김(2026-12-22)
     const S0=K.map.el.closest('.scr').getBoundingClientRect();
@@ -2777,7 +2780,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       if(scr.classList.contains('moved')) shown.push(...parts(document.querySelector('#s-call .pickup').getBoundingClientRect(),KOBS.mk_pick)); } // 내 위치 표시는 보이는 곳만 피함
     // 주변 가게: 점은 제자리, 이름은 아래 · 위 · 오른쪽 · 왼쪽 가운데 빈 곳에(겹치거나 화면 밖이면 다음 쪽)
     const clash=(r,g)=>shown.some(o=>!(r.right+g<o.left||o.right+g<r.left||r.bottom+3<o.top||o.bottom+3<r.top)), near=l=>{ const a=l.parentNode.getBoundingClientRect(), d={left:a.left-5,right:a.left+5,top:a.top-5,bottom:a.top+5}; l.style.visibility='hidden'; if(z<16||clash(d,2)) return;
-      const was=l.dataset.sd||''; for(const sd of [was,...['','up','rt','lf'].filter(v=>v!==was)]){ l.className='klab nb '+sd; const r=l.getBoundingClientRect(); if(r.left<B.left+6||r.right>B.right-6||r.top<Math.max(B.top,S0.top)+34||r.bottom>B.bottom-4||clash(r,6)) continue; l.dataset.sd=sd; l.style.visibility='visible'; shown.push(r,d); return; } };
+      const was=l.dataset.sd||''; for(const sd of [was,...['','up','rt','lf'].filter(v=>v!==was)]){ l.className='klab nb '+sd; const r=l.getBoundingClientRect(); if(r.left<B.left+6||r.right>B.right-6||r.top<Math.max(B.top,S0.top)+34||r.bottom>B.bottom-4||clash(r,6)||rt.some(q=>q[0]>r.left-5&&q[0]<r.right+5&&q[1]>r.top-5&&q[1]<r.bottom+5)) continue; l.dataset.sd=sd; l.style.visibility='visible'; shown.push(r,d); return; } };
     K.labs.forEach(l=>{ if(l.classList.contains('nb')) return near(l); l.style.visibility='visible'; if(l.classList.contains('sm')&&z<16){ l.style.visibility='hidden'; return; } const r=l.getBoundingClientRect(); if(r.left<B.left+4||r.right>B.right-4||r.top<B.top+4||r.bottom>B.bottom-4){ l.style.visibility='hidden'; return; }
       if(rt.some(q=>q[0]>r.left-4&&q[0]<r.right+4&&q[1]>r.top-3&&q[1]<r.bottom+3)||shown.some(o=>!(r.right+6<o.left||o.right+6<r.left||r.bottom+3<o.top||o.bottom+3<r.top))) l.style.visibility='hidden'; else shown.push(r); }); if(K.dodge) K.dodge(); }
   function kLabels(K){ K.labs=[]; if(!K.dcl){ K.dcl=1; KM.event.addListener(K.map,'idle',()=>kDeclutter(K)); } clearTimeout(K.dclT); K.dclT=setTimeout(()=>kDeclutter(K),120); setTimeout(()=>kDeclutter(K),900);
@@ -2910,7 +2913,16 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     const path=[]; for(let v=best.n;v>=0;v=best.F[v]) path.push(G.P[v].slice()); // R[i] 쪽 → 택시 서는 곳 쪽 순서
     let out; if(toEnd) out=[...R.slice(0,best.i+1),...path.slice(1),st.slice()]; else out=[st.slice(),...path.reverse().slice(0,-1),...R.slice(best.i)];
     return kRc[k]=kPrep(out); }
-  function kCallMoved(m){ scr.classList.toggle('moved',m); moved=m; setLoc(m); }
+  function kCallMoved(m){ scr.classList.toggle('moved',m); moved=m; setLoc(m); if(KK.call&&KK.call.mvl) KK.call.mvl(); }
+  // 내 위치 → 탑승지 화살표 선: 내 위치에 붙은 그림이라 지도와 같이 움직이고, 끝은 늘 화면 가운데(탑승지). 두 말풍선 · 점에 가리는 부분은 빼고 가장 긴 토막만 그려 화살표가 늘 보이게
+  function kMvLine(K,home){ const w=document.createElement('div'); w.className='kmvl'; w.innerHTML='<svg aria-hidden="true"><path stroke="#fff" stroke-width="7"/><path stroke="#305CDE" stroke-width="3.5" stroke-dasharray="7 7"/><path stroke="#fff" stroke-width="7.5"/><path stroke="#305CDE" stroke-width="3.5"/></svg>';
+    const o=new KM.CustomOverlay({position:home,content:w,xAnchor:0,yAnchor:0,zIndex:0}); o.setMap(K.map); K.ov.push(o); const P=[...w.querySelectorAll('path')]; let raf=0;
+    const inR=(x,y,l,r,t,b)=>x>l&&x<r&&y>t&&y<b;
+    K.mvl=()=>{ const on=scr.classList.contains('moved')||scr.classList.contains('kdrag'), pr=on&&K.map.m.getProjection(), a=on&&pr.fromCoordToOffset(home), c=on&&pr.fromCoordToOffset(K.map.m.getCenter()), X=on?c.x-a.x:0, Y=on?c.y-a.y:0, L=Math.hypot(X,Y); let best=null, cur=null;
+      if(L>40){ const ux=X/L, uy=Y/L; for(let d=0;d<=L;d++){ const x=ux*d, y=uy*d, hid=d<20||L-d<17||inR(x,y,-55,55,-67,-18)||inR(x-X,y-Y,-53,53,-64,-18); if(hid) cur=null; else { if(!cur) cur=[d,d]; cur[1]=d; if(!best||cur[1]-cur[0]>best[1]-best[0]) best=cur.slice(); } }
+        if(best&&best[1]-best[0]>=9){ const [s,e]=best, q=(d,n)=>(ux*d-uy*(n||0)).toFixed(1)+' '+(uy*d+ux*(n||0)).toFixed(1), ln='M'+q(Math.min(s,e-8))+'L'+q(e-3), hd='M'+q(e-8,-7)+'L'+q(e)+'L'+q(e-8,7); [ln,ln,hd,hd].forEach((v,i)=>P[i].setAttribute('d',v)); w.style.visibility=''; return; } }
+      w.style.visibility='hidden'; P.forEach(p=>p.removeAttribute('d')); };
+    K.mvlRun=()=>{ cancelAnimationFrame(raf); const f=()=>{ K.mvl(); if(scr.classList.contains('kdrag')) raf=requestAnimationFrame(f); }; f(); }; }
   function kAddr(c){ if(!KM.services) return; (KK.gc||(KK.gc=new KM.services.Geocoder())).coord2Address(c.getLng(),c.getLat(),(r,st)=>{ if(st!=='OK'||!r[0]||!moved) return; const a=r[0].road_address||r[0].address, gu=(a.region_2depth_name||'').split(' ').pop();
     const t=a.road_name?`${gu} ${a.road_name} ${a.main_building_no}${a.sub_building_no?'-'+a.sub_building_no:''}`:`${gu} ${a.region_3depth_name} ${a.main_address_no}${a.sub_address_no?'-'+a.sub_address_no:''}`; $('#locV').textContent=t; $('#sFrom').textContent=t; pickAddr=t; }); }
   // 타실 곳 확인: 지도를 끌면 가운데 핀이 탑승지가 되고 실제 주소를 찾아 보여 줌, [내 위치로]는 처음 자리로
@@ -2924,10 +2936,11 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   // 택시 서는 자리(사용자 '시니어는 한자리에 서서 기다리게 — 택시가 탑승지에 최대한 붙어서 와야', '택시는 탑승지 말풍선 밑에 나와도 됨, 칩만 안 겹치게 간격을 늘려'):
   // 탑승지에서 가장 가까운 길의 발밑 그 자리, 탑승지 쪽 길가로(큰길 9.5–10·중간 3.5–5.5·골목 1.5m, 탑승지보다 바깥으로는 안 나감). 교차로 한가운데일 때만 가장 가까운 바깥으로 조금 비킴.
   // 방향 = 탑승지가 택시 오른쪽(우측통행, 오른문으로 타심), 일방통행이면 그 방향(앞뒤 8m를 이은 방향). '택시가 여기쯤 서요' 칩은 핀·'내 위치'·버튼과 겹치면 택시 아래로 간격을 늘리고, 그래도 안 되면 위로
+  const kOnMv=(ax,ay,aw,ah,hx,hy)=>{ if(Math.hypot(hx,hy)<40) return false; for(let t=.04;t<.97;t+=.04) if(Math.abs(hx*t-ax)<aw+14&&Math.abs(hy*t-ay)<ah+6) return true; return false; }; // 내 위치 → 탑승지 화살표 선(탑승지 기준 px)
   function kSnap(c,lv,MP){ const la=c.getLat(), ln=c.getLng(), k=Math.cos(la*Math.PI/180), M=111320, S=156543.03*k/Math.pow(2,20-lv);
     const E=(a,o)=>[(KP.home[1]+o/1e5-ln)*M*k,(KP.home[0]+a/1e5-la)*M], JN=[]; for(let i=0;i<KJN.length;i+=2) JN.push(E(KJN[i],KJN[i+1]));
     const H=MP?[(MP[1]-ln)*M*k,(MP[0]-la)*M]:E(0,0), hx=H[0]/S, hy=-H[1]/S /* '내 위치' 표시 자리(집 호출은 모란시장 앞) — 칩이 덮이지 않게 */, box=(ax,ay,aw,ah,l,r,t,bt)=>ax-aw<r&&ax+aw>l&&ay-ah<bt&&ay+ah>t,
-      obs=(ax,ay,aw,ah)=>box(ax,ay,aw,ah,-52,52,-68,-20)||box(ax,ay,aw,ah,-12,12,-20,12)||box(ax,ay,aw,ah,hx-64,hx+64,hy-72,hy-20)||box(ax,ay,aw,ah,hx-20,hx+20,hy-20,hy+20)||box(ax,ay,aw,ah,48,168,126,186)||box(ax,ay,aw,ah,-150,150,-200,-146);
+      obs=(ax,ay,aw,ah)=>box(ax,ay,aw,ah,-52,52,-68,-20)||box(ax,ay,aw,ah,-12,12,-20,12)||box(ax,ay,aw,ah,hx-64,hx+64,hy-72,hy-20)||box(ax,ay,aw,ah,hx-20,hx+20,hy-20,hy+20)||box(ax,ay,aw,ah,48,168,126,186)||box(ax,ay,aw,ah,-150,150,-200,-146)||kOnMv(ax,ay,aw,ah,hx,hy);
     // 어느 길에(사용자 '대로변 근처면 골목으로 들어가지 않게, 골목 안에서 부르면 골목'): 큰길·중간 길이 30m 안이면 그중 가장 가까운 길, 아니면 가장 가까운 길(골목)
     let W=null, B=null; for(const w of KROAD){ const P=[]; for(let i=2;i<w.length;i+=2) P.push(E(w[i],w[i+1])); if(P.length<2) continue;
       for(let i=0;i+1<P.length;i++){ const [ax,ay]=P[i], vx=P[i+1][0]-ax, vy=P[i+1][1]-ay, t=Math.max(0,Math.min(1,-(ax*vx+ay*vy)/((vx*vx+vy*vy)||1))), d=Math.hypot(ax+vx*t,ay+vy*t), v={ow:w[0],cl:w[1],P,F:{d,i,t}};
@@ -3022,7 +3035,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     // 길 자료(OSM)가 없는 곳(내 위치 700m 밖 — 집 호출의 모란시장 앞, 멀리 옮긴 탑승지)도 지도 그림의 도로 가장자리에 맞춰 세우도록, 그림 맞추기에 쓸 값만 만듦(2026-12-14 사용자 '다른 탑승지도 바로 앞 도로 가장자리에 맞춰, 방향도')
     const kRef=(c,lv)=>{ const la=c.getLat(), ln=c.getLng(), k=Math.cos(la*Math.PI/180), M=111320, S=156543.03*k/Math.pow(2,20-lv), P=K.pp||kPickP(), hx=(P[1]-ln)*M*k/S, hy=-(P[0]-la)*M/S,
         box=(ax,ay,aw,ah,l,r,t,bt)=>ax-aw<r&&ax+aw>l&&ay-ah<bt&&ay+ah>t, pin=(ax,ay,aw,ah)=>box(ax,ay,aw,ah,-52,52,-68,-20)||box(ax,ay,aw,ah,-12,12,-20,12)||box(ax,ay,aw,ah,48,168,126,186)||box(ax,ay,aw,ah,-150,150,-200,-146);
-      return {ow:0,gen:true,c0:[0,0],u:[0,1],n:[1,0],h:[0,1],S,pin,obs:(ax,ay,aw,ah)=>pin(ax,ay,aw,ah)||box(ax,ay,aw,ah,hx-64,hx+64,hy-72,hy-20)||box(ax,ay,aw,ah,hx-20,hx+20,hy-20,hy+20),G:([x,y])=>[la-y*S/M,ln+x*S/(M*k)]}; };
+      return {ow:0,gen:true,c0:[0,0],u:[0,1],n:[1,0],h:[0,1],S,pin,obs:(ax,ay,aw,ah)=>pin(ax,ay,aw,ah)||box(ax,ay,aw,ah,hx-64,hx+64,hy-72,hy-20)||box(ax,ay,aw,ah,hx-20,hx+20,hy-20,hy+20)||kOnMv(ax,ay,aw,ah,hx,hy),G:([x,y])=>[la-y*S/M,ln+x*S/(M*k)]}; };
     const near=(c,m)=>{ const z=K.map.getCenter(); return Math.hypot((z.getLat()-c.getLat())*111320,(z.getLng()-c.getLng())*88200)<=m; };
     // 옮길 때: 지금 자리에서 0.15초 흐려지고 → 새 자리 길 뒤쪽에서 길을 따라 들어와 서며(0.5초 ease-out) 나타남 → 그다음 점선
     K.stopAt=c=>{ cancelAnimationFrame(raf); clearTimeout(tm); const my=++seq; const base=kSnap(c,K.map.getLevel(),K.pp)||{p:[c.getLat()+off[0],c.getLng()+off[1]],rot:a.rot,back:bk0,ref:kRef(c,K.map.getLevel())};
@@ -3040,12 +3053,12 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       let r=q0; if(ok&&q0.ref&&near(h0,2)&&!scr.classList.contains('moved')){ try{ r=refine(q0,await mask()); }catch(e){} }
       if(my!==seq) return; put(r,h0); fitChip(); kDeclutter(K); w.style.transition='opacity .15s ease-out'; w.style.opacity='1'; })(); }
   const kPickP=()=>isH()?KP.moran:KP.home; // 타실 곳: 집 호출은 모란시장 앞, 나머지는 내 위치
-  function kCall(){ kMv=null; for(const k in kRc) delete kRc[k]; const K=kMap('call'), home=kLL(kPickP()); K.pp=kPickP(); K.map.setDraggable(true); K.map.setZoomable(true); K.map.setLevel(2); K.map.setCenter(home); kStop(K); kImg(K,'mk_start',home,.5,.803,2); kCallMoved(false);
+  function kCall(){ kMv=null; for(const k in kRc) delete kRc[k]; const K=kMap('call'), home=kLL(kPickP()); K.pp=kPickP(); K.map.setDraggable(true); K.map.setZoomable(true); K.map.setLevel(2); K.map.setCenter(home); kStop(K); kMvLine(K,home); kImg(K,'mk_start',home,.5,.803,2); kCallMoved(false);
     if(!K.drag){ K.drag=true; const moved=()=>{ const c=K.map.getCenter(), d=Math.hypot((c.getLat()-K.pp[0])*111320,(c.getLng()-K.pp[1])*88200), m=d>12; kCallMoved(m); if(m) kAddr(c); else if(d>1) K.map.panTo(kLL(K.pp)); /* 조금만 끌었으면 내 위치로 되돌림 */ if(K.stopAt) K.stopAt(m?c:kLL(K.pp)); };
-      KM.event.addListener(K.map,'dragstart',()=>scr.classList.add('kdrag')); KM.event.addListener(K.map,'dragend',()=>{ scr.classList.remove('kdrag'); moved(); });
+      KM.event.addListener(K.map,'dragstart',()=>{ scr.classList.add('kdrag'); if(K.mvlRun) K.mvlRun(); }); KM.event.addListener(K.map,'dragend',()=>{ scr.classList.remove('kdrag'); moved(); });
       // 확대·축소(사용자 '지도 확대도 가능하게'): 두 손가락·휠로 15–20단계. 가운데 탑승지는 그대로 두고(확대 뒤 가운데를 되돌림), 끝나면 택시 자리를 새 축척에 맞춰 다시 놓음
       let zc=null, zt=0; KM.event.addListener(K.map,'zoom_changed',()=>{ if(!zc) zc=K.map.__c||K.map.getCenter(); clearTimeout(zt); zt=setTimeout(()=>{ const c=zc; zc=null; K.map.setCenter(c); moved(); },350); });
-      KM.event.addListener(K.map,'idle',()=>{ if(!zc) K.map.__c=K.map.getCenter(); }); } }
+      KM.event.addListener(K.map,'idle',()=>{ if(!zc) K.map.__c=K.map.getCenter(); if(K.mvl) K.mvl(); }); } }
   // 호출 확인(빠른호출): 타실 곳만
   function kConf(key){ const K=kMap(key||'conf'), p=kLL(kMv?kMv.pin:KP.home); K.map.setLevel(2); K.map.setCenter(p); if(kMv) kImg(K,'mk_pick',p,.5,.789,2); else kImg(K,'mk_start',p,.5,.803,2); }
   // 찾는 중: 내 위치를 가운데에 두고 3분 → 4분 → 5분 거리로 원이 넓어지며 지도가 조금씩 멀어짐
