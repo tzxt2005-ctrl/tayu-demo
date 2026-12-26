@@ -34,7 +34,7 @@ body{background:var(--page);color:var(--ink);font-family:var(--font-body);font-s
   body:not(.ut):not(.shot){margin:0}
   body:not(.ut):not(.shot) .stage{margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
   /* 실제 휴대폰엔 상태줄이 이미 있어서 그림 상태줄(위 30px)은 잘라 냄. 폭은 폰에 꽉 채우고, 주소 막대에 가리는 만큼(--cut) 앱 화면 높이를 줄임(2026-12-22 사용자 "폰 크기만큼 키워야겠는데") */
-  body:not(.ut):not(.shot):not(.desk) .device{width:360px;height:calc(780px - var(--tc,30px) - var(--bc,24px) - var(--cut,0px));padding:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
+  body:not(.ut):not(.shot):not(.desk) .device{width:360px;height:calc(780px - var(--tc,30px) - var(--bc,24px) - var(--cut,0px));padding:0;border-radius:0;box-shadow:none;background:none;overflow:hidden;overflow:clip;display:flow-root}
   body:not(.ut):not(.shot):not(.desk) .phone{border-radius:0;margin-top:calc(var(--tc,30px)*-1)}
   /* --tc · --bc = 위 상태줄 · 아래 막대 그림을 잘라 내는 높이. 전체 화면(.fs)에서는 휴대폰 것이 사라지므로 그림을 되살리고, 홈 화면에서 연 아이폰(.sa)은 진짜 아래 막대 자리만 비워 둠(2026-12-25) */
   body.fs{--tc:0px;--bc:0px} body.sa{--bc:0px;background:var(--bg-normal)}
@@ -450,19 +450,6 @@ body.kmap #s-search .map > .wave{display:none}
 .phone button.chg:active{transform:scale(.96);filter:brightness(.9)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
 /* 결제수단 관리 (호출 확인에서) */
-.payscr{position:absolute;inset:0;z-index:25;background:var(--bg-alt);transform:translateX(100%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
-.payscr.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.payscr::before{content:"";position:absolute;left:0;top:0;width:360px;height:30px;background:var(--bg-normal)}
-.payscr::after{content:"";position:absolute;left:0;bottom:0;width:360px;height:20px;background:var(--bg-normal)}
-.payscr .phdr{position:absolute;left:0;top:30px;width:360px;height:64px}
-.payscr .phdr img{display:block}
-.payscr .pbody{position:absolute;left:0;top:94px;width:360px;height:calc(666px - var(--cut,0px));overflow-y:auto;scrollbar-width:none}
-.payscr .pbody::-webkit-scrollbar{display:none}
-.payscr .pin{position:relative}
-.payscr .pin img{display:block}
-.payscr .hot{all:unset;position:absolute;left:16px;width:328px;border-radius:10px;cursor:pointer;transition:background .12s}
-.payscr .hot:active{background:#1f1f1f14}
-.payscr .hot:focus-visible{outline:3px solid var(--focus-ring)}
 /* 쿠폰 고르기 (결제수단 관리 쿠폰 [변경]에서, 원본 4176:52270 · 4176:52377) */
 .cpk{position:absolute;inset:0;z-index:26;background:var(--bg-alt);transform:translateX(100%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
 .cpk.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -486,13 +473,6 @@ body.kmap #s-search .map > .wave{display:none}
 .cpk .tk.sel .ck{border:0;background:var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%23fafaf8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat;top:28px}
 .cpk .tk .lb{position:absolute;left:244px;top:58px;width:84px;text-align:center;font:700 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--primary);display:none}
 .cpk .tk.sel .lb{display:block}
-.payscr .cpchg{all:unset;position:absolute;left:268px;width:54px;height:44px;border-radius:10px;cursor:pointer}
-.payscr .cpchg:active{background:#1f1f1f14}
-.payscr .cpchg:focus-visible{outline:3px solid var(--focus-ring)}
-.payscr .cppatch{position:absolute;left:36px;width:220px;height:48px;background:#e0e4f1;pointer-events:none}
-.payscr .cppatch p{position:absolute;left:2px;margin:0;letter-spacing:-.01em}
-.payscr .cppatch .t{top:2px;font:700 18px/22px var(--font-body);color:var(--label-strong)}
-.payscr .cppatch .s{top:26px;font:400 16px/19px var(--font-body);color:var(--label-neutral)}
 /* 기사님께 부탁 시트 */
 .reqs{position:absolute;inset:0;z-index:50;display:none}
 .reqs.on{display:block}
@@ -515,7 +495,6 @@ body.kmap #s-search .map > .wave{display:none}
 .reqs .hb{position:absolute;left:0;bottom:0;width:360px;height:20px;display:grid;place-items:center}
 .reqs .hb i{width:108px;height:4px;border-radius:4px;background:var(--inverse-bg)}
 body.shot .reqs .dim,body.shot .reqs .bs{animation:none!important}
-body.shot .payscr{transition:none!important}
 /* 검색해서 호출 — 검색 화면 */
 .fhdr{position:absolute;left:0;top:30px;width:360px;height:64px;background:var(--bg-normal);border-bottom:1px solid var(--line-strong);box-sizing:border-box;z-index:3}
 .fhdr .finput{all:unset;position:absolute;left:72px;top:8px;width:216px;height:48px;cursor:text}
@@ -1060,6 +1039,72 @@ body.ob1 #s-home{visibility:hidden}
 .ob button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
 body.shot .ob *{animation-duration:.001s!important;animation-delay:0s!important}
 @media (prefers-reduced-motion:reduce){.ob *,.ob *::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+/* 내 정보 하위 화면(2026-12-26 사용자 '비활성화된 곳도 다'): 지금 화면 위에 쌓이는 페이지. 내용은 자동 배치라 글이 길어져도 겹치지 않음 */
+.pgx{position:absolute;inset:0;z-index:25;background:var(--bg-alt);overflow:hidden;overflow:clip;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pgx[data-pos="right"]{transform:translateX(100%)} .pgx[data-pos="left"],.pgx.under,.scr.under{transform:translateX(-30%)!important}
+body.shot .pgx{transition:none!important} .pgx.wh{background:var(--bg-normal)}
+.pgx .vhdr::before{content:"";position:absolute;left:0;top:-30px;width:360px;height:30px;background:var(--bg-normal)}
+.scr>.hbt{top:38px!important} .hbt{all:unset;position:absolute;right:4px;top:8px;height:48px;padding:0 12px;border-radius:8px;font:700 16px/48px var(--font-body);letter-spacing:-.01em;color:var(--primary);cursor:pointer}.hbt:active{background:#1f1f1f0d}
+.pgb{position:absolute;left:0;top:94px;width:360px;bottom:20px;box-sizing:border-box;padding:16px 16px 24px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column}
+.pgb::-webkit-scrollbar{display:none} .pgb>*{flex:none} .hc>.pgb{bottom:104px;padding-bottom:16px} .hw>.pgb{bottom:136px}
+.pgb h2,.pgb p,.pgb ul,.pgb ol{margin:0} .pgb,.pgb b,.pgb small,.pgb p,.pgb h2{word-break:keep-all;overflow-wrap:anywhere}
+.why{position:absolute;left:16px;width:328px;bottom:104px;margin:0;text-align:center;font:500 16px/22px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)}
+.xh{padding:0 2px;font:700 22px/30px var(--font-body);letter-spacing:-.02em;color:var(--label-strong)} .xh.b{font-size:24px;line-height:34px}
+.xd{padding:0 2px;font:400 16px/24px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)} .xh+.xd{margin-top:4px} .xh+.xd.t{margin-top:4px}
+.pgb .xl{padding:0 2px;margin:24px 0 12px;font:500 16px/19px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)} .pgb .xl:first-child{margin-top:0}
+.xp{padding:0 2px;font:400 18px/27px var(--font-body);letter-spacing:-.01em;color:var(--label-strong)} .pgb .xp+.xp{margin-top:14px}
+.xline{height:1px;margin:14px 0;background:var(--line-neutral)}
+.xc{box-sizing:border-box;border-radius:12px;background:var(--bg-normal)} .xc.p{padding:16px} .pgb .xc+.xc{margin-top:12px} .xc.ln{border:1px solid var(--line-normal)}
+.xr{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:61px;padding:9px 12px 10px 16px;border-radius:12px;cursor:pointer;transition:background .12s}
+.xr:active{background:#1f1f1f0d} div.xr{cursor:default} div.xr:active{background:none} .xr+.xr::before{content:"";position:absolute;left:16px;right:0;top:0;height:1px;background:var(--disable)}
+.xr>img{flex:none;width:40px;height:40px} .xr .tx{flex:1;min-width:0} .xr b{display:block;font:500 18px/24px var(--font-body);letter-spacing:-.01em;color:var(--label-strong)} .xr small{display:block;font:400 16px/22px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)}
+.xr .v{flex:none;max-width:190px;font:400 16px/22px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .xr .ch,.xq .ch{flex:none;font:500 22px/26px var(--font-body);font-style:normal;color:var(--label-neutral)}
+.xr[aria-checked="true"] b{font-weight:700} .nw{display:inline-block;margin-right:6px;padding:0 8px;border-radius:6px;background:var(--disable);font:500 16px/26px var(--font-body);color:var(--label-neutral);vertical-align:1px}
+.rdo{flex:none;box-sizing:border-box;width:24px;height:24px;border:2px solid var(--line-strong);border-radius:50%;display:grid;place-items:center} [aria-checked="true"]>.rdo{border-color:var(--primary)} [aria-checked="true"]>.rdo::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--primary)}
+.xi{display:flex;gap:8px;align-items:center;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:10px;background:#305cde1a;font:500 16px/24px var(--font-body);letter-spacing:-.01em;color:var(--navy)} .xi img{flex:none;width:24px;height:24px} .pgb .xc+.xi,.pgb .xi+.xc{margin-top:12px}
+.xb{all:unset;box-sizing:border-box;width:100%;height:52px;border-radius:10px;text-align:center;font:700 20px/50px var(--font-body);letter-spacing:-.01em;cursor:pointer;transition:transform .12s,filter .12s;background:var(--primary);color:var(--inverse-label)} .xb.o{background:var(--bg-alt);border:1px solid var(--label-neutral);color:var(--label-neutral);line-height:48px} .xb.off{background:var(--disable);color:var(--label-alt);cursor:default} .xb:not(.off):active{transform:scale(.98);filter:brightness(.92)}
+.xt{all:unset;box-sizing:border-box;min-width:48px;text-align:center;align-self:flex-start;height:48px;padding:0 2px;border-radius:8px;font:700 16px/48px var(--font-body);letter-spacing:-.01em;color:var(--primary);cursor:pointer;white-space:nowrap} .xt.gy{color:var(--label-neutral)} .xt.c{align-self:center} .xt:active{background:#1f1f1f0d}
+.xs{all:unset;flex:none;box-sizing:border-box;min-width:54px;height:44px;padding:0 11px;border-radius:10px;background:#305cde1f;color:var(--primary);font:700 16px/44px var(--font-body);letter-spacing:-.01em;text-align:center;cursor:pointer;transition:transform .12s,filter .12s} .xs:active{transform:scale(.95);filter:brightness(.93)} .xs.gr{background:var(--bg-normal);border:1px solid var(--line-strong);color:var(--label-strong);line-height:42px}
+.kv{display:flex;justify-content:space-between;gap:16px} .kv+.kv{margin-top:6px} .kv span{flex:none;font:400 16px/24px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)} .kv b{font:500 16px/24px var(--font-body);letter-spacing:-.01em;color:var(--label-strong);text-align:right} .kv.big span,.kv.big b{font:700 18px/26px var(--font-body);color:var(--label-strong)}
+.xul{list-style:none;padding:0 2px} .xul li{position:relative;padding-left:14px;font:400 16px/24px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)} .xul li+li{margin-top:6px} .xul li::before{content:"";position:absolute;left:1px;top:10px;width:5px;height:5px;border-radius:50%;background:currentColor} .xul.k li{font:500 18px/27px var(--font-body);color:var(--label-strong);padding-left:16px} .xul.k li::before{top:11px}
+.xol{list-style:none;padding:0} .xol li{display:flex;gap:10px;align-items:flex-start;font:400 18px/27px var(--font-body);letter-spacing:-.01em;color:var(--label-strong)} .xol li+li{margin-top:12px} .xol i{flex:none;width:26px;height:26px;border-radius:50%;background:#305cde1a;color:var(--navy);font:700 16px/26px var(--font-body);font-style:normal;text-align:center}
+.xta{all:unset;box-sizing:border-box;display:block;width:100%;height:112px;padding:12px;border:1px solid var(--label-neutral);border-radius:10px;background:var(--bg-normal);font:400 18px/27px var(--font-body);letter-spacing:-.01em;color:var(--label-strong);white-space:pre-wrap;overflow-y:auto;-webkit-user-select:text;user-select:text} .xta::placeholder,.xin::placeholder{color:var(--label-alt);opacity:1} .xta:focus,.xin:focus{border:2px solid var(--primary);padding:11px}
+.xin{all:unset;box-sizing:border-box;width:100%;height:60px;padding:12px;border:1px solid var(--label-neutral);border-radius:10px;background:var(--bg-normal);font:700 20px/34px var(--font-body);letter-spacing:-.01em;color:var(--label-strong);-webkit-user-select:text;user-select:text} .phone .xin:focus-visible,.phone .xta:focus-visible{outline:0}
+.xck{all:unset;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 2px;font:500 18px/24px var(--font-body);letter-spacing:-.01em;cursor:pointer}
+/* 자주 묻는 질문 — 누르면 바로 아래에 답 */
+.xq{border-radius:12px;background:var(--bg-normal)} .pgb .xq+.xq{margin-top:8px} .xq .xr .ch{transition:transform .2s;transform:rotate(90deg)} .xq.on .xr .ch{transform:rotate(-90deg)} .xq .an{display:none;padding:2px 16px 18px} .xq.on .an{display:block} .xq .an p{font:400 18px/27px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)} .xq .an p+p{margin-top:10px} .xq.on .xr b{font-weight:700}
+/* 결제수단 관리 — 그림이던 화면을 코드로(2026-12-26). 치수는 원본 그대로 */
+.pm{box-sizing:border-box;border:1px solid var(--line-normal);border-radius:10px;background:var(--bg-normal)} .pgb .pm+.pm{margin-top:16px} .pm.on{background:#e0e4f1;border-color:var(--primary)} .pmt{display:flex;align-items:center}
+.pmh{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;align-items:center;gap:16px;min-height:86px;padding:8px 12px 8px 17px;border-radius:10px;cursor:pointer} .pmh:active{background:#1f1f1f0d} .pm.on .pmh{min-height:66px}
+.pmh .tx{flex:1;min-width:0} .pmh b{display:block;font:500 20px/24px var(--font-body);letter-spacing:-.01em;color:var(--label-strong)} .pmh small{display:flex;align-items:center;gap:6px;margin-top:4px;font:500 16px/22px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)} .pmh small img{height:20px} .pm.no .pmh{cursor:default;align-items:flex-start;padding-top:13px;min-height:0} .pm.no .pmh:active{background:none} .pm.no .pmh .rdo{margin-top:12px;opacity:.5} .pm.no .pmh b{color:var(--label-alt)} .pm.no .xt{margin:0 0 6px 55px}
+.pmt>.xt{align-self:center;margin-right:19px}
+.cface{position:relative;width:277px;height:158px;margin:7px auto 16px;border-radius:9px;background:linear-gradient(#3d54b2,#394b94 27%,#324375 52%,#2d3c58 78%,#2a3844);color:#fff} .cface>*{position:absolute;margin:0} .cface .lg{left:15px;top:21px;height:12px} .cface .ln2{left:15px;top:18px;font:700 16px/19px var(--font-body);letter-spacing:-.01em} .cface .vs{right:15px;top:19px;height:16px} .cface .nb{left:15px;top:94px;font:500 16px/20px var(--font-body)} .cface .xp2{left:15px;top:119px;font:500 16px/20px var(--font-body)}
+.pmr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;margin:0 21px;border-top:1px solid #1f1f1f14} .pmr b{display:block;font:700 18px/22px var(--font-body);letter-spacing:-.01em} .pmr small{display:block;margin-top:2px;font:400 16px/20px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)} .pmr .swc,.xr .swc{position:relative;left:auto;flex:none} .pmr:last-child{margin-bottom:8px}
+.fmi{margin:1px 17px 16px;padding:18px 15px 19px;border-radius:9px;background:var(--bg-normal)} .fmi .w{display:flex;align-items:center;gap:12px} .fmi .w img{width:52px;height:52px} .fmi b.n{display:block;font:700 20px/24px var(--font-body);letter-spacing:-.01em} .fmi small{display:block;margin-top:2px;font:400 16px/22px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)}
+.fmi .m{display:flex;align-items:center;gap:6px;box-sizing:border-box;min-height:58px;margin-top:20px;padding:8px 12px;border:1px solid var(--line-neutral);border-radius:9px;background:var(--bg-alt);font:500 16px/22px var(--font-body);letter-spacing:-.01em} .fmi .m span{color:var(--label-neutral);margin-right:auto} .fmi .m img{height:20px} .pm .xb{display:block;width:294px;height:48px;margin:0 auto 9px;font-size:16px;line-height:46px}
+.xno{display:flex;flex-direction:column;align-items:center;text-align:center} .xno .xb{align-self:stretch}
+/* 카드 스캔 */
+.pgx.scan{background:#4a4a4a;color:#fff} .pgx.scan .sct{position:absolute;left:24px;width:312px;margin:0;text-align:center;font:500 20px/30px var(--font-body);letter-spacing:-.01em;word-break:keep-all} .scf{position:absolute;left:16px;top:calc(286px - var(--cut,0px)*.4);width:328px;height:206px;border-radius:14px;box-shadow:inset 0 0 0 3px #fff;overflow:hidden} .scf .cface{margin:24px 25px;opacity:0;transform:translateY(24px);transition:.5s .3s} .scf.in .cface{opacity:1;transform:none} .scf::after{content:"";position:absolute;left:12px;right:12px;top:0;height:3px;border-radius:2px;background:#9db5ff;animation:scl 1.6s ease-in-out infinite alternate} @keyframes scl{to{transform:translateY(200px)}} @media (prefers-reduced-motion:reduce){.scf::after{animation:none}}
+.pgx.scan .iconbtn svg{stroke:#fff}
+/* 숫자 입력(휴대폰 번호 바꾸기, 카드 추가) */
+.pgx .pgb .obfld{position:relative;left:auto;top:auto;width:100%;height:72px} .nmsg{padding:0 2px;min-height:27px;font:400 18px/27px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)} .nmsg.bad{color:var(--warning)} .nmsg.ok{color:var(--positive)} .pgx .obkb img{display:block}
+/* 달력(예약 3 다른 날 고르기) */
+.cal{margin-top:16px} .calh{display:flex;align-items:center;justify-content:space-between} .calh b{font:700 20px/24px var(--font-body);letter-spacing:-.01em} .calh button{all:unset;width:48px;height:48px;border-radius:10px;text-align:center;font:500 26px/44px var(--font-body);cursor:pointer;color:var(--label-strong)} .calh button[aria-disabled="true"]{color:var(--line-normal);cursor:default}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center} .calg span{font:500 16px/32px var(--font-body);color:var(--label-neutral)} .calg button{all:unset;box-sizing:border-box;height:46px;border-radius:10px;font:500 18px/46px var(--font-body);cursor:pointer;color:var(--label-strong)} .calg button:not(.off):active{background:#1f1f1f0d} .calg button.off{color:var(--line-strong);cursor:default} .calg button[aria-checked="true"]{background:var(--primary);color:#fff;font-weight:700}
+.r3day{all:unset;position:absolute;left:10px;top:284px;height:48px;padding:0 8px;border-radius:8px;font:700 16px/48px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral);cursor:pointer}.r3day:active{background:#1f1f1f0d}.r3day.on{color:var(--primary)}
+/* 내 정보 화면 안의 카드들 */
+.pgb .evc{position:relative;left:auto;top:auto} .pgb .evc+.evc{margin-top:12px} .evc .bdg.dn{width:auto;padding:0 10px;background:var(--disable);color:var(--label-neutral);font-weight:500}
+#s-ievdet>.pgb{translate:none} .evb{height:150px;border-radius:12px;background:#305cde1a;display:grid;place-items:center;margin-bottom:18px} .evb img{height:126px;mix-blend-mode:multiply}
+.hr{align-items:center} .hr small.x{color:var(--label-alt)} .hr .tx b{font-weight:700;margin:1px 0} .xr.hr{padding-top:16px;padding-bottom:17px} .hr .pr{flex:none;font:700 18px/22px var(--font-body);letter-spacing:-.01em} .hr{gap:8px}
+.drc{display:flex;align-items:center;gap:10px;padding:16px 14px} .drc img{flex:none;width:60px;height:60px} .drc .tx{flex:1;min-width:0} .drc b{font:700 20px/24px var(--font-body);letter-spacing:-.01em} .drc b+span{margin-left:8px;font:500 16px/24px var(--font-body);color:var(--label-neutral)} .drc small{display:block;font:400 16px/22px var(--font-body);letter-spacing:-.01em;color:var(--label-neutral)}
+.mrow small{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .mrow small[style]{max-width:230px}
+.mepic{align-self:center;width:96px;height:96px;border-radius:50%;object-fit:cover;margin-top:8px}
+
+.pgb>*{flex-shrink:0!important}
+.xr .ch{padding-bottom:6px} .mrow i.ch,#imMe~i,.card i.mech{translate:0 -3px} .evc .ch{translate:0 -4px} /* › 글자가 줄보다 3 아래 그려져서 잉크로 재서 맞춤(2026-12-26) */
+.xs{padding-bottom:2px;line-height:42px} .xs.gr{line-height:40px} .hr .pr{translate:0 -1px}
+.tab .dotb[hidden]{display:none}
+.mehit{all:unset;position:absolute;inset:0;border-radius:12px;cursor:pointer;transition:background .12s}.mehit:active{background:#1f1f1f0d}.mehit:focus-visible,.xr:focus-visible,.pmh:focus-visible,.hbt:focus-visible,.xt:focus-visible,.xb:focus-visible,.xs:focus-visible,.xck:focus-visible,.r3day:focus-visible,.cal button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:-1px}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="mapCalm" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><!-- 1 파랑 · 초록 끼와 밝기를 나눔 → 2 초록만 남김 → 3 색이 진한 것(지하철 노선)은 빼고 어두운 선은 밝게 → 4 밝기에 두 색만 옅게 더함 --><feColorMatrix values="-1 0 1 0 0  -1 1 0 0 0  .6 .2 .2 0 0  0 0 0 1 0"/><feColorMatrix values="1 0 0 0 0  -1 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .1 .2 .3 .4 0 0 0 0 0 0"/><feFuncG type="table" tableValues="0 .1 .2 0 0 0 0 0 0 0 0"/><feFuncB type="table" tableValues=".6 .62 .64 .66 .68 .7 .73 .77 .82 .9 1"/></feComponentTransfer><feColorMatrix values="-.36 -.45 .85 0 .13  -.02 .12 .85 0 .13  .16 -.5 .85 0 .13  0 0 0 1 0"/></filter></svg>
 
@@ -1371,11 +1416,8 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <button class="cta outline" data-go="vwait">다시 말하기</button>
     </div>
 
-    <!-- 결제수단 관리 (호출 확인에서): 원본 복사본 5장의 본문을 2배 그림으로, 줄마다 누르는 판 -->
-    <div class="payscr" id="payScr" role="dialog" aria-label="결제수단 관리">
-      <div class="phdr"><img src="assets/pay/header.png" alt="" width="360" height="64"><h2 class="sr">결제수단 관리</h2><button class="iconbtn" type="button" id="payBack" aria-label="뒤로" style="left:8px;top:8px"></button></div>
-      <div class="pbody" id="payBody"><div class="pin" id="payIn"><img id="payImg" src="assets/pay/card_card.png" alt="" width="360"></div></div>
-    </div>
+    <!-- 내 정보에서 여는 화면들(결제수단, 공지사항, 고객센터 …)이 쌓이는 곳 -->
+    <div id="pgs"></div>
 
     <!-- 쿠폰 고르기 (결제수단 관리 → 쿠폰 [변경]) -->
     <div class="cpk" id="cpk" role="dialog" aria-label="쿠폰 고르기">
@@ -1470,7 +1512,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <h2 class="ab t24" style="left:18px;top:135px">언제 타실까요?</h2>
       <p class="ab t16m g4" style="left:18px;top:180px">날짜</p>
       <div id="r3Date" role="radiogroup" aria-label="날짜"></div>
-      <p class="ab t16b g4" style="left:18px;top:298px">다른 날 고르기 ›</p>
+      <button type="button" class="r3day" id="r3Day">다른 날 고르기 ›</button>
       <p class="ab t16m g4" id="r3TL" style="left:18px;top:337px">시간 (오전)</p>
       <div id="r3Time" role="radiogroup" aria-label="시간"></div>
       <button type="button" class="r3pm press" id="r3Pm" style="left:240px;top:480px">오후 ›</button>
@@ -1557,10 +1599,10 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>포인트</span></div>
       <div class="mybody"><div class="in" style="height:729px">
         <div class="crd" style="top:16px;height:181px"><p class="ab t16r g4" style="left:20px;top:20px">남은 포인트</p><p class="ab" style="left:20px;top:47px;font:700 48px/58px var(--font-body);letter-spacing:-.03em;color:var(--primary)">1,200P</p><p class="ab t16r g4" style="left:20px;top:113px;width:288px;line-height:24px;word-break:keep-all">1P는 1원이에요. 택시비로 쓰세요.</p></div>
-        <div class="crd" style="top:209px;height:72px;border-radius:10px"><p class="ab t18b" style="left:18px;top:15px">포인트 자동 사용</p><p class="ab t16r g4" style="left:18px;top:39px">카드로 결제하실 때 자동으로 써요.</p><button type="button" class="swc" role="switch" aria-checked="true" aria-label="포인트 자동 사용" style="left:268px;top:12px"><i aria-hidden="true"></i></button></div>
+        <div class="crd" style="top:209px;height:72px;border-radius:10px"><p class="ab t18b" style="left:18px;top:15px">포인트 자동 사용</p><p class="ab t16r g4" style="left:18px;top:39px">카드로 결제하실 때 자동으로 써요.</p><button type="button" class="swc" role="switch" aria-checked="true" aria-label="포인트 자동 사용" id="ptSw" style="left:268px;top:12px"><i aria-hidden="true"></i></button></div>
         <div class="crd" style="top:293px;height:51px;background:#305cde1a"><p class="ab t16m" style="left:16px;top:16px;color:#002f6c">11월 30일에 200P가 사라져요.</p></div>
         <p class="ab t16m g4" style="left:18px;top:364px">포인트 내역</p>
-        <div class="crd ptrow" style="top:395px;height:307px"><p class="ab t18m" style="left:16px;top:17px">첫 호출 이벤트</p><p class="ab t16r g4" style="left:16px;top:41px">10월 9일</p><b style="top:27px;color:#1b7c50">+500P</b><p class="ab t18m" style="left:16px;top:94px">가족계정 연결 축하</p><p class="ab t16r g4" style="left:16px;top:118px">10월 5일</p><b style="top:104px;color:#1b7c50">+700P</b><p class="ab t18m" style="left:16px;top:171px">택시비 결제에 사용</p><p class="ab t16r g4" style="left:16px;top:195px">10월 3일</p><b style="top:181px;color:#1f1f1f">-200P</b><p class="ab t18m" style="left:16px;top:248px">회원 가입 축하</p><p class="ab t16r g4" style="left:16px;top:272px">9월 28일</p><b style="top:258px;color:#1b7c50">+200P</b><i class="ab" style="left:16px;top:76px;width:312px;height:1px;background:#eaeaea"></i><i class="ab" style="left:16px;top:153px;width:312px;height:1px;background:#eaeaea"></i><i class="ab" style="left:16px;top:230px;width:312px;height:1px;background:#eaeaea"></i></div>
+        <div class="crd ptrow" style="top:395px;height:307px"><p class="ab t18m" style="left:16px;top:17px">가족계정 연결 축하</p><p class="ab t16r g4" style="left:16px;top:41px">10월 5일</p><b style="top:27px;color:#1b7c50">+200P</b><p class="ab t18m" style="left:16px;top:94px">택시비 결제에 사용</p><p class="ab t16r g4" style="left:16px;top:118px">10월 3일</p><b style="top:104px;color:#1f1f1f">−200P</b><p class="ab t18m" style="left:16px;top:171px">첫 호출 이벤트</p><p class="ab t16r g4" style="left:16px;top:195px">9월 30일</p><b style="top:181px;color:#1b7c50">+1,000P</b><p class="ab t18m" style="left:16px;top:248px">회원 가입 축하</p><p class="ab t16r g4" style="left:16px;top:272px">9월 28일</p><b style="top:258px;color:#1b7c50">+200P</b><i class="ab" style="left:16px;top:76px;width:312px;height:1px;background:#eaeaea"></i><i class="ab" style="left:16px;top:153px;width:312px;height:1px;background:#eaeaea"></i><i class="ab" style="left:16px;top:230px;width:312px;height:1px;background:#eaeaea"></i></div>
       </div></div>
     </div>
     <div class="scr pg" id="s-icoupon" data-pos="right">
@@ -1586,37 +1628,26 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     </div>
     <div class="scr pg" id="s-ievent" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>이벤트</span></div>
-      <button type="button" class="evc go" id="ev1Go" style="top:110px"><span class="th"><img src="assets/my/ev1.png" alt="" style="left:0;top:0;width:72px;height:72px"></span><span class="bdg"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1b7c50"/><path d="M4.6 8.2l2.2 2.2 4.6-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>진행 중</span><span class="et">첫 호출하고 <br>1,000P 받으세요</span><span class="ed">11월 30일까지</span><i class="ch">›</i></button>
-      <button type="button" class="evc" style="top:267px"><span class="th"><img src="assets/my/ev2.png" alt=""></span><span class="bdg"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1b7c50"/><path d="M4.6 8.2l2.2 2.2 4.6-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>진행 중</span><span class="et">가족계정 연결하고 <br>쿠폰 2장 받으세요</span><span class="ed">10월 31일까지</span><i class="ch">›</i></button>
-      <button type="button" class="evc" style="top:424px"><span class="th"><img src="assets/my/ev3.png" alt=""></span><span class="bdg"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1b7c50"/><path d="M4.6 8.2l2.2 2.2 4.6-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>진행 중</span><span class="et">음성호출 해 보고 <br>500P 받으세요</span><span class="ed">10월 31일까지</span><i class="ch">›</i></button>
+      <div class="pgb" id="evB"></div>
     </div>
-    <div class="scr pg" id="s-ievdet" data-pos="right" style="background:var(--bg-normal)">
-      <div class="vhdr"><button class="iconbtn" data-go="ievent" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>이벤트</span></div>
-      <p class="ab" style="left:18px;top:110px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">첫 호출하고 1,000P 받으세요</p>
-      <p class="ab t16r g4" style="left:18px;top:142px">11월 30일까지</p>
-      <i class="ab" style="left:16px;top:173px;width:328px;height:1px;background:#eaeaea"></i>
-      <p class="ab" style="left:18px;top:186px;width:324px;font:400 18px/27px var(--font-body);letter-spacing:-.01em;word-break:keep-all">앱으로 호출하실 때만 드려요.</p>
-      <p class="ab" style="left:18px;top:227px;width:324px;font:400 18px/27px var(--font-body);letter-spacing:-.01em">포인트는 타신 다음 날 들어와요.</p>
-      <p class="ab" style="left:18px;top:268px;width:324px;font:400 18px/27px var(--font-body);letter-spacing:-.01em">카드로 결제하실 때 자동으로 써요.</p>
-      <button class="cta primary" type="button" id="evCall">호출하러 가기</button>
+    <div class="scr pg hc" id="s-ievdet" data-pos="right" style="background:var(--bg-normal)">
+      <div class="vhdr"><button class="iconbtn" id="evBack" type="button" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>이벤트</span></div>
+      <div class="pgb" id="evD"></div>
+      <button class="cta primary" type="button" id="evCall">참여하기</button>
     </div>
     <div class="scr pg" id="s-ihist" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>이용 기록</span></div>
-      <p class="ab t16m g4" style="left:18px;top:118px">10월</p>
-      <div class="crd" style="top:149px;height:376px" id="ihList"></div>
+      <div class="pgb" id="ihB"></div>
     </div>
-    <div class="scr pg" id="s-idet" data-pos="right">
+    <div class="scr pg hc" id="s-idet" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="ihist" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>이용 기록 상세</span></div>
-      <p class="ab t16m g4" style="left:18px;top:118px">10월 7일 (수) 오전 9:40</p>
-      <div class="crd" style="top:149px;height:306px;border:2px solid #eaeaea;border-radius:10px" id="idCard"></div>
-      <div class="crd" style="top:467px;height:120px" id="idMore"></div>
+      <div class="pgb" id="idB"></div>
+      <button class="cta primary" type="button" id="idAgain">다시 호출하기</button>
     </div>
     <div class="scr pg" id="s-idrv" data-pos="right">
       <div class="vhdr"><button class="iconbtn" data-go="imain" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button><span>단골 기사님</span></div>
-      <span class="ab t16b bl hul" style="right:16px;top:51px">편집</span>
-      <p class="ab t18r g4" style="left:16px;top:110px;line-height:27px">'이 기사님 또 만나기'를 <br>누르셨던 기사님이에요.</p>
-      <div id="idrList"></div>
-      <div class="ab" style="left:16px;top:404px;width:328px;height:48px;border-radius:10px;background:#305cde1a"><img class="ab" src="assets/tabs/info24.png" alt="" style="left:16px;top:12px;width:24px;height:24px"><p class="ab t16m" style="left:48px;top:14.5px;color:#002f6c">예약은 이 기사님들께 먼저 여쭤봐요.</p></div>
+      <button type="button" class="hbt" id="drEd">편집</button>
+      <div class="pgb" id="drB"></div>
     </div>
 
     <!-- 예약 수락 알림 (원본 예약/홈 — 수락 알림 (위에 뜸), Banner/택시 도착과 같은 모양) -->
@@ -1740,7 +1771,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   function estOf(dist,dur){ const s=Math.max(180,dur*1.5+180), min=Math.max(3,Math.round(s/60)), b=4800+Math.max(0,dist-1600)/131*100+min*70, lo=Math.max(4000,Math.floor(b*.9/1000)*1000), hi=lo+Math.max(3000,Math.ceil(b*.3/1000)*1000), a=9*60+30+min, h=Math.floor(a/60);
     return {min,range:lo.toLocaleString('en-US')+'~'+won(hi),fare:Math.round((lo+hi)/200)*100+200,tm:hm(min-1)+' 50초',arr:(h<12?'오전 ':'오후 ')+(h>12?h-12:h)+':'+String(a%60).padStart(2,'0')}; }
   function fillEst(){ const E=EST(), q=(s,v)=>{ const e=$(s); if(e) e.textContent=v; }; q('#s-tconfirm .feenote .fv',E.range); q('#rV2',E.range);
-    q('#dVoice .big b',won(E.fare-3200)); q('#dVoice .big .fare',E.tm); q('#dVoice .ln span:nth-child(2)',won(E.fare)); q('#dQuick .big b',won(E.fare)); q('#dQuick .big span',E.tm); }
+    const T=TRIP(), dc=tDisc(T); q('#dVoice .big b',won(E.fare-dc)); { const e=$('#dDisc'); if(e) e.nextElementSibling.textContent='−'+won(dc); } q('#dVoice .big .fare',E.tm); q('#dVoice .ln span:nth-child(2)',won(E.fare)); q('#dQuick .big b',won(E.fare)); q('#dQuick .big span',E.tm); }
   // 호출 확인에서 고른 결제수단 (원본 변수 결제수단/값 · 결제수단 (집 호출)/값과 같게 두 갈래)
   const DIRECT={pay:'직접 결제',paySub:'',direct:true,notice:'요금은 내리실 때 <br>기사님께 내 주세요.',rideFoot:'요금은 내리실 때 기사님께 직접 내 주세요.'};
   const FAMILY=(({pay,paySub,notice,rideFoot,discount,destFoot})=>({pay,paySub,notice,rideFoot,discount,destFoot}))(TRIPS.home);
@@ -1749,8 +1780,9 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const isTrip=()=>flow==='short'||flow==='find'||flow==='voice'; // 목적지 있는 호출(음성 · 바로가기 · 검색)은 호출 확인 · 운행 화면을 같이 씀
   const SP=()=>({find:'f',voice:'v'}[flow]||'s'); // 단계 이름 앞 글자(같은 화면, 흐름만 다름)
   const ALIAS={}; ['f','v'].forEach(p=>['call','confirm','search','come','arrived','ride7','ride3','soon','dest','rate'].forEach(x=>ALIAS[p+x]='s'+x)); const base=id=>ALIAS[id]||id; // 음성 · 검색 단계는 바로가기(s) 단계와 같은 화면 · 설명
-  const TRIP=()=>{ const b=isTrip()?TRIPS[trip]:null; if(!b) return null; const v=PAY[payKey()];
-    return {...b,...(v==='직접 결제'?DIRECT:v==='카드 결제'?CARD:FAMILY)}; };
+  const TRIP=()=>{ const b=isTrip()?TRIPS[trip]:null; if(!b) return null; const v=PAY[payKey()], discount=ptAuto?'쿠폰, 포인트 할인':'쿠폰 할인';
+    return {...b,...(v==='직접 결제'?DIRECT:v==='카드 결제'?{...CARD,discount}:v==='가족계정 결제'?FAMILY:{...CARD,discount,paySub:v,destFoot:roeul(v)+' 요금이 결제되었습니다.'})}; };
+  const tDisc=T=>T&&T.pay==='가족계정 결제'?3200:cpkSum(); // 할인 = 쿠폰 1장 + 포인트(자동 사용을 켰을 때)
   const FLOW_OF={vheard:'voice',vcc:'voice'}; Object.entries(FLOWS).forEach(([k,f])=>f.steps.forEach(s=>FLOW_OF[s.id]=k));
   const SCR={osplash:'osplash',operm:'operm',oi1:'ointro',oi2:'ointro',oi3:'ointro',ostart:'ostart',ophone:'ophone',ocode:'ocode',oterm:'oterm',ohi:'ohi',home:'home',call:'call',confirm:'confirm',search:'search',come:'come',ride0:'ride',ride1:'ride',ride2:'ride',dest:'dest',rate:'rate',
     vhome:'home',vstart:'voice',vwait:'voice',vlisten:'voice',vcands:'vcands',vcall:'call',vconfirm:'tconfirm',vsearch:'search',vcome:'come',vride7:'ride',vride3:'ride',vsoon:'ride',vdest:'dest',vrate:'rate',vheard:'vheard',vcc:'vcc',
@@ -1804,7 +1836,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     rmain:{t:'택시 예약',d:'병원 가는 날처럼 정해진 날에 미리 예약해요. 예약하면 이 탭에 카드로 남아요.',acts:[['r1','예약 추가하기','4단계로 예약해요',1]]},
     r1:{t:'예약 1/4 출발지',d:'지금 계신 곳, 집, 최근에 다녀온 곳 중에서 골라요. 줄을 누르면 바뀌어요.',acts:[['r2','다음','',1]]},
     r2:{t:'예약 2/4 목적지',d:'최근 목적지에서 골라요. 고른 곳은 뒤 화면에 그대로 이어져요.',acts:[['r3','다음','',1]]},
-    r3:{t:'예약 3/4 날짜, 시간',d:'처음엔 \'오늘\'이 골라져 있어요. 오늘은 지금부터 2시간 뒤(11:30)부터 고를 수 있어요. 시간은 30분 간격이에요.',acts:[['r4','다음','',1]]},
+    r3:{t:'예약 3/4 날짜, 시간',d:'처음엔 \'오늘\'이 골라져 있어요. 오늘은 지금부터 2시간 뒤(11:30)부터 고를 수 있어요. 30일 뒤까지는 [다른 날 고르기]에서 골라요.',acts:[['r4','다음','',1]]},
     r4:{t:'예약 4/4 기사님',d:'단골 기사님께 먼저 여쭤봐요. 모두 안 되시면 다른 기사님을 찾아 드려요.',acts:[['r5','예약 요청하기','',1]]},
     r5:{t:'예약 요청 보냄',d:'기사님이 언제 수락하실지 몰라서, 기다리게 하지 않고 요청을 보냈다고 알려 드려요. 수락하시면 알림이 와요. 그때까지 예약 카드에는 \'배정 중\'이라고 나와요.',acts:[['@home','홈으로','3초 뒤 수락 알림이 떠요',1]]},
     r6:{t:'기사님 수락, 예약 완료',d:'기사님이 수락하시면 보여 드리는 화면이에요. 날짜, 시간, 목적지를 크게 보여 주고, 출발 30분 전에 알려 드려요.',acts:[['@r6ok','확인','예약 탭으로',1]]},
@@ -1814,17 +1846,17 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     pedit:{t:'즐겨찾기 편집',d:'목록에는 [호출]만 두고, 이름 변경과 삭제는 여기서 해요.',acts:[['pmain','완료','',1]]},
     padd:{t:'장소 추가',d:'최근 다녀오신 곳은 [추가]만 누르면 되고, 다른 곳은 검색해서 찾아요. 추가한 곳은 즐겨찾기 맨 위에 보여요.',acts:[['psearch','장소 검색','',1]]},
     psearch:{t:'장소 검색',d:'이름이나 주소를 직접 입력해서 찾아요. 고르면 즐겨찾기에 추가되고, 이미 등록하신 곳은 \'등록됨\'으로 보여요.',acts:[]},
-    imain:{t:'내 정보',d:'포인트, 쿠폰, 소식, 결제, 설정을 한 화면에 모았어요. 아래로 스크롤하면 설정이 있어요.',acts:[['ireq','기사님께 부탁','',1],['ialarm','알림 설정',''],['ihist','이용 기록',''],['idrv','단골 기사님',''],['ipoint','포인트',''],['icoupon','쿠폰함',''],['ievent','이벤트','']]},
+    imain:{t:'내 정보',d:'포인트, 쿠폰, 소식, 결제, 설정을 한 화면에 모았어요. 아래로 스크롤하면 설정이 있어요.',acts:[['@pg:noti','공지사항','',1],['ievent','이벤트',''],['ihist','이용 기록',''],['@pg:pay:my','결제수단 관리',''],['@pg:fam','가족계정 관리',''],['@pg:help','고객센터',''],['ireq','기사님께 부탁',''],['idrv','단골 기사님','']]},
     ireq:{t:'기사님께 부탁',d:'켜 둔 항목은 호출하실 때 기사님께 알려 드려요. 호출 확인의 [선택]과 같은 값이에요.',acts:[['imain','내 정보로','',1]]},
     ialarm:{t:'알림 설정',d:'배차와 도착 알림을 끄면 택시가 와도 알 수 없다는 안내를 붙였어요.',acts:[['imain','내 정보로','',1]]},
-    ihist:{t:'이용 기록',d:'달마다 묶어 보여 주고, 할인과 포인트 사용도 함께 적어요. 분당서울대학교병원 줄을 누르면 상세로 가요.',acts:[['idet','분당서울대학교병원 상세','',1]]},
-    idet:{t:'이용 기록 상세',d:'운행 정보와 결제 금액을 한 카드에 모았어요.',acts:[['ihist','이용 기록으로','',1]]},
+    ihist:{t:'이용 기록',d:'달마다 묶어 보여 주고, 할인받은 금액도 함께 적어요. 데모에서 끝까지 타 보시면 오늘 기록이 맨 위에 더해져요.',acts:[['idet','분당서울대학교병원 상세','',1]]},
+    idet:{t:'이용 기록 상세',d:'운행 정보와 결제 금액을 한 카드에 모았어요. 영수증을 보내거나, 두고 내린 물건을 찾거나, 같은 곳으로 다시 호출할 수 있어요.',acts:[['ihist','이용 기록으로','',1]]},
     ipoint:{t:'포인트',d:'남은 포인트, 곧 사라질 포인트, 받고 쓴 내역이 나와요. 자동 사용을 켜 두면 카드로 결제할 때 알아서 써요.',acts:[['imain','내 정보로','',1]]},
     icoupon:{t:'쿠폰함',d:'쿠폰은 할인이 가장 큰 것부터 자동으로 써요(결제 한 번에 1장). 다른 쿠폰은 결제수단 관리 → 쿠폰 [변경]에서 골라요. [받기]로 쿠폰을 받고, ⇅로 보는 순서를 바꿔요. [쿠폰 추가하기]로 쿠폰 번호를 넣을 수 있어요.',acts:[['icadd','쿠폰 추가하기','',1],['imain','내 정보로','']]},
     icadd:{t:'쿠폰 추가',d:'칸을 누르시면 쿠폰 번호가 들어가요. [등록]을 누르시면 쿠폰함에 쿠폰이 더해져요. 번호가 틀렸을 때는 칸 아래 빨간 글로 알려 드려요.',acts:[['@cpType','칸 누르기','쿠폰 번호 넣기',1],['@cpErr1','번호가 맞지 않을 때',''],['@cpErr2','이미 등록한 쿠폰일 때',''],['@cpErr3','기간이 지난 쿠폰일 때','']]},
-    ievent:{t:'이벤트',d:'진행 중인 이벤트를 모았어요. 첫 호출 이벤트를 누르면 상세로 가요.',acts:[['ievdet','첫 호출 이벤트 상세','',1]]},
-    ievdet:{t:'이벤트 상세',d:'[호출하러 가기]를 누르시면 홈으로 가요.',acts:[['ievent','이벤트로','',1]]},
-    idrv:{t:'단골 기사님',d:'평가할 때 \'이 기사님 또 만나기\'를 고르신 기사님이에요. 예약하실 때 먼저 여쭤봐요.',acts:[['imain','내 정보로','',1]]},
+    ievent:{t:'이벤트',d:'진행 중인 이벤트를 먼저, 끝난 이벤트는 아래에 따로 모았어요.',acts:[['ievdet','음성호출 이벤트 상세','',1]]},
+    ievdet:{t:'이벤트 상세',d:'기간, 받는 방법, 알아 두실 점을 같은 순서로 적었어요. 이미 참여하신 이벤트는 받은 내역을 보여 드려요.',acts:[['ievent','이벤트로','',1]]},
+    idrv:{t:'단골 기사님',d:'평가할 때 \'이 기사님 또 만나기\'를 고르신 기사님이에요. 예약하실 때 먼저 여쭤봐요. [편집]에서 뺄 수 있어요.',acts:[['imain','내 정보로','',1]]},
     fhome:{t:'홈에서 검색창',d:'홈의 검색창을 누르면 목적지 검색으로 가요. 최근 목적지의 [호출]을 누르면 검색 없이 바로 호출 확인으로 가요.',acts:[['frecent','검색창 누르기','최근 목적지가 먼저 보여요',1],['@frecall','모란시장 [호출]','바로 호출 확인으로']]},
     frecent:{t:'최근 목적지',d:'키보드를 열기 전에 다녀온 곳부터 보여 드려요. 줄을 누르면 바로 호출 확인으로 가요.',acts:[['@real','직접 입력하기','가고 싶은 곳을 직접 써 보세요',1],['ftype','예시로 입력 보기','‘모란시장’이 한 글자씩 쳐져요'],['fcall','모란시장 고르기','타실 곳 확인으로']]},
     ftype:{t:'목적지 입력',d:'한 글자 칠 때마다 결과가 바뀌어요. 검색창을 누르고 가고 싶은 곳을 직접 써 보세요. 고르신 곳까지 실제 길도 찾아 드려요.',acts:[['@real','직접 입력하기','서현역이나 분당서울대병원처럼 가고 싶은 곳',1],['@type','예시로 한 글자씩 치기','모 → 모란 → 모란시 → 모란시장']]},
@@ -1854,9 +1886,9 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   function clearAll(){timers.forEach(clearTimeout);timers=[];clearTimeout(tm);cancelAnimationFrame(raf);cancelAnimationFrame(comeRaf);clearInterval(tick);}
 
   const BLUE=['come','ride0','ride1','ride2','dest','vcome','vride7','vride3','vsoon','vdest','scome','sride7','sride3','ssoon','sdest','fcome','fride7','fride3','fsoon','fdest'], MAP=['call','scall','vcall','vcc','fcall','confirm','search','vconfirm','vsearch','sconfirm','ssearch','fmap','fconfirm','fsearch'];
-  function go(id,jump,dir){
+  function go(id,jump,dir){ noteOff();
     if(id==='@home') id=FLOWS[flow].home;
-    if(!['vwait','vlisten'].includes(id)) hearStop(); if(jump&&id==='vcands') candFill();
+    pgLeave(id,dir); if(!['vwait','vlisten'].includes(id)) hearStop(); if(jump&&id==='vcands') candFill();
     closeOverlays(); if(FLOW_OF[id]==='ob') obLoad(); else if(FLOW_OF[cur]==='ob'&&!SHOT&&!UT) try{ localStorage.setItem('tayu-ob','1'); }catch(e){}
     if(FLOW_OF[id]!==flow){ if(jump) ['#aToast','#snack'].forEach(x=>$(x).classList.remove('on')); /* 다른 흐름으로 건너뛰면 앞 화면의 안내는 치움 */ setFlow(FLOW_OF[id]); }
     const fromS=SCR[cur], toS=SCR[id];
@@ -1914,7 +1946,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return hosp?15000:ms; }; // 병원 운행 첫 화면은 넓은 지도라 15초 (Figma와 같게)
   function progress(next,ms){const t0=performance.now();$('#prog').hidden=false;$('#progT').textContent='다음: '+steps()[idx(next)].t;
     const f=n=>{const p=Math.min(1,(n-t0)/ms);$('#progF').style.width=(p*100)+'%';if(p<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);tm=setTimeout(()=>go(next),ms);}
-  function act(to){ hearStop(); if(/^@ob/.test(to)){ obAct(to); return; } if(to==='@rdest'||to==='@rfrom'){ routeOpen(to.slice(2)); return;} if(to==='@rback'){ routeBack(); return;} if(to==='@drag'){ toMoved(); return;} if(to==='@call'){ $('#callBtn').click(); return;} 
+  function act(to){ hearStop(); if(to.startsWith('@pg:')){ openPage(...to.slice(4).split(':')); return; } if(/^@ob/.test(to)){ obAct(to); return; } if(to==='@rdest'||to==='@rfrom'){ routeOpen(to.slice(2)); return;} if(to==='@rback'){ routeBack(); return;} if(to==='@drag'){ toMoved(); return;} if(to==='@call'){ $('#callBtn').click(); return;} 
     if(to==='@arrive'){ comeScene('arrived'); return;} if(to==='@soon'){ if(comePhase==='dispatch') comeScene('soon'); return;} if(to==='@nopick'){ $('#boardPop').classList.add('on'); return;} if(to==='@vfail'){ showFail(); return;} if(to==='@tcall'){ $('#tCallBtn').click(); return;} if(to==='@homecall'){ $('#vHomeCall').click(); return;} if(to==='@vccCall'){ $('#vccCall').click(); return;} if(to==='vcc'){ $('#goVcc').click(); return;} if(to==='vstart'&&cur==='vcc'){ $('#vccBack').click(); return;}
     if(to==='@sayhome'){ sayHome(); return;} if(to==='@locoff'){ locOff(); return;} if(to==='@tour'){ homeTour(); return;} if(to==='@micoff'){ micOff(); return;} if(to==='@cpType'){ cpSet('type'); return;} if(/^@cpErr[123]$/.test(to)){ cpSet('e'+to.slice(-1)); return;} if(to==='@offline'){ offline(); return;} if(to==='@nofound'){ noFound(); return;} if(to==='@payfail'){ payFail(); return;} if(to==='@netband'){ netBand(); return;}
     if(to.startsWith('@tab:')){ goTab(to.slice(5)); return;} if(to==='@r6ok'){ $('#r6Ok').click(); return;} if(to==='@rcancel'){ $('#rCancel').click(); return;} if(to.startsWith('@pchg:')){ openChg(to.slice(6)); return;}
@@ -1952,6 +1984,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     if(trip==='any'&&['fhome','frecent','ftype','flist','fresult','vhome','vstart','vwait','vlisten','vcands'].includes(id)) trip='shop'; // 처음부터 다시 고르면 직접 고른 목적지를 비움
     applyTrip(); if(SCR[id]==='dest'&&typeof payReset==='function') payReset(); fillEst();
     if(SCR[id]==='call'&&SCR[prevStep]!=='tconfirm'&&SCR[prevStep]!=='confirm'){ resetMap(false); } // 호출 확인에서 뒤로 왔으면 맞춘 자리 그대로
+    if(SCR[id]==='search') hLog=false; if(SCR[id]==='dest') logRide();
     if(id==='fmap') fmFill(); if(KM) kEnter(id);
     if(id==='search'||base(id)==='ssearch'){ const bg=$('#searchBg'); bg.style.animation='none'; void bg.offsetWidth; bg.style.animation='';
       const d=$('#dist'); d.style.display=''; $('#sTitle').textContent='택시를 찾고 있어요.'; d.textContent='3분 거리 안에서 찾는 중'; later(()=>d.textContent='4분 거리 안에서 찾는 중',1980); later(()=>d.textContent='5분 거리 안에서 찾는 중',3960); }
@@ -2013,7 +2046,6 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   $('#ocOk').onclick=()=>{ if(OB.exp) obSend(true); else if(OB.code===OB.ok){ OB.soc=false; go('oterm'); } };
   document.querySelectorAll('#s-oterm .obrow').forEach(b=>b.onclick=()=>{ b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true'); obTerms(); });
   $('#otAll').onclick=()=>{ const on=$('#otAll').getAttribute('aria-checked')!=='true'; document.querySelectorAll('#s-oterm .obrow').forEach(b=>b.setAttribute('aria-checked',on)); obTerms(); };
-  document.querySelectorAll('#s-oterm .obgo').forEach(b=>b.onclick=()=>gsheet({t:b.dataset.t,d:'데모라서 약관 내용은 넣지 않았어요.',dim:true,hold:false,acts:[['확인','p']]}));
   $('#otOk').onclick=()=>{ if($('#otOk').classList.contains('primary')) go('ohi'); };
   document.addEventListener('keydown',e=>{ if((cur!=='ophone'&&cur!=='ocode')||e.metaKey||e.ctrlKey||e.altKey||$('#gs').classList.contains('on')) return; if(/^\d$/.test(e.key)) obKey(e.key); else if(e.key==='Backspace') obKey('b'); else return; e.preventDefault(); });
 
@@ -2021,7 +2053,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const card=(el,to)=>{ el.onclick=()=>go(to); el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(to);}}; };
   card($('#goQuick'),'call'); card($('#goVoice'),'vstart');
   const SCDEF={home:'낙원스카이뷰',hosp:'성남중앙병원',shop:'모란시장'}; // 내 장소에서 바로가기를 바꾸면 홈에서도 바꾼 곳으로
-  function startTrip(k){ if(SCP[k]&&SCP[k][0]!==SCDEF[k]){ favCall(SCP[k]); return; } trip=k; if(flow!=='short') setFlow('short'); go('scall'); }
+  function startTrip(k){ if(!SCP[k]){ const n=SLOT[k][0]; gsheet({t:k==='shop'?'쇼핑 장소가 아직 없어요':josa(n,'이','가')+' 아직 없어요',d:'등록하시면 다음부터 한 번에 호출돼요.',center:true,gap:24,dim:true,hold:false,acts:[['등록하기','p',()=>openChg(k)],['닫기','g',null]]}); return; } if(SCP[k]&&SCP[k][0]!==SCDEF[k]){ favCall(SCP[k]); return; } trip=k; if(flow!=='short') setFlow('short'); go('scall'); }
   document.querySelectorAll('.short .it[data-trip]').forEach(el=>{ el.onclick=()=>startTrip(el.dataset.trip); el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startTrip(el.dataset.trip);}}; });
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='vwait'?hear():go(b.dataset.go));
   const busy=next=>{ $('#busy').classList.add('on'); later(()=>{ $('#busy').classList.remove('on'); go(next); },1000); };
@@ -2032,46 +2064,26 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   function refreshConfirm(){ const T=TRIP();
     document.querySelectorAll('.csheet').forEach(sh=>{ const scr=sh.closest('.scr'); const t=scr.id==='s-tconfirm'&&isTrip()?T:null; if(!t) return;
       const box=sh.querySelector('.paybox'), dir=!!t.direct, card=t.pay==='카드 결제', up=(dir?32:0); // 보조 줄이 없으면 줄이 32 줄고 시트는 아래에 붙은 채 움직임. 카드 결제는 값 = 카드 이름, 보조 = '쿠폰·포인트 −N원' 한 줄(2026-12-11 사용자 결정 B — 그전엔 카드 결제 아래 세 줄)
-      box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=card?t.paySub:t.pay; const s=box.querySelector('.s'); if(card){ s.textContent='쿠폰, 포인트 '; const b=document.createElement('b'); b.className='disc'; b.textContent='−'+cpkTotal()+'원'; s.appendChild(b); } else s.textContent=t.paySub; s.style.display=dir?'none':'';
+      box.querySelector('.pic').src=PAYIC[t.pay]; box.querySelector('.v').textContent=card?t.paySub:t.pay; const s=box.querySelector('.s'); if(card){ s.textContent=ptAuto?'쿠폰, 포인트 ':'쿠폰 '; const b=document.createElement('b'); b.className='disc'; b.textContent='−'+cpkTotal()+'원'; s.appendChild(b); } else s.textContent=t.paySub; s.style.display=dir?'none':'';
       const bh=107-up; /* 2026-12-08 칸 위아래 여백 12(원본 Sheet/호출 압축) */ box.style.height=bh+'px'; box.querySelector('.pic').style.top=((bh-44)/2)+'px'; box.querySelector('.chg').style.top=Math.floor((bh-44)/2)+'px';
       sh.querySelector('.reqbox').style.top=(187-up)+'px'; sh.querySelector('.feenote').style.top=(274-up)+'px';
       PT(sh,357+up+18); sh.style.height=(423-up-18)+'px'; const hb=scr.querySelector('.helpbtn'); if(hb) PT(hb,293+up+18); /* 예상 요금 ↔ 호출하기 16 */ });
     const r=reqText(); document.querySelectorAll('.reqv').forEach(e=>{ e.textContent=r; e.classList.toggle('none',r==='없음'); }); }
 
-  // 결제수단 관리: 고른 값마다 한 장, 줄을 누르면 그 값으로 바꾸고 호출 확인으로 돌아감
-  const PAYV={ // [그림, 본문 높이, 들어오면 아래 끝까지 스크롤, 누르는 판 [위, 높이, 값]]
-    card:{'카드 결제':['card_card',750,1,[[20,88,'직접 결제'],[274,48,'카드 결제']]],'직접 결제':['card_direct',436,0,[[20,88,'직접 결제'],[264,88,'카드 결제']]]},
-    home:{'가족계정 결제':['fam_family',639,0,[[20,88,'직접 결제'],[124,66,'가족계정 결제'],[455,88,'카드 결제']]],'직접 결제':['fam_direct',392,0,[[20,88,'직접 결제'],[124,88,'가족계정 결제'],[228,88,'카드 결제']]],'카드 결제':['fam_card',714,1,[[20,88,'직접 결제'],[124,88,'가족계정 결제'],[228,58,'카드 결제']]]}};
-  let payPrevSb=null;
   // 쿠폰 고르기: 자동 사용이면 할인 큰 쿠폰, 끄면 고른 쿠폰. 한 번에 1장, 토스트 없음, ←로 돌아감
   var CPK=[{a:2000,d:'가족계정 첫 연결 축하 쿠폰',e:'2027년 10월 31일까지'},{a:1000,d:'어느 택시든 쓸 수 있어요.',e:'2027년 11월 30일까지'}];
-  var CPKPOS={card_card:[592,590],fam_card:[556,554]}; // [변경] 위, 글 덮개 위
   var cpkAuto=true, cpkPick=0;
-  function cpkTotal(){ return ((CPK?CPK[cpkAuto?0:cpkPick].a:2000)+1200).toLocaleString(); } // 쿠폰 + 포인트 1,200P
+  const cpkSum=()=>CPK[cpkAuto?0:cpkPick].a+(ptAuto?1200:0);
+  function cpkTotal(){ return cpkSum().toLocaleString(); } // 쿠폰 + 포인트 1,200P
   function cpkAmt(){ return CPK?CPK[cpkAuto?0:cpkPick].a.toLocaleString()+'원':'2,000원'; }
   function cpkRender(){ $('#cpkAuto').setAttribute('aria-checked',cpkAuto?'true':'false'); const y0=233;
     $('#cpkList').innerHTML=CPK.map((c,i)=>{ const on=!cpkAuto&&cpkPick===i; return `<button type="button" class="tk${on?' sel':''}" data-i="${i}" role="radio" aria-checked="${on}" style="top:${y0+116*i}px"><p class="a">${c.a.toLocaleString()}원 할인</p><p class="d">${c.d}</p><p class="e">${c.e}</p><i class="dv"></i><i class="nt t"></i><i class="nt b"></i><i class="ck"></i><span class="lb">선택됨</span></button>`; }).join('');
     $('#cpkList').querySelectorAll('.tk').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; const was=cpkAuto; cpkAuto=false; cpkPick=i; cpkRender(); if(was) toastAt('쿠폰 자동 사용을 껐어요.',616); }); }
   $('#cpkAuto').onclick=()=>{ cpkAuto=!cpkAuto; cpkPick=0; cpkRender(); };
   function openCpk(){ cpkRender(); $('#cpk').classList.add('on'); }
-  function closeCpk(instant){ const c=$('#cpk'); if(!c.classList.contains('on')) return; if(instant){ c.style.transition='none'; } c.classList.remove('on'); if(instant){ void c.offsetWidth; c.style.transition=''; } payCoupon(); applyTrip(); }
+  function closeCpk(instant){ const c=$('#cpk'); if(!c.classList.contains('on')) return; if(instant){ c.style.transition='none'; } c.classList.remove('on'); if(instant){ void c.offsetWidth; c.style.transition=''; } if(PGS.length&&pgTop().id==='pay') pgRe(); applyTrip(); }
   $('#cpkBack').onclick=()=>closeCpk(); $('#cpkOk').onclick=()=>closeCpk();
-  function payCoupon(){ const pin=$('#payIn'); pin.querySelectorAll('.cppatch').forEach(e=>e.remove()); const img=$('#payImg').src.split('/').pop().replace('.png',''), q=CPKPOS[img]; if(!q) return;
-    const d=document.createElement('div'); d.className='cppatch'; d.style.top=q[1]+'px'; d.innerHTML='<p class="t">쿠폰</p><p class="s">'+cpkAmt()+' 할인'+(cpkAuto?', 자동 사용':'')+'</p>'; pin.appendChild(d); }
-  function openPay(){ const k=payKey(), v=PAY[k], [img,h,bottom,hots]=PAYV[k][v], pin=$('#payIn');
-    $('#payImg').src='assets/pay/'+img+'.png'; $('#payImg').height=h; pin.style.height=h+'px';
-    pin.querySelectorAll('.hot').forEach(b=>b.remove());
-    hots.forEach(([y,hh,val])=>{ const b=document.createElement('button'); b.type='button'; b.className='hot'; b.style.top=y+'px'; b.style.height=hh+'px'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',val===v?'true':'false'); b.setAttribute('aria-label',val);
-      b.onclick=()=>{ PAY[k]=val; applyTrip(); closePay(); }; pin.appendChild(b); });
-    pin.querySelectorAll('.cpchg').forEach(b=>b.remove()); const cq=CPKPOS[img]; if(cq){ const b=document.createElement('button'); b.type='button'; b.className='cpchg'; b.style.top=cq[0]+'px'; b.setAttribute('aria-label','쿠폰 변경'); b.onclick=openCpk; pin.appendChild(b); } payCoupon();
-    const ps=$('#payScr'), from=$('#s-'+SCR[cur]); from.style.transition=''; from.dataset.pos='left'; ps.classList.add('on');
-    $('#payBody').scrollTop=bottom?h:0; // 원본: 카드 결제가 켜진 화면은 들어오면 더보기까지 자동 스크롤
-    payPrevSb=$('#status').getAttribute('src'); $('#status').src='assets/sb_dark.png'; }
-  function closePay(instant){ const ps=$('#payScr'); if(!ps.classList.contains('on')) return; const from=$('#s-'+SCR[cur]);
-    if(instant){ ps.style.transition='none'; from.classList.add('instant'); }
-    ps.classList.remove('on'); from.dataset.pos='here'; if(payPrevSb) $('#status').src=payPrevSb;
-    if(instant){ void ps.offsetWidth; ps.style.transition=''; from.classList.remove('instant'); } }
-  $('#payBack').onclick=()=>closePay();
+  const openPay=()=>openPage('pay','go');
   document.querySelectorAll('.paychg').forEach(b=>b.onclick=openPay);
 
   // 기사님께 부탁: 스위치 4개, 닫으면 호출 확인 줄에 '없음' · 짧은 이름 · '첫째 외 N개'
@@ -2083,7 +2095,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   function closeReq(){ if(!$('#reqs').classList.contains('on')) return; $('#reqs').classList.remove('on'); refreshConfirm(); }
   $('#reqDim').onclick=closeReq; $('#reqOk').onclick=closeReq; $('#reqX').onclick=closeReq;
   document.querySelectorAll('.reqchg').forEach(b=>b.onclick=openReq);
-  function closeOverlays(){ if($('#busy').classList.contains('on')){ $('#busy').classList.remove('on'); $('#busy span').textContent='호출하고 있어요'; } /* 처리 중에 다른 화면으로 옮기면 덮개도 걷음(2026-12-24 점검: 덮개가 남아 아무것도 안 눌리던 것) */ closeCpk(true); closeNew(); $('#reqs').classList.remove('on'); closePay(true); $('#phone').classList.remove('kbopen'); $('#guide').classList.remove('on'); $('#helpT').classList.remove('on'); $('#aPop').classList.remove('on'); $('#dlg').classList.remove('on'); $('#acceptBan').classList.remove('on'); $('#vFail').classList.remove('on'); $('#ccPop').classList.remove('on'); }
+  function closeOverlays(){ if($('#busy').classList.contains('on')){ $('#busy').classList.remove('on'); $('#busy span').textContent='호출하고 있어요'; } /* 처리 중에 다른 화면으로 옮기면 덮개도 걷음(2026-12-24 점검: 덮개가 남아 아무것도 안 눌리던 것) */ closeCpk(true); closeNew(); $('#reqs').classList.remove('on'); if(PGS.length) closePage(PGS.length,true); $('#phone').classList.remove('kbopen'); $('#guide').classList.remove('on'); $('#helpT').classList.remove('on'); $('#aPop').classList.remove('on'); $('#dlg').classList.remove('on'); $('#acceptBan').classList.remove('on'); $('#vFail').classList.remove('on'); $('#ccPop').classList.remove('on'); }
 
   // ── 예약 · 내 장소 · 내 정보 ──
   const jong=w=>{ const e=(w.match(/[가-힣0-9](?=[^가-힣0-9]*$)/)||['가'])[0], c=e.charCodeAt(0)-0xAC00; return c>=0?c%28:/[178]/.test(e)?8:/[036]/.test(e)?1:0; }; // 끝 글자 받침(숫자 · 괄호로 끝나는 이름도)
@@ -2098,16 +2110,17 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
   // 토스트는 화면 아래 버튼 바로 위(16)에 — 두 줄이면 위로 늘어남 (2026-12-02 사용자 '크기 · 위치가 이상')
   let aTm=0; function toastOff(){ clearTimeout(aTm); aTm=setTimeout(()=>{ const a=$('#aToast'); a.classList.remove('on'); a.style.top=''; },2000); } // 토스트가 이어서 떠도 뒤의 것이 2초를 다 채움(2026-12-24 점검)
-  function toastAbove(text,sel){ const a=$('#aToast'), el=typeof sel==='string'?document.querySelector(sel):sel; $('#aToastT').textContent=text; a.style.top='0px'; const h=a.offsetHeight, R=prect(el), ad=el.classList.contains('ad'); a.style.top=Math.round(ad?Math.min(R.b,780-CUT-33)-h:R.t-16-h)+'px'; /* 운행 중: 지도 · 도착 시각 대신 광고 위에 겹침 */ a.classList.add('on'); toastOff(); }
+  function toastAbove(text,sel){ $('#snack').classList.remove('on'); const a=$('#aToast'), el=typeof sel==='string'?document.querySelector(sel):sel; $('#aToastT').textContent=text; a.style.top='0px'; const h=a.offsetHeight, R=prect(el), ad=el.classList.contains('ad'); a.style.top=Math.round(ad?Math.min(R.b,780-CUT-33)-h:R.t-16-h)+'px'; /* 운행 중: 지도 · 도착 시각 대신 광고 위에 겹침 */ a.classList.add('on'); toastOff(); }
   $('#goVcc').onclick=()=>go('vcc',0,'f'); $('#vccBack').onclick=()=>go('vstart',0,'b'); $('#goVcc2').onclick=()=>{ $('#vFail').classList.remove('on'); go('vcc',0,'f'); }; $('#vccCall').onclick=()=>{ $('#ccPop').classList.add('on'); later(()=>$('#ccPop').classList.remove('on'),1500); }; // 연결 팝업 1초 남짓 → 실제 앱은 전화 앱(규칙_흐름별 '상담원 대신 호출') // 2026-12-21 사용자: 음성호출에서 바로 콜센터로
   $('#vCancel').onclick=()=>{ go('@home'); later(()=>toastAt('음성호출을 취소했어요.',610),350); }; // 음성호출 [취소] → 홈 + 토스트 2초(2026-12-14 사용자)
-  function toastAt(text,top){ const a=$('#aToast'); $('#aToastT').textContent=text; a.style.top=top-CUT+'px'; a.classList.add('on'); toastOff(); }
+  function noteOff(){ $('#aToast').classList.remove('on'); $('#snack').classList.remove('on'); }
+  function toastAt(text,top){ $('#snack').classList.remove('on'); const a=$('#aToast'); $('#aToastT').textContent=text; a.style.top=top-CUT+'px'; a.classList.add('on'); toastOff(); }
   let snackTm=null, undoFn=null;
   // 스낵바 글이 [되돌리기]와 겹치지 않게 이름만 줄임(점검 2026-12-08): pre + 이름 + tail이 212px 안에 들게
   function fitSnack(pre,nm,tail,max=212,font='500 18px '){ const c=fitSnack.c||(fitSnack.c=document.createElement('canvas').getContext('2d')); c.font=font+getComputedStyle(document.documentElement).getPropertyValue('--font-body'); let n=nm; while(n.length>1&&c.measureText(pre+n+(n===nm?'':'…')+tail).width>max) n=n.slice(0,-1); return pre+(n===nm?nm:n.trimEnd()+'…')+tail; }
-  function snack(text,undo){ $('#snackT').textContent=text; undoFn=undo; const n=$('#snack'); n.classList.add('on'); clearTimeout(snackTm); snackTm=setTimeout(()=>n.classList.remove('on'),5000); }
+  function snack(text,undo){ $('#aToast').classList.remove('on'); $('#snackT').textContent=text; undoFn=undo; const n=$('#snack'); n.classList.add('on'); clearTimeout(snackTm); snackTm=setTimeout(()=>n.classList.remove('on'),5000); }
   $('#snackU').onclick=()=>{ $('#snack').classList.remove('on'); clearTimeout(snackTm); if(undoFn) undoFn(); undoFn=null; };
-  function dialog(o){ const d=$('#dlg'); d.className='dlg on '+o.kind; const b=$('#dlgBox'); b.style.top=o.top-CUT/2+'px'; b.style.height=o.h+'px';
+  function dialog(o){ noteOff(); const d=$('#dlg'); d.className='dlg on '+o.kind; const b=$('#dlgBox'); b.style.top=o.top-CUT/2+'px'; b.style.height=o.h+'px';
     $('#dlgT').innerHTML=o.t; $('#dlgD').innerHTML=o.d||''; $('#dlgD').style.top=o.dTop?o.dTop+'px':''; $('#dlgD2').innerHTML=o.d2||''; const A=$('#dlgA'), B=$('#dlgB'); A.textContent=o.a; B.textContent=o.b; A.className=o.red?'red':''; A.style.top=o.aTop+'px'; B.style.top=o.bTop+'px';
     const close=()=>d.classList.remove('on'); A.onclick=()=>{ close(); o.onA&&o.onA(); }; B.onclick=()=>{ close(); o.onB&&o.onB(); }; $('#dlgDim').onclick=()=>{ close(); o.onX&&o.onX(); }; A.focus({preventScroll:true}); }
 
@@ -2117,15 +2130,18 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const R2=[['성남중앙병원','중원구 산성대로476번길 12'],['모란시장','중원구 둔촌대로 68'],['분당서울대학교병원','분당구 구미로173번길 82']];
   const RD=[['오늘','26일 (월)'],['내일','27일 (화)'],['모레','28일 (수)']], RT=['8:00','8:30','9:00','9:30','10:00','10:30','11:00','11:30'];
   const DRV=[['김O호 기사님 ★ 4.9','흰색 쏘나타, 3번 타셨어요','김O호, 흰색 쏘나타','김O호 기사님, 흰색 쏘나타'],['이O수 기사님 ★ 4.8','회색 K5, 2번 타셨어요','이O수, 회색 K5','이O수 기사님, 회색 K5']];
+  const rday=()=>(RD[RS.date][2]||10)+'월 '+RD[RS.date][1]; // RD[3] = 달력에서 고른 날
   function radioList(el,list,key){ el.innerHTML=''; list.forEach(([n,a],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='rrow'; b.style.top=(10+60*i)+'px'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',RS[key]===i);
     b.innerHTML='<img src="assets/tabs/radio_'+(RS[key]===i?'on':'off')+'.png" alt=""><b>'+n+'</b><small>'+a+'</small>'; b.onclick=()=>{ RS[key]=i; radioList(el,list,key); fillResv(); }; el.appendChild(b); }); }
-  function chips(){ const d=$('#r3Date'); d.innerHTML=''; RD.forEach(([l,v],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip2'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',RS.date===i); b.style.cssText=`left:${16+112*i}px;top:211px;width:104px;height:67px`; b.innerHTML='<small>'+l+'</small><b>'+v+'</b>'; b.onclick=()=>{RS.date=i;chips();fillResv();}; d.appendChild(b); });
+  function chips(){ const D3=$('#r3Day'), o3=RS.date===3; D3.textContent=o3?rday()+' ›':'다른 날 고르기 ›'; D3.classList.toggle('on',o3); D3.setAttribute('aria-label',o3?rday()+', 다른 날 고르기':'다른 날 고르기'); const d=$('#r3Date'); d.innerHTML=''; RD.slice(0,3).forEach(([l,v],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip2'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',RS.date===i); b.style.cssText=`left:${16+112*i}px;top:211px;width:104px;height:67px`; b.innerHTML='<small>'+l+'</small><b>'+v+'</b>'; b.onclick=()=>{RS.date=i;chips();fillResv();}; d.appendChild(b); });
     const t=$('#r3Time'); t.innerHTML=''; const MIN=RS.date===0?7:0; if(!RS.pm&&RS.time<MIN) RS.time=MIN; const V=RS.view, L=V?RTP:RT; $('#r3TL').textContent=V?'시간 (오후)':'시간 (오전)'; $('#r3Pm').textContent=V?'‹ 오전':'오후 ›'; $('#r3Pm').setAttribute('aria-label',V?'오전 시간 보기':'오후 시간 보기'); $('#r3Note').innerHTML=(RS.date===0?'오늘은 11:30부터 고르실 수 있어요. <br>':'')+'고르신 시간에 맞춰 택시가 와요.';
     L.forEach((v,i)=>{ const b=document.createElement('button'); b.type='button'; const off=!V&&i<MIN, sel=RS.pm===V&&RS.time===i; b.className='chip2 tm'+(off?' off':''); b.setAttribute('role','radio'); b.setAttribute('aria-checked',!off&&sel); if(off) b.setAttribute('aria-disabled','true'); b.style.cssText=`left:${16+112*(i%3)}px;top:${368+56*Math.floor(i/3)}px;width:104px;height:48px`; b.textContent=v; b.onclick=()=>{ if(off) return; RS.time=i; RS.pm=V; chips();fillResv();}; t.appendChild(b); }); }
   $('#r3Pm').onclick=()=>{ RS.view=!RS.view; chips(); }; // 오전 ↔ 오후 시간표(2026-12-14 사용성 점검 — 눌러도 아무 일 없던 '오후 ›')
-  function drvList(){ const el=$('#r4List'); el.innerHTML=''; DRV.forEach(([n,a],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='rrow'+(RS.drv[i]?' chk':''); b.style.top=(10+60*i)+'px'; b.setAttribute('role','checkbox'); b.setAttribute('aria-checked',!!RS.drv[i]);
-    b.innerHTML=(RS.drv[i]?'<img src="assets/tabs/check_on.png" alt="">':'<i class="cb"></i>')+'<b>'+n+'</b><small>'+a+'</small>'; b.onclick=()=>{ RS.drv[i]=RS.drv[i]?0:1; drvList(); fillResv(); }; el.appendChild(b); }); }
-  function fillResv(){ const date='10월 '+RD[RS.date][1], time=RS.pm?'오후 '+RTP[RS.time]:'오전 '+RT[RS.time], d=RS.drv[0]?0:RS.drv[1]?1:0;
+  function drvList(){ const el=$('#r4List'); el.innerHTML=''; let ry=0; DRV.forEach(([n,a],i)=>{ if(DOFF[i]) return; const b=document.createElement('button'); b.type='button'; b.className='rrow'+(RS.drv[i]?' chk':''); b.style.top=(10+60*ry++)+'px'; b.setAttribute('role','checkbox'); b.setAttribute('aria-checked',!!RS.drv[i]);
+    b.innerHTML=(RS.drv[i]?'<img src="assets/tabs/check_on.png" alt="">':'<i class="cb"></i>')+'<b>'+n+'</b><small>'+a+'</small>'; b.onclick=()=>{ RS.drv[i]=RS.drv[i]?0:1; drvList(); fillResv(); }; el.appendChild(b); });
+    // 단골 기사님을 빼면 카드도 그만큼 줄고 안내가 따라 올라감
+    if(!ry) el.innerHTML='<p class="ab t18r g4" style="left:16px;top:16px">아직 단골 기사님이 없어요.</p>'; const H=ry?8+60*ry:59, I=el.nextElementSibling; el.style.height=H+'px'; I.style.top=204+H+12+'px'; I.querySelector('p').textContent=ry?'모두 안 되시면 다른 기사님을 찾아 드려요.':'가까운 기사님을 찾아 드려요.'; const one=!ry; I.style.height=one?'48px':'72px'; I.querySelector('img').style.top=one?'12px':'24px'; }
+  function fillResv(){ const date=rday(), time=RS.pm?'오후 '+RTP[RS.time]:'오전 '+RT[RS.time], d=RS.drv[0]&&!DOFF[0]?0:RS.drv[1]&&!DOFF[1]?1:0;
     document.querySelectorAll('.rDate').forEach(e=>e.textContent=date); document.querySelectorAll('.rTime').forEach(e=>e.textContent=time); document.querySelectorAll('.rWhen').forEach(e=>e.textContent=date+' '+time);
     document.querySelectorAll('.rTo').forEach(e=>e.textContent=R2[RS.to][0]); document.querySelectorAll('.rToA').forEach(e=>e.textContent=R2[RS.to][1]);
     document.querySelectorAll('.rFrom').forEach(e=>e.textContent=R1[RS.from][1]); const pend=RS.has==='pending';
@@ -2155,7 +2171,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       if(v){ r.style.height='105px'; r.innerHTML=`<img class="ab" src="assets/${plIc(k)}.png" alt="" style="left:0;top:30px;width:44px;height:44px"><p class="ab t16m g4" style="left:54px;top:16px">${lab}</p><p class="ab t18b" style="left:54px;top:41px;--w:180px">${esc(v[0])}</p><p class="ab t16r g4 adr" style="left:54px;top:69px;--w:180px">${esc(v[1])}</p>`;
         r.appendChild(ob('gr','변경',242,30,52,()=>openChg(k))); ry+=105; }
       else { r.style.height='81px'; r.innerHTML=`<img class="ab" src="assets/tabs/${ic}.png" alt="" style="left:0;top:16px;width:44px;height:44px"><p class="ab t16m g4" style="left:54px;top:16px">${lab}</p><p class="ab t16r g6" style="left:54px;top:41px">아직 없어요</p>`;
-        r.appendChild(ob('blu','등록하기',213,16,81,null)); ry+=81; }
+        r.appendChild(ob('blu','등록하기',213,16,81,()=>openChg(k))); ry+=81; }
       sc.appendChild(r); });
     sc.style.height=(ry+4)+'px'; y=y+59+ry+4;
     W.insertAdjacentHTML('beforeend',`<h2 class="ab t22" style="left:18px;top:${y+33}px">즐겨찾기</h2>`); const ed=document.createElement('button'); ed.type='button'; ed.className='obtn'; ed.style.cssText=`left:296px;top:${y+24}px;width:46px;height:44px;background:none;color:var(--primary)`; ed.textContent='편집 ›'; ed.onclick=()=>go('pedit'); W.appendChild(ed);
@@ -2164,11 +2180,11 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       r.appendChild(ob('blu','호출',237,16.5,57,()=>favCall(FAV[i]))); fc.appendChild(r); });
     fc.style.height=(5+78*FAV.length+4)+'px'; const addY=y+78+5+78*FAV.length+4+24; W.insertAdjacentHTML('beforeend',`<button type="button" class="sbtn" style="top:${addY}px">+ 장소 추가하기</button>`); W.lastElementChild.onclick=()=>go('padd'); W.style.height=(addY+52+24)+'px';
     // 바로가기 바꾸기
-    const C=pin($('#pcBody'),0), cur=SCP[chgSlot], [lab,ic]=SLOT[chgSlot]; $('#s-pchg .vhdr span').textContent=lab+' 바꾸기';
+    const C=pin($('#pcBody'),0), cur=SCP[chgSlot], [lab,ic]=SLOT[chgSlot]; $('#s-pchg .vhdr span').textContent=lab+(cur?' 바꾸기':' 등록하기');
     C.insertAdjacentHTML('beforeend',`<h2 class="ab t22" style="left:18px;top:24px">지금 등록해 두신 곳</h2>`);
     const cc=document.createElement('div'); cc.className='crd'; cc.style.cssText='top:60px;height:81px;border:2px solid var(--primary)'; cc.innerHTML=cur?`<img class="ab" src="assets/${plIc(chgSlot)}.png" alt="" style="left:14px;top:16.5px;width:44px;height:44px"><p class="ab t18b nm" style="left:66px;top:16px;--w:183px">${esc(cur[0])}</p><p class="ab t16r g4 adr nm" style="left:66px;top:42px;--w:183px">${esc(cur[1])}</p>`:'<p class="ab t16r g6" style="left:16px;top:29px">아직 없어요</p>';
-    if(cur){ const u=ob('on','해제',251,16.5,57,null); cc.appendChild(u); } C.appendChild(cc);
-    C.insertAdjacentHTML('beforeend',`<h2 class="ab t22" style="left:18px;top:165px">바로가기 변경</h2>`);
+    if(cur){ const u=ob('on','해제',251,16.5,57,()=>{ const j=snap(); SCP[chgSlot]=null; renderPlaces(); go('pmain',false,'b'); $('#pmBody').scrollTop=0; snack('바로가기를 해제했어요.',()=>restore(j)); }); cc.appendChild(u); } C.appendChild(cc);
+    C.insertAdjacentHTML('beforeend',`<h2 class="ab t22" style="left:18px;top:165px">${cur?'바로가기 변경':'등록할 곳 고르기'}</h2>`);
     const lc=document.createElement('div'); lc.className='crd ln'; lc.style.top='201px'; lc.innerHTML='<button type="button" class="psrch"><img class="ab" src="assets/tabs/search36.png" alt="" style="left:8px;top:7px;width:36px;height:36px"><span class="ab t18r g6" style="left:50px;top:14px">장소 검색</span></button><p class="ab t16m g4" style="left:17px;top:93px">즐겨찾기에서 고르기</p>'; C.appendChild(lc); lc.querySelector('.psrch').onclick=()=>openPick(chgSlot);
     FAV.forEach(([n,a],i)=>{ const r=document.createElement('div'); r.className='prow'+(i===FAV.length-1?' last':''); r.style.cssText=`top:${122+78*i}px;height:78px`; r.innerHTML=`<p class="ab t18b" style="left:0;top:16px;--w:225px">${esc(n)}</p><p class="ab t16r g4" style="left:0;top:42px;--w:225px">${esc(a)}</p>`;
       r.appendChild(ob('blu','선택',237,16.5,57,()=>askChange(FAV[i],i))); lc.appendChild(r); });
@@ -2177,7 +2193,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     const E=pin($('#peBody'),0); E.insertAdjacentHTML('beforeend','<p class="ab t16r g4" style="left:18px;top:24px">이름을 바꾸거나 지울 수 있어요.</p>');
     const ec=document.createElement('div'); ec.className='crd ln'; ec.style.top='53px'; E.appendChild(ec);
     FAV.forEach(([n,a],i)=>{ const r=document.createElement('div'); r.className='prow'+(i===FAV.length-1?' last':''); r.style.cssText=`top:${5+134*i}px;height:134px`; r.innerHTML=`<p class="ab t18b" style="left:0;top:16px">${esc(n)}</p><p class="ab t16r g4" style="left:0;top:42px">${esc(a)}</p>`;
-      r.appendChild(ob('gr','이름 변경',0,73,88,null));
+      r.appendChild(ob('gr','이름 변경',0,73,88,()=>askName({t:'이름 변경',h:'어떤 이름으로 저장할까요?',sub:esc((FAV[i][5]||n)+', '+a),v:n,max:Math.max(12,n.length),hint:'예) 단골 시장',ok:x=>{ FAV[i][5]=FAV[i][5]||n; FAV[i][0]=x; const b=$('#peBody'), y=b.scrollTop; renderPlaces(); b.scrollTop=y; },done:'이름을 바꿨어요.'})));
       r.appendChild(ob('gr','삭제',96,73,57, /* 2026-12-14 사용성 점검: 빨간 버튼 4개가 화면을 경고처럼 보이게 함 → 회색, 빨강은 확인 팝업에만 */()=>dialog({kind:'p',top:261,h:271,t:`${esc(fitSnack('',n,josa(n,'을','를').slice(n.length),268,'700 20px '))} <br>즐겨찾기에서 삭제할까요?`,d:'나중에 다시 추가하셔도 돼요.',a:'삭제하기',b:'취소',red:true,aTop:139,bTop:199,
         onA:()=>{ const j=snap(); FAV.splice(i,1); renderPlaces(); snack(fitSnack('',n,josa(n,'을','를').slice(n.length)+' 삭제했어요.'),()=>restore(j)); }}))); ec.appendChild(r); });
     ec.style.height=(5+134*FAV.length+4)+'px'; E.style.height=(53+5+134*FAV.length+4+24)+'px';
@@ -2192,18 +2208,21 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   // 장소 추가 · 바로가기 바꾸기의 장소 검색(2026-12-26 사용자 '장소 추가하기도 기능 구현', 원본 `내 장소/장소 추가 — 검색`): 목적지 직접 입력과 같은 화면 · 같은 찾기를 씀.
   // 항목 = [이름, 짧은 주소, 전체 주소, 위도, 경도] — 직접 찾은 곳만 뒤 세 칸이 있음. 데모라 저장하지 않고, 새로 열면 처음 목록으로
   let pickSlot=null; const shortAd=a=>a.replace(/^경기 (성남시 (?=\S+구 ))?/,''), toFav=p=>{ const a=shortAd(p[1]); return [p[0],a===p[0]?p[1]:a,p[1],p[2],p[3]]; };
-  const regOf=p=>{ const same=v=>v&&v[0]===p[0]&&(!v[3]||Math.hypot((v[3]-p[2])*111320,(v[4]-p[3])*88200)<150), k=Object.keys(SCP).find(k=>same(SCP[k])); return k?SLOT[k][0]+' 바로가기에':FAV.some(same)?'즐겨찾기에':''; };
+  const regOf=p=>{ const same=v=>v&&(v[5]||v[0])===p[0]&&(!v[3]||Math.hypot((v[3]-p[2])*111320,(v[4]-p[3])*88200)<150), k=Object.keys(SCP).find(k=>same(SCP[k])); return k?SLOT[k][0]+' 바로가기에':FAV.some(same)?'즐겨찾기에':''; };
   function openPick(slot){ pickSlot=slot; fIn.value=''; go('psearch',false,'f'); fs.inert=false; fIn.focus({preventScroll:true}); }
   function addFav(v){ FAV.unshift(v); RECENT2=RECENT2.filter(x=>x[0]!==v[0]); renderPlaces(); go('pmain',false,'b'); showFav(); toastAbove(fitSnack('',v[0],'',230)+josa(v[0],'을','를').slice(v[0].length)+' 즐겨찾기에 추가했어요.','#s-pmain .tabbar'); }
   const showFav=()=>{ const b=$('#pmBody'), h=[...b.querySelectorAll('h2')].pop(); b.scrollTop=h.offsetTop-24; }; // 방금 넣은 곳이 바로 보이게 즐겨찾기까지 내려 둠
-  function askChange(v,i){ const k=chgSlot; if(!SCP[k]) return; const old=SCP[k][0], lab=SLOT[k][0], n=v[0]; fIn.blur();
+  function askChange(v,i){ const k=chgSlot; if(!SCP[k]){ const n=v[0], lab=SLOT[k][0]; fIn.blur();
+      dialog({kind:'p',top:261,h:271,t:esc(fitSnack('',n,josa(n,'을','를').slice(n.length),268,'700 20px '))+' <br>'+lab+' 바로가기로 등록할까요?',d:'홈에서 한 번에 호출하실 수 있어요.',a:'등록하기',b:'취소',aTop:139,bTop:199,
+        onA:()=>{ const j=snap(); SCP[k]=v; if(i>=0) FAV.splice(i,1); RECENT2=RECENT2.filter(x=>x[0]!==n); renderPlaces(); go('pmain',false,'b'); $('#pmBody').scrollTop=0; snack('바로가기를 등록했어요.',()=>restore(j)); }}); return; }
+    const old=SCP[k][0], lab=SLOT[k][0], n=v[0]; fIn.blur();
     const F='700 20px ', tl=roeul(n).slice(n.length), one=fitSnack('',n,tl+' 바꿀까요?',268,F), x=one.includes('…')?30:0; // 긴 이름은 한 줄을 다 써서 잘리지 않게(그만큼 창을 키움)
     dialog({kind:'p',top:231-x/2,h:300+x,t:`${lab} 바로가기를 <br>${x?esc(fitSnack('',n,tl,268,F))+' <br>바꿀까요?':esc(one)}`,d:`${esc(fitSnack('',old,josa(old,'은','는').slice(old.length),268,'400 16px '))} <br>즐겨찾기로 옮겨요.`,a:'바꾸기',b:'취소',dTop:104+x,aTop:168+x,bTop:228+x,
       onA:()=>{ const j=snap(), prev=SCP[k]; SCP[k]=v; if(i>=0) FAV.splice(i,1,prev); else FAV.unshift(prev); RECENT2=RECENT2.filter(x=>x[0]!==n); renderPlaces(); go('pmain',false,'b'); $('#pmBody').scrollTop=0; snack(lab+' 바로가기를 바꿨어요.',()=>restore(j)); }}); }
   function pickMine(p){ const at=regOf(p); fIn.blur(); if(at){ toastAt('이미 '+at+' 있어요.',690); return; }
     const v=toFav(p); if(pickSlot) askChange(v,-1); else addFav(v);
     fullAddr(p,a=>{ v[1]=shortAd(a); v[2]=a; if(FAV.includes(v)||Object.values(SCP).includes(v)){ const b=$('#pmBody'), y=b.scrollTop; renderPlaces(); b.scrollTop=y; } }); }
-  function openChg(k){ if(!SCP[k]) return; chgSlot=k; renderPlaces(); go('pchg'); }
+  function openChg(k){ chgSlot=k; renderPlaces(); go('pchg'); }
 
   // 내 정보
   const AL=[1,1,0];
@@ -2213,29 +2232,20 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       b.onclick=()=>{ state[i]=state[i]?0:1; b.setAttribute('aria-checked',!!state[i]); onT&&onT(); }; el.appendChild(b); y+=h; }); }
   function renderInfo(){ const W=pin($('#imBody'),0), O=-20; let h='';
     h+=`<h1 class="ab t24" style="left:16px;top:${44+O}px">내 정보</h1>`;
-    h+=`<div class="crd" style="top:${94+O}px;height:100px"><img class="ab" src="assets/tabs/avatar.png" alt="" style="left:16px;top:18px;width:64px;height:64px;border-radius:32px"><p class="ab" style="left:94px;top:25.5px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">김영수 님</p><p class="ab t16r g4" style="left:94px;top:55.5px">010-1234-5678</p><i class="ab" style="left:305px;top:37px;font:500 22px/26px var(--font-body);font-style:normal;color:#4a4a4a">›</i></div>`;
+    h+=`<div class="crd" style="top:${94+O}px;height:100px"><img class="ab" src="${ME.pic}" alt="" style="left:16px;top:18px;width:64px;height:64px;border-radius:32px;object-fit:cover"><p class="ab" style="left:94px;top:25.5px;font:700 22px/26px var(--font-body);letter-spacing:-.02em">${esc(ME.name)} 님</p><p class="ab t16r g4" style="left:94px;top:55.5px">${ME.tel}</p><i class="ab" style="left:305px;top:37px;font:500 22px/26px var(--font-body);font-style:normal;color:#4a4a4a;translate:0 -4px">›</i><button type="button" class="mehit" id="imMe" aria-label="${esc(ME.name)} 님, 프로필 수정"></button></div>`;
     h+=`<div class="crd" style="top:${206+O}px;height:100px">`+[['포인트','1,200P',54],['쿠폰',cpTotal()+'장',164],['이벤트','3개',273.5]].map(([a,b,c])=>`<p class="ab t16r g4" style="left:${c-60}px;width:120px;text-align:center;top:26.5px">${a}</p><p class="ab t20b" style="left:${c-60}px;width:120px;text-align:center;top:49.5px;color:var(--primary)">${b}</p>`).join('')+`<i class="ab" style="left:108.7px;top:30px;width:1px;height:40px;background:#eaeaea"></i><i class="ab" style="left:218.3px;top:30px;width:1px;height:40px;background:#eaeaea"></i>`+[['ipoint','포인트 1,200P',0],['icoupon','쿠폰 '+(cpAdded?3:2)+'장',110],['ievent','이벤트 3개',219]].map(([to,l,x])=>`<button type="button" class="myhit" data-to="${to}" aria-label="${l}" style="left:${x}px"></button>`).join('')+`</div>`;
-    W.innerHTML=h; W.querySelectorAll('.myhit').forEach(b=>b.onclick=()=>go(b.dataset.to));
+    W.innerHTML=h; $('#imMe').onclick=()=>openPage('me'); document.querySelectorAll('.tab .dotb').forEach(d=>d.hidden=!ntNew()); W.querySelectorAll('.myhit').forEach(b=>b.onclick=()=>go(b.dataset.to));
     const sec=(title,top,rows)=>{ W.insertAdjacentHTML('beforeend',`<p class="ab t16m g4" style="left:18px;top:${top+O}px">${title}</p>`); const c=document.createElement('div'); c.className='crd'; c.style.top=(top+31+O)+'px'; c.style.height=(61*rows.length)+'px'; W.appendChild(c);
       rows.forEach(([ic,t,v,to,dot,sub],i)=>{ if(i) c.insertAdjacentHTML('beforeend',`<i class="mdiv" style="top:${61*i-1}px"></i>`); const b=document.createElement('button'); b.type='button'; b.className='mrow'; b.style.top=(61*i)+'px'; if(sub) b.style.height='63px';
         b.innerHTML=`<img src="assets/tabs/${ic}.png" alt=""${sub?' style="top:11.5px"':''}><b${sub?' style="top:10px"':''}>${t}</b>`+(dot?'<i class="dot" style="left:138px"></i>':'')+(sub?`<small style="left:68px;right:auto;top:34px">${sub}</small>`:'')+(v?`<small>${v}</small>`:'')+`<i class="ch"${sub?' style="top:18.5px"':''}>›</i>`;
-        if(to) b.onclick=()=>go(to,false,to==='pmain'?'f':undefined); else b.style.cursor='default'; c.appendChild(b); }); };
-    sec('소식',326,[['m_notice','공지사항','새 글 1개',null,1],['m_event','이벤트','3개 진행 중','ievent'],['m_hist','이용 기록','최근 10월 9일','ihist']]);
-    sec('결제',559,[['m_pay','결제수단 관리','농협카드 6324'],['m_family','가족계정 관리','큰 아들 연결됨'],['m_coupon','쿠폰함',cpTotal()+'장','icoupon']]);
-    sec('도움',792,[['m_help','고객센터','',null,0,'자주 묻는 질문, 서비스 문의']]);
-    sec('설정',906,[['m_place','내 장소 설정','3곳','pmain'],['m_req','기사님께 부탁',reqText(),'ireq'],['m_driver','단골 기사님','2명','idrv'],['m_alarm','알림 설정',AL[0]?'켜짐':'꺼짐','ialarm'],['m_lang','언어 설정','한국어'],['m_terms','약관 및 정책',''],['m_ver','버전 정보','1.0.0 최신 버전']]);
-    W.style.height=(906+31+61*7+24+O)+'px'; }
+        b.onclick=()=>to.startsWith('@pg:')?openPage(...to.slice(4).split(':')):go(to); c.appendChild(b); }); };
+    sec('소식',326,[['m_notice','공지사항',ntNew()?'새 글 '+ntNew()+'개':'','@pg:noti',ntNew()],['m_event','이벤트',EV.filter(e=>!e.end).length+'개 진행 중','ievent'],['m_hist','이용 기록','최근 '+hDay(HIST[0]),'ihist']]);
+    sec('결제',559,[['m_pay','결제수단 관리',esc(payNow()),'@pg:pay:my'],['m_family','가족계정 관리',esc(famSt()),'@pg:fam'],['m_coupon','쿠폰함',cpTotal()+'장','icoupon']]);
+    sec('도움',792,[['m_help','고객센터','','@pg:help',0,'자주 묻는 질문, 서비스 문의']]);
+    sec('설정',906,[['m_req','기사님께 부탁',reqText(),'ireq'],['m_driver','단골 기사님',drvN()+'명','idrv'],['m_alarm','알림 설정',AL[0]?'켜짐':'꺼짐','ialarm'],['m_lang','언어 설정','한국어','@pg:lang'],['m_terms','약관 및 정책','','@pg:terms'],['m_ver','버전 정보','1.2.0 최신 버전','@pg:ver']]); // '내 장소 설정' 줄은 하단 탭과 겹쳐서 뺌(2026-12-26)
+    W.style.height=(906+31+61*6+24+O)+'px'; }
   swRows($('#irList'),[['타고 내릴 때 부축','기사님이 내려서 도와드려요.'],['짐 실어 주기','트렁크에 짐을 실어 드려요.'],['휠체어나 보행기 있음','접어서 실을 수 있어야 해요.'],['도착하면 전화해 주기','택시가 오면 기사님이 전화해요.',1]],reqOn,()=>{ document.querySelectorAll('#reqRows .sw').forEach((b,i)=>b.setAttribute('aria-checked',!!reqOn[i])); refreshConfirm(); renderInfo(); });
   swRows($('#iaList'),[['배차와 도착 알림','택시가 오면 알려 드려요.'],['가족계정 알림','가족 연결과 결제를 알려 드려요.'],['이벤트와 혜택 알림','광고성 정보 수신 동의 (선택)']],AL,renderInfo);
-  // 이용 기록 · 상세 · 단골 기사님 (고정 내용)
-  (()=>{ const L=$('#ihList'); const rows=[[0,'10월 9일 (금) 오후 2:10','모란시장','수정구 수정로 137에서 출발','쿠폰으로 1,000원 할인','6,200원',133,null],[133,'10월 7일 (수) 오전 9:40','분당서울대학교병원','수정구 수정로 137에서 출발','','12,400원',109,'idet'],[242,'10월 3일 (토) 오후 4:25','이마트 성남점','중원구 둔촌대로 68에서 출발','포인트 200P 사용','5,600원',134,null]];
-    rows.forEach(([y,d,n,f,x,p,h,to],i)=>{ if(i) L.insertAdjacentHTML('beforeend',`<i class="ab" style="left:16px;top:${y}px;width:312px;height:1px;background:#eaeaea"></i>`); const b=document.createElement('button'); b.type='button'; b.className='mrow'; b.style.cssText=`top:${y}px;height:${h}px`;
-      b.innerHTML=`<span class="ab t16r g4" style="left:16px;top:18px">${d}</span><span class="ab t18b" style="left:16px;top:43px">${n}</span><span class="ab t16r g4" style="left:16px;top:71px">${f}</span>`+(x?`<span class="ab t16r g6" style="left:16px;top:96px">${x}</span>`:'')+`<span class="ab t18b" style="right:31px;top:${x?55.5:44}px">${p}</span><i class="ch" style="top:${x?53.5:42}px">›</i>`;
-      if(to) b.onclick=()=>go(to); else b.style.cursor='default'; L.appendChild(b); }); })();
-  (()=>{ const C=$('#idCard'); const kv=(k,v,y,b)=>`<p class="ab ${b?'t18b':'t16r g4'}" style="left:14px;top:${y}px">${k}</p><p class="ab ${b?'t18b':'t16m'}" style="right:14px;top:${y}px;text-align:right">${v}</p>`;
-    C.innerHTML='<p class="ab t20b" style="left:14px;top:14px">운행 정보</p>'+kv('출발','성남시 수정구 수정로 137',48.5)+kv('도착','분당서울대학교병원',78.5)+kv('운행 시간','오전 9:40 - 10:02',108.5)+kv('날짜','26. 10. 07',136)+'<i class="ab" style="left:14px;top:166px;width:296px;height:2px;background:#d7d7d7"></i>'+kv('요금','12,400원',181.5)+kv('결제 금액','12,400원',210,1)+kv('결제수단','농협카드 6324',241.5)+kv('번호판','서울 31 바 4821',269);
-    $('#idMore').innerHTML=[['m_receipt','영수증 보기',0],['m_lost','물건을 두고 내렸어요',60]].map(([ic,t,y])=>`<div class="mrow" style="top:${y}px;height:60px;cursor:default"><img src="assets/tabs/${ic}.png" alt=""><b>${t}</b><i class="ch">›</i></div>`).join('');
-    $('#idrList').innerHTML=[[180,'drv1','김O호 기사님','★ 4.9','흰색 쏘나타, 경기 12가 1234','3번 타셨어요 (마지막 10월 9일)'],[290,'drv2','이O수 기사님','★ 4.8','회색 K5, 서울 34나 5678','2번 타셨어요 (마지막 9월 30일)']].map(([y,im,n,s,a,b])=>`<div class="crd" style="top:${y}px;height:98px"><img class="ab" src="assets/tabs/${im}.png" alt="" style="left:14px;top:19px;width:60px;height:60px"><p class="ab t20b" style="left:84px;top:16px">${n}</p><p class="ab t16m g4" style="left:203px;top:18.5px">${s}</p><p class="ab t16r g4" style="left:84px;top:42px">${a}</p><p class="ab t16r g4" style="left:84px;top:63px">${b}</p></div>`).join(''); })();
   // 쿠폰 추가 — 빈 칸 → (칸 누름) 입력 중 → [등록] 처리 중 1초 → 쿠폰함 + 토스트 2초. 오류 3가지는 옆 판에서(원본도 예외 상황 모음에서 띄움), 오류에서 [등록]도 원본처럼 등록됨
   let cpAdded=false;
   const CPE={type:['TAYU2026GIFT',''],e1:['TAYU2026GIFF','쿠폰 번호가 맞지 않아요. 다시 확인해 주세요.'],e2:['TAYU2026WELCOME','이미 등록하신 쿠폰이에요.'],e3:['TAYU2025AUTUMN','사용 기간이 지난 쿠폰이에요.']};
@@ -2262,17 +2272,214 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     const wire=()=>$('#cpSR').querySelectorAll('.srow').forEach(b=>b.onclick=()=>{ pick=+b.dataset.i; $('#cpSR').innerHTML=rows(); wire(); }); wire(); };
   $('#cpAdd').onclick=()=>go('icadd');
   $('#cIn').onclick=()=>{ if(!$('#cIn').classList.contains('on')&&!$('#cIn').classList.contains('err')) cpSet('type'); };
-  $('#cAll').onclick=$('#cEv2').onclick=()=>go('ievent');
+  $('#cAll').onclick=()=>go('ievent',false,'f'); $('#cEv2').onclick=()=>evOpen('fam','icadd');
   $('#cReg').onclick=()=>{ if(!$('#cReg').classList.contains('on')) return; $('#busy span').textContent='쿠폰을 등록하고 있어요'; $('#busy').classList.add('on');
     later(()=>{ $('#busy').classList.remove('on'); $('#busy span').textContent='호출하고 있어요'; cpAdded=true; go('icoupon',false,'b'); cpRender(); if(typeof renderInfo==='function') renderInfo();
       const a=$('#aToast'); $('#aToastT').textContent='쿠폰을 등록했어요.'; a.style.top=627-CUT+'px'; a.classList.add('on'); toastOff(); },1000); };
-  $('#ev1Go').onclick=()=>go('ievdet'); $('#evCall').onclick=()=>go('mhome',false,'i');
-  document.querySelectorAll('#s-ipoint .swc').forEach(b=>b.onclick=()=>b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true'));
+  $('#evBack').onclick=()=>go(evFrom,false,'b'); $('#ptSw').onclick=()=>{ ptAuto=!ptAuto; $('#ptSw').setAttribute('aria-checked',ptAuto); };
   function showBan(){ if(RS.has!=='pending'||SCR[cur]!=='home') return; $('#acceptBan').classList.add('on'); }
   $('#acceptBan').onclick=()=>{ $('#acceptBan').classList.remove('on'); go('r6'); };
   $('#homeResv').onclick=()=>go('rdet');
-  const MY={icadd:()=>cpSet('empty'),icoupon:cpRender,rmain:rmainState,r1:()=>radioList($('#r1List'),R1,'from'),r2:()=>radioList($('#r2List'),R2,'to'),r3:chips,r4:drvList,r5:()=>{ RS.has='pending'; fillResv(); },r6:fillResv,rdet:fillResv,pmain:renderPlaces,pedit:renderPlaces,padd:renderPlaces,imain:renderInfo,
+  const MY={icadd:()=>{ cpSet('empty'); const b=$('#cEv2 .bdg'); if(EV.find(e=>e.id==='fam').done()) b.outerHTML='<span class="bdg dn">참여했어요</span>'; },icoupon:cpRender,rmain:rmainState,r1:()=>radioList($('#r1List'),R1,'from'),r2:()=>radioList($('#r2List'),R2,'to'),r3:chips,r4:drvList,r5:()=>{ RS.has='pending'; fillResv(); },r6:fillResv,rdet:fillResv,pmain:renderPlaces,pedit:renderPlaces,padd:renderPlaces,imain:renderInfo,ievent:evList,ievdet:evDet,ihist:histList,idet:histDet,idrv:()=>{ drvEd=false; drvPage(); },ipoint:()=>$('#ptSw').setAttribute('aria-checked',ptAuto),
     ireq:()=>document.querySelectorAll('#irList .swc').forEach((b,i)=>b.setAttribute('aria-checked',!!reqOn[i])) };
+  // ── 내 정보 하위 화면(2026-12-26 사용자 '공지사항 이벤트 이용기록 구현, 그 외 비활성화된 곳도 다') ──
+  // 지금 화면 위에 쌓이는 페이지: openPage(이름, 넘길 값) → closePage(). PG[이름] = {t 제목, h 내용, cta [글, 할 일, 안 되는 이유], on 할 일들}. 넣은 내용은 저장하거나 보내지 않음(새로 열면 처음으로)
+  const PGS=[]; let pgSb=null, pgSide=null; const pgTop=()=>PGS[PGS.length-1], pgOf=(f,p)=>typeof f==='function'?f(p):f;
+  const PBK='<button class="iconbtn" type="button" data-a="back" aria-label="뒤로"><img src="assets/ic_back48.png" alt="" width="48" height="48"></button>';
+  const CH='<i class="ch" aria-hidden="true">›</i>';
+  const xrow=(a,t,o={})=>`<button type="button" class="xr" data-a="${a}">${o.ic?`<img src="assets/tabs/${o.ic}.png" alt="">`:''}<span class="tx"><b>${t}</b>${o.s?`<small>${o.s}</small>`:''}</span>${o.v?`<span class="v">${o.v}</span>`:''}${CH}</button>`;
+  const xradio=(a,on,t,s)=>`<button type="button" class="xr" role="radio" aria-checked="${!!on}" data-a="${a}"><i class="rdo" aria-hidden="true"></i><span class="tx"><b>${t}</b>${s?`<small>${s}</small>`:''}</span></button>`;
+  const xinfo=t=>`<div class="xi"><img src="assets/tabs/info24.png" alt=""><span>${t}</span></div>`;
+  const kvr=(k,v,big)=>`<div class="kv${big?' big':''}"><span>${k}</span><b>${v}</b></div>`;
+  function pgDraw(p){ const D=p.D, e=p.e; if(D.t){ e.querySelector('.vhdr>span').textContent=pgOf(D.t,p); } const b=e.querySelector('.pgb'), y=b.scrollTop; b.innerHTML=D.h(p);
+    const C=D.cta&&D.cta(p); let c=e.querySelector('.cta'), w=e.querySelector('.why'); if(c) c.remove(); if(w) w.remove(); e.classList.toggle('hc',!!C); e.classList.toggle('hw',!!(C&&C[2]));
+    if(C){ if(C[2]) b.insertAdjacentHTML('afterend',`<p class="why">${C[2]}</p>`); e.querySelector('.pgb').insertAdjacentHTML('afterend',`<button type="button" class="cta ${C[2]||C[3]?'disabled':'primary'}" ${C[2]||C[3]?'aria-disabled="true"':`data-a="${C[1]}"`}>${C[0]}</button>`); }
+    pgWire(p); b.scrollTop=y; if(D.m) D.m(p); }
+  function pgWire(p){ p.e.querySelectorAll('[data-a]').forEach(b=>{ const [k,...r]=b.dataset.a.split(':'), a=r.join(':'); b.onclick=()=>{ if(k==='back') pgBack(); else if(k==='pg') openPage(...a.split(':')); else if(k==='go') go(a,false,'f'); else if(k==='tab') goTab(a); else p.D.on[k](a,p,b); }; }); }
+  const pgRe=()=>{ const p=pgTop(); if(p) pgDraw(p); };
+  function pgBack(){ const p=pgTop(); if(p&&p.D.back) p.D.back(p); else closePage(); }
+  function pgKb(on){ const p=pgTop(), k=p&&p.e.querySelector('.obkb'); if(k){ k.classList.toggle('on',on); $('#phone').classList.toggle('kbopen',on); } }
+  function pgSync(){ PGS.forEach((p,i)=>p.e.inert=i<PGS.length-1); syncInert(); }
+  function openPage(id,arg,x){ noteOff(); const D=PG[id], e=document.createElement('section'), p={id,arg,D,e,...x}; e.className='pgx '+(D.cls||''); e.dataset.id=id; e.dataset.pos='right'; e.setAttribute('role','dialog'); e.setAttribute('aria-label',pgOf(D.t,p)||D.al||'');
+    e.innerHTML=(D.t?`<div class="vhdr">${PBK}<span></span></div>`:'')+'<div class="pgb"></div>'+(D.x?D.x(p):''); const un=PGS.length?pgTop().e:$('#s-'+SCR[cur]); $('#pgs').appendChild(e); PGS.push(p); pgDraw(p); if(!D.bare) toTop(e.querySelector('.pgb')); $('#guide').classList.remove('on');
+    un.classList.remove('instant'); void e.offsetWidth; un.classList.add('under'); e.dataset.pos='here'; if(PGS.length===1){ pgSb=$('#status').getAttribute('src'); pgSide=[$('#sideT').textContent,$('#sideD').textContent,[...$('#acts').childNodes]]; }
+    $('#status').src='assets/'+(D.sb||'sb_dark')+'.png'; pgSync(); pgSideOn(); return p; }
+  function pgSideOn(){ const p=pgTop(); $('#sideT').textContent=pgOf(p.D.t,p)||p.D.al; $('#sideD').textContent=pgOf(p.D.s,p)||''; const a=$('#acts'), b=document.createElement('button'); a.innerHTML=''; b.type='button'; b.className='main'; b.textContent='뒤로'; b.onclick=pgBack; a.appendChild(b); }
+  function closePage(n=1,inst){ if(!PGS.length) return; if(!inst) noteOff(); pgKb(false); const p=PGS.pop(); while(--n>0&&PGS.length) PGS.pop().e.remove(); const q=pgTop(), un=q?q.e:$('#s-'+SCR[cur]);
+    document.querySelectorAll('.scr.under').forEach(s=>{ if(!PGS.length) s.classList.remove('under'); }); un.classList.remove('under'); if(p.D.off) p.D.off(p);
+    if(inst) p.e.remove(); else { p.e.dataset.pos='right'; p.e.inert=true; setTimeout(()=>p.e.remove(),340); }
+    if(q){ pgDraw(q); $('#status').src='assets/'+(q.D.sb||'sb_dark')+'.png'; pgSideOn(); } else { if(pgSb) $('#status').src=pgSb; if(pgSide){ $('#sideT').textContent=pgSide[0]; $('#sideD').textContent=pgSide[1]; $('#acts').replaceChildren(...pgSide[2]); } if(!inst){ if(['imain','idet','ihist','r3'].includes(cur)) MY[cur](); if(isTrip()) applyTrip(); } }
+    pgSync(); }
+  const pgTo=id=>{ const i=PGS.map(p=>p.id).lastIndexOf(id); closePage(PGS.length-1-i); }; // 그 이름의 페이지까지 돌아감(없으면 모두 닫음)
+  // 페이지에서 다른 화면으로 갈 때(go에서 부름): 앞으로 가면 이 페이지가 왼쪽으로 물러나고, 아니면 바로 걷음
+  function pgLeave(id,dir){ if(!PGS.length) return; if(dir!=='f'||SCR[id]===SCR[cur]){ closePage(PGS.length,true); return; } const p=pgTop(); closePage(PGS.length,true); p.e.dataset.pos='here'; p.e.style.zIndex=1; $('#pgs').appendChild(p.e); void p.e.offsetWidth; p.e.dataset.pos='left'; setTimeout(()=>p.e.remove(),340); }
+  // 알림은 맨 아래 버튼 바로 위, 버튼이 없으면 바닥 가까이
+  function pgToast(t){ const p=pgTop(), S=p?p.e:$('#s-'+SCR[cur]), c=S.querySelector('.cta')||S.querySelector('.tabbar'); if(c) toastAbove(t,c); else toastAt(t,690); }
+  function pgBusy(t,fn,ms=1000){ $('#busy span').textContent=t; $('#busy').classList.add('on'); later(()=>{ $('#busy').classList.remove('on'); $('#busy span').textContent='호출하고 있어요'; fn(); },ms); }
+
+  // 상태(이 화면을 여는 동안만)
+  const ME={name:'김영수',tel:'010-1234-5678',pic:'assets/tabs/avatar.png'}, FAM={on:true,name:'큰 아들',card:'농협카드 2374',st:'',had:true};
+  const CARDS=[{n:'농협카드',s:'농협',no:'6324',num:'6324 1321 **** ****',ex:'03/29',ic:'nh',nh:1},{n:'신한카드',s:'신한',no:'2321',num:'2321 5540 **** ****',ex:'08/28',ic:'shinhan'}], EASY={'토스페이':0,'카카오페이':0}; let cardI=0, ptAuto=true;
+  const cardLb=()=>CARDS.length?CARDS[cardI].n+' '+CARDS[cardI].no:'';
+  function syncPay(){ CARD.paySub=cardLb()||'등록된 카드 없음'; FAMILY.paySub=TRIPS.home.paySub=FAM.name+' '+FAM.card;
+    Object.keys(PAY).forEach(k=>{ if(PAY[k]==='가족계정 결제'&&!FAM.on) PAY[k]=CARDS.length?'카드 결제':'직접 결제'; if(PAY[k]==='카드 결제'&&!CARDS.length) PAY[k]='직접 결제'; }); }
+  const payNow=()=>{ const v=PAY.card; return v==='카드 결제'?cardLb():v==='가족계정 결제'?'가족 카드':v; }, famSt=()=>FAM.on?FAM.name+' 연결됨':FAM.st==='ok'?'가족이 수락했어요':FAM.st==='wait'?'수락 기다리는 중':'연결 안 됨';
+  const famBy=()=>josa(FAM.name,'이','가'), famOf=n=>`${esc(n)}의`, famTo=()=>FAM.name+(/님$/.test(FAM.name)?'께':'에게');
+
+  const NOTI=[{id:'assist',t:'보조모드가 새로 생겼어요',d:'10월 22일',nw:1,p:['호출하실 때 누를 곳을 파란 테두리와 말풍선으로 알려 드려요.','홈 위쪽의 [보조모드]를 누르시면 켜고 끌 수 있어요.','화면은 그대로라서 평소처럼 누르시면 돼요.'],c:['홈에서 켜 보기','tab:home']},
+    {id:'voice',t:'음성호출이 새로 생겼어요',d:'10월 15일',p:['이제 목적지를 말로 알려 주시면 택시를 호출해 드려요.','홈 화면의 [음성호출]을 누르시고 "모란시장"처럼 말씀해 주세요.','처음 한 번은 마이크를 써도 되는지 여쭤봐요.'],c:['음성호출 해 보기','go:vstart']},
+    {id:'check',t:'10월 18일 새벽에 서비스를 점검합니다',d:'10월 12일',p:['10월 18일 (일) 새벽 2시부터 4시까지 앱을 쓰실 수 없습니다.','이 시간에 택시가 필요하시면 가까운 콜택시에 전화해 주세요.','이미 예약하신 택시는 그대로 옵니다.']},
+    {id:'hangul',t:'한글날 고객센터 운영 시간 안내',d:'10월 6일',p:['10월 9일 (금) 한글날에는 고객센터 전화 상담을 쉽니다.','택시 호출은 평소처럼 하실 수 있어요.','급하지 않은 문의는 글로 남겨 주시면 다음 날부터 차례로 답해 드려요.'],c:['문의 남기기','pg:ask']},
+    {id:'fam',t:'가족계정으로 택시비를 대신 낼 수 있어요',d:'9월 20일',p:['가족이 자기 카드를 연결해 두면 택시비가 가족 카드로 결제돼요.','어르신은 카드를 따로 등록하지 않으셔도 돼요.','언제든 연결을 해제할 수 있어요.'],c:['가족계정 보기','pg:fam']},
+    {id:'priv',t:'개인정보 처리방침이 바뀝니다',d:'9월 1일',p:['10월 1일부터 새 개인정보 처리방침이 적용됩니다.','모으는 정보는 그대로이고, 보관 기간을 더 자세히 적었어요.','동의하지 않으시면 고객센터로 알려 주세요.'],c:['처리방침 보기','pg:term:priv']}];
+  const ntNew=()=>NOTI.filter(n=>n.nw).length;
+  // 이벤트: 기간 · 대상 · 받는 방법 · 알아 두실 점 순서(다른 택시 앱 이벤트 글의 뼈대를 짧게)
+  const EVV={}, EV=[{id:'voice',im:'ev3',big:'v_man',t:['음성호출 해 보고','500P 받으세요'],e:'10월 31일까지',per:'10월 1일부터 10월 31일까지',who:'음성호출을 처음 써 보시는 분',how:['홈에서 [음성호출]을 누르세요.','목적지를 말씀하시고 택시를 타세요.','다음 날 500P가 들어와요.'],no:['한 분이 한 번만 받으실 수 있어요.','호출을 취소하시면 받을 수 없어요.'],c:['음성호출 해 보기','vstart'],done:()=>EVV.voice,dn:'참여하셨어요. 500P는 내일 들어와요.',dc:['포인트 보기','ipoint']},
+    {id:'first',im:'ev1',big:'taxi',t:['첫 호출하고','1,000P 받으세요'],e:'11월 30일까지',per:'9월 1일부터 11월 30일까지',who:'앱으로 처음 호출하시는 분',how:['앱에서 택시를 호출하세요.','목적지까지 타고 가세요.','다음 날 1,000P가 들어와요.'],no:['한 분이 한 번만 받으실 수 있어요.','포인트는 카드로 결제하실 때 1P를 1원으로 써요.'],done:()=>true,dn:'9월 30일에 1,000P를 받으셨어요.',dc:['포인트 보기','ipoint']},
+    {id:'fam',im:'ev2',big:'fam',t:['가족계정 연결하고','쿠폰 2장 받으세요'],e:'10월 31일까지',per:'9월 20일부터 10월 31일까지',who:'가족계정을 처음 연결하시는 분',how:['내 정보에서 [가족계정 관리]를 누르세요.','가족에게 연결을 요청하세요.','가족이 수락하면 쿠폰 2장이 들어와요.'],no:['2,000원과 1,000원 할인 쿠폰이에요.','쿠폰은 한 번 타실 때 1장만 쓰실 수 있어요.','연결을 해제해도 받으신 쿠폰은 그대로 있어요.'],done:()=>FAM.had,dn:'쿠폰 2장을 받으셨어요.',dc:['쿠폰함 보기','icoupon']},
+    {id:'chuseok',end:1,big:'taxi',t:['추석 고향 가는 길','1,000원 할인'],e:'9월 27일에 끝났어요',per:'9월 24일부터 9월 27일까지',who:'추석 연휴에 택시를 타신 분',how:['연휴에 앱으로 택시를 호출하세요.','도착하면 1,000원이 저절로 할인돼요.'],no:['카드로 결제하실 때만 할인돼요.']},
+    {id:'join',end:1,big:'taxi',t:['가입하고','200P 받으세요'],e:'9월 30일에 끝났어요',per:'9월 1일부터 9월 30일까지',who:'타유에 처음 가입하신 분',how:['휴대폰 번호로 가입하세요.','바로 200P가 들어와요.'],no:['한 분이 한 번만 받으실 수 있어요.']}];
+  let evI='voice', evFrom='ievent'; const BDON='<span class="bdg"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1b7c50"/><path d="M4.6 8.2l2.2 2.2 4.6-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>진행 중</span>';
+  function evOpen(id,from){ evI=id; evFrom=from||'ievent'; go('ievdet',false,'f'); }
+  function evList(){ const B=$('#evB'); B.innerHTML=EV.filter(e=>!e.end).map(e=>`<button type="button" class="evc go" data-e="${e.id}"><span class="th"><img src="assets/my/${e.im}.png" alt=""${e.id==='first'?' style="left:0;top:0;width:72px;height:72px"':''}></span>${e.done()?'<span class="bdg dn">참여했어요</span>':BDON}<span class="et">${e.t.join(' <br>')}</span><span class="ed">${e.e}</span><i class="ch">›</i></button>`).join('')+'<p class="xl">끝난 이벤트</p><div class="xc">'+EV.filter(e=>e.end).map(e=>`<button type="button" class="xr" data-e="${e.id}"><span class="tx"><b>${e.t.join(' ')}</b><small>${e.e}</small></span>${CH}</button>`).join('')+'</div>'; B.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>evOpen(b.dataset.e)); }
+  function evDet(){ const e=EV.find(x=>x.id===evI), d=!e.end&&e.done(), B=$('#evD'), c=$('#evCall'); B.scrollTop=0;
+    B.innerHTML=`<div class="evb"><img src="assets/ob/${e.big}.webp" alt=""></div><h2 class="xh">${e.t.join(' ')}</h2><p class="xd">${e.per}</p>${d?'<div style="height:14px"></div>'+xinfo(e.dn):''}<p class="xl">받으실 수 있는 분</p><p class="xp">${e.who}</p><p class="xl">받는 방법</p><ol class="xol">${e.how.map((h,i)=>`<li><i>${i+1}</i><span>${h}</span></li>`).join('')}</ol><p class="xl">알아 두세요</p><ul class="xul">${e.no.map(n=>`<li>${n}</li>`).join('')}</ul>`;
+    const C=e.end?['끝난 이벤트예요']:d?e.dc:e.c; c.textContent=C[0]; c.className='cta '+(e.end?'disabled':'primary'); c.setAttribute('aria-disabled',!!e.end); c.onclick=()=>{ if(C[1]) go(C[1],false,'f'); }; }
+
+  // 이용 기록 — 데모에서 끝까지 타시면 맨 위에 오늘 기록이 더해짐
+  const H137='수정구 수정로 137', HD=['경기 12가 1234','서울 34나 5678'], HIST=[
+    {m:'10월',d:'10월 9일 (금)',t:'오후 2:10',end:'2:17',n:'모란시장',a:'중원구 둔촌대로 68',f:H137,fee:7200,dc:['쿠폰 할인',1000],r:0},{m:'10월',d:'10월 7일 (수)',t:'오전 9:40',end:'10:02',n:'분당서울대학교병원',a:'분당구 구미로173번길 82',f:H137,fee:12400,r:0},
+    {m:'10월',d:'10월 3일 (토)',t:'오후 4:25',end:'4:41',n:'이마트 성남점',a:'수정구 수정로 201',f:'중원구 둔촌대로 68',fee:5800,dc:['포인트 할인',200],r:0},{m:'9월',d:'9월 30일 (수)',t:'오전 10:20',end:'10:28',n:'성남시의료원',a:'수정구 수정로171번길 10',f:H137,fee:5300,r:1},{m:'9월',d:'9월 29일 (화)',t:'오후 1:05',end:'1:16',n:'성남시청',a:'중원구 성남대로 997',f:H137,fee:8600,r:1}];
+  let hi=1, hLog=false; const hDay=h=>h.td?'오늘':h.d.replace(/ \(.*/,''), hPay=h=>h.pay||'농협카드 6324', hSum=h=>h.fee-(h.dc?h.dc[1]:0);
+  function logRide(){ if(hLog) return; hLog=true; const T=TRIP(), E=EST(), dir=!T||T.direct; HIST.unshift({td:1,m:'10월',d:'10월 26일 (월)',t:'오전 9:30',end:E.arr.replace(/^오[전후] /,''),n:T?T.to==='집'?SCP.home?SCP.home[0]:'집':T.to:'모란시장',a:T&&T.addr?shortAd(T.addr):T&&T.to==='집'?'수정구 수정로 131':T&&T.to==='성남중앙병원'?'중원구 산성대로476번길 12':'중원구 둔촌대로 68',f:T?T.from:H137,fee:E.fare,dc:dir?null:[T.discount,tDisc(T)],pay:dir?'직접 결제':T.paySub,r:0}); hi++; DRV[0][1]='흰색 쏘나타, '+HIST.filter(h=>!h.r).length+'번 타셨어요'; if(flow==='voice') EVV.voice=1; }
+  function histList(){ const B=$('#ihB'); let m=''; B.innerHTML=HIST.map((h,i)=>{ let s=''; if(h.m!==m){ s=(m?'</div>':'')+`<p class="xl">${h.m}</p><div class="xc">`; m=h.m; } return s+`<button type="button" class="xr hr" data-i="${i}"><span class="tx"><small>${h.td?'오늘':h.d} ${h.t}</small><b>${esc(h.n)}</b><small>${esc(h.f)}에서 출발</small>${h.dc?`<small class="x">${roeul(h.dc[0].replace(/ 할인$/,''))} ${won(h.dc[1])} 할인</small>`:''}</span><span class="pr">${won(hSum(h))}</span>${CH}</button>`; }).join('')+'</div>'; B.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ hi=+b.dataset.i; go('idet'); }); }
+  const hCard=(h,o)=>`<div class="xc p">${o||''}${kvr('출발','성남시 '+esc(h.f))}${kvr('도착',esc(h.n))}${kvr('운행 시간',h.t+' - '+h.end)}<div class="xline"></div>${kvr('요금',won(h.fee))}${h.dc?kvr(h.dc[0],'−'+won(h.dc[1])):''}${kvr('결제 금액',won(hSum(h)),1)}<div style="height:6px"></div>${kvr('결제수단',esc(hPay(h)))}</div>`;
+  function histDet(){ const h=HIST[hi], B=$('#idB'), D=DRV[h.r]; B.scrollTop=0; B.innerHTML=`<p class="xl">${h.td?'오늘':h.d} ${h.t}</p>${hCard(h)}<div class="xc p">${kvr('기사님',D[0].split(' ')[0]+' 기사님')}${kvr('차량',D[2].split(', ')[1]+', '+HD[h.r])}</div><div class="xc"><button type="button" class="xr" id="idRc"><img src="assets/tabs/m_receipt.png" alt=""><span class="tx"><b>영수증 보기</b></span>${CH}</button><button type="button" class="xr" id="idLo"><img src="assets/tabs/m_lost.png" alt=""><span class="tx"><b>물건을 두고 내렸어요</b></span>${h.lost?'<span class="v">접수했어요</span>':''}${CH}</button></div>`; $('#idRc').onclick=()=>openPage('rcpt',hi); $('#idLo').onclick=()=>openPage('lost',hi); }
+  $('#idAgain').onclick=()=>{ const h=HIST[hi]; favCall([h.n,h.a]); };
+
+  // 단골 기사님
+  const DOFF=[0,0]; let drvEd=false; const drvN=()=>DOFF.filter(x=>!x).length;
+  function drvPage(){ const B=$('#drB'), E=$('#drEd'), L=[[0,'drv1'],[1,'drv2']].map(([i,im])=>{ const h=HIST.filter(x=>x.r===i); return [i,im,h.length+'번 타셨어요 (마지막 '+hDay(h[0])+')']; }).filter(([i])=>!DOFF[i]); if(!L.length) drvEd=false; E.textContent=drvEd?'완료':'편집'; E.hidden=!L.length;
+    B.innerHTML=!L.length?'<div class="xno" style="padding-top:88px"><img src="assets/tabs/m_driver.png" alt="" style="width:72px;height:72px;margin-bottom:16px"><h2 class="xh b">아직 단골 기사님이 없어요</h2><p class="xd" style="font-size:18px;line-height:27px;margin-top:8px">택시를 타고 평가하실 때 <br>\'이 기사님 또 만나기\'를 골라 주세요.</p></div>'
+      :`<p class="xp" style="margin-bottom:16px;color:var(--label-neutral)">${drvEd?'빼신 기사님께는 따로 알리지 않아요.':"'이 기사님 또 만나기'를 <br>누르셨던 기사님이에요."}</p>`+L.map(([i,im,b])=>{ const D=DRV[i], [n,s]=D[0].split(' 기사님 '); return `<div class="xc drc"><img src="assets/tabs/${im}.png" alt=""><div class="tx"><b>${n} 기사님</b>${drvEd?'':`<span>${s}</span>`}<small>${D[2].split(', ')[1]}${drvEd?'</small><small>':', '}${HD[i]}</small>${drvEd?'':`<small>${b}</small>`}</div>${drvEd?`<button type="button" class="xs gr" data-i="${i}" aria-label="${n} 기사님 빼기">빼기</button>`:''}</div>`; }).join('')+(drvEd?'':xinfo('예약은 이 기사님들께 먼저 여쭤봐요.'));
+    B.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; dialog({kind:'r',top:258,h:264,t:DRV[i][0].split(' ')[0]+' 기사님을 뺄까요?',d:'예약하실 때 먼저 여쭤보지 않아요.',a:'그대로 두기',b:'빼기',aTop:132,bTop:192,onB:()=>{ const was=RS.drv[i]; DOFF[i]=1; RS.drv[i]=0; drvPage(); snack('기사님을 뺐어요.',()=>{ DOFF[i]=0; RS.drv[i]=was; if(cur==='idrv') drvPage(); }); }}); }); }
+  $('#drEd').onclick=()=>{ drvEd=!drvEd; drvPage(); };
+
+  const TERM={svc:['서비스 이용약관',[['제1조 (목적)','이 약관은 타유가 제공하는 택시 호출 서비스를 이용하는 데 필요한 내용을 정합니다.'],['제2조 (서비스 내용)','타유는 택시 호출, 요금 결제, 가족계정 결제를 돕습니다.'],['제3조 (취소와 수수료)','배차 후 2분이 지나 취소하시면 결제 방법에 따라 수수료가 결제되거나 잠시 호출할 수 없습니다.']]],
+    priv:['개인정보 처리방침',[['제1조 (모으는 정보)','이름, 휴대폰 번호, 위치, 결제수단 정보를 모읍니다.'],['제2조 (쓰는 곳)','택시 호출, 요금 결제, 문의 답변에만 씁니다.'],['제3조 (보관 기간)','탈퇴하시면 바로 지웁니다. 법에서 정한 기록은 정한 기간 동안 보관합니다.']]],
+    loc:['위치기반서비스 이용약관',[['제1조 (목적)','이 약관은 타유가 위치 정보로 제공하는 서비스에 필요한 내용을 정합니다.'],['제2조 (위치 정보 이용)','지금 계신 곳을 출발지로 정하고, 택시가 오는 길을 보여 드리는 데 씁니다.'],['제3조 (가족에게 보내기)','[내 위치 보내기]를 누르실 때만 고르신 분께 위치를 보냅니다.']]],
+    third:['제3자 정보 제공',[['제1조 (받는 곳)','배차된 기사님과 결제 회사에 드립니다.'],['제2조 (드리는 정보)','기사님께는 타실 곳, 목적지, 안심번호를 드리고, 결제 회사에는 결제 정보를 드립니다.'],['제3조 (보관 기간)','운행과 결제가 끝나면 법에서 정한 기간 동안만 보관합니다.']]],
+    mkt:['마케팅 정보 수신 동의 (선택)',[['제1조 (받는 정보)','쿠폰, 이벤트, 새 기능 소식을 보내 드립니다.'],['제2조 (받는 방법)','앱 알림과 문자로 보내 드립니다.'],['제3조 (동의 철회)','내 정보의 알림 설정에서 언제든 끄실 수 있습니다.']]],
+    oss:['오픈소스 라이선스',[['','타유는 아래 오픈소스를 사용합니다.'],['Noto Sans KR','SIL Open Font License 1.1'],['OpenStreetMap','장소 이름과 위치, 길찾기에 쓰는 지도 자료 (ODbL)']]]};
+  const FAQ=[['cancel','택시를 취소하면 돈을 내나요?',['택시가 잡히고 2분 안에 취소하시면 돈을 내지 않으셔도 돼요.','2분이 지나거나 택시가 도착한 뒤에 취소하시면 카드 결제는 수수료 2,000원이 결제되고, 직접 결제는 5분 동안 호출할 수 없습니다.','택시가 안내한 시간보다 5분 넘게 늦으면 언제 취소하셔도 괜찮아요.']],
+    ['fam','가족 카드로 결제하려면 어떻게 하나요?',['내 정보의 [가족계정 관리]에서 가족에게 연결을 요청하세요.','가족이 수락하면 호출하실 때 \'가족계정 결제\'를 고르실 수 있어요.'],['가족계정 보기','pg:fam']],
+    ['lost','두고 내린 물건은 어떻게 찾나요?',['내리신 뒤 24시간 안에는 기사님께 바로 전화하실 수 있어요.','그 뒤에는 분실물을 접수해 주세요. 고객센터가 기사님께 연락해 드려요.'],['두고 내린 물건 찾기','pg:lost:0']],
+    ['pay','요금은 언제 내나요?',['목적지에 도착하면 미터기 요금이 등록하신 카드로 결제돼요.','직접 결제를 고르셨으면 내리실 때 기사님께 내세요.']],
+    ['quick','빠른호출은 무엇인가요?',['목적지를 정하지 않고 바로 택시를 호출하는 기능이에요.','택시에 타신 뒤 기사님께 목적지를 말씀하세요.']],
+    ['noshow','택시가 안 오면 어떻게 하나요?',['화면의 [전화]를 누르시면 기사님과 바로 통화하실 수 있어요.','기사님이 취소하면 다른 택시를 다시 찾아 드려요. 돈은 내지 않으셔도 돼요.']],
+    ['place','집이나 병원을 미리 저장할 수 있나요?',['아래 [내 장소] 탭에서 집, 병원, 쇼핑 장소를 등록하세요.','등록해 두시면 홈에서 한 번에 호출하실 수 있어요.']],
+    ['wheel','휠체어를 실을 수 있나요?',['접을 수 있는 휠체어와 보행기는 일반 택시에 실을 수 있어요.','호출하기 전에 [기사님께 부탁]에서 켜 두시면 기사님께 미리 전해요.']]];
+  let faqOn='', ASK=null;
+  const callHelp=()=>openCall('타유 고객센터','1588-0000에 전화를 걸고 있어요…',IC_PHONE);
+  // 글 한 줄 적기(이름 바꾸기 · 카드 이름 · 내 장소 이름): 저장 버튼을 입력 칸 바로 아래에 둬서 키보드에 가리지 않음
+  const askName=o=>{ openPage('name','',{o,v:o.v}); };
+  // 숫자 적기(휴대폰 번호, 카드): o = {t, st, h, len, f 보이는 모양, eg 예시값, msg, chk 틀리면 이유, ok}
+  const numKb=eg=>`<div class="obkb"><div class="sg"><button type="button" aria-label="예시 번호 넣기"><span>예시 ${eg}</span></button></div><img src="assets/ob/kb_num.webp" alt="">`+['1','2','3','4','5','6','7','8','9','0','b'].map((k,i)=>`<button type="button" class="k" data-k="${k}" aria-label="${k==='b'?'지우기':k}" style="left:${k==='0'?92:k==='b'?268:[4,92,180][i%3]}px;top:${k==='0'?231:k==='b'?54:54+59*Math.floor(i/3)}px"></button>`).join('')+'</div>';
+  const askNum=o=>{ openPage('num','',{o,v:o.v||''}); };
+  function numPaint(p){ const o=p.o, full=p.v.length===o.len, F=p.e.querySelector('.obfld'), M=p.e.querySelector('.nmsg'), C=p.e.querySelector('.cta'); F.className='obfld'+(p.err?' bad':p.e.querySelector('.obkb').classList.contains('on')?' on':''); F.innerHTML=(p.v?esc(o.f(p.v)):`<span class="ph">${o.ph}</span>`)+'<i class="ca"></i>'; if(!p.v) F.insertBefore(F.lastChild,F.firstChild); M.className='nmsg'+(p.err?' bad':o.good?' ok':''); M.textContent=p.err||o.msg; C.className='cta '+(full&&!p.err?'primary':'disabled'); C.setAttribute('aria-disabled',!(full&&!p.err)); }
+  function numKey(p,k){ p.err=''; p.v=k==='b'?p.v.slice(0,-1):p.v.length<p.o.len?p.v+k:p.v; if(p.v.length===p.o.len){ p.err=(p.o.chk&&p.o.chk(p.v))||''; if(!p.err) pgKb(false); } numPaint(p); }
+  // 새 카드: 1 번호 → 2 유효기간 → 3 CVC → 4 생년월일 → 5 비밀번호 앞 두 자리 → 확인. 적은 숫자는 끝나면 지움
+  let CN={}; const mmdd=v=>{ const m=+v.slice(2,4), d=+v.slice(4,6); return m<1||m>12||d<1||d>31; };
+  const CST=[{k:'no',h:'카드 번호를 <br>입력해 주세요.',len:16,f:v=>v.replace(/(.{4})(?=.)/g,'$1 '),ph:'숫자 16자리',eg:'4330 1234 1234 1234',msg:'데모예요. 실제 카드 번호는 넣지 마세요.',n:'카드 번호'},
+    {k:'ex',h:'카드 유효기간을 <br>입력해 주세요.',len:4,f:v=>v.length>2?v.slice(0,2)+'/'+v.slice(2):v,ph:'월/년',eg:'08/29',msg:'월, 년 순서예요. 예) 12/30',n:'유효기간',chk:v=>{ const m=+v.slice(0,2), y=+v.slice(2); return m<1||m>12?'월은 01부터 12까지예요. 다시 확인해 주세요.':y<26||(y===26&&m<10)?'유효기간이 지난 카드예요.':''; }},
+    {k:'cv',h:'CVC 번호를 <br>입력해 주세요.',len:3,f:v=>'●'.repeat(v.length),ph:'숫자 3자리',eg:'123',msg:'카드 뒷면에 있는 숫자 3자리예요.',n:'CVC 번호'},
+    {k:'bd',h:'생년월일을 <br>입력해 주세요.',len:6,f:v=>v,ph:'숫자 6자리',eg:'570307',msg:'예) 1957년 3월 7일은 570307',n:'생년월일',chk:v=>mmdd(v)?'날짜가 맞지 않아요. 다시 확인해 주세요.':''},
+    {k:'pw',h:'카드 비밀번호 앞 <br>2자리를 입력해 주세요.',len:2,f:v=>'●'.repeat(v.length),ph:'숫자 2자리',eg:'12',msg:'비밀번호 네 자리 가운데 앞 두 자리예요.',n:'비밀번호 앞 2자리'}];
+  const cardStep=(i,ed)=>askNum({...CST[i],t:'카드 등록하기',st:(i+1)+'/5 단계',v:CN[CST[i].k]||'',ok:v=>{ CN[CST[i].k]=v; if(ed) closePage(); else if(i<4) cardStep(i+1); else openPage('cardok'); }});
+  const cface=c=>`<div class="cface">${c.nh?'<img class="lg" src="assets/pay/nhbank.png" alt="NH농협은행"><img class="vs" src="assets/pay/visa.png" alt="VISA">':`<p class="ln2">${esc(c.n)}</p>`}<p class="nb">${c.num}</p><p class="xp2">${c.ex}</p></div>`, cic=c=>`<img src="assets/${c.ic?'pay/'+c.ic:'ic_pay_card'}.png" alt="">`;
+  function famAsk(){ gsheet({t:'가족에게 연결을 요청할까요?',d:'가족이 수락하면 가족 카드로 결제돼요.',center:true,gap:24,dim:true,hold:false,acts:[['문자로 보내기','p',()=>famSend('문자')],['카카오톡으로 보내기','g',()=>famSend('카카오톡')]]}); }
+  let famT=0; function famSend(n){ openCall(n,'요청을 보낼 화면을 열고 있어요…',IC_SMS,'닫기'); FAM.st='wait'; if(pgTop()&&pgTop().id==='fam') pgRe(); clearTimeout(famT); famT=setTimeout(()=>{ if(FAM.st!=='wait') return; FAM.st='ok'; const p=pgTop(); if(p&&p.id==='fam') pgRe(); else if(cur==='imain') renderInfo(); },6000); }
+  function pickPay(p,v){ const k=p.arg==='go'?payKey():'card'; PAY[k]=v; syncPay(); if(isTrip()) applyTrip(); if(p.arg==='go') closePage(); else pgRe(); }
+  const ASKK=['결제나 요금','기사님이나 차량','앱 사용','그 밖의 문의'], LOSTK=['휴대폰','지갑이나 카드','가방이나 쇼핑백','우산','그 밖의 물건'];
+
+  const PG={
+    noti:{t:'공지사항',s:'새 기능, 점검, 운영 시간을 알려 드려요. 새 글을 읽으시면 내 정보의 빨간 점이 사라져요.',h:()=>'<div class="xc">'+NOTI.map(n=>`<button type="button" class="xr" data-a="pg:notid:${n.id}" style="padding-top:13px;padding-bottom:14px"><span class="tx"><b>${n.nw?'<span class="nw">새 글</span>':''}${n.t}</b><small>${n.d}</small></span>${CH}</button>`).join('')+'</div>'},
+    notid:{t:'공지사항',cls:'wh',h:p=>{ const n=NOTI.find(x=>x.id===p.arg); n.nw=0; return `<h2 class="xh">${n.t}</h2><p class="xd">${n.d}</p><div class="xline"></div>`+n.p.map(t=>`<p class="xp">${t}</p>`).join(''); },cta:p=>{ const n=NOTI.find(x=>x.id===p.arg); return n.c||null; }},
+    help:{t:'고객센터',s:'자주 묻는 질문을 먼저 보여 주고, 글과 전화로도 물어보실 수 있어요.',h:()=>'<div class="xc">'+xrow('pg:faq','자주 묻는 질문',{s:'궁금한 것을 먼저 찾아보세요.'})+xrow('pg:ask','서비스 문의',{s:'글로 남기시면 답을 드려요.'})+xrow('pg:lost:0','두고 내린 물건',{s:'최근에 타신 택시에서 찾아 드려요.'})+'</div>'
+        +(ASK?`<p class="xl">보내신 문의</p><div class="xc p"><p class="t18b" style="line-height:24px">${ASK}</p><p class="xd" style="padding:0">답변을 준비하고 있어요. 문자로 알려 드려요.</p></div>`:'')
+        +`<p class="xl">전화 상담</p><div class="xc"><button type="button" class="xr" data-a="call" style="min-height:80px"><span class="tx"><b style="margin-top:-3px;font:700 22px/28px var(--font-body);letter-spacing:-.02em">1588-0000</b><small>평일 오전 9시 ~ 오후 6시</small></span><span class="t16b bl">전화하기 ›</span></button></div><p class="xl">많이 찾는 질문</p><div class="xc">`+FAQ.slice(0,3).map(f=>xrow('pg:faq:'+f[0],f[1])).join('')+'</div>',on:{call:callHelp}},
+    faq:{t:'자주 묻는 질문',s:'질문을 누르시면 바로 아래에 답이 나와요.',h:p=>{ if(p.arg!=null&&!p.k){ p.k=1; faqOn=p.arg; } else if(!p.k){ p.k=1; faqOn=''; } return FAQ.map(([k,q,a,c])=>`<div class="xq${faqOn===k?' on':''}"><button type="button" class="xr" data-a="q:${k}" aria-expanded="${faqOn===k}"><span class="tx"><b>${q}</b></span>${CH}</button><div class="an">${a.map(x=>`<p>${x}</p>`).join('')}${c?`<button type="button" class="xt" style="display:block;padding:0;margin-bottom:-10px" data-a="${c[1]}">${c[0]} ›</button>`:''}</div></div>`).join('')+`<p class="xl" style="text-align:center;margin-bottom:8px">찾으시는 답이 없나요?</p><button type="button" class="xb o" data-a="pg:ask">서비스 문의하기</button>`; },
+      on:{q:(k,p,b)=>{ faqOn=faqOn===k?'':k; pgRe(); if(faqOn){ const e=p.e.querySelector('.xq.on'), B=p.e.querySelector('.pgb'), o=e.offsetTop+e.offsetHeight+16-B.scrollTop-B.clientHeight; if(o>0) B.scrollTop+=Math.min(o,e.offsetTop-B.scrollTop-16); } }}},
+    ask:{t:'서비스 문의',s:'무엇에 대한 문의인지 고르고 내용을 적으면 보낼 수 있어요. 데모라서 실제로 보내지는 않아요.',h:p=>`<h2 class="xh b">무엇을 도와드릴까요?</h2><div class="xc" role="radiogroup" aria-label="문의 종류" style="margin-top:12px">${ASKK.map((t,i)=>xradio('k:'+i,p.i===i,t)).join('')}</div><p class="xl">내용</p><textarea class="xta" aria-label="문의 내용" placeholder="내용을 적어 주세요." maxlength="500">${esc(p.v||'')}</textarea><p class="xd" style="margin-top:8px">답변은 문자로 알려 드려요.</p>`,
+      cta:p=>['보내기','send',p.i==null?'무엇에 대한 문의인지 골라 주세요.':!(p.v||'').trim()?'내용을 적어 주세요.':''],m:p=>{ const t=p.e.querySelector('textarea'); t.oninput=()=>{ const was=!!(p.v||'').trim(); p.v=t.value; if(was!==!!p.v.trim()&&p.i!=null) pgCta(p); }; },
+      on:{k:(i,p)=>{ p.i=+i; pgRe(); },send:(a,p)=>pgBusy('문의를 보내고 있어요',()=>{ ASK=ASKK[p.i]; closePage(); pgToast('문의를 보냈어요.'); })}},
+    lost:{t:'두고 내린 물건',s:'내리신 뒤 24시간 동안은 기사님께 바로 전화하고, 그 뒤에는 고객센터가 대신 연락해요. 데모에서 끝까지 타 보시면 전화 화면이 나와요.',h:p=>{ const h=HIST[p.arg], D=DRV[h.r], n=D[0].split(' ')[0]+' 기사님'; const card=`<div class="xc drc"><img src="assets/tabs/drv${h.r+1}.png" alt=""><div class="tx"><b>${n}</b><small>${D[2].split(', ')[1]}, ${HD[h.r]}</small><small>${h.td?'오늘':h.d} ${h.t}</small></div></div>`;
+        if(h.lost) return `<h2 class="xh b">분실물을 접수했어요</h2><p class="xd" style="font-size:18px;line-height:27px;margin:4px 0 16px">고객센터가 기사님께 연락하고 있어요. 찾으면 문자로 알려 드려요.</p>${card}<div class="xc p">${kvr('물건',h.lost)}${kvr('도착한 곳',esc(h.n))}</div>`+xinfo('며칠이 지나도 못 찾으시면 경찰청 유실물 누리집(lost112)에서도 찾아보세요.');
+        return h.td?`<h2 class="xh b">기사님께 바로 전화해 보세요</h2><p class="xd" style="font-size:18px;line-height:27px;margin:4px 0 16px">내리신 뒤 24시간 동안 안심번호로 연결돼요.</p>${card}`+xinfo('받지 않으시면 잠시 뒤 다시 걸어 주세요.')+'<button type="button" class="xt" style="margin-top:8px" data-a="pg:lostf:'+p.arg+'">분실물 접수하기 ›</button>'
+          :`<h2 class="xh b">고객센터가 찾아 드려요</h2><p class="xd" style="font-size:18px;line-height:27px;margin:4px 0 16px">내리신 지 24시간이 지나 기사님과 바로 통화하실 수는 없어요. 접수하시면 대신 연락해 드려요.</p>${card}`+xinfo('현금이나 귀중품은 경찰서에도 함께 신고해 주세요.'); },
+      cta:p=>{ const h=HIST[p.arg]; return h.lost?['전화로 물어보기','help']:h.td?['기사님께 전화','call']:['분실물 접수하기','pg:lostf:'+p.arg]; },on:{help:callHelp,call:(a,p)=>openCall(DRV[HIST[p.arg].r][0].split(' ')[0]+' 기사님','안심번호로 전화를 걸고 있어요…')}},
+    lostf:{t:'분실물 접수',h:p=>`<h2 class="xh b">어떤 물건을 두고 내리셨나요?</h2><p class="xd">고객센터가 기사님께 연락해 드려요.</p><div class="xc" role="radiogroup" aria-label="물건" style="margin-top:12px">${LOSTK.map((t,i)=>xradio('k:'+i,p.i===i,t)).join('')}</div><p class="xl">색이나 모양 (선택)</p><textarea class="xta" style="height:84px" aria-label="색이나 모양" placeholder="예) 검은색 지갑" maxlength="200">${esc(p.v||'')}</textarea>`,
+      cta:p=>['접수하기','send',p.i==null?'물건을 골라 주세요.':''],m:p=>{ const t=p.e.querySelector('textarea'); t.oninput=()=>{ p.v=t.value; }; },on:{k:(i,p)=>{ p.i=+i; pgRe(); },send:(a,p)=>pgBusy('접수하고 있어요',()=>{ HIST[p.arg].lost=LOSTK[p.i]; closePage(); pgToast('분실물을 접수했어요.'); })}},
+    rcpt:{t:'영수증',s:'운행 정보와 결제 금액을 한 장에 모았어요.',h:p=>{ const h=HIST[p.arg]; return hCard(h,`<h2 class="xh" style="padding:0;text-align:center">택시 이용 영수증</h2><div class="xline"></div>${kvr('이용한 날','2026년 '+h.d)}`)+`<div class="xc p">${kvr('차량 번호',HD[h.r])}${kvr('운수사','성남운수(주)')}</div>`; },cta:()=>['영수증 보내기','send'],
+      on:{send:()=>gsheet({t:'누구에게 보낼까요?',d:'영수증을 그림으로 보내요.',center:true,gap:24,dim:true,hold:false,acts:[...(FAM.on?[[famTo()+' 보내기','p',()=>pgToast('영수증을 보냈어요.')]]:[]),['문자로 보내기','g',()=>openCall('문자','문자를 열고 있어요…',IC_SMS,'닫기')],['카카오톡으로 보내기','g',()=>openCall('카카오톡','카카오톡을 열고 있어요…',IC_SMS,'닫기')]]})}},
+    lang:{t:'언어 설정',h:()=>`<p class="xd" style="margin-bottom:12px">앱 글자와 음성 안내가 이 언어로 바뀌어요.</p><div class="xc" role="radiogroup" aria-label="언어">${['한국어','English','中文','日本語'].map((t,i)=>xradio('k:'+i,!i,t)).join('')}</div>`,on:{k:i=>{ if(+i) pgToast('데모는 한국어로만 보실 수 있어요.'); }}},
+    terms:{t:'약관 및 정책',h:()=>'<div class="xc">'+['svc','priv','loc','third','mkt','oss'].map(k=>xrow('pg:term:'+k,TERM[k][0])).join('')+'</div>'},
+    term:{t:p=>p.arg==='mkt'?'마케팅 정보 수신 동의':TERM[p.arg][0],cls:'wh',h:p=>{ const [t,L]=TERM[p.arg]; return `<h2 class="xh">${t}</h2>${p.arg==='oss'?'':'<p class="xd">시행일 2026년 10월 1일</p>'}<div class="xline"></div>`+L.map(([a,b])=>`${a?`<p class="t18b" style="margin:14px 0 4px;padding:0 2px;line-height:27px">${a}</p>`:''}<p class="xp">${b}</p>`).join(''); }},
+    ver:{t:'버전 정보',h:()=>`<div class="xno" style="padding:16px 0 20px"><img src="assets/app_icon_192.png" alt="" style="width:88px;height:88px;border-radius:20px"><h2 class="xh" style="margin-top:14px">타유 1.2.0</h2><p class="xd">최신 버전을 쓰고 계세요.</p></div><p class="xl" style="margin-top:0">바뀐 내용</p><div class="xc">${[['1.2.0','10월 22일','호출을 도와 드리는 보조모드가 생겼어요.'],['1.1.0','10월 15일','말로 택시를 부르는 음성호출이 생겼어요.'],['1.0.0','9월 1일','타유를 처음 선보였어요.']].map(([v,d,t])=>`<div class="xr" style="padding-top:13px;padding-bottom:14px"><span class="tx"><small>${v}, ${d}</small><b>${t.replace('부르는','호출하는')}</b></span></div>`).join('')}</div><div class="xc">${xrow('pg:term:oss','오픈소스 라이선스')}</div>`},
+    me:{t:'프로필 수정',s:'이름, 휴대폰 번호, 사진을 바꿀 수 있어요.',h:()=>`<img class="mepic" src="${ME.pic==='assets/tabs/avatar.png'?ME.pic:esc(ME.pic)}" alt="내 사진"><button type="button" class="xt c" data-a="pic">사진 바꾸기 ›</button><div class="xc" style="margin-top:8px">${xrow('name','이름',{v:esc(ME.name)})}${xrow('tel','휴대폰 번호',{v:ME.tel})}</div><div class="xc">${xrow('out','로그아웃')}</div><button type="button" class="xt gy" style="margin-top:8px" data-a="pg:bye">회원 탈퇴 ›</button>`,
+      on:{pic:()=>gsheet({t:'사진을 바꿀까요?',center:true,gap:24,dim:true,hold:false,acts:[['앨범에서 고르기','p',mePic],['기본 그림 쓰기','g',()=>{ ME.pic='assets/tabs/avatar.png'; pgRe(); pgToast('기본 그림으로 바꿨어요.'); }]]}),
+        name:()=>askName({t:'이름 바꾸기',h:'이름을 입력해 주세요.',v:ME.name,max:10,ok:v=>{ ME.name=v; },done:'이름을 바꿨어요.'}),
+        tel:()=>askNum({t:'휴대폰 번호 바꾸기',st:'',h:'새 휴대폰 번호를 <br>입력해 주세요.',len:11,f:obFmt,ph:'숫자 11자리',eg:'010-5678-1234',msg:'문자로 확인 번호를 보내 드려요.',cta:'다음',chk:v=>!/^010/.test(v)?'010으로 시작하는 번호를 입력해 주세요.':obFmt(v)===ME.tel?'지금 쓰시는 번호예요.':'',
+          ok:n=>askNum({t:'휴대폰 번호 바꾸기',st:'',h:'문자로 받은 번호 <br>6자리를 입력해 주세요.',len:6,f:v=>v,ph:'숫자 6자리',eg:'322456',msg:'문자를 보냈어요.',good:1,re:1,cta:'번호 바꾸기',chk:v=>v!=='322456'?'번호가 맞지 않아요. 다시 확인해 주세요.':'',ok:()=>pgBusy('번호를 바꾸고 있어요',()=>{ ME.tel=obFmt(n); pgTo('me'); pgToast('휴대폰 번호를 바꿨어요.'); })})}),
+        out:()=>dialog({kind:'r',top:258,h:264,t:'로그아웃할까요?',d:'휴대폰 번호로 다시 로그인하시면 돼요.',a:'계속 쓰기',b:'로그아웃',aTop:132,bTop:192,onB:()=>go('ostart',false,'i')})}},
+    bye:{t:'회원 탈퇴',h:p=>`<h2 class="xh b">탈퇴하시기 전에 확인해 주세요</h2><div class="xc p" style="margin-top:12px"><ul class="xul k"><li>쿠폰 ${cpTotal()}장과 포인트 1,200P가 사라집니다.</li>${FAM.on?'<li>가족계정 연결이 해제됩니다.</li>':''}<li>이용 기록을 다시 볼 수 없습니다.</li></ul></div><button type="button" class="xck" role="checkbox" aria-checked="${!!p.ok}" data-a="ck" style="margin-top:8px"><span class="obck"><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6l4 4 8-8"/></svg></span>위 내용을 확인했어요.</button>`,cta:p=>['탈퇴하기','out',p.ok?'':'위 내용을 확인하고 체크해 주세요.'],
+      on:{ck:(a,p)=>{ p.ok=!p.ok; pgRe(); },out:()=>dialog({kind:'r',top:258,h:264,t:'정말 탈퇴할까요?',d:'탈퇴하시면 되돌릴 수 없습니다.',a:'계속 쓰기',b:'탈퇴하기',aTop:132,bTop:192,onB:()=>pgBusy('탈퇴하고 있어요',()=>openPage('byed'))})}},
+    byed:{al:'탈퇴 완료',h:()=>'<div class="xno" style="padding-top:190px"><h2 class="xh b">탈퇴했습니다</h2><p class="xd" style="font-size:18px;line-height:27px;margin-top:8px">그동안 이용해 주셔서 감사합니다.</p></div>',cta:()=>['확인','ok'],back:()=>go('ostart',false,'i'),on:{ok:()=>go('ostart',false,'i')}},
+    name:{t:p=>p.o.t,h:p=>`<h2 class="xh b">${p.o.h}</h2>${p.o.sub?`<p class="xd">${p.o.sub}</p>`:''}<input class="xin" type="text" value="${esc(p.v)}" maxlength="${p.o.max}" aria-label="${p.o.t}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" style="margin-top:16px"><div class="kv" style="margin:8px 2px 0"><span id="nmH">${p.o.hint||''}</span><b id="nmC" style="font-weight:400"></b></div><button type="button" class="xb off" style="margin-top:20px" id="nmOk">저장</button>`,
+      m:p=>{ const i=p.e.querySelector('.xin'), ok=p.e.querySelector('#nmOk'), can=()=>{ const v=i.value.trim(); return v&&v!==p.o.v; }, paint=()=>{ p.v=i.value; p.e.querySelector('#nmC').textContent=[...i.value].length+' / '+p.o.max; ok.classList.toggle('off',!can()); ok.setAttribute('aria-disabled',!can()); p.e.querySelector('#nmH').textContent=!i.value.trim()?'이름을 적어 주세요.':p.o.hint||(can()?'':'바꾸실 이름을 적어 주세요.'); };
+        const save=()=>{ if(!can()) return; i.blur(); p.o.ok(i.value.trim()); closePage(); pgToast(p.o.done); }; i.oninput=paint; i.onkeydown=e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); if(can()) save(); else i.blur(); } }; ok.onclick=save; paint(); i.focus({preventScroll:true}); i.setSelectionRange(i.value.length,i.value.length); }},
+    num:{t:p=>p.o.t,cls:'wh',x:p=>numKb(p.o.eg),h:p=>`${p.o.st?`<p class="t16m" style="padding:0 2px;margin-bottom:8px;line-height:24px">${p.o.st}</p>`:''}<h2 class="xh b">${p.o.h}</h2><button type="button" class="obfld" data-a="fld" style="margin-top:14px" aria-label="${p.o.n||'번호'} 입력"></button><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px"><p class="nmsg"></p>${p.o.re?'<button type="button" class="xs gr" data-a="re">다시 받기</button>':''}</div>`,cta:p=>[p.o.cta||'다음','ok'],
+      m:p=>{ p.e.querySelectorAll('.k').forEach(b=>b.onclick=()=>numKey(p,b.dataset.k)); p.e.querySelector('.sg button').onclick=()=>{ p.v=p.o.eg.replace(/\D/g,''); p.err=(p.o.chk&&p.o.chk(p.v))||''; pgKb(false); numPaint(p); }; if(p.v.length<p.o.len) pgKb(true); numPaint(p); },
+      on:{fld:(a,p)=>{ pgKb(true); numPaint(p); },ok:(a,p)=>{ if(p.v.length===p.o.len&&!p.err) p.o.ok(p.v); },re:(a,p)=>{ p.v=''; p.err=''; pgKb(false); numPaint(p); pgToast('문자를 다시 보냈어요.'); }}},
+    pay:{t:'결제수단 관리',s:p=>p.arg==='go'?'고르시면 그 값으로 바뀌고 호출 확인으로 돌아가요.':'호출하실 때 먼저 보이는 결제수단이에요. 카드, 포인트, 쿠폰, 가족계정을 여기서 바꿔요.',
+      h:p=>{ const v=PAY[p.arg==='go'?payKey():'card'], hd=(k,d,on)=>`<button type="button" class="pmh" role="radio" aria-checked="${on}" data-a="pick:${k}"><i class="rdo" aria-hidden="true"></i><span class="tx"><b>${k}</b>${on||!d?'':`<small>${d}</small>`}</span>`, c=CARDS[cardI], ez=Object.keys(EASY).some(k=>EASY[k]);
+        const non=(k,d,a,l)=>`<div class="pm no"><div class="pmh"><i class="rdo" aria-hidden="true"></i><span class="tx"><b>${k}</b><small>${d}</small></span></div><button type="button" class="xt" data-a="${a}">${l} ›</button></div>`;
+        const dir=v==='직접 결제', fam=v==='가족계정 결제', crd=v==='카드 결제';
+        return `<div role="radiogroup" aria-label="결제수단" style="display:contents"><div class="pm${dir?' on':''}"><button type="button" class="pmh" style="min-height:86px" role="radio" aria-checked="${dir}" data-a="pick:직접 결제"><i class="rdo" aria-hidden="true"></i><span class="tx"><b>직접 결제</b><small>기사님께 직접 결제해요.</small></span></button></div>`
+          +(!FAM.on?non('가족계정 결제',FAM.st==='wait'?'가족이 수락하기를 기다려요.':FAM.st==='ok'?'가족이 수락했어요.':'연결된 가족이 없어요.','pg:fam',FAM.st?'가족계정 보기':'가족계정 연결하기'):`<div class="pm${fam?' on':''}">${hd('가족계정 결제',famOf(FAM.name)+' '+FAM.card,fam)}</button>`+(fam?`<div class="fmi"><div class="w"><img src="assets/pay/son.png" alt=""><div><b class="n">${esc(FAM.name)}</b><small>택시비를 결제해요.</small></div></div><div class="m"><span>결제수단</span><img src="assets/pay/nh.png" alt="">${FAM.card}</div></div><button type="button" class="xb" data-a="pg:fam">가족계정 관리</button>`:'')+'</div>')
+          +(!c?non('카드 결제','등록된 카드가 없어요.','pg:cadd','카드 등록하기'):crd?`<div class="pm on"><div class="pmt">${hd('카드 결제','',true)}</button><button type="button" class="xt gy" data-a="pg:cards">카드 변경 ›</button></div>${cface(c)}<div class="pmr"><div><b>포인트 자동 사용</b><small>1,200P</small></div><button type="button" class="swc" role="switch" aria-checked="${ptAuto}" aria-label="포인트 자동 사용" data-a="pt"><i aria-hidden="true"></i></button></div><div class="pmr"><div><b>쿠폰</b><small>${cpkAmt()} 할인${cpkAuto?', 자동 사용':''}</small></div><button type="button" class="xs" data-a="cp" aria-label="쿠폰 변경">변경</button></div></div>`
+            :`<div class="pm"><button type="button" class="pmh" role="radio" aria-checked="false" data-a="pick:카드 결제"><i class="rdo" aria-hidden="true"></i><span class="tx"><b>카드 결제</b><small>${cic(c)}${esc(c.n)} ${c.no}</small></span></button></div>`)
+          +(p.more||ez?Object.keys(EASY).filter(k=>p.more||EASY[k]).map(k=>EASY[k]?`<div class="pm${v===k?' on':''}"><button type="button" class="pmh" style="min-height:86px" role="radio" aria-checked="${v===k}" data-a="pick:${k}"><i class="rdo" aria-hidden="true"></i><span class="tx"><b>${k}</b><small>등록하셨어요.</small></span></button></div>`:non(k,'아직 등록하지 않으셨어요.','ez:'+k,k+' 등록하기')).join(''):'')+`</div><button type="button" class="xt gy c" style="margin-top:8px" data-a="more">${p.more?'숨기기':'더보기'} ›</button>`; },
+      on:{pick:(v,p)=>pickPay(p,v),more:(a,p)=>{ p.more=!p.more; pgRe(); if(p.more){ const B=p.e.querySelector('.pgb'); B.scrollTop=B.scrollHeight; } },pt:()=>{ ptAuto=!ptAuto; pgRe(); if(isTrip()) applyTrip(); },cp:()=>openCpk(),
+        ez:(k,p)=>gsheet({t:josa(k,'을','를')+' 등록할까요?',d:'택시비를 '+roeul(k)+' 결제해요.',center:true,gap:24,dim:true,hold:false,acts:[['등록하기','p',()=>pgBusy('등록하고 있어요',()=>{ EASY[k]=1; pgRe(); pgToast(josa(k,'을','를')+' 등록했어요.'); })],['취소','g',null]]})}},
+    cards:{t:'카드 변경',h:()=>CARDS.map((c,i)=>`<div class="pm${i===cardI?' on':''}" style="display:flex;align-items:center"><button type="button" class="pmh" style="min-height:78px" role="radio" aria-checked="${i===cardI}" data-a="pick:${i}"><i class="rdo" aria-hidden="true"></i><span class="tx"><b style="font-weight:700">${esc(c.n)}</b><small>${cic(c)}${c.s} ${c.no}</small></span></button><button type="button" class="xs" style="margin-right:15px" data-a="set:${i}" aria-label="${esc(c.n)} 설정">설정</button></div>`).join('')+`<button type="button" class="xb o" style="margin-top:24px" data-a="pg:cadd">+ 카드 추가하기</button>`,
+      on:{pick:i=>{ cardI=+i; syncPay(); closePage(); pgToast('결제 카드를 바꿨어요.'); },set:(i,p)=>{ const c=CARDS[+i]; gsheet({t:esc(c.n),d:c.s+' '+c.no,center:true,gap:24,dim:true,hold:false,acts:[['카드 이름 변경','g',()=>askName({t:'카드 이름 변경',h:'어떤 이름으로 저장할까요?',sub:c.s+' '+c.no,v:c.n,max:10,hint:'예) 아들 카드',ok:v=>{ c.n=v; syncPay(); },done:'카드 이름을 바꿨어요.'})],['카드 삭제','g r',()=>dialog({kind:'r',top:258,h:264,t:esc(josa(c.n,'을','를'))+' 삭제할까요?',d:'다시 쓰시려면 새로 등록하셔야 해요.',a:'취소',b:'삭제하기',aTop:132,bTop:192,onB:()=>{ const j=[...CARDS], w=cardI, P={...PAY}; CARDS.splice(+i,1); if(cardI>=CARDS.length||+i<cardI) cardI=Math.max(0,cardI-1); syncPay(); pgRe(); snack('카드를 삭제했어요.',()=>{ CARDS.splice(0,9,...j); cardI=w; Object.assign(PAY,P); syncPay(); pgRe(); if(isTrip()) applyTrip(); }); }})],['닫기','o',null]]}); }}},
+    cadd:{t:'카드 등록하기',s:'카드를 찍거나 번호를 직접 넣어 등록해요. 데모라서 카메라는 켜지 않고, 넣은 숫자는 저장하지 않아요.',h:()=>`<div class="xc"><button type="button" class="xr" data-a="scan" style="padding:20px 14px 21px 16px"><span class="tx"><b style="font:700 20px/28px var(--font-body)">카드 스캔하기</b><small>카메라로 찍으시면 저절로 입력돼요.</small></span>${CH}</button></div><div class="xc"><button type="button" class="xr" data-a="num" style="padding:20px 14px 21px 16px"><span class="tx"><b style="font:700 20px/28px var(--font-body)">직접 입력하기</b><small>카드 번호를 하나씩 눌러 넣어요.</small></span>${CH}</button></div><p class="xl">어려우시면</p><div class="xc p"><p class="xp" style="padding:0">가족 카드로 결제하실 수도 있어요.</p><button type="button" class="xt" style="display:block;margin-bottom:-10px;padding:0" data-a="pg:fam">가족계정 알아보기 ›</button></div>`,
+      on:{scan:()=>openPage('scan'),num:()=>{ CN={}; cardStep(0); }}},
+    scan:{al:'카드 스캔',cls:'scan',bare:1,sb:'sb_white',s:'데모라서 카메라는 켜지 않아요. 카드를 비춘 것처럼 보여 드려요.',h:()=>'',x:()=>`<button class="iconbtn" type="button" data-a="back" aria-label="닫기" style="left:8px;top:38px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button><button type="button" class="hbt" data-a="num" style="top:38px;color:#fff">직접 입력</button><p class="sct" style="top:calc(196px - var(--cut,0px)*.4)">카드 번호가 보이는 쪽을 <br>네모 안에 맞춰 주세요.</p><div class="scf">${cface({n:'새 카드',num:'4330 1234 1234 1234',ex:'08/29'})}</div><p class="sct" id="scM" role="status" style="top:calc(516px - var(--cut,0px)*.4);font-size:18px">카드를 찾고 있어요.</p>`,
+      m:p=>{ if(p.k) return; p.k=1; p.t=[setTimeout(()=>p.e.querySelector('.scf').classList.add('in'),700),setTimeout(()=>{ p.e.querySelector('#scM').textContent='번호를 읽었어요.'; },2200),setTimeout(()=>{ if(pgTop()!==p) return; closePage(1,true); CN={no:'4330123412341234',ex:'0829'}; cardStep(0); },3100)]; },off:p=>p.t.forEach(clearTimeout),on:{num:()=>{ closePage(1,true); CN={}; cardStep(0); }}},
+    cardok:{t:'입력 내용 확인',h:()=>'<p class="xd" style="margin-bottom:12px">고칠 곳이 있으면 눌러서 바꿔 주세요.</p><div class="xc">'+CST.map((c,i)=>`<button type="button" class="xr" data-a="ed:${i}"><span class="tx"><small>${c.n}</small><b style="font-weight:700">${i===0?CN.no.slice(0,4)+' '+CN.no.slice(4,8)+' **** ****':c.f(CN[c.k])}</b></span>${CH}</button>`).join('')+'</div>',cta:()=>['카드 등록하기','ok'],on:{ed:i=>cardStep(+i,true),ok:()=>pgBusy('카드를 등록하고 있어요',()=>{ CARDS.push({n:'새 카드',s:'새 카드',no:CN.no.slice(0,4),num:CN.no.slice(0,4)+' '+CN.no.slice(4,8)+' **** ****',ex:CN.ex.slice(0,2)+'/'+CN.ex.slice(2)}); CN={}; cardI=CARDS.length-1; const p=PGS.find(x=>x.id==='pay'); PAY[p&&p.arg==='go'?payKey():'card']='카드 결제'; syncPay(); openPage('cardend'); },1200)}},
+    cardend:{al:'카드 등록 완료',cls:'wh',h:()=>'<h2 style="margin-top:12px;font:700 40px/52px var(--font-body);letter-spacing:-.03em">카드를 <br>등록했어요.</h2><img src="assets/pay/done_card.webp" alt="" style="align-self:center;width:215px;margin-top:56px;mix-blend-mode:darken"><p class="t20m" style="text-align:center;margin-top:28px;line-height:30px">이제 새 카드로 결제돼요.</p>',cta:()=>['확인','ok'],back:()=>pgTo('pay'),on:{ok:()=>pgTo('pay')}},
+    fam:{t:'가족계정 관리',s:'가족 카드로 택시비를 결제해요. 가족에게는 저절로 알리지 않고, 요청을 누르실 때만 보내요.',h:()=>{ if(FAM.on) return `<h2 class="xh b">${esc(FAM.name)} 카드로 <br>택시비를 결제해요</h2><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><p class="xd">연결된 가족</p><button type="button" class="xt" style="text-align:right;padding:0" data-a="pg:famed">편집 ›</button></div><div class="xc drc ln"><img src="assets/pay/son.png" alt="" style="width:52px;height:52px"><div class="tx"><b>${esc(FAM.name)}</b><small style="color:var(--positive);font-weight:500">연결됨</small></div></div>`+xinfo(`택시비는 ${famOf(FAM.name)} ${roeul(FAM.card)} 결제돼요.`);
+        if(FAM.st==='ok') return `<div class="xno" style="padding-top:36px"><img src="assets/pay/son.png" alt="" style="width:96px;height:96px"><h2 class="xh b" style="margin-top:16px">김민수 님이 수락했어요</h2><p class="xd" style="font-size:18px;line-height:27px;margin:8px 0 0">연결하시면 가족 카드로 결제돼요.</p></div><div class="xc p" style="margin-top:20px">${kvr('결제할 카드','농협카드 2374')}</div>`;
+        if(FAM.st==='wait') return `<div class="xno" style="padding-top:88px"><div class="ring2" style="position:static;width:72px;height:72px"></div><h2 class="xh b" style="margin-top:20px">가족이 수락하기를 기다려요</h2><p class="xd" style="font-size:18px;line-height:27px;margin:8px 0 0">수락하면 여기에 바로 보여요. <br>다른 화면을 보셔도 괜찮아요.</p></div><button type="button" class="xt c" style="margin-top:12px" data-a="again">다시 요청하기 ›</button>`;
+        return '<div class="xno" style="padding-top:56px"><span style="display:block;width:138px;height:116px;margin-bottom:20px;background:url(assets/pay/fam_none.webp) center/cover;border-radius:16px"></span><h2 class="xh b">연결된 가족이 없어요</h2><p class="xd" style="font-size:18px;line-height:27px;margin:8px 0 0">가족에게 연결을 요청하세요. <br>수락하면 가족 카드로 결제돼요.</p></div>'; },
+      cta:()=>FAM.on||FAM.st==='wait'?null:FAM.st==='ok'?['연결하기','join']:['가족계정 연결','ask'],on:{ask:famAsk,again:famAsk,join:()=>pgBusy('가족계정을 연결하고 있어요',()=>{ Object.assign(FAM,{on:true,st:'',name:'김민수 님',had:true}); syncPay(); pgRe(); pgToast('가족계정이 연결됐어요.'); })}},
+    famed:{t:'가족계정 편집',h:()=>`<p class="xd" style="margin-bottom:12px">이름을 바꾸거나 연결을 해제할 수 있어요.</p><div class="xc drc ln"><img src="assets/pay/son.png" alt="" style="width:52px;height:52px"><div class="tx"><b>${esc(FAM.name)}</b><small style="color:var(--positive);font-weight:500">연결됨</small></div></div><div class="xc">${xrow('name','이름 바꾸기')}${xrow('off','연결 해제')}</div>`,
+      on:{name:()=>askName({t:'가족 이름 바꾸기',h:'어떤 이름으로 저장할까요?',v:FAM.name,max:8,hint:'예) 큰 아들, 둘째 딸',ok:v=>{ FAM.name=v; syncPay(); },done:'이름을 바꿨어요.'}),off:()=>dialog({kind:'r',top:258,h:264,t:'가족계정 연결을 해제할까요?',d:'가족 카드로 결제할 수 없습니다.',a:'연결 유지하기',b:'해제하기',aTop:132,bTop:192,onB:()=>{ const P={...PAY}; FAM.on=false; FAM.st=''; syncPay(); pgTo('fam'); snack('연결을 해제했어요.',()=>{ FAM.on=true; FAM.st=''; Object.assign(PAY,P); syncPay(); pgRe(); if(!PGS.length&&cur==='imain') renderInfo(); if(isTrip()) applyTrip(); }); }})}}
+  };
+  function pgCta(p){ const f=document.activeElement, C=p.D.cta(p), c=p.e.querySelector('.cta'), w=p.e.querySelector('.why'); c.className='cta '+(C[2]?'disabled':'primary'); c.setAttribute('aria-disabled',!!C[2]); if(C[2]){ delete c.dataset.a; c.onclick=null; if(w) w.textContent=C[2]; else p.e.querySelector('.pgb').insertAdjacentHTML('afterend',`<p class="why">${C[2]}</p>`); } else { c.dataset.a=C[1]; if(w) w.remove(); pgWire(p); } p.e.classList.toggle('hw',!!C[2]); if(f) f.focus({preventScroll:true}); }
+  // 사진은 이 휴대폰 안에서만 보여 주고 어디에도 보내지 않음
+  function mePic(){ const i=document.createElement('input'); i.type='file'; i.accept='image/*'; i.onchange=()=>{ const f=i.files&&i.files[0]; if(!f||!/^image\//.test(f.type)) return; if(ME.pic.startsWith('blob:')) URL.revokeObjectURL(ME.pic); ME.pic=URL.createObjectURL(f); if(pgTop()&&pgTop().id==='me') pgRe(); pgToast('사진을 바꿨어요.'); }; i.click(); }
+  document.querySelectorAll('#s-oterm .obgo').forEach(b=>b.onclick=()=>openPage('term',{'타유 이용약관':'svc','개인정보(위치) 처리방침':'priv','광고성 정보 수신':'mkt','제3자 정보 제공':'third'}[b.dataset.t]));
+
+  // 예약 3: 다른 날 고르기 — 오늘(10월 26일)부터 30일 뒤까지
+  const WD='일월화수목금토'; let calM=9;
+  function dayPick(){ const T0=new Date(2026,9,26), end=new Date(2026,10,25), r=RD[RS.date]; let sel=new Date(2026,(r[2]||10)-1,parseInt(r[1])); calM=sel.getMonth();
+    gsheet({t:'날짜 고르기',html:'<div class="cal" id="cal"></div>',close:true,dim:true,hold:false,gap:20,acts:[['확인','p',()=>{ const i=Math.round((sel-T0)/864e5); if(i<3) RS.date=i; else { RD[3]=['',sel.getDate()+'일 ('+WD[sel.getDay()]+')',sel.getMonth()+1]; RS.date=3; } chips(); fillResv(); }]]});
+    const C=$('#cal'), draw=()=>{ const f=new Date(2026,calM,1), n=new Date(2026,calM+1,0).getDate(); C.innerHTML=`<div class="calh"><button type="button" aria-label="앞 달" aria-disabled="${calM===9}">‹</button><b>2026년 ${calM+1}월</b><button type="button" aria-label="다음 달" aria-disabled="${calM===10}">›</button></div><div class="calg">${[...WD].map(w=>`<span>${w}</span>`).join('')}${'<span></span>'.repeat(f.getDay())}${Array.from({length:n},(_,i)=>{ const d=new Date(2026,calM,i+1), off=d<T0||d>end; return `<button type="button" role="radio" aria-checked="${+d===+sel}" class="${off?'off':''}" ${off?'aria-disabled="true"':''} aria-label="${calM+1}월 ${i+1}일 ${WD[d.getDay()]}요일">${i+1}</button>`; }).join('')}</div>`;
+      const [a,b]=C.querySelectorAll('.calh button'); a.onclick=()=>{ if(calM>9){ calM--; draw(); } }; b.onclick=()=>{ if(calM<10){ calM++; draw(); } }; C.querySelectorAll('.calg button:not(.off)').forEach(x=>x.onclick=()=>{ sel=new Date(2026,calM,+x.textContent); draw(); }); }; draw(); }
+  $('#r3Day').onclick=dayPick;
   renderPlaces(); fillResv();
   // 보조모드: ON이면 화면마다 다음에 누를 곳 하나에 테두리 + 작은 말풍선. 화면은 그대로 누를 수 있고 자동 넘김도 멈추지 않음(2026-12-25). 기능마다 처음은 약한 딤
   let assist=false; // 처음에는 꺼 둠. 첫 홈에서 호출 방법 세 가지를 짚어 드린 뒤 켜 둘지 한 번 여쭤 봄(2026-12-23 사용자 — 12-22의 '처음 세 번 저절로 켜 둠'을 되돌림)
@@ -2341,10 +2548,12 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     const c=$('#fCur'); c.style.display=cursor?'block':'none'; if(cursor) c.style.left=(80+(text?t.offsetWidth:0)-11)+'px'; // 원본 커서: 글 끝에 세로선 + 아래 물방울 손잡이
     $('#fRightIc').src='assets/find/'+right+'.png'; $('#fRight').setAttribute('aria-label',right==='mic'?'음성호출':'지우기'); }
   const REGD='<i class="km">등록됨</i>';
-  function recentBody(){ const mine=cur==='psearch'; body(560,['<h2 class="t" style="top:26px">최근 목적지</h2>',...RECENT.map(([n,a],i)=>{ const p=PLACES.find(x=>x[0]===n), b=row('',68+88*i,a?72:48,'<b'+(a?'':' style="line-height:22px"')+'>'+n+'</b>'+(p?(mine&&regOf(p)?REGD:kmTag(p)):'')+(a?'<small>'+a+'</small>':''),i===0&&!mine?'fconfirm':null); if(mine){ b.removeAttribute('aria-disabled'); b.onclick=()=>pickMine(p); } else if(p&&canReal()&&(i||cur==='rdest')){ b.removeAttribute('aria-disabled'); b.onclick=()=>pickPlace(p,'fconfirm'); } return b; })]); }
+  function recentBody(){ const mine=cur==='psearch'; body(560,['<h2 class="t" style="top:26px">최근 목적지</h2>',...RECENT.map(([n,a],i)=>{ const p=PLACES.find(x=>x[0]===n), b=row('',68+88*i,a?72:48,'<b'+(a?'':' style="line-height:22px"')+'>'+n+'</b>'+(p?(mine&&regOf(p)?REGD:kmTag(p)):'')+(a?'<small>'+a+'</small>':''),i===0&&!mine?'fconfirm':null); if(mine){ b.removeAttribute('aria-disabled'); b.onclick=()=>pickMine(p); } else if(p&&canReal()&&(i||cur==='rdest')){ b.removeAttribute('aria-disabled'); b.onclick=()=>pickPlace(p,'fconfirm'); } else if(!p) wake(b,()=>wordGo(n)); return b; })]); }
+  // 예시 화면의 나머지 줄도 실제 검색으로 이어짐(지도가 없으면 눌리지 않음)
+  const wake=(b,fn)=>{ if(canReal()){ b.removeAttribute('aria-disabled'); b.onclick=fn; } return b; }, wordGo=w=>{ if(!realOpen()) return; fIn.value=w; renderReal(); askOnline(); };
   function typedBody(q,all){ const kw=KW[q], n=all?5:(q.length<=2?2:3), parts=['<h2 class="t" style="top:26px">검색 결과</h2>']; let y=74;
-    kw.forEach(k=>{ parts.push(row('kw',y,52,'<img src="assets/find/kw.png" alt="" style="top:10px"><b>'+hl(k,q)+'</b>',k===q&&q==='모란시장'?'@fres':null)); y+=68; });
-    PL.slice(0,n).forEach((p,i)=>{ const [nm,ad]=p; parts.push(row('pn',y,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b>'+hl(nm,q)+'</b>'+kmTag(p)+'<small>'+ad+'</small>',i===0?'fmap':null)); y+=93; });
+    kw.forEach(k=>{ const me=k===q&&q==='모란시장', b=row('kw',y,52,'<img src="assets/find/kw.png" alt="" style="top:10px"><b>'+hl(k,q)+'</b>',me?'@fres':null); parts.push(me?b:wake(b,()=>wordGo(k))); y+=68; });
+    PL.slice(0,n).forEach((p,i)=>{ const [nm,ad]=p; parts.push(row('pn',y,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b>'+hl(nm,q)+'</b>'+kmTag(p)+'<small>'+ad+'</small>',i===0?'fmap':null)); if(i) wake(parts[parts.length-1],()=>pickPlace(p,'fmap')); y+=93; });
     body(all?y+40:y,parts); }
   function resultBody(sk){ const up=()=>{ fb.querySelector('.in').style.marginTop='-40px'; }; /* 제목을 '최근 목적지'와 같은 높이로(2026-12-24) */ const bars=(x,y,w,h)=>'<i class="sk" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"></i>';
     const parts=['<h2 class="t" style="top:66px">검색 결과</h2>','<i class="hr"></i>','<p class="sub">이름이 비슷한 곳</p>'];
@@ -2353,7 +2562,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       body(660,parts); up(); fb.querySelectorAll('.sk').forEach(e=>{ if(e.offsetWidth===32) e.style.borderRadius='50%'; }); return; }
     parts.push('<div class="badge"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1b7c50"/><path d="M4.8 8.2l2.1 2 4.3-4.4" fill="none" stroke="#fafaf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>이름이 같은 곳</span></div>');
     parts.push(row('pn',148,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b><em>모란시장</em></b>'+kmTag(PL[0])+'<small>경기 성남시 중원구 둔촌대로 68</small>','fmap'));
-    PL.slice(1).forEach((p,i)=>parts.push(row('pn',306+85*i,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b>'+hl(p[0],'모란시장')+'</b>'+kmTag(p)+'<small>'+p[1]+'</small>',null)));
+    PL.slice(1).forEach((p,i)=>parts.push(wake(row('pn',306+85*i,77,'<img src="assets/find/pin.png" alt="" style="top:22.5px"><b>'+hl(p[0],'모란시장')+'</b>'+kmTag(p)+'<small>'+p[1]+'</small>',null),()=>pickPlace(p,'fmap'))));
     body(660,parts); up(); }
   function findState(id){ const from=fLast; fLast=id; const mine=id==='psearch', real=mine||(fWant&&canReal()); fWant=false; fIn.placeholder=mine?'장소를 입력해 주세요.':'목적지를 입력해 주세요.'; fIn.setAttribute('aria-label',mine?'장소 입력':'목적지 입력'); $('#fRight').style.visibility=$('#s-find .fline').style.visibility=''; if(mine) moreLoad(); fs.classList.toggle('real',real); const kb=id==='ftype'&&!real; fs.classList.toggle('kb',kb); $('#phone').classList.toggle('kbopen',kb);
     if(real){ renderReal(); return; }
@@ -2444,7 +2653,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   const setAny=(id,d)=>{ trip='any'; go(id,false,d); };
   // 내 장소 즐겨찾기 [호출] — 모란시장은 예시 그대로, 나머지는 실제 좌표로 길을 찾음(2026-12-23). 지도가 없을 때는 예시로
   const FAVLL={'성남농협 수정지점':['경기 성남시 수정구 수정로 205',37.4444063,127.142518],'낙원스카이뷰':['경기 성남시 수정구 수정로 131',37.442059,127.134655]};
-  function favCall(v){ const n=v[0], p=v[3]?[n,v[2],v[3],v[4]]:PLACES.find(x=>x[0]===n)||(FAVLL[n]&&[n,...FAVLL[n]]); if(flow!=='find') setFlow('find'); trip='shop'; if(n==='모란시장'||!p||!canReal()){ go('fcall'); return; } pickPlace(p,'fcall'); }
+  function favCall(v){ const n=v[5]||v[0], p=v[3]?[n,v[2],v[3],v[4]]:PLACES.find(x=>x[0]===n)||(FAVLL[n]&&[n,...FAVLL[n]]); if(flow!=='find') setFlow('find'); trip='shop'; if(n==='모란시장'||!p||!canReal()){ go('fcall'); return; } pickPlace(p,'fcall'); }
   const RURL=['https://router.project-osrm.org/route/v1/driving/','https://routing.openstreetmap.de/routed-car/route/v1/driving/'];
   async function findWay(T){ const s=(T.H?KR.ride_home:KR.ride_moran)[0], q=s[1].toFixed(6)+','+s[0].toFixed(6)+';'+T.ll[1].toFixed(6)+','+T.ll[0].toFixed(6)+'?overview=full&geometries=geojson'; T.err=null;
     for(const u of RURL){ try{ const r=(await getJ(u+q,7000)).routes[0]; if(TRIPS.any!==T) return; if(r.distance<250){ T.err='near'; return; }
@@ -2751,7 +2960,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261226140646';
+  const BUILD='20261226145126';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3302,7 +3511,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     $('#repIn').classList.remove('on','done'); $('#repTip').classList.remove('on'); $('#netBand').style.display='none'; callOv.classList.remove('on'); hold=false; heldEnd=null; }
 
   // 공통 바텀시트 — o: {img, t, d, b, list:[[이름, 설명]], center, gap, acts:[[글, 'p'|'o'|'g'|'g r'|'lk', 누르면]], dim: 어두운 바탕을 누르면 닫힘, hold}
-  function gsheet(o){ const g=$('#gs'), bs=$('#gsBs'); bs.className='bs'+(o.center?' c':''); bs.innerHTML='';
+  function gsheet(o){ noteOff(); const g=$('#gs'), bs=$('#gsBs'); bs.className='bs'+(o.center?' c':''); bs.innerHTML='';
     if(o.img){ const im=document.createElement('img'); im.className='gimg'; im.src=o.img; im.alt=''; bs.appendChild(im); }
     const t=document.createElement('h2'); t.className='gt'; t.id='gsT'; t.innerHTML=o.t; bs.appendChild(t);
     if(o.close){ const x=document.createElement('button'); x.type='button'; x.className='iconbtn sx'; x.setAttribute('aria-label','닫기'); x.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>'; x.onclick=()=>{ g.classList.remove('on'); if(o.hold!==false) holdOff(); }; bs.appendChild(x); }
@@ -3397,9 +3606,9 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   document.querySelectorAll('#s-ride .helpbtn, #s-dest .helpbtn').forEach(el=>asBtn(el,helpAfter));
 
   // ② 내 위치 보내기 — 받을 분을 고르는 시트(2026-12-23 사용자 '누르면 위치 공유할 시트가 나오니까'). 자동으로 보내지 않고, 고르신 분께만
-  const shareSent=()=>{ holdOff(); toastAbove('큰 아들에게 위치를 보냈어요.','#ridePanel .ad'); if(UT) utEvent('가족에게 위치 보냄'); };
+  const shareSent=()=>{ holdOff(); toastAbove(famTo()+' 위치를 보냈어요.','#ridePanel .ad'); if(UT) utEvent('가족에게 위치 보냄'); };
   const shareApp=(n,t)=>()=>{ openCall(n,t,IC_SMS,'닫기'); if(UT) utEvent(n+'로 위치 보내기'); };
-  $('#shareBtn').onclick=()=>{ gsheet({t:'누구에게 보낼까요?',d:'지금 계신 곳을 알려 드려요.',center:true,gap:24,dim:true,acts:[['큰 아들에게 보내기','p',shareSent],['문자로 보내기','g',shareApp('문자','문자를 열고 있어요…')],['카카오톡으로 보내기','g',shareApp('카카오톡','카카오톡을 열고 있어요…')]]}); if(UT) utEvent('내 위치 보내기 누름'); };
+  $('#shareBtn').onclick=()=>{ gsheet({t:'누구에게 보낼까요?',d:'지금 계신 곳을 알려 드려요.',center:true,gap:24,dim:true,acts:[...(FAM.on?[[famTo()+' 보내기','p',shareSent]]:[]),['문자로 보내기','g',shareApp('문자','문자를 열고 있어요…')],['카카오톡으로 보내기','g',shareApp('카카오톡','카카오톡을 열고 있어요…')]]}); if(UT) utEvent('내 위치 보내기 누름'); };
 
   // ③ 호출 취소 → 확인 팝업 (원본 '택시 찾는 중 — 호출 취소 확인 (팝업)' · 취소 정책 시안)
   function askCancel(){ holdOn(); const arrived=SCR[cur]==='come'&&comeState==='arrived', late=SCR[cur]==='come'&&!arrived&&freeS<=0, T=TRIP(), direct=!T||T.direct, fam=!direct&&T.pay==='가족계정 결제';
@@ -3460,20 +3669,20 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       acts:[['다시 하기','p',closeAndGo(()=>$(btn).click())],['닫기','o',holdOff]]}); }
   // 결제 실패(도착 후, 카드 · 가족 결제만 — 규칙_흐름별 '결제 실패', Figma 메인화면/목적지 도착 — 결제 실패 · 다른 카드 고르기 · 다른 카드로 결제됨 · 기사님께 직접 결제)
   // 현장에서 기사님께 직접 결제를 먼저 권하고, 등록한 다른 카드가 있으면(카드 결제만) 회색 [다른 카드로 결제]. 실패 중엔 운행 종료 띠를 숨기고 넘어가지 않음
-  const DV0=$('#dVoice').innerHTML, OCARD=['신한카드 1234','우리카드 5678'];
+  const DV0=$('#dVoice').innerHTML, OCARD=()=>{ const s=(TRIP()||{}).paySub; return CARDS.map(c=>c.n+' '+c.no).filter(x=>x!==s); };
   function payPanel(top){ const P=$('#destPanel'), old=parseInt(P.style.top)||top; PT(P,top); top-=CUT; const K=KM&&KK.dest; if(K&&old!==top){ $('#destK').style.height=(top+4)+'px'; K.map.relayout(); K.map.panBy(0,Math.round((top-old)/2)); } } // 카드가 짧아지면 지도를 그만큼 늘림
   function payReset(){ $('#dVoice').innerHTML=DV0; const T=TRIP(); if(T&&!T.direct){ $('#dDisc').textContent=T.discount; $('#dFoot').textContent=T.destFoot; } $('#s-dest .notice').style.visibility=''; if(T&&!T.direct) payPanel(502); fillEst(); }
   function payDone(){ $('#s-dest .notice').style.visibility=''; holdOff(); } // 운행 종료 띠 다시 → 잠시 뒤 평가로
   function payFail(){ const T=TRIP(); if(!T||T.direct||SCR[cur]!=='dest') return; payReset(); $('#s-dest .notice').style.visibility='hidden'; const fam=T.pay==='가족계정 결제', nm=fam?'가족 카드':T.paySub.split(' ')[0];
     gsheet({img:'assets/state/pay_fail.png',t:'결제가 되지 않았어요',d:josa(nm,'으로','로')+' 결제되지 않았어요. <br>기사님께 직접 내 주세요.',center:true,
-      acts:[['기사님께 직접 결제','p',payDirect]].concat(fam?[]:[['다른 카드로 결제','o',payOther]])}); if(UT) utEvent('결제 실패 시트'); }
+      acts:[['기사님께 직접 결제','p',payDirect]].concat(fam||!OCARD().length?[]:[['다른 카드로 결제','o',payOther]])}); if(UT) utEvent('결제 실패 시트'); }
   function payDirect(){ const T=TRIP(), fam=T&&T.pay==='가족계정 결제', c=$('#dVoice');
     c.querySelector('.big b').textContent=won(EST().fare); c.querySelectorAll('.ln').forEach(e=>e.style.display='none');
     $('#dFoot').innerHTML='요금은 기사님께 직접 내 주세요.'+(fam?'':'<span style="display:block;color:var(--label-neutral);font-weight:400">쿠폰과 포인트는 쓰지 않고 남겨 뒀어요.</span>'); $('#dFoot').style.cssText+=';display:block;margin-top:12px;font-weight:400';
     payPanel(fam?550:526); payDone(); }
-  function payOther(){ let pick=0; const rows=()=>OCARD.map((t,i)=>`<button type="button" class="srow" role="radio" aria-checked="${i===pick}" data-i="${i}"><img src="assets/tabs/radio_${i===pick?'on':'off'}.png" alt="">${t}</button>`).join('');
+  function payOther(){ let pick=0; const O=OCARD(), rows=()=>O.map((t,i)=>`<button type="button" class="srow" role="radio" aria-checked="${i===pick}" data-i="${i}"><img src="assets/tabs/radio_${i===pick?'on':'off'}.png" alt="">${esc(t)}</button>`).join('');
     gsheet({t:'다른 카드로 결제',html:'<div class="srows" id="pcSR">'+rows()+'</div>',close:true,gap:24,
-      acts:[[won(EST().fare-3200)+' 결제하기','p',()=>{ $('#dFoot').textContent=OCARD[pick]+'로 요금이 결제되었습니다.'; payDone(); }]]});
+      acts:[[won(EST().fare-tDisc(TRIP()))+' 결제하기','p',()=>{ $('#dFoot').textContent=roeul(O[pick])+' 요금이 결제되었습니다.'; payDone(); }]]});
     const g=$('#gs'), x=g.querySelector('.sx'); if(x) x.onclick=()=>{ g.classList.remove('on'); payFail(); }; $('#gsDim').onclick=null; // 닫으면 결제 실패 시트로 돌아감(아직 결제 안 됨)
     const wire=()=>$('#pcSR').querySelectorAll('.srow').forEach(b=>b.onclick=()=>{ pick=+b.dataset.i; $('#pcSR').innerHTML=rows(); wire(); }); wire(); }
   function netBand(){ const b=$('#netBand'); b.style.display=''; later(()=>{ b.style.display='none'; },3000); }
@@ -3599,26 +3808,28 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     const back=()=>{ const on=q=>{ const e=$(q); return e&&e.classList.contains('on')&&vis(e); }, hit=q=>{ const e=$(q); if(vis(e)) e.click(); return true; };
       if(on('#busy')||on('#ccPop')||on('#boardPop')||on('#opLoc')||on('#opNoti')) return true; // 처리 중 · 꼭 골라야 하는 창은 그대로
       if(on('#helpT')) return hit('#hX'); if(on('#dlg')) return hit('#dlgDim'); if(on('#aPop')) return hit('#apDim'); if(on('#repIn')) return hit('#repInDim'); if(on('#reqs')) return hit('#reqDim');
-      if(on('#gs')) return hit(vis($('#gs .sx'))?'#gs .sx':'#gsDim'); if(on('#cpk')) return hit('#cpkBack'); if(on('#payScr')) return hit('#payBack'); if(on('#repScr')) return hit('#repX'); if(typeof callOv!=='undefined'&&callOv.classList.contains('on')) return hit('#cvEnd');
+      if(on('#gs')) return hit(vis($('#gs .sx'))?'#gs .sx':'#gsDim'); if(on('#cpk')) return hit('#cpkBack'); if(on('#repScr')) return hit('#repX'); if(typeof callOv!=='undefined'&&callOv.classList.contains('on')) return hit('#cvEnd');
+      if(PGS.length){ const p=pgTop(), k=p.e.querySelector('.obkb.on'); if(k){ pgKb(false); numPaint(p); } else pgBack(); return true; }
       const S=document.querySelector('.scr[data-pos="here"]'); if(!S||S.id==='s-home') return false; if(on('#vFail')) $('#vFail').classList.remove('on');
       if(S.id==='s-voice') return hit('#vCancel'); if(cur==='oi2'||cur==='oi3'){ obStep(-1); return true; } const b=[...S.querySelectorAll('[aria-label="뒤로"],[aria-label="닫기"]')].find(vis); if(b){ b.click(); return true; }
       if(S.querySelector('.tabbar')){ const h=[...S.querySelectorAll('.tabbar button,.tabbar [role=button],.tabbar a')].find(e=>e.textContent.trim()==='홈'); if(h){ h.click(); return true; } } return false; };
     // 아이폰 사파리는 밀어서 뒤로 갈 때 '그 칸을 떠날 때 찍어 둔 화면'을 먼저 보여 줘서, 미리 쌓지 않고 화면이 바뀔 때마다 한 칸씩 쌓음(2026-12-23 아이폰 확인)
-    const IOS=/iP(hone|ad|od)/.test(navigator.userAgent), hereId=()=>{ const h=[...document.querySelectorAll('.scr[data-pos="here"]')]; return h.length===1?h[0].id:null; }; let at=hereId(), quiet=0;
+    const IOS=/iP(hone|ad|od)/.test(navigator.userAgent), hereId=()=>{ const h=[...document.querySelectorAll('.scr[data-pos="here"]')]; return h.length===1?h[0].id+(PGS.length?'/'+PGS.length+pgTop().id:''):null; }; let at=hereId(), quiet=0;
     if(IOS) new MutationObserver(()=>{ const h=hereId(); if(!h||h===at) return; at=h; if(performance.now()<quiet||h==='s-home') return; history.pushState({tayu:++d},''); }).observe($('#phone'),{subtree:true,attributes:true,attributeFilter:['data-pos']});
     else document.addEventListener('click',e=>{ if(!e.isTrusted) return; while(d<8) history.pushState({tayu:++d},''); },true);
     window.addEventListener('popstate',e=>{ const n=(e.state&&e.state.tayu)||0, was=d; d=n; if(skip){ skip=false; return; } if(n>=was) return; quiet=performance.now()+900; const was0=hereId(); if(back()){ if(IOS) setTimeout(()=>{ if(hereId()===was0&&was0!=='s-home') history.pushState({tayu:++d},''); },600); return; } // 시트만 닫혔으면 쓴 칸을 다시 채움
       const S=document.querySelector('.scr[data-pos="here"]'), at=[...S.querySelectorAll('.tabbar,.cta')].find(vis)||S.querySelector('#ridePanel,#destPanel,.sheet'); if(at) toastAbove('한 번 더 누르면 데모가 닫혀요.',at); if(n){ skip=true; history.go(-n); } }); }
   // 보이지 않는 화면은 inert(점검: 화면 밖 버튼이 Tab·스크린리더에 잡히던 것)
-  const syncInert=()=>document.querySelectorAll('#phone .scr').forEach(s=>{ s.inert=s.dataset.pos!=='here'; });
+  const syncInert=()=>document.querySelectorAll('#phone .scr').forEach(s=>{ s.inert=s.dataset.pos!=='here'||PGS.length>0; });
   new MutationObserver(syncInert).observe($('#phone'),{subtree:true,attributes:true,attributeFilter:['data-pos']}); syncInert();
   if(new URLSearchParams(location.search).get('assist')==='1') setAssist(true,false);
   // [맨 위로]: 150 넘게 내려가는 화면에만 목록 끝에 붙임. 화면을 다시 그리거나 높이가 바뀌면 다시 잼(2026-12-24 사용자)
-  document.querySelectorAll('.home .scroll,.pscroll,.mybody,#fBody,#payBody').forEach(el=>{ const b=document.createElement('button'); b.type='button'; b.className='totop'; b.innerHTML='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5"/></svg>맨 위로';
+  function toTop(el){ const b=document.createElement('button'); b.type='button'; b.className='totop'; b.innerHTML='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5"/></svg>맨 위로';
     b.onclick=()=>{ el.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); b.blur(); };
     let q=0; const fit=()=>{ q=0; if(!el.clientHeight) return; const on=b.parentNode===el, c=on&&getComputedStyle(b), own=on?b.offsetHeight+parseFloat(c.marginTop)+parseFloat(c.marginBottom):0;
       const long=el.scrollHeight-el.clientHeight-own>=150&&!el.closest('.kb'); if(long){ if(el.lastElementChild!==b) el.append(b); } else if(on) b.remove(); };
-    const ask=()=>{ if(!q) q=requestAnimationFrame(fit); }; new MutationObserver(ask).observe(el,{childList:true,subtree:true}); new ResizeObserver(ask).observe(el); });
+    const ask=()=>{ if(!q) q=requestAnimationFrame(fit); }; new MutationObserver(ask).observe(el,{childList:true,subtree:true}); new ResizeObserver(ask).observe(el); }
+  document.querySelectorAll('.home .scroll,.pscroll,.mybody,#fBody,.scr>.pgb').forEach(toTop);
   candFill(); // '모란' 예시 채우기(거리 계산 값이 다 준비된 뒤)
   if(SHOT){ document.body.classList.add('shot'); paused=true; const s=SHOT.split(':'); if(s[1]) trip=s[1]; if(s[3]){ const v={card:'카드 결제',direct:'직접 결제',family:'가족계정 결제'}[s[3]]; PAY[(s[1]==='home')?'home':'card']=v; } go(s[0]==='vfail'?'vlisten':s[0],true); if(s[0]==='vfail') showFail(); if(s[0]==='ftype'&&s[1]) for(let i=0;i<+s[1];i++) typeNext(); if(s[2]==='req') openReq(); if(s[2]==='pay') openPay(); }
   else if(UT) utBoot();
