@@ -686,7 +686,7 @@ button.crd:active{transform:scale(.98);filter:brightness(.96)}
 .home .scroll .totop{margin:20px auto 0} .totop:active{transform:scale(.97);filter:brightness(.94)} .totop:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
 .guide{position:absolute;inset:0;z-index:58;display:none;overflow:hidden}
 .guide.on{display:block;animation:fade .25s}
-.guide .spot{position:absolute;box-sizing:border-box;border:4px solid #fff;box-shadow:0 0 0 2000px #000000bf} /* 더 어둡게 · 테두리 4 · 설명 상자에 꼬리(2026-12-23 사용자가 시안 C 고름) */
+.guide .spot{position:absolute;box-sizing:border-box;border:4px solid #fff;box-shadow:0 0 0 2000px var(--dimmer)} /* 테두리 4 · 설명 상자에 꼬리(2026-12-23 사용자가 시안 C 고름). 어둡기는 팝업과 같은 45%(2026-12-26 사용자, 예전 75%) */
 .guide .coach.up::before,.guide .coach.dn::before{content:"";position:absolute;left:var(--tx,50%);width:26px;height:26px;margin-left:-13px;border-radius:4px;background:inherit;transform:rotate(45deg)}
 .guide .coach.up::before{top:-11px}.guide .coach.dn::before{bottom:-11px}
 .guide .spot::after{content:"";position:absolute;inset:-4px;border-radius:inherit;box-shadow:0 0 12px 3px #e4ecffb3,0 0 32px 10px #a9c2ffb3;pointer-events:none;animation:vglow 2.4s ease-in-out 3} /* 짚은 곳 테두리가 은은하게 빛남(2026-12-24 사용자) */
@@ -2960,7 +2960,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261226162748';
+  const BUILD='20261226163037';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
