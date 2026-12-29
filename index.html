@@ -350,7 +350,7 @@ body.kmap #s-search .map > .wave{display:none}
 .vhint{position:absolute;left:16px;top:calc(506px - var(--cut,0px));width:328px;height:84px;border-radius:20px;background:var(--disable);display:grid;place-content:center;text-align:center;font:400 20px/30px var(--font-body);color:var(--label-neutral);letter-spacing:-.02em}
 .vhint b{color:var(--primary);font-weight:500}
 .vslow{position:absolute;left:16px;top:calc(452px - max(var(--cut,0px),0px)*.6 - min(var(--cut,0px),0px)*.6);width:328px;margin:0;text-align:center;font:500 20px/24px var(--font-body);color:var(--label-neutral);display:none;letter-spacing:-.02em}
-.st-listen .vhint{display:none}.st-listen .vslow{display:block}
+:is(.st-wait,.st-listen) :is(.vhint,#goVcc){display:none}:is(.st-wait,.st-listen) .vslow{display:block} /* 듣는 동안은 안내 칸과 콜센터 카드를 빼 물결이 보이게(2026-12-29 사용자) */
 /* 2026-12-21 사용자: 음성호출 첫 화면에서 바로 콜센터로 — 말씀이 어려우시면 상담원이 대신 호출(제목 · 원을 32 올려 자리 마련) */
 .vccrow{all:unset;box-sizing:border-box;position:absolute;left:16px;top:calc(602px - var(--cut,0px));width:328px;height:66px;border-radius:20px;background:#305cde1a;cursor:pointer;transition:transform .12s ease,filter .12s ease}
 .vccrow:active{transform:scale(.98);filter:brightness(.95)}.vccrow:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
@@ -360,7 +360,6 @@ body.kmap #s-search .map > .wave{display:none}
 .vccrow em{position:absolute;right:16px;top:18px;font:700 24px/28px var(--font-body);font-style:normal;color:var(--label-alt)}
 #vFail .bs{height:404px}#vFail #vSearch{top:144px}#vFail #goVcc2{top:222px} /* 2026-12-21 사용자: 시트를 늘리고, 다른 길 둘(목적지 검색 · 콜센터)을 같은 카드로 — 같은 급으로 보이게, 파랑 꽉 찬 버튼은 [다시 말하기] 하나 */
 .ccpop .pop{gap:8px;padding:32px 16px 28px}.ccpop .spin{margin:0 auto 8px;border-color:#305cde33;border-top-color:var(--primary)}.ccpop .d{font:400 18px/27px var(--font-body);color:var(--label-neutral)}
-.st-listen .vccrow{display:none}
 .vfail{position:absolute;inset:0;z-index:50;display:none}
 .vfail.on{display:block}
 .vfail .dim{position:absolute;inset:0;background:var(--dimmer);animation:fade .3s}
@@ -2705,7 +2704,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     let on=0, to=0, lv=0, lq=0, boost=0, tap=0, talk=false, prev=0, raf=0;
     function draw(t){ const H=780-CUT, cw=W*Z, ch=Math.round(H*Z); if(cv.width!==cw||cv.height!==ch){ cv.width=cw; cv.height=ch; } c.setTransform(Z,0,0,Z,0,0); c.clearRect(0,0,W,H);
       const p=1-Math.pow(1-on,3), l=lv, s=Math.min(1,1-CUT/740), low=1-Math.max(0,CUT)/300, y=lerp(339,330,p)-CUT*.45, R=lerp(105,68,p)*s, Q=R*(1+.03*l-.09*tap), CX=W/2;
-      if(on>.02){ [[0,.9,40],[30,-1.1,34],[60,1.3,30],[112,-.8,20]].forEach(([dy,sp,am],k)=>{ const top=lerp(H+10,H-140+dy-l*(116-k*20)*low,p); for(let x=0;x<W;x+=3) c.drawImage(band[k],x,top+Math.sin(x/70+t*sp+k*1.9)*am*low*(.5+.7*l)+Math.sin(x/38-t*sp*1.4+k)*6,3,400); }); }
+      if(on>.02){ [[0,.9,40],[30,-1.1,34],[60,1.3,30],[112,-.8,20]].forEach(([dy,sp,am],k)=>{ const wl=.34+.66*l, top=lerp(H+10,H-140+dy-wl*(116-k*20)*low,p); /* 기다릴 때도 버튼 위로 넉넉히 보이게 */ for(let x=0;x<W;x+=3) c.drawImage(band[k],x,top+Math.sin(x/70+t*sp+k*1.9)*am*low*(.5+.7*wl)+Math.sin(x/38-t*sp*1.4+k)*6,3,400); }); }
       if(on<1){ const g=c.createRadialGradient(CX,y,R*.86,CX,y,R*1.42); g.addColorStop(0,css(BL,.2*(1-on))); g.addColorStop(1,css(BL,0)); c.fillStyle=g; c.fillRect(0,y-180,W,360); }
       c.beginPath(); c.arc(CX,y,Q,0,TAU); c.fillStyle=css(BL); c.fill();
       if(p>.02){ c.save(); c.clip(); c.globalAlpha=p;
@@ -2980,7 +2979,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261229013950';
+  const BUILD='20261229104322';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
