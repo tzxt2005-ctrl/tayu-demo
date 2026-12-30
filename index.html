@@ -1318,7 +1318,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
 
     <!-- 평가 -->
     <div class="scr" id="s-rate" data-pos="right">
-      <div class="topbar"><button class="iconbtn" data-go="@home" aria-label="닫기" style="left:8px;top:8px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
+      <div class="topbar"><button class="iconbtn" data-go="@home" aria-label="닫기" style="left:8px;top:8px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.31" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
       <img class="avbig" src="assets/avatar_big.png" alt="김O호 기사님">
       <div class="abs center" style="left:0;top:calc(335px - var(--cut,0px)*.55);width:360px"><div style="font:700 30px/39px var(--font-body);letter-spacing:-.03em">김O호 기사님</div><div style="font:700 22px/33px var(--font-body);margin-top:8px">어떠셨나요?</div></div>
       <div class="stars" id="stars" role="radiogroup" aria-label="별점"></div>
@@ -1436,7 +1436,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     <!-- 기사님께 부탁 (바텀시트) -->
     <div class="reqs" id="reqs" role="dialog" aria-modal="true" aria-labelledby="reqT"><div class="dim" id="reqDim"></div><div class="bs">
       <h2 class="t" id="reqT">기사님께 부탁하기</h2>
-      <button class="iconbtn sx" type="button" id="reqX" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+      <button class="iconbtn sx" type="button" id="reqX" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
       <div id="reqRows"></div>
       <p class="note">기사님 사정에 따라 안 될 수도 있어요.</p>
       <button class="cta primary" type="button" id="reqOk">부탁하기</button>
@@ -1663,7 +1663,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
 
     <!-- 불편사항 신고하기 (운행 헤더 [SOS] → SOS 시트 → 여기) -->
     <div class="repscr" id="repScr" role="dialog" aria-label="불편사항 신고하기">
-      <div class="vhdr"><button class="iconbtn" type="button" id="repX" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button><span>불편사항 신고하기</span></div>
+      <div class="vhdr"><button class="iconbtn" type="button" id="repX" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button><span>불편사항 신고하기</span></div>
       <div id="repMain">
         <p class="rq">어떤 문제가 있었나요?</p>
         <div role="group" aria-label="문제 고르기 (여러 개 고를 수 있어요)" id="repTiles"></div>
@@ -2461,7 +2461,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
       on:{pick:i=>{ cardI=+i; syncPay(); closePage(); pgToast('결제 카드를 바꿨어요.'); },set:(i,p)=>{ const c=CARDS[+i]; gsheet({t:esc(c.n),d:c.s+' '+c.no,center:true,gap:24,dim:true,hold:false,acts:[['카드 이름 변경','g',()=>askName({t:'카드 이름 변경',h:'어떤 이름으로 저장할까요?',sub:c.s+' '+c.no,v:c.n,max:10,hint:'예) 아들 카드',ok:v=>{ c.n=v; syncPay(); },done:'카드 이름을 바꿨어요.'})],['카드 삭제','g r',()=>dialog({kind:'r',top:258,h:264,t:esc(josa(c.n,'을','를'))+' 삭제할까요?',d:'다시 쓰시려면 새로 등록하셔야 해요.',a:'취소',b:'삭제하기',aTop:132,bTop:192,onB:()=>{ const j=[...CARDS], w=cardI, P={...PAY}; CARDS.splice(+i,1); if(cardI>=CARDS.length||+i<cardI) cardI=Math.max(0,cardI-1); syncPay(); pgRe(); snack('카드를 삭제했어요.',()=>{ CARDS.splice(0,9,...j); cardI=w; Object.assign(PAY,P); syncPay(); pgRe(); if(isTrip()) applyTrip(); }); }})],['닫기','o',null]]}); }}},
     cadd:{t:'카드 등록하기',s:'카드를 찍거나 번호를 직접 넣어 등록해요. 데모라서 카메라는 켜지 않고, 넣은 숫자는 저장하지 않아요.',h:()=>`<div class="xc"><button type="button" class="xr" data-a="scan" style="padding:20px 14px 21px 16px"><span class="tx"><b style="font:700 20px/28px var(--font-body)">카드 스캔하기</b><small>카메라로 찍으시면 저절로 입력돼요.</small></span>${CH}</button></div><div class="xc"><button type="button" class="xr" data-a="num" style="padding:20px 14px 21px 16px"><span class="tx"><b style="font:700 20px/28px var(--font-body)">직접 입력하기</b><small>카드 번호를 하나씩 눌러 넣어요.</small></span>${CH}</button></div><p class="xl">어려우시면</p><div class="xc p"><p class="xp" style="padding:0">가족 카드로 결제하실 수도 있어요.</p><button type="button" class="xt" style="display:block;margin-bottom:-10px;padding:0" data-a="pg:fam">가족계정 알아보기 ›</button></div>`,
       on:{scan:()=>openPage('scan'),num:()=>{ CN={}; cardStep(0); }}},
-    scan:{al:'카드 스캔',cls:'scan',bare:1,sb:'sb_white',s:'데모라서 카메라는 켜지 않아요. 카드를 비춘 것처럼 보여 드려요.',h:()=>'',x:()=>`<button class="iconbtn" type="button" data-a="back" aria-label="닫기" style="left:8px;top:38px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button><button type="button" class="hbt" data-a="num" style="top:38px;color:#fff">직접 입력</button><p class="sct" style="top:calc(196px - var(--cut,0px)*.4)">카드 번호가 보이는 쪽을 <br>네모 안에 맞춰 주세요.</p><div class="scf">${cface({n:'새 카드',num:'4330 1234 1234 1234',ex:'08/29'})}</div><p class="sct" id="scM" role="status" style="top:calc(516px - var(--cut,0px)*.4);font-size:18px">카드를 찾고 있어요.</p>`,
+    scan:{al:'카드 스캔',cls:'scan',bare:1,sb:'sb_white',s:'데모라서 카메라는 켜지 않아요. 카드를 비춘 것처럼 보여 드려요.',h:()=>'',x:()=>`<button class="iconbtn" type="button" data-a="back" aria-label="닫기" style="left:8px;top:38px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button><button type="button" class="hbt" data-a="num" style="top:38px;color:#fff">직접 입력</button><p class="sct" style="top:calc(196px - var(--cut,0px)*.4)">카드 번호가 보이는 쪽을 <br>네모 안에 맞춰 주세요.</p><div class="scf">${cface({n:'새 카드',num:'4330 1234 1234 1234',ex:'08/29'})}</div><p class="sct" id="scM" role="status" style="top:calc(516px - var(--cut,0px)*.4);font-size:18px">카드를 찾고 있어요.</p>`,
       m:p=>{ if(p.k) return; p.k=1; p.t=[setTimeout(()=>p.e.querySelector('.scf').classList.add('in'),700),setTimeout(()=>{ p.e.querySelector('#scM').textContent='번호를 읽었어요.'; },2200),setTimeout(()=>{ if(pgTop()!==p) return; closePage(1,true); CN={no:'4330123412341234',ex:'0829'}; cardStep(0); },3100)]; },off:p=>p.t.forEach(clearTimeout),on:{num:()=>{ closePage(1,true); CN={}; cardStep(0); }}},
     cardok:{t:'입력 내용 확인',h:()=>'<p class="xd" style="margin-bottom:12px">고칠 곳이 있으면 눌러서 바꿔 주세요.</p><div class="xc">'+CST.map((c,i)=>`<button type="button" class="xr" data-a="ed:${i}"><span class="tx"><small>${c.n}</small><b style="font-weight:700">${i===0?CN.no.slice(0,4)+' '+CN.no.slice(4,8)+' **** ****':c.f(CN[c.k])}</b></span>${CH}</button>`).join('')+'</div>',cta:()=>['카드 등록하기','ok'],on:{ed:i=>cardStep(+i,true),ok:()=>pgBusy('카드를 등록하고 있어요',()=>{ CARDS.push({n:'새 카드',s:'새 카드',no:CN.no.slice(0,4),num:CN.no.slice(0,4)+' '+CN.no.slice(4,8)+' **** ****',ex:CN.ex.slice(0,2)+'/'+CN.ex.slice(2)}); CN={}; cardI=CARDS.length-1; const p=PGS.find(x=>x.id==='pay'); PAY[p&&p.arg==='go'?payKey():'card']='카드 결제'; syncPay(); openPage('cardend'); },1200)}},
     cardend:{al:'카드 등록 완료',cls:'wh',h:()=>'<h2 style="margin-top:12px;font:700 40px/52px var(--font-body);letter-spacing:-.03em">카드를 <br>등록했어요.</h2><img src="assets/pay/done_card.webp" alt="" style="align-self:center;width:215px;margin-top:56px;mix-blend-mode:darken"><p class="t20m" style="text-align:center;margin-top:28px;line-height:30px">이제 새 카드로 결제돼요.</p>',cta:()=>['확인','ok'],back:()=>pgTo('pay'),on:{ok:()=>pgTo('pay')}},
@@ -2984,7 +2984,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261231000339';
+  const BUILD='20261231001357';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3537,7 +3537,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   function gsheet(o){ noteOff(); const g=$('#gs'), bs=$('#gsBs'); bs.className='bs'+(o.center?' c':''); bs.innerHTML='';
     if(o.img){ const im=document.createElement('img'); im.className='gimg'; im.src=o.img; im.alt=''; bs.appendChild(im); }
     const t=document.createElement('h2'); t.className='gt'; t.id='gsT'; t.innerHTML=o.t; bs.appendChild(t);
-    if(o.close){ const x=document.createElement('button'); x.type='button'; x.className='iconbtn sx'; x.setAttribute('aria-label','닫기'); x.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>'; x.onclick=()=>{ g.classList.remove('on'); if(o.hold!==false) holdOff(); }; bs.appendChild(x); }
+    if(o.close){ const x=document.createElement('button'); x.type='button'; x.className='iconbtn sx'; x.setAttribute('aria-label','닫기'); x.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>'; x.onclick=()=>{ g.classList.remove('on'); if(o.hold!==false) holdOff(); }; bs.appendChild(x); }
     if(o.d){ const p=document.createElement('p'); p.className='gd'; p.innerHTML=o.d; bs.appendChild(p); }
     if(o.b){ const p=document.createElement('p'); p.className='gb'; p.innerHTML=o.b; bs.appendChild(p); }
     if(o.html){ const d=document.createElement('div'); d.innerHTML=o.html; bs.appendChild(d); }
