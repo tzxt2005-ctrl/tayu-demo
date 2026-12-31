@@ -3004,7 +3004,7 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
     return {LatLng:function(a,b){ return new n.LatLng(a,b); },Map,LatLngBounds,CustomOverlay,Label:class{ constructor(o){ this.l=new Label(o.position,o.content); } setMap(M){ this.l.setMap(M?M.m:null); } },Polyline,Circle,services:{Geocoder},event:{addListener:(M,ev,fn)=>n.Event.addListener(M.m,ev,fn)}}; }
   // 예전 판이 뜨는 것 막기(사용자 '새로고침해도 또 예전 게 뜸'): GitHub Pages·휴대폰 브라우저가 저장해 둔 판을 줌 → 열 때마다(뒤로 가기로 돌아올 때도) 서버의 최신 판을 캐시 없이 받아
   // 판 번호(BUILD, 올릴 때마다 바뀜)가 다르면 주소에 v=판 번호를 붙여 다시 엶. 같은 판으로 두 번 다시 열지는 않음(무한 새로고침 방지)
-  const BUILD='20261231182400';
+  const BUILD='20261231234517';
   (function freshCheck(){ if(!/github\.io$/.test(location.hostname)) return; const RX=new RegExp("const BUI"+"LD='([^']+)'");
     const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(RX); if(!m||m[1]===BUILD) return;
       try{ if(sessionStorage.getItem('tayu-try')===m[1]) return; sessionStorage.setItem('tayu-try',m[1]); }catch(e){}
@@ -3081,12 +3081,13 @@ if(new URLSearchParams(location.search).get('review')==='1'){document.body.class
   // 지도 표시 그림에서 실제로 보이는 곳(이미지 비율) — 글자 칸과 아래 점·핀만 피하고 투명한 빈 곳은 겹쳐도 됨
   const KOBS={mk_pick:[[0,0,1,.53],[.38,.53,.62,.95]],mk_pick_dn:[[0,.47,1,1],[.38,.05,.62,.47]],mk_start:[[.067,.073,.929,.555],[.367,.561,.629,.994]],mk_start_dn:[[.067,.45,.933,.95],[.367,0,.629,.45]],mk_dest_shop_dn:[[.061,.416,.939,1],[.44,0,.56,.416]],mk_dest_home_dn:[[.096,.416,.904,1],[.44,0,.56,.416]],mk_dest_hosp_dn:[[.048,.416,.952,1],[.44,0,.56,.416]],mk_dest_shop:[[.061,0,.939,.57],[.44,.57,.56,1]],mk_dest_home:[[.096,0,.904,.57],[.44,.57,.56,1]],mk_dest_hosp:[[.048,0,.952,.57],[.44,.57,.56,1]]};
   function kBubFit(o){ const b=o.el, K=o.K, car=K.ov.find(x=>x.el&&x.el.classList&&x.el.classList.contains('kcar')); if(!car||!b.isConnected) return;
-    const c=car.el.getBoundingClientRect(); if(!c.width) return; const cx=c.left+c.width/2, cy=c.top+c.height/2, w=b.offsetWidth, hb=b.offsetHeight, m=K.map.el.getBoundingClientRect(), P=8, F=o.flex; // P: 표시끼리 띄울 여유(택시가 움직이는 사이에도 닿지 않게)
+    const z=K.map.el.getBoundingClientRect().width/(K.map.el.offsetWidth||1)||1, G=e=>{ const r=e.getBoundingClientRect(); return {left:r.left/z,top:r.top/z,right:r.right/z,bottom:r.bottom/z,width:r.width/z,height:r.height/z}; }; // 화면을 키우거나 줄인 배율을 빼고 잼 — 안 빼면 번호판이 '내 위치'를 가렸음(2026-12-31)
+    const c=G(car.el); if(!c.width) return; const cx=c.left+c.width/2, cy=c.top+c.height/2, w=b.offsetWidth, hb=b.offsetHeight, m=G(K.map.el), P=8, F=o.flex; // P: 표시끼리 띄울 여유(택시가 움직이는 사이에도 닿지 않게)
     const box=(r,f)=>(f||[[0,0,1,1]]).map(q=>[r.left+r.width*q[0]-P,r.top+r.height*q[1]-P,r.left+r.width*q[2]+P,r.top+r.height*q[3]+P]);
-    const obs=[], bars=[]; K.map.el.querySelectorAll('img.kimg,.destchip,.destpin,.startchip').forEach(e=>{ if(F&&(e===F.u.im||e===F.d.im)) return; const r=e.getBoundingClientRect(); if(r.width) obs.push(...box(r,KOBS[(e.dataset&&e.dataset.k)||(e.src||'').split('/').pop().replace('.png','')])); });
-    const scr=K.map.el.closest('.scr'); if(scr) scr.querySelectorAll('.ride-h,.notice,.panel,.helpbtn,.mshare').forEach(e=>{ if(e.offsetParent&&getComputedStyle(e).visibility!=='hidden'){ const r=e.getBoundingClientRect(); if(r.width) bars.push([r.left,r.top-P,r.right,r.bottom+P]); } });
+    const obs=[], bars=[]; K.map.el.querySelectorAll('img.kimg,.destchip,.destpin,.startchip').forEach(e=>{ if(F&&(e===F.u.im||e===F.d.im)) return; const r=G(e); if(r.width) obs.push(...box(r,KOBS[(e.dataset&&e.dataset.k)||(e.src||'').split('/').pop().replace('.png','')])); });
+    const scr=K.map.el.closest('.scr'); if(scr) scr.querySelectorAll('.ride-h,.notice,.panel,.helpbtn,.mshare').forEach(e=>{ if(e.offsetParent&&getComputedStyle(e).visibility!=='hidden'){ const r=G(e); if(r.width) bars.push([r.left,r.top-P,r.right,r.bottom+P]); } });
     // 출발(내 위치)·목적지 표시: 보이는 쪽 그림에서 점 자리를 구해, 위·아래 두 모양의 칸을 계산
-    let fb=null; if(F){ const v=F.down?F.d:F.u, r=v.im.getBoundingClientRect(); if(r.width){ const px=r.left+r.width*v.ax, py=r.top+r.height*v.ay;
+    let fb=null; if(F){ const v=F.down?F.d:F.u, r=G(v.im); if(r.width){ const px=r.left+r.width*v.ax, py=r.top+r.height*v.ay;
       fb=d=>{ const t=d?F.d:F.u, [W,H]=KSZ[t.src]; return box({left:px-W*t.ax,top:py-H*t.ay,width:W,height:H},KOBS[t.src]); }; } }
     const ov=(a,q)=>Math.max(0,Math.min(a[2],q[2])-Math.max(a[0],q[0]))*Math.max(0,Math.min(a[3],q[3])-Math.max(a[1],q[1])), M=[m.left,m.top,m.right,m.bottom], area=q=>(q[2]-q[0])*(q[3]-q[1]);
     const rect=(d,k)=>d==='u'?[cx-w/2+k,cy-31-hb-P,cx+w/2+k,cy-24]:d==='d'?[cx-w/2+k,cy+24,cx+w/2+k,cy+31+hb+P]:d==='l'?[cx-31-w-P,cy-hb/2+k,cx-24,cy+hb/2+k]:[cx+24,cy-hb/2+k,cx+31+w+P,cy+hb/2+k];
